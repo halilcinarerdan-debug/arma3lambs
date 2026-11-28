@@ -1,0 +1,52 @@
+// GORME: insan gibi (hizli fark etme: onden + yan gorus, makul mesafe, 1 sn civari)
+force lambs_danger_hizliFark = true;
+force lambs_danger_hizliFarkGrup = true;
+force lambs_danger_hizliFarkM = 150;
+force lambs_danger_hizliFarkAci = 80;
+force lambs_danger_hizliFarkAciWest = 80;
+force lambs_danger_hizliFarkAciEast = 80;
+force lambs_danger_hizliFarkAciInd = 80;
+force lambs_danger_hizliFarkS = 0.9;
+force lambs_danger_hizliFarkSWest = 0.9;
+force lambs_danger_hizliFarkSEast = 0.9;
+force lambs_danger_hizliFarkSInd = 0.9;
+force lambs_danger_hizliFarkSeviye = 1.5;
+force lambs_danger_hizliFarkSeviyeWest = 1.5;
+force lambs_danger_hizliFarkSeviyeEast = 1.5;
+force lambs_danger_hizliFarkSeviyeInd = 1.5;
+force lambs_danger_reaksiyonArtis = 0;
+
+// ALGI YARDIMI KAPALI (gorunmeyen / bilinmeyen hedefe bedava bilgi yok)
+force lambs_danger_bilgiArtis = 0;
+force lambs_danger_bilgiTaban = 0;
+force lambs_danger_bilgiMenzil = 300;
+force lambs_danger_bilgiSure = 45;
+force lambs_danger_bilgiYalnizOyuncu = true;
+force lambs_danger_bakisFarkAktif = false;
+
+// BECERI: spot mesafesi / suresi (egitimli insan)
+force lambs_danger_skillFarkMin = 0.55;
+force lambs_danger_skillFarkMinWest = 0.55;
+force lambs_danger_skillFarkMinEast = 0.55;
+force lambs_danger_skillFarkMinInd = 0.55;
+force lambs_danger_skillFarkMax = 0.8;
+force lambs_danger_skillFarkMaxWest = 0.8;
+force lambs_danger_skillFarkMaxEast = 0.8;
+force lambs_danger_skillFarkMaxInd = 0.8;
+
+// UFUK / YAKIN ALGI
+force lambs_danger_ufukAlgi = true;
+force lambs_danger_ufukSpotM = 700;
+force lambs_danger_ufukSpotHiz = 1;
+force lambs_danger_yakinAlgi = true;
+force lambs_danger_yakinAlgiM = 25;
+
+// SES: atis uzaktan duyulur ama yon belirsiz; konusma 60 m; ayak sesi normal
+force lambs_danger_sesSeviyeEk = 0;
+force lambs_danger_konusmaM = 60;
+force lambs_danger_konusmaAlgi = true;
+force lambs_danger_botAdim = true;
+force lambs_danger_botAdimCarpan = 1;
+force lambs_danger_botAdimCarpanWest = 1;
+force lambs_danger_botAdimCarpanEast = 1;
+force lambs_danger_botAdimCarpanInd = 1;
