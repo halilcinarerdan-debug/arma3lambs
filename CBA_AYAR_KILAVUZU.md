@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.847 · Preset: `CBA_LAMBS_Danger_v8.847.txt` · 688 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.848 · Preset: `CBA_LAMBS_Danger_v8.848.txt` · 689 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.847.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.848.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (382 ayar)
+### ELITE siper (383 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -266,8 +266,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `durusAkiciKilitS` | Durus akiciligi: comel kilidi suresi (sn) | 2–20 | 10 | v8.725. Kilit suresi (varsayilan 10); kilit bitince AUTO'ya birakilir, 10 sn sogutma. |
 | `durusAkiciPencere` | Durus akiciligi: izleme penceresi (sn) | 5–40 | 12 | v8.725. Duruş degisimleri bu kadar sn icinde sayilir (varsayilan 12). |
 | `durusDisiplin` | Durus disiplini (temasta hareketsiz asker ayakta kalmaz) | açık/kapalı | açık | v8.668. Grubu temasta olan, binada olmayan asker belirli sure durgunsa (hiz < 1.5 km/s) ve AYAKTAYSA: dusmana hat ayakta kapaliysa / belirsizse COMEL; hat acikse dusman uzaksa YAT, degilse COMEL (alcak durusta hat kapaliysa ayakta birakilir). AI ayaga kaldirirsa 3 denemeden sonra 30 sn vazgecilir; yurumeye baslayinca durus serbest. Yakin dovus (< 25 m), bina ici, siper / hekim / bomba / yeniden doldurma katmanlari muaf. Log: [DURUS-DISIPLIN]. |
-| `durusDisiplinSn` | Durus disiplini: durgun kalma suresi (sn) | 1–10 | 2.5 | v8.668. Asker bu kadar sn durgun kalirsa (ve ayaktaysa) duruşu dusurulur. Kucuk deger = hemen comelir (varsayilan 2.5), buyuk deger = once biraz bekler. |
+| `durusDisiplinSn` | Durus disiplini: durgun kalma suresi (sn) | 0.3–10 | 2.5 | v8.668. Asker bu kadar sn durgun kalirsa (ve ayaktaysa) duruşu dusurulur. Kucuk deger = hemen comelir (varsayilan 2.5), buyuk deger = once biraz bekler. |
 | `durusKati` | Durus disiplini: SERT durus (AI ayaga kaldiramaz) | açık/kapalı | açık | v8.830. Acik: duruş disiplini (temasta hareketsiz asker ayakta kalmaz) comel / yat durusunu setUnitPos (sert) ile verir, AI ates / hareket icin ayaga KALDIRAMAZ (eskiden setUnitPosWeak: AI direniyordu). Alcak durusta hat kapaliysa asker zaten ayakta birakilir. Yurumeye baslayinca AUTO. Kapali = eski (zayif). |
+| `durusTemasS` | Durus disiplini: temas penceresi (sn) | 15–300 | 45 | v8.848 (kullanici: 'ayakta durdular, CBA ayari olmasina ragmen'; RPT 6196b12f: ayakta kalan durgun askerlerin cogu dusman bilinmiyor / >= 150 m, temas bayragi 45 sn'den eskiydi). Durus disiplini yalniz grubun temasi bu kadar sn icindeyse calisir (eskiden sabit 45). Buyuk deger = temastan sonra daha uzun sure hareketsiz asker ayakta kalmaz (120-180 oneri). |
 | `durusYatMesafe` | Durus disiplini: yatma mesafesi (m) | 40–400 | 100 | v8.668. Dusman bu mesafeden uzaksa (ve alcak durusta hat aciksa) hareketsiz ayaktaki asker YATAR, yakinsa COMELIR (varsayilan 100 m). ~%25 asker (birim kimligi tohumu) yat yerine comelir (cesitlilik). |
 | `dusunHizi` | AI dusunme hizi (sicak temas) | 0.5–3 | 1.25 | v8.601. SICAK TEMASTA (yerel AI grubu temasta) karar / algi izleyicilerinin dongu suresi bu carpanla kisalir (1.25 = yaklasik %25 daha hizli dusunur; 1 = eski). Temas yokken degismez. CQB izleyicileri (cqbCevik / cqbKume / cqbReflex / bina) bundan ETKILENMEZ. Yuksek deger CPU maliyetini artirir. |
 | `dusunHiziCqb` | AI dusunme hizi: CQB izleyicileri (sicak temas) | 0.5–3 | 1.1 | v8.603. CQB izleyicileri (cqbCevik / cqbKume / cqbReflex / bina pencere / kose temkin / yakin hareket / yakin ates / bina saldirisi / kapi / oda pususu) icin carpan (1.10 = %10 daha hizli dusunur; 1 = eski). CPU maliyeti artar. Temas yokken degismez. |

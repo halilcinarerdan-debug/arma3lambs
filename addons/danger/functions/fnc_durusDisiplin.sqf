@@ -36,7 +36,8 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
     while {true} do {
         sleep ([1, true, false, "durusDisiplin"] call FUNC(dusunSure));
         if !(missionNamespace getVariable ["lambs_danger_durusDisiplin", true]) then { continue };
-        private _sn = ((missionNamespace getVariable ["lambs_danger_durusDisiplinSn", 2.5]) max 1) min 10;
+        private _sn = ((missionNamespace getVariable ["lambs_danger_durusDisiplinSn", 2.5]) max 0.3) min 10;   // v8.848: alt sinir 1 -> 0.3 sn (CBA 0.5 yazilsa da 1 sn'ye sikisiyordu)
+        private _temasS = ((missionNamespace getVariable ["lambs_danger_durusTemasS", 45]) max 15) min 300;   // v8.848: temas penceresi CBA (eskiden sabit 45 sn)
         private _yatM = ((missionNamespace getVariable ["lambs_danger_durusYatMesafe", 100]) max 40) min 400;
         private _esik = ["SUPHE"] call FUNC(bilgiEsik);
         private _katiDurus = missionNamespace getVariable ["lambs_danger_durusKati", true];
@@ -64,14 +65,14 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
             // v8.830: siper durusu tutma temas bittikten 120 sn sonra birakilir (yerde sonsuza kadar kalmasin)
             if (!isNil {_u getVariable QGVAR(siperDurusTut)} && {(([_g] call FUNC(temasSeviye)) > 2) || {(time - ((_u getVariable [QGVAR(siperDurusTut), [0, time]]) param [1, time])) > 240}}) then { _u setUnitPos "AUTO"; _u setVariable [QGVAR(siperDurusTut), nil]; };
             if (
-                ((time - (_g getVariable [QGVAR(contact), -9999])) > 45) || {(insideBuilding _u) > 0.5}   // v8.839: durus ozel 45 sn penceresi (temasSeviye SICAK siniri 30 sn: gocte ayakta orani 23% -> 45% yukseldi; tek tuketici 45 sn kullaniyordu)
+                ((time - (_g getVariable [QGVAR(contact), -9999])) > _temasS) || {(insideBuilding _u) > 0.5}   // v8.839: durus ozel 45 sn penceresi (temasSeviye SICAK siniri 30 sn: gocte ayakta orani 23% -> 45% yukseldi; tek tuketici 45 sn kullaniyordu)
                 || {!((lifeState _u) in ["HEALTHY", "INJURED"])} || {captive _u} || {_u getVariable [QGVAR(teslim), false]}
             ) then { if (!isNil {_u getVariable QGVAR(durgunT)}) then { _u setVariable [QGVAR(durgunT), nil]; }; continue };
 
             // ne kadar suredir durgun
             private _dt = _u getVariable [QGVAR(durgunT), -1];
             if (_dt < 0) then { _u setVariable [QGVAR(durgunT), time]; continue };
-            if ((time - _dt) < ((([_u, "durusDisiplinSn", _sn] call FUNC(ayarTaraf)) max 1) min 10)) then { continue };   // v8.803: taraf bazli
+            if ((time - _dt) < ((([_u, "durusDisiplinSn", _sn] call FUNC(ayarTaraf)) max 0.3) min 10)) then { continue };   // v8.848: alt sinir 0.3   // v8.803: taraf bazli
             if ((stance _u) isNotEqualTo "STAND") then { continue };
             if (time < (_u getVariable [QGVAR(durusBekT), 0])) then { continue };
 
