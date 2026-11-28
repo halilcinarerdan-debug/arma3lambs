@@ -59,7 +59,7 @@ diag_log "[PUSU-TEPKI] pusuya hizli tepki + konum tahmini + cagri atesi izleyici
             if (_gorunur) then { continue };   // gorulen dusman: LAMBS / ELITE normal akisi
 
             _g setVariable [QGVAR(pusuT), time];
-            private _tazeEst = (time - (_g getVariable [QGVAR(sesSonZaman), -999])) <= 12;
+            private _tazeEst = (time - (_g getVariable [QGVAR(sesSonZaman), -999])) <= 20;   // v8.847: 12 -> 20 sn (atis yonu olayi ile alarm arasi 15 sn: RPT 6196b12f 'tahmin: yok' 3 / 4)
             private _est = if (_tazeEst) then { _g getVariable [QGVAR(sesSonPos), []] } else { [] };
             if (_est isNotEqualTo []) then { _est = +_est; _est set [2, 0]; };
             private _kayipOran = 1 - (((count _uye) / ((_g getVariable [QGVAR(moralIlk), count _uye]) max (count _uye))));

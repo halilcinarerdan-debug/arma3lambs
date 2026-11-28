@@ -67,7 +67,7 @@ if (_n >= 2) then {
     [_u] call FUNC(doFollowGuvenli);   // korumali (retreat / temas kesme / kacis grubunda atlanir; o taktik emri zaten surekli yeniden verir)
     _u setUnitPosWeak "UP";
     [{ params ["_uu"]; if (alive _uu && {!((group _uu) getVariable [QGVAR(isRetreating), false])}) then { _uu setUnitPosWeak "AUTO"; }; }, [_u], 4] call CBA_fnc_waitAndExecute;   // v8.825: ayakta kalma (RPT 62e4a6ff: "ayakta bekliyorlar") - 4 sn sonra otomatik durus
-    [_u, 8, "kurtar"] call FUNC(kosuPatlamasi);
+    [_u, 4, "kurtar"] call FUNC(kosuPatlamasi);   // v8.847: 8 -> 4 sn (hedef alma kapali kalirken asker savunmasiz; kosu 2-4 sn)
     // v8.820 (kullanici: 'vanilla'da eleman mermi yiyince / hedef bilince kipirdayamiyor'; RPT a049faa1: duran askerlerde cok sayida _turnl / _turnr donus animasyonu, getAttackTarget dolu, dusman 230-285 m, baski 0): bakis gidilecek noktaya cevrilir (hedefe donme dongusu kirilsin);
     //   8 sn sonra serbest birakilir (doWatch objNull; retreat zaten sicrama sonunda birakir)
     _u doWatch (AGLToASL [_hedef select 0, _hedef select 1, 1.5]);

@@ -478,17 +478,19 @@ private _nesneGit = {
                     private _d = (getPosATL _a) distance2D _h;
                     if (_d < 4 && {(speed _a) < 0.8}) then { _bitti = true; } else {
                         if (_d < (_enAz - 0.5)) then { _enAz = _d; _ilerT = time; _son = (_son max (time + 8)) min (_t00 + 75); };   // v8.824: ilerleme suruyorsa bitis suresi uzar (en cok 75 sn; RPT 9eb0728d: oturtulamadi 10'un 7'si hala yuruyor, kalan 16-33 m, hiz 5-17 km/sa = 30 sn pencere yetmedi)
-                        if ((time - _ilerT) > ([3, 3.5, 4.5] select ((["STAND", "CROUCH", "PRONE"] find (stance _a)) max 0)) && {(speed _a) < 1.5} && {!((_a getVariable [QGVAR(forceMove), false]) || {(group _a) getVariable [QGVAR(isRetreating), false]} || {(group _a) getVariable [QGVAR(isEvading), false]} || {(group _a) getVariable [QGVAR(isBreakingContact), false]})}) then {
+                        if ((time - _ilerT) > ([2, 2.4, 3.2] select ((["STAND", "CROUCH", "PRONE"] find (stance _a)) max 0)) && {(speed _a) < 1.5} && {!((_a getVariable [QGVAR(forceMove), false]) || {(group _a) getVariable [QGVAR(isRetreating), false]} || {(group _a) getVariable [QGVAR(isEvading), false]} || {(group _a) getVariable [QGVAR(isBreakingContact), false]})}) then {
                             // v8.824: script kosu uygunsa (<= 30 m, duz hat acik) merdiven 2 adimdan sonra script kosuya gecer (RPT 9eb0728d: script kosu 5 / 6 vardi; merdiven adim 2 %55, adim 3 %43, adim 4 %44)
                             private _kosuUygun = !_kosuDenendi && {_d <= 50} && {missionNamespace getVariable ["lambs_danger_hareketKurtarKos", true]} && {(([_a, _h] call FUNC(yolTara)) select 1) <= 1.05};
-                            if (_reemir < ([4, 2] select _kosuUygun)) then {   // v8.818: 2 -> 4 yeniden emir (hareket kurtarma merdiveni adim 1-4; pencere duruşa gore 3 / 3.5 / 4.5 sn)
+                            // v8.847 (kullanici: 'sipere zorlamada hala takilmalar olabiliyor, cok hantal birakiyor, savunmasiz'; RPT 6196b12f: HAREKET-KURTAR 15 yurudu / 12 yurumedi; siper 6-8 m, emirden harekete ~10 sn, her kurtarma adiminda 8 sn hedef alma kapali): YAKIN siper (<= 15 m) + duz hat acikken motorun MOVE'u icin merdiven beklenmez, ilk ilerlememe penceresinden sonra DOGRUDAN script kosu (fnc_kosuAdim, 2-4 sn) verilir
+                            private _yakinKosu = _kosuUygun && {_d <= 15};
+                            if (_reemir < ([4, 2, 0] select ((parseNumber _kosuUygun) + (parseNumber _yakinKosu)))) then {   // v8.818: 2 -> 4 yeniden emir (hareket kurtarma merdiveni adim 1-4; pencere duruşa gore 3 / 3.5 / 4.5 sn)
                                 _reemir = _reemir + 1;
                                 _ilerT = time;
                                 _son = (time + 6) max _son;
                                 _a setVariable [QGVAR(oturDoMoveT), time];
                                 // v8.818 HAREKET KURTARMA (RPT 7ba225b8 + a8638e70: 35 basarisizligin 30'unda yol acik, 32'sinde baski 0, 35'inin hepsi COMBAT, 22'si komut ATTACK): ortak merdiven (hedef unut -> formasyon sifirla + CARELESS -> LEADER DIRECT); doMove'u kendisi verir
                                 if (([_a, _h, "varis", 4, 2] call FUNC(hareketKurtar)) < 0) then {   // v8.821: adim 2'den basla (RPT f4bf5df2: varis adim 1 yurudu 5 / 15 %33, adim 2 8 / 8, adim 3 4 / 5, adim 4 5 / 5)
-                                    if ((currentCommand _a) in ["ATTACK", "Suppress"]) then { [_a, 6, "varis"] call FUNC(kosuPatlamasi); };   // v8.807: motor ATTACK ile durdurduysa (RPT d03615e7: 18 basarisizligin 8'i ATTACK / Suppress, baski 0) hedef alma 6 sn kapanir
+                                    if ((currentCommand _a) in ["ATTACK", "Suppress"]) then { [_a, 4, "varis"] call FUNC(kosuPatlamasi); };   // v8.807: motor ATTACK ile durdurduysa (RPT d03615e7: 18 basarisizligin 8'i ATTACK / Suppress, baski 0) hedef alma 6 sn kapanir
                                     _a doMove _h;
                                 };
                                 _sy set ["varis_yeniden_emir", (_sy getOrDefault ["varis_yeniden_emir", 0]) + 1];
