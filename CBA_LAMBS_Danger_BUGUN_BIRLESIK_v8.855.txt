@@ -114,9 +114,9 @@ force lambs_danger_botAdimCarpanInd = 1;
 force lambs_danger_sesTavir = true;
 
 // KORKU / TEMKIN / ATIS YONU
-force lambs_danger_baskiEtkiWest = 0.5;
-force lambs_danger_baskiEtkiEast = 0.5;
-force lambs_danger_baskiEtkiInd = 0.5;
+force lambs_danger_baskiEtkiWest = 1;
+force lambs_danger_baskiEtkiEast = 1;
+force lambs_danger_baskiEtkiInd = 1;
 force lambs_danger_ozguvenWest = 0.85;
 force lambs_danger_ozguvenEast = 0.85;
 force lambs_danger_ozguvenInd = 0.85;
@@ -142,7 +142,7 @@ force lambs_danger_baskiLambsCarpanInd = 0.4;
 force lambs_danger_korkuSiperEsik = 0.4;
 
 // BASKI ATESI
-force lambs_danger_bastirmaYogunluk = 1.2;
+force lambs_danger_bastirmaYogunluk = 2.4;
 force lambs_danger_dostHatti = true;
 force lambs_danger_baskiYakinM = 100;
 force lambs_danger_baskiGozlemciM = 300;
@@ -403,3 +403,4 @@ force lambs_danger_siperCokluAgirlik = 12;
 force lambs_danger_yumusakKayHiz = 0.7;
 force lambs_danger_retKosuAnim = false;
 force lambs_danger_cekilKosuModu = false;
+force lambs_danger_baskiEtki = 1;
