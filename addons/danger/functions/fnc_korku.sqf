@@ -106,7 +106,7 @@ lambs_danger_korkuIsle = {
         }, [_u, _tok], ((missionNamespace getVariable ["lambs_danger_korkuSure", 4]) max 2) min 12] call CBA_fnc_waitAndExecute;
     };
     // (3) siper arama
-    if (!_muaf && {_v >= 0.5} && {(_u getVariable [QGVAR(forceMove), false]) isNotEqualTo true} && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(korkuSiperT), 0])}) then {
+    if (!_muaf && {_v >= (missionNamespace getVariable ["lambs_danger_korkuSiperEsik", 0.5])} && {(_u getVariable [QGVAR(forceMove), false]) isNotEqualTo true} && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(korkuSiperT), 0])}) then {
         _u setVariable [QGVAR(korkuSiperT), time + 10];
         [_u, _f] call FUNC(acikSiper);
         _s set ["siper", (_s getOrDefault ["siper", 0]) + 1];
