@@ -25,7 +25,8 @@ if (time < (_u getVariable [QGVAR(acikSiperT), 0])) exitWith {false};
 // v8.650 KENDI SIPERINDE KAL (kullanici: 'altisteki gibi almiyorlar'; RPT d6ee1c87: [SIPER-OTUR] oturtuldu 2.8-8.7 m, ayni asker 10-15 sn arayla yeniden secip yeniden kosuyor: coverHug CUP / A2 agacinda (FIRE LOD yok / dar) 'siperde' saymiyor -> acikta -> acikSiper 10 sn'de bir yeniden sec -> git-gel):
 //   asker son 60 sn'de KENDI sectigi siper noktasinin 1.5 m icindeyse ve dusman gozunden hala GIZLIyse (VIEW LOD hatti arada nesneye carpiyor) yeniden secim YOK (baski >= 0.9 ise yine de yeniden bakar)
 private _ah0 = _u getVariable [QGVAR(acikSiperHedef), []];
-if (_ah0 isNotEqualTo [] && {(time - (_u getVariable [QGVAR(vurulduT), -99])) > 20} && {(time - (_ah0 select 1)) < 60} && {((getPosATL _u) distance2D (_ah0 select 0)) < 1.5} && {([_u] call FUNC(baskiEf)) < 0.9}) then {
+// v8.854 (RPT 6e21c5d9: 'Error 0 elements provided, 3 expected' acikSiper.sqf satir 28): siper hedefi temizlenince [[], 0] kalir ((_ah0 select 0) = []); misyon ilk 60 sn'inde (time - 0 < 60) distance2D bos diziyle hata veriyordu -> hedef konumu bos degilse bak
+if (_ah0 isNotEqualTo [] && {(_ah0 param [0, []]) isNotEqualTo []} && {(time - (_u getVariable [QGVAR(vurulduT), -99])) > 20} && {(time - (_ah0 param [1, -999])) < 60} && {((getPosATL _u) distance2D (_ah0 select 0)) < 1.5} && {([_u] call FUNC(baskiEf)) < 0.9}) then {
     private _gz = (lineIntersectsSurfaces [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9], _en, _u, true, 1, "VIEW", "NONE"]) isNotEqualTo [];
     if (_gz || {terrainIntersectASL [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9]]}) exitWith {
         _u setVariable [QGVAR(acikSiperT), time + 6];
