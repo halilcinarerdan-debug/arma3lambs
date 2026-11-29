@@ -10,4 +10,4 @@
 */
 params [["_u", objNull, [objNull]]];
 if (isNull _u) exitWith {0};
-(getSuppression _u) max (([_u] call FUNC(korkuDeger)) * 0.7)
+((getSuppression _u) max (([_u] call FUNC(korkuDeger)) * (((missionNamespace getVariable ["lambs_danger_korkuBaskiCarpan", 0.7]) max 0.3) min 1.5))) min 1   // v8.856: korku -> baski koprusu carpani CBA (varsayilan 0.7)

@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.855 · Preset: `CBA_LAMBS_Danger_v8.855.txt` · 701 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.856 · Preset: `CBA_LAMBS_Danger_v8.856.txt` · 704 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.855.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.856.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (395 ayar)
+### ELITE siper (398 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -348,6 +348,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `konusmaAlgi` | Konusma sesi dusmana bilgi verir (STEALTH degilse) | açık/kapalı | açık | v8.535. Bir bot callout yaptiginda (ya da oyuncu ses konusmasi yaparken: TFAR / vanilla getPlayerChannel) ve davranisi STEALTH degilse, kisitli mesafedeki (Konusma menzili) DUSMAN askerler konusma suresince konusanin konumunu duyar (bilgi + yaklasik yon). Duvar araya girerse menzil kisalir. DOST etkilenmez. |
 | `konusmaM` | Konusma duyulma menzili (m) | 10–400 | 60 | v8.535. Konusma sesinin dusmana bilgi verdigi azami mesafe (varsayilan 60). Bina / duvar araya girerse etkin mesafe x1.8. |
 | `korku` | Korku: yakin mermi gecisi (FiredNear) korku + temkin | açık/kapalı | açık | v8.835 (kullanici: 'elemanlar olmekten korksun, ayik ve zeki olsunlar'; RPT 5057c18e / 8dd900cd: grup baskisi en cok 0.25, baski esikli davranislar uykudaydi). Acik: dusman mermisi korkuM icinden gecince asker korku kazanir (<= 5 m +0.35, <= 12 m +0.20, digeri +0.08; 6 sn'de azalir): grup uyarilir (temas + ates edeni bilir), hareketsiz asker comelir / yatar, korku >= 0.5 ise siper arar; motor baskisi yetmezse korku (x0.7) siper duruşu / panik / moral hesabinda baskinin yerine gecer. PANIK DEGIL: donma / panik eklenmez. Log: [KORKU]. |
+| `korkuAzalmaS` | Supresyon: korku azalma suresi (sn) | 2–30 | 6 | v8.856. Korku degeri ussel azalirken zaman sabiti (varsayilan 6 sn). Buyuk deger = baski daha uzun sure surer (10 = yaklasik 1.7 kat). |
+| `korkuBaskiCarpan` | Supresyon: korku -> etkin baski carpani | 0.3–1.5 | 0.7 | v8.856. Etkin baski = max(motor baskisi, korku x bu carpan) (varsayilan 0.7; 1.0 = korku tam baski sayilir; 1.5 azami, sonuc en cok 1). Baski nisan cezasini, siper durusunu, paniği ve morali surer. |
+| `korkuCarpan` | Supresyon: korku olay agirligi carpani | 0.5–4 | 1 | v8.856 (kullanici: 'supresyon cok hafif'). Mermi gecisi / yakin ates olaylarinin korku artisi (+0.35 / +0.20 / +0.10 ...) bu carpanla carpilir (varsayilan 1; 2 = iki kat; ust sinir 4). Yuksek = daha az mermiyle korku / baski dolar. |
 | `korkuM` | Korku: mermi gecis mesafesi (m) | 8–60 | 25 | v8.835. Dusman mermisi askerden bu mesafe icinde gecerse korku uretir (varsayilan 25 m; <= 5 m en guclu). |
 | `korkuSiper` | Korku: korkuyunca siper ara | açık/kapalı | açık | v8.835. Korku >= 0.5 iken asker 10 sn'de bir fnc_acikSiper ile siper arar (fonksiyonun kendi kapilari gecerli). Kapali = yalniz alcalir. |
 | `korkuSiperEsik` | Korku: siper arama esigi | 0.25–0.9 | 0.5 | v8.850 (kullanici: 'biraz daha sipere gecsinler %20'). Korku bu degeri asinca asker siper arar (korkuSiper acikken). Varsayilan 0.5; 0.4 = yaklasik %20 daha erken (yakin mermi gecisinde tek olay +0.35, ikinci olayda siper). Dusuk deger = sipere daha cabuk gec. |

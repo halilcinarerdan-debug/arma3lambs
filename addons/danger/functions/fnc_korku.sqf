@@ -76,7 +76,7 @@ lambs_danger_korkuIsle = {
     _s set [_kaynak, (_s getOrDefault [_kaynak, 0]) + 1];
     _s set ["olay", (_s getOrDefault ["olay", 0]) + 1];
     [_u, _f, 0.15, _kaynak] call lambs_danger_atisYonuKaydet;
-    private _v = (([_u] call FUNC(korkuDeger)) + _agirlik) min 1;
+    private _v = (([_u] call FUNC(korkuDeger)) + (_agirlik * (((missionNamespace getVariable ["lambs_danger_korkuCarpan", 1]) max 0.5) min 4))) min 1;   // v8.856 (kullanici: 'supresyon cok hafif'): olay agirligi CBA korkuCarpan (varsayilan 1)
     _u setVariable [QGVAR(korkuD), [_v, time]];
     if (_v < 0.25) exitWith {};
     private _g = group _u;
