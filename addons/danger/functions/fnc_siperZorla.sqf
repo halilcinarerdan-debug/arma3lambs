@@ -24,7 +24,7 @@
 */
 
 params [["_u", objNull, [objNull]], ["_pos", [], [[]]], ["_e", objNull, [objNull]], ["_ds", "MIDDLE", [""]], ["_riskAtla", false, [false]], ["_uzakIzin", false, [false]]];   // v8.649: 5. _uzakIzin (fnc_acikSiper: uzak siper 40 m'ye kadar atilisli)
-if (!(missionNamespace getVariable ["lambs_danger_siperZorla", true])) exitWith {false};
+if (!(missionNamespace getVariable ["lambs_danger_siperZorla", false])) exitWith {false};   // v8.852: varsayilan KAPALI (kullanici: sipere zorla atilis oldurtuyor / kotu gorunuyor)
 if (isNull _u || {!alive _u} || {_pos isEqualTo []} || {!local _u} || {isPlayer _u} || {!isNull objectParent _u}) exitWith {false};
 if ((lifeState _u) in ["INCAPACITATED", "UNCONSCIOUS"] || {captive _u} || {_u getVariable [QGVAR(teslim), false]} || {_u getVariable [QGVAR(forceMove), false]}) exitWith {false};
 if (time < (_u getVariable [QGVAR(zorlaT), 0])) exitWith {false};

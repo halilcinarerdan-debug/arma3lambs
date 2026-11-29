@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.851 · Preset: `CBA_LAMBS_Danger_v8.851.txt` · 693 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.852 · Preset: `CBA_LAMBS_Danger_v8.852.txt` · 696 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.851.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.852.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (387 ayar)
+### ELITE siper (390 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -468,9 +468,12 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `siperKarsilik` | Karsilik verebilen siper: hem korunsun hem ates etsin | açık/kapalı | açık | v8.737 (kullanici: 'hem karsilik versin hem vurulmasin'). Acik: siper adayinda korunan durusun bir ust kademesinde ya da 0.9 m yanda dusmana hat acikse (kalk-ates-alcal / yan adim) -3 bonus; hicbir yerde acik degilse (saf saklanma) +6 ceza (baski >= 0.5 haric). |
 | `siperKarsilikBonus` | Siper: karsilik verebilen siper bonusu (puan) | 0–20 | 6 | v8.751 (kullanici: '3 yap'). Dusmana ates edebilen (bir ust kademe / yan acik) siper adayindan dusulen puan. Eski sabit 3; varsayilan 6. |
 | `siperKentselArazi` | Kentsel siper: arazi kivrimi cezasi | 0–20 | 2 | v8.749 (kullanici: 'lythium gibi alanlarda siperi nasil guclendirebiliriz'). Askerin cevre profili KENTSEL ise arazi cukuru / yamaci adaylarina bu kadar puan ceza eklenir (duvar / bina / arac siperi onde gelir). Acikta / ormanda etkisiz. 0 = eski (arazi kivrimi sehirde de yarisir). v8.788: eski deger 6, yeni 2 (kullanici: sert siper yok; duvar / bina siperi guvenilmez, arazi kivrimi sehirde de yarissin). Varsayilan 2. |
+| `siperKosuAnim` | Siper varisi: script kosu (animasyonla yurutme) | açık/kapalı | kapalı | v8.852 (kullanici: 'sipere zorlama animasyonu yurutuyor, kaldir, oldurtuyor, cok kotu gozukuyor'). KAPALI (varsayilan): siper varisinda asker script (hiz surmeli) kosu animasyonuyla YURUTULMEZ; yalniz motorun kendi MOVE'u + yeniden emir merdiveni. ACIK: v8.823 / v8.847 davranisi (merdiven tukenince ya da yakin siperde script kosu). Retreat / bombaci script kosusu ayri (hareketKurtarKos). |
 | `siperKosuYakinM` | Siper varisi: dogrudan script kosu mesafesi (m) | 0–30 | 8 | v8.849. Siper bu mesafeden yakin + duz hat acikken motor MOVE'u icin merdiven beklenmeden script kosu verilir (v8.847). 0 = kapali: merdiven (yeniden emir) denenir, script kosu son care. Varsayilan 8. |
 | `siperMermiOncelik` | Siper: mermi gecirenlere ceza (m) | 0–20 | 8 | v8.667. Dusmanin mermisi gecen (yumusak) siper ve yalniz gizleyen (mermi durdurmayan) cali / agac gizlenmesi adaylarina eklenen ceza (varsayilan 8 m): mermi DURDURAN siper once gelir, ama gizlenme de rekabet eder. |
 | `siperMikro` | Siperde mikro duzeltme (gorus acisi yoksa) | açık/kapalı | açık | v8.640. Sipere / cali / agac dibine yapisan asker dusmani GOREMIYORSA (gorus hatti 3.5 m icindeki cali / govde tarafindan 2 sn kapali) 0.3-1.0 m yanal kayarak ya da bir durus kademe kalkarak dusmani gorebilecegi en yakin noktaya gecer. |
+| `siperMikroBeklemeS` | Siper mikro duzeltme: duzeltmeler arasi bekleme (sn) | 1–10 | 4 | v8.852. Ayni asker icin iki mikro duzeltme arasi en az sure (varsayilan 4; bulunamazsa 1.5 kat). Kucuk = daha sik. |
+| `siperMikroKapaliS` | Siper mikro duzeltme: gorus kapali tepki suresi (sn) | 0.5–5 | 2 | v8.852 (kullanici: 'mikro duzeltme daha sik olsun'). Gorus hatti bu kadar sn kesintisiz kapali kalirsa mikro duzeltme yapilir (varsayilan 2; kucuk = daha sik). |
 | `siperMikroM` | Siper mikro duzeltme: en cok kayma (m) | 0.3–2 | 1 | v8.640. Gorus acisi icin yanal kaymanin ust siniri (varsayilan 1.0). Kucuk deger = siperden kopmaz, buyuk deger = gorus bulma sansi artar. |
 | `siperOnTarama` | Siper on tarama: gizli ama siper olmayan askere yakin gercek siper | açık/kapalı | açık | v8.732 (kullanici: 'cover %50 daha iyi, muazzam'). Acik: temasli, bosta, dusman 25-300 m, 'uzak engel' (arazi / uzak nesne ile gizli, sert siperde degil) askere siperOnTaramaM icindeki nesne / bina bulunursa gonderilir. COVER-OLCUM: gercek siper ~%1 -> hedef cok daha yuksek. Kapali = eski. |
 | `siperOnTaramaM` | Siper on tarama: en uzak siper (m) | 3–20 | 14 | v8.732. On tarama yalniz bu mesafedeki siperi kullanir (varsayilan 14; v8.737: botlari sipere yapistir). |
@@ -487,7 +490,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `siperYakinlik` | Siper sayilma mesafesi (m): engel askere bu kadar yakin olmali | 1–8 | 3 | v8.514. Asker, dusman hattini kesen sert engel (agac govdesi / duvar / kaya / cit) kendisine bu mesafeden yakin VE govde genisliginde (+-0.25 m) kapaliysa siperde sayilir; aksi halde ACIKTA sayilir ve siper aramaya zorlanir (eskiden 6 m + tek isin: ince direk / uzak nesne de siper sayiliyordu). Varsayilan 3 (2 kat siki). |
 | `siperYanAgirlik` | Cok yonlu kapalilik: acik yon cezasi (m) | 0–8 | 2 | v8.737. Her acik yan yon icin siper puanina eklenen ceza (varsayilan 2; 0 = kapali). |
 | `siperYaricap` | Acikta kalan asker: siper arama yaricapi (m) | 8–50 | 16 | Acikta (dusmandan sert yuzey yok) kalan temastaki asker bu yaricapta agac / kaya / duvar arkasina (+10 m bina) hizla gecer (fnc_acikSiper). TASARIM v8.312: 22 (eski 14); v8.509: 32; v8.513: 16. |
-| `siperZorla` | Sipere zorla (FSM cover istegi, raycast'li atilis) | açık/kapalı | açık | v8.510. Catisma halindeki asker cover isteyince hedef secimi 3.5 sn kapali kisa bir atilisla siper noktasina gider (siper dusmandan gizli + yol acik raycast dogrulamasi; dusman <= 8 m'de uygulanmaz). |
+| `siperZorla` | Sipere zorla (FSM cover istegi, raycast'li atilis) | açık/kapalı | kapalı | v8.510. Catisma halindeki asker cover isteyince hedef secimi 3.5 sn kapali kisa bir atilisla siper noktasina gider (siper dusmandan gizli + yol acik raycast dogrulamasi; dusman <= 8 m'de uygulanmaz). |
 | `siperZorlaAlcak` | Sipere zorla: ALCAK (comelik) kosu | açık/kapalı | açık | v8.849 (kullanici: 'sipere zorlama adamlari oldurduyor'). Acik (varsayilan): sipere atilis ve siper varis script kosusu comelik durusla yapilir (siluet kucuk); kapali: ayakta (UP) tam hiz kosu (eski). Kosu hizi comelik biraz dusuk. |
 | `siperZorlaMaxM` | Sipere zorla: en uzun atilis (m) | 0–40 | 10 | v8.849. Sipere ZORLA atilis (siperZorla, hedef secimi kapali kosu) bu mesafeden uzak siper icin yapilmaz; uzakta asker kendi yurumesiyle gider. 0 = eski sinirlar (20 m / siperUzaklik, uzak izinde 40 m). Varsayilan 10. |
 | `siperliDisiplin` | Siperli hedefte ates disiplini | açık/kapalı | açık | v8.557. Siperde (gorunurluk < 0.3), hareketsiz dusmana CQB mesafesi (asagidaki esik) disinda ates etmez / acikta kalmaz: birim 'GREEN' (yalniz kendini savun) moduna alinir, hedef siperden cikinca (gorunurluk >= 0.45 / hareket / baski / yakinlasma) eski moda doner. Baski altindaki, bounding / taktik / geri cekilme halindeki grup ve CQB etkilenmez. |

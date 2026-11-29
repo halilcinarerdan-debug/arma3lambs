@@ -28,6 +28,7 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
         if !(missionNamespace getVariable ["lambs_danger_siperMikro", true]) then { continue };
         private _maks = ((missionNamespace getVariable ["lambs_danger_siperMikroM", 1]) max 0.3) min 2;
         private _esik = ["SEZILDI"] call FUNC(bilgiEsik);
+        private _bekleS = ((missionNamespace getVariable ["lambs_danger_siperMikroBeklemeS", 4]) max 1) min 10;   // v8.852: CBA (varsayilan 4; bulunamazsa 1.5 kat)
         private _n = 0;
         {
             private _u = _x;
@@ -52,7 +53,7 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
             if (_ht isEqualTo [] || {((_ht select 0) select 0) distance _eye > 3.5}) then { _u setVariable [QGVAR(mikroKapaliT), nil]; continue };
             private _kt = _u getVariable [QGVAR(mikroKapaliT), -1];
             if (_kt < 0) then { _u setVariable [QGVAR(mikroKapaliT), time]; continue };
-            if ((time - _kt) < 2) then { continue };
+            if ((time - _kt) < (((missionNamespace getVariable ["lambs_danger_siperMikroKapaliS", 2]) max 0.5) min 5)) then { continue };   // v8.852: CBA (varsayilan 2)
             _say set ["kapali", (_say get "kapali") + 1];
             private _d = vectorNormalized [(_tgt select 0) - (_eye select 0), (_tgt select 1) - (_eye select 1), 0];
             private _perp = [-(_d select 1), _d select 0, 0];
@@ -70,7 +71,7 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
                 private _p0 = getPosATL _u;
                 private _p1 = _p0 vectorAdd [(_perp select 0) * _sec, (_perp select 1) * _sec, 0];
                 if (!surfaceIsWater _p1) then {
-                    _u setVariable [QGVAR(mikroT), time + 4];
+                    _u setVariable [QGVAR(mikroT), time + _bekleS];
                     // yeni nokta = yeni siper hedefi (coverHug 'acikSiperHedef' kaymasi / yapisma eski cali dibine GERI CEKMESIN: git-gel onleme)
                     _u setVariable [QGVAR(acikSiperHedef), [_p1, time, "mikro"]];
                     _u setVariable [QGVAR(hugPos), _p1];
@@ -85,11 +86,11 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
             private _st = stance _u;
             if (_st in ["CROUCH", "PRONE"] && {(lineIntersectsSurfaces [_eye vectorAdd [0, 0, 0.5], _tgt, _u, _e, true, 1, "VIEW", "NONE"]) isEqualTo []}) then {
                 _u setUnitPosWeak (["UP", "MIDDLE"] select (_st isEqualTo "PRONE"));
-                _u setVariable [QGVAR(mikroT), time + 4];
+                _u setVariable [QGVAR(mikroT), time + _bekleS];
                 _say set ["durus", (_say get "durus") + 1];
                 if (_logN < 20) then { _logN = _logN + 1; diag_log format ["[SIPER-MIKRO] %1 | %2 | dusman %3 m | gorus hatti kapali, kayma yok -> durus kademe kalkti (%4)", groupId (group _u), name _u, round (_u distance _e), _st]; };
             } else {
-                _u setVariable [QGVAR(mikroT), time + 6];
+                _u setVariable [QGVAR(mikroT), time + (_bekleS * 1.5)];
                 _say set ["bulunamadi", (_say get "bulunamadi") + 1];
             };
         } forEach allUnits;
