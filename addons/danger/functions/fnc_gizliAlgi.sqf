@@ -67,6 +67,7 @@ private _calis = {
 
             // ---- 1) ayak sesi ----
             private _r = 0;
+            private _nefes = false;
             if (_adimAcik && {isNull objectParent _p}) then {
                 private _spd = speed _p;
                 if (_spd >= 1.5) then {
@@ -74,7 +75,16 @@ private _calis = {
                     private _yuzey = toLower (surfaceType _pPos);
                     private _yk = 1;
                     { if ((_yuzey find (_x select 0)) >= 0) exitWith { _yk = _x select 1; }; } forEach _hizTablo;
-                    _r = ((1.6 * _spd * _durus * _yk) min 45);
+                    // v8.857 (kullanici: 'bizi nefesimizden duysunlar, gercek combatta gormezsin duyarsin'): ayak sesi menzil carpani CBA adimSesCarpan (varsayilan 1; tavan 45 m x carpan)
+                    private _asc = ((missionNamespace getVariable ["lambs_danger_adimSesCarpan", 1]) max 0.5) min 4;
+                    _r = ((1.6 * _spd * _durus * _yk * _asc) min (45 * _asc));
+                } else {
+                    // v8.857 NEFES: durgun (< 1.5 km/s) oyuncu, CBA nefesM (m; 0 = kapali) x durus (ayakta 1.0 / comelmis 0.8 / yatik 0.6) x yorgunluk (1 + 0.8 x getFatigue); en cok 25 m; dusuk bilgi seviyesi (asagida)
+                    private _nM = ((missionNamespace getVariable ["lambs_danger_nefesM", 0]) max 0) min 20;
+                    if (_nM > 0) then {
+                        _nefes = true;
+                        _r = (_nM * (switch (stance _p) do { case "CROUCH": {0.8}; case "PRONE": {0.6}; default {1.0}; }) * (1 + (0.8 * ((getFatigue _p) max 0 min 1)))) min 25;
+                    };
                 };
             };
             private _adimTara = _r > 1;
@@ -120,8 +130,8 @@ private _calis = {
                     if (((group _b) getVariable [QGVAR(contact), 0]) > time) then { _mask = _mask * 0.7; };
                     private _rEfekt = _r * _bk * _mask;
                     if (_d <= _rEfekt) then {
-                        _seviye = 0.5 + (0.5 * (1 - (_d / (_rEfekt max 1))));
-                        _tur = format ["AYAK SESI (r %1 m)", round _rEfekt]; _tag = "AYAK";
+                        _seviye = if (_nefes) then { 0.35 + (0.3 * (1 - (_d / (_rEfekt max 1)))) } else { 0.5 + (0.5 * (1 - (_d / (_rEfekt max 1)))) };
+                        _tur = format ["%1 (r %2 m)", ["AYAK SESI", "NEFES"] select _nefes, round _rEfekt]; _tag = ["AYAK", "NEFES"] select _nefes;
                         _b setVariable [_gk, time];
                     };
                 };

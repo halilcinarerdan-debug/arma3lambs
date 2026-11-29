@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.856 · Preset: `CBA_LAMBS_Danger_v8.856.txt` · 704 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.857 · Preset: `CBA_LAMBS_Danger_v8.857.txt` · 706 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.856.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.857.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,11 +166,12 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (398 ayar)
+### ELITE siper (400 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
 | `aciktaGizlen` | Acikta gizlen (bos harita) | açık/kapalı | açık | v8.595. 20 m icinde hicbir siper (sert / agac / cali / bina) olmayan, temasta duran asker: dusmandan arazi sirti / cukur (arazi ortusu) arar ve oraya gecer; bulamazsa dusman >= 70 m ise yatar. Bos haritada (ova / tarla) goruluruk azalir. |
+| `adimSesCarpan` | Oyuncu ayak sesi: menzil carpani | 0.5–4 | 1 | v8.857 (kullanici: 'bizi sesimizden duysunlar'). Oyuncunun ayak sesi menzili (1.6 x hiz x durus x yuzey, tavan 45 m) bu carpanla olceklenir (varsayilan 1; 2 = iki kat, tavan da 90 m). Botlarin kendi ayak sesi ayri (botAdimCarpan). |
 | `agacProfil` | Siper: CUP / A2 agac model profili (FIRE / GEOM / VIEW olcumu) | açık/kapalı | açık | v8.643. Acikken her agac MODELI icin bir kez FIRE / GEOM / VIEW LOD'larinda govde yaricapi ve gizleme genisligi olculur (CUP / A2 agaclarinda FIRE LOD yok); govde yaricapi, gizlenme testi ve durus buna gore verilir. Kapaliyken eski yontem: yalniz FIRE taramasi + +-0.2 m VIEW yan isin testi. |
 | `agirKesinti` | Komutan: agir kayip taktik kilidini kirsin (retreat kesintisi) | açık/kapalı | açık | v8.813 (kullanici: 'retreat coz'; RPT ff4b77fc: kanat (FLANK) taktigi 120 sn'e kadar komutanin yeniden karar vermesini kilitliyor, grup 89 sn yeniden degerlendirilmeden 7 -> 3'e dustu). Acik (varsayilan): bounding / taktik yurutulurken son 60 sn'de >= 2 kayip ya da grup kaybi >= %25 ise komutan 8 sn'de bir yeniden karar verir; WITHDRAW / PEEL / DELAY cikarsa taktik kilidi kirilir ve geri cekilme baslar (ayni aile kararlari yok sayilir). Kapali = eski. |
 | `aliveUyum` | ALiVE uyumu (OPCOM / profil / CQB / sivil populasyon) | liste (Kapali, Uyumlu (onerilen), Tam el cekme) | Uyumlu (onerilen) | v8.561. Yalniz ALiVE yukluyse etkili. Kaynak: ALiVE kaynak kodu (alivemod.com wiki'sine erisilemedi). ALiVE, Guard modunda yaptigi her gruba lambs_danger_disableGroupAI = true koyar; birimlere lambs_danger_disableAI yalniz Soldier Behaviour acikken. 0 Kapali: ELITE ALiVE gruplarina da calisir. 1 Uyumlu (onerilen): ALiVE grubu (profileID / CQB / destek) ELITE grup katmanlarindan cikarilir (ALiVE Guard WARN / OFF olsa bile; emirler / OPCOM bozulmaz), asker refleksleri KALIR (ALiVE Soldier Behaviour aciksa kapanir); varsayilan beceri / isabet artisi / CQB kumelenme / ates tutma / tank kesif atesi ALiVE birimlerinde calismaz (ALiVE AI Skill korunur). 2 Tam el cekme: ALiVE birimlerinin tumunde EL… |
@@ -372,6 +373,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `mgOnde` | MG tehdit yonunde (iskelet) | açık/kapalı | açık | v8.732 (kullanici: 'mg tehdit yonune konumlandirilsin, geride kaliyor'). Acik: temasli grupta bosta MG, tehdit ekseninde grubun MG disi uyelerine gore mgOndeGeriM'den fazla geride ise hakim nokta / grubun onune ilerler (25 sn'de bir). Bounding MG'yi kendi planlar (muaf). |
 | `mgOndeGeriM` | MG tehdit yonunde: geri sayilma esigi (m) | 3–20 | 6 | v8.732. MG bu kadar metre geride ise one alinir (varsayilan 6). |
 | `mgYerDegistir` | Bounding: MG yer degistirme (displace) | açık/kapalı | açık | v8.389. Doktrin: MG kosucuyla sicramaz ama destek ekibi ilerleyince yeni ates mevziine kayar. Kosanlar siperdeyken, MG liderden 55 m+ geride (ya da hedefe 45 m+ uzak) kaldiysa, baski dusukse (< 0.4), MG basina 40 sn aralikla, ayni anda yalniz 1 MG, lider cevresinde (35 m) ileri bir OVERWATCH mevziine gecer. Kapaliysa MG ilk mevziinde kalir. |
+| `nefesM` | Oyuncu nefesi: duyulma menzili (m) | 0–20 | 0 | v8.857. Durgun oyuncunun (< 1.5 km/s) nefesi bu mesafeye kadar duyulur (0 = kapali). Durus (ayakta 1 / comelmis 0.8 / yatik 0.6) ve yorgunlukla (getFatigue) olceklenir, en cok 25 m; dusuk bilgi seviyesi (0.35-0.65) + yaklasik yon. Kosu / yurume ayak sesi ayri. |
 | `noktaMaxM` | Nokta elemani: lidere azami uzaklik (m) | 60–300 | 95 | v8.689. Nokta elemani lidere bu mesafeden fazla uzaklasirsa lidere geri cekilir (varsayilan 95; en az noktaOnM + 40 uygulanir). |
 | `noktaOnM` | Nokta elemani (ileri gozcu): ana govdenin onunde (m) | 25–200 | 55 | v8.689. Hareket halindeki grupta nokta elemani ana govdenin bu kadar onunde gider (varsayilan 55; yerlesim yerinde en cok 25 m). Buyuk deger = daha uzak on gozetleme (daha erken temas, ama ana govdeden kopar). |
 | `ongoru` | Ongoru: siper secimi dusmanin TAHMINI konumlarina da bakar (coklu senaryo) | açık/kapalı | açık | v8.724. Acik: nesne arkasi siper secerken yalniz dusmanin su anki konumuna ve diger bilinen dusmanlara degil, tahmini konumlarina da bakilir: S1 dusman hareket yonunde ilerlerse (hiz > 1 m/sn, ongoruSure sn sonra), S2 / S3 dusman ayni mesafeyi koruyup +-55 derece yana kanat acarsa (ongoruKanat). Bu konumlara acik siper noktasi cezalanir (ongoruAgirlik). Kapali = eski secim. |
