@@ -15,7 +15,8 @@ params [["_u", objNull, [objNull]], ["_hedef", [], [[]]], ["_kaynak", "?", [""]]
 if (isNull _u || {!alive _u} || {isPlayer _u} || {!local _u} || {!isNull objectParent _u} || {(count _hedef) < 2}) exitWith {false};
 if !(missionNamespace getVariable ["lambs_danger_hareketKurtarKos", true]) exitWith {false};
 private _ret = ((_kaynak select [0, 7]) isEqualTo "retreat") || {(_kaynak select [0, 5]) isEqualTo "bomba"};   // v8.831: bombaci kosusu da (forceMove / isRetreating engeli yok)   // v8.825: geri cekilme kosucusu icin de (retreat bacagi): forceMove / isRetreating engeli yok (cagiran retreat dali kendisi istiyor)
-if (!_ret && {!(missionNamespace getVariable ["lambs_danger_siperKosuAnim", false])}) exitWith {false};   // v8.852: siper varis script kosusu CBA siperKosuAnim (varsayilan KAPALI)
+if (!_ret && {!(missionNamespace getVariable ["lambs_danger_siperKosuAnim", false])}) exitWith {false};
+if (((_kaynak select [0, 7]) isEqualTo "retreat") && {!(missionNamespace getVariable ["lambs_danger_retKosuAnim", false])}) exitWith {false};   // v8.855 (kullanici: 'o kosu cok sikinti, olduruyor'; RPT 6e21c5d9: 14 retreat script kosusu, ayakta tam hiz 20-45 m, 6'si 'takildi 3 kez'): retreat script kosusu CBA retKosuAnim (varsayilan KAPALI)   // v8.852: siper varis script kosusu CBA siperKosuAnim (varsayilan KAPALI)
 if ((!_ret && {(_u getVariable [QGVAR(forceMove), false]) isEqualTo true || {(group _u) getVariable [QGVAR(isRetreating), false]}}) || {!((lifeState _u) in ["HEALTHY", "INJURED"])} || {_u getVariable ["ACE_isUnconscious", false]}) exitWith {false};
 private _an = toLower (animationState _u);
 private _w = ["wrfl", "wpst"] select { (_an find _x) >= 0 };

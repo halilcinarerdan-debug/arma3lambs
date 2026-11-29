@@ -401,3 +401,5 @@ force lambs_danger_siperGercekCezaM = 80;
 force lambs_danger_siperDostAralik = 6;
 force lambs_danger_siperCokluAgirlik = 12;
 force lambs_danger_yumusakKayHiz = 0.7;
+force lambs_danger_retKosuAnim = false;
+force lambs_danger_cekilKosuModu = false;

@@ -69,7 +69,7 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
                 private _c = _eye vectorAdd (_perp vectorMultiply _o);
                 private _yerAcik = (lineIntersectsSurfaces [_g0, _g0 vectorAdd (_perp vectorMultiply _o), _u, objNull, true, 1, "GEOM", "NONE"]) isEqualTo [];
                 if (_yerAcik && {(lineIntersectsSurfaces [_c, _tgt, _u, _e, true, 1, "VIEW", "NONE"]) isEqualTo []} && {!(terrainIntersectASL [_c, _tgt])}) exitWith { _sec = _o; };
-            } forEach [0.3, -0.3, 0.6, -0.6, 1, -1];
+            } forEach [0.3, -0.3, 0.6, -0.6, 1, -1, 1.3, -1.3, 1.6, -1.6, 2, -2];   // v8.855: arama 1.0 m'de bitiyordu (RPT 6e21c5d9: gorus kapali 6, cozum bulunamadi 6, kayma 0); siperMikroM siniri (0.3-2) zaten uygulanir
             _u setVariable [QGVAR(mikroKapaliT), nil];
             if (_sec isNotEqualTo 0) then {
                 private _p0 = getPosATL _u;
