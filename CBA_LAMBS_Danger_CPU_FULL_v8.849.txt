@@ -1,0 +1,18 @@
+// CPU FULL: karar / algi izleyicileri en yuksek hizda (dusunHizi azami 3), agir siper analizleri acik
+// DIKKAT: sicak temasta tum izleyicilerin bekleme suresi 1/3 olur (CPU yuku ~3x); FPS dusuyorsa dusunHizi* 2 yap. Reaksiyon (gorunur->fark) hizliFarkS ile ayri, insan gibi kalir.
+force lambs_danger_dusunHizi = 3;
+force lambs_danger_dusunHiziOnemli = 3;
+force lambs_danger_dusunHiziCqb = 3;
+force lambs_danger_siperHizli = true;
+force lambs_danger_siperOnTaramaS = 15;
+force lambs_danger_siperCokAcili = true;
+force lambs_danger_siperCokYonlu = true;
+force lambs_danger_siperCokluTehdit = true;
+force lambs_danger_siperTahmin = true;
+force lambs_danger_yedekSiper = true;
+force lambs_danger_ufukAlgi = true;
+force lambs_danger_sektorBakisAktif = true;
+force lambs_danger_sektorPlan = true;
+force lambs_danger_hizliFark = true;
+force lambs_danger_hizliFarkGrup = true;
+force lambs_danger_perfOlcum = true;
