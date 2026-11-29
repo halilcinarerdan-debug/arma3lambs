@@ -38,6 +38,9 @@ private _mes = _uPos distance2D _pos;
 // v8.649 UZAK SIPER ATILISI (kullanici: 'altisteki gibi almiyorlar'; RPT aff9b168: [SIPER-OTUR] 'oturtulamadi: kalan 7.5-13.9 m, hiz 0' - siperUzaklik 3-4 iken atilis siniri 20 / siperUzaklik = 5-6.7 m: daha uzak siper secilince siperZorla HIC calismiyor, asker duz doMove'da dusmani gorup duruyordu): acikSiper'in sectigi siper (_uzakIzin) 40 m'ye kadar atilisla gidilir
 private _lim = 20 / ((([_u, "siperUzaklik", 3] call FUNC(ayarTaraf)) max 1) min 4);
 if (_uzakIzin) then { _lim = _lim max 40; };
+// v8.849 (kullanici: 'sipere zorlama animasyonu adamlari oldurduyor, ya akici yap ya kapat'): atilis mesafe tavani CBA siperZorlaMaxM (0 = eski sinirlar)
+private _maxZ = missionNamespace getVariable ["lambs_danger_siperZorlaMaxM", 10];
+if (_maxZ > 0) then { _lim = _lim min _maxZ; };
 if (_mes < 1.2 || {_mes > _lim}) exitWith {false};   // v8.513: 20 m / siperUzaklik (2) = 10 m
 private _ed = _u distance2D _e;
 if (_ed <= 8) exitWith {false};   // yakin dovus: kacma, ates et (fnc_yakinAtes)
@@ -126,7 +129,8 @@ if (_ateseKos) then {
 };
 _u forceSpeed -1;
 _u setSpeedMode "FULL";
-_u setUnitPosWeak "UP";
+// v8.849: ALCAK ATILIS (CBA siperZorlaAlcak, varsayilan acik): ayakta (UP) tam hiz kosu siluet verip olduruyordu; comelik kosu (MIDDLE) siluet kucuk, hiz biraz dusuk
+_u setUnitPosWeak (["UP", "MIDDLE"] select (missionNamespace getVariable ["lambs_danger_siperZorlaAlcak", true]));
 _u doMove _pos;
 if ((missionNamespace getVariable ["lambs_danger_zorlaLogN", 0]) < 40) then {
     missionNamespace setVariable ["lambs_danger_zorlaLogN", (missionNamespace getVariable ["lambs_danger_zorlaLogN", 0]) + 1];

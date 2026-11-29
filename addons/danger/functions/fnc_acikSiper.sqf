@@ -482,7 +482,7 @@ private _nesneGit = {
                             // v8.824: script kosu uygunsa (<= 30 m, duz hat acik) merdiven 2 adimdan sonra script kosuya gecer (RPT 9eb0728d: script kosu 5 / 6 vardi; merdiven adim 2 %55, adim 3 %43, adim 4 %44)
                             private _kosuUygun = !_kosuDenendi && {_d <= 50} && {missionNamespace getVariable ["lambs_danger_hareketKurtarKos", true]} && {(([_a, _h] call FUNC(yolTara)) select 1) <= 1.05};
                             // v8.847 (kullanici: 'sipere zorlamada hala takilmalar olabiliyor, cok hantal birakiyor, savunmasiz'; RPT 6196b12f: HAREKET-KURTAR 15 yurudu / 12 yurumedi; siper 6-8 m, emirden harekete ~10 sn, her kurtarma adiminda 8 sn hedef alma kapali): YAKIN siper (<= 15 m) + duz hat acikken motorun MOVE'u icin merdiven beklenmez, ilk ilerlememe penceresinden sonra DOGRUDAN script kosu (fnc_kosuAdim, 2-4 sn) verilir
-                            private _yakinKosu = _kosuUygun && {_d <= 15};
+                            private _yakinKosu = _kosuUygun && {_d <= (missionNamespace getVariable ["lambs_danger_siperKosuYakinM", 8])};   // v8.849: 15 -> CBA siperKosuYakinM (8; 0 = dogrudan kosu yok, merdiven)
                             if (_reemir < ([4, 2, 0] select ((parseNumber _kosuUygun) + (parseNumber _yakinKosu)))) then {   // v8.818: 2 -> 4 yeniden emir (hareket kurtarma merdiveni adim 1-4; pencere duruşa gore 3 / 3.5 / 4.5 sn)
                                 _reemir = _reemir + 1;
                                 _ilerT = time;

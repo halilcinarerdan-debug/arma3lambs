@@ -20,11 +20,13 @@ private _an = toLower (animationState _u);
 private _w = ["wrfl", "wpst"] select { (_an find _x) >= 0 };
 if (_w isEqualTo []) then { _w = if ((currentWeapon _u) isEqualTo (handgunWeapon _u) && {(handgunWeapon _u) isNotEqualTo ""}) then { ["wpst"] } else { ["wrfl"] }; };
 if ((currentWeapon _u) isNotEqualTo "" && {(currentWeapon _u) isNotEqualTo (primaryWeapon _u)} && {(currentWeapon _u) isNotEqualTo (handgunWeapon _u)}) exitWith {false};   // yukleyici vb. elde: atla
-private _kosAnim = format ["AmovP%1MrunSras%2Df", ["erc", "knl"] select ((stance _u) isEqualTo "CROUCH"), _w select 0];
+// v8.849: siper varis kosusu (retreat / bomba haric) alcak: comelik / yatik asker comelik kosar (CBA siperZorlaAlcak)
+private _alcakKos = !_ret && {missionNamespace getVariable ["lambs_danger_siperZorlaAlcak", true]} && {(stance _u) in ["CROUCH", "PRONE"]};
+private _kosAnim = format ["AmovP%1MrunSras%2Df", ["erc", "knl"] select (((stance _u) isEqualTo "CROUCH") || _alcakKos), _w select 0];
 private _tok = time + (random 0.001);
 _u setVariable [QGVAR(kosuAdimTok), _tok];
 _u setVariable [QGVAR(taktikKilit), time + ([10, 15] select _ret)];
-_u setUnitPosWeak (["UP", "MIDDLE"] select ((stance _u) isEqualTo "CROUCH"));
+_u setUnitPosWeak (["UP", "MIDDLE"] select (((stance _u) isEqualTo "CROUCH") || _alcakKos));
 _u enableAI "ANIM";
 _u enableAI "MOVE";
 private _p0 = getPosATL _u;
