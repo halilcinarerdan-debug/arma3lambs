@@ -28,23 +28,27 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
         if !(missionNamespace getVariable ["lambs_danger_siperMikro", true]) then { continue };
         private _maks = ((missionNamespace getVariable ["lambs_danger_siperMikroM", 1]) max 0.3) min 2;
         private _esik = ["SEZILDI"] call FUNC(bilgiEsik);
+        // v8.853 (kullanici: 'daha sik calissin, siperi en profesyonel sekilde kullansinlar'; RPT 65eddc3a: 60 sn'de yalniz 9 kontrol): kosullar CBA ile gevsetilebilir (varsayilanlar eskisi gibi)
+        private _menzilM = ((missionNamespace getVariable ["lambs_danger_siperMikroMenzilM", 300]) max 100) min 600;
+        private _hugP = ((missionNamespace getVariable ["lambs_danger_siperMikroPencereS", 25]) max 10) min 180;
+        private _temasMax = [1, 2] select (missionNamespace getVariable ["lambs_danger_siperMikroTemasGen", false]);
         private _bekleS = ((missionNamespace getVariable ["lambs_danger_siperMikroBeklemeS", 4]) max 1) min 10;   // v8.852: CBA (varsayilan 4; bulunamazsa 1.5 kat)
         private _n = 0;
         {
             private _u = _x;
-            if (_n >= 10) exitWith {};
+            if (_n >= 16) exitWith {};
             if (
                 !local _u || {isPlayer _u} || {!alive _u} || {!isNull objectParent _u} || {!((lifeState _u) in ["HEALTHY", "INJURED"])}
                 || {captive _u} || {_u getVariable [QGVAR(teslim), false]} || {(speed _u) > 1.5} || {(insideBuilding _u) > 0.5}
                 || {time < (_u getVariable [QGVAR(mikroT), 0])}
-                || {([(group _u)] call FUNC(temasSeviye)) > 1}
+                || {([(group _u)] call FUNC(temasSeviye)) > _temasMax}
                 || {_u getVariable [QGVAR(forceMove), false]} || {(_u getVariable [QGVAR(taktikKilit), 0]) > time} || {!isNil {_u getVariable QGVAR(koseAktif)}}
                 || {(_u getVariable [QGVAR(reloadState), []]) isNotEqualTo []}
-                || {((time - (_u getVariable [QGVAR(hugAt), -999])) > 25) && {(time - ((_u getVariable [QGVAR(acikSiperHedef), [0, -999]]) param [1, -999])) > 40}}
+                || {((time - (_u getVariable [QGVAR(hugAt), -999])) > _hugP) && {(time - ((_u getVariable [QGVAR(acikSiperHedef), [0, -999]]) param [1, -999])) > (_hugP * 1.6)}}
                 || {[_u] call FUNC(oyuncuKomutaMi)}
             ) then { continue };
             private _e = _u findNearestEnemy _u;
-            if (isNull _e || {!alive _e} || {!(_e isKindOf "CAManBase")} || {(_u distance _e) < 15} || {(_u distance _e) > 300} || {(_u knowsAbout _e) < _esik}) then { continue };
+            if (isNull _e || {!alive _e} || {!(_e isKindOf "CAManBase")} || {(_u distance _e) < 10} || {(_u distance _e) > _menzilM} || {(_u knowsAbout _e) < _esik}) then { continue };
             _n = _n + 1;
             _say set ["kontrol", (_say get "kontrol") + 1];
             private _eye = eyePos _u;

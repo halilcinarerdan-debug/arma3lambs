@@ -43,7 +43,9 @@ _p1 set [2, (getPosATL _a) select 2];
 private _p0 = getPosATL _a;
 private _d = _p0 distance2D _p1;
 if (_d < 0.1 || {_d > 1.6} || {surfaceIsWater _p1}) exitWith {};
-private _sure = ((_d / 1.0) max 0.45) min 1.6;
+// v8.853 (kullanici: 'animasyon frame sayisini arttirabilir misin'): kaymanin her KARESI zaten bir adim (per-frame handler: FPS kadar adim; FPS'ten fazla kare yok). Daha cok kare = kaymayi daha UZUN surdurmek: CBA yumusakKayHiz (m/sn, varsayilan 1.0; kucuk = yavas / uzun / daha cok kare; ust sure 1.6 -> 2.4 sn)
+private _kHiz = ((missionNamespace getVariable ["lambs_danger_yumusakKayHiz", 1]) max 0.4) min 2;
+private _sure = ((_d / _kHiz) max 0.45) min 2.4;
 private _t0 = time;
 // v8.674 PER-FRAME KAYDIRMA (kullanici: 'siper duzeltme asiri stutterli'; RPT 8f8a8871: 169-175 eszamanli zamanlanmis betik): eskiden 'while + sleep 0.02' ZAMANLANMIS (scheduled) betikte kosuyordu;
 //   yuk altinda her betik birkac karede bir sira aldigi icin adimlar duzensiz atliyor (gorunur tirtilma / sicrama). Simdi UNSCHEDULED per-frame handler: her karede bir adim, scheduler'dan bagimsiz.

@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.852 · Preset: `CBA_LAMBS_Danger_v8.852.txt` · 696 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.853 · Preset: `CBA_LAMBS_Danger_v8.853.txt` · 700 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.852.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.853.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (390 ayar)
+### ELITE siper (394 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -475,6 +475,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `siperMikroBeklemeS` | Siper mikro duzeltme: duzeltmeler arasi bekleme (sn) | 1–10 | 4 | v8.852. Ayni asker icin iki mikro duzeltme arasi en az sure (varsayilan 4; bulunamazsa 1.5 kat). Kucuk = daha sik. |
 | `siperMikroKapaliS` | Siper mikro duzeltme: gorus kapali tepki suresi (sn) | 0.5–5 | 2 | v8.852 (kullanici: 'mikro duzeltme daha sik olsun'). Gorus hatti bu kadar sn kesintisiz kapali kalirsa mikro duzeltme yapilir (varsayilan 2; kucuk = daha sik). |
 | `siperMikroM` | Siper mikro duzeltme: en cok kayma (m) | 0.3–2 | 1 | v8.640. Gorus acisi icin yanal kaymanin ust siniri (varsayilan 1.0). Kucuk deger = siperden kopmaz, buyuk deger = gorus bulma sansi artar. |
+| `siperMikroMenzilM` | Siper mikro duzeltme: en uzak dusman (m) | 100–600 | 300 | v8.853 (kullanici: 'daha sik calissin'). Bilinen en yakin dusman bu mesafeden yakinsa mikro duzeltme kontrol edilir (varsayilan 300; alt sinir 10 m). |
+| `siperMikroPencereS` | Siper mikro duzeltme: siper yapisma penceresi (sn) | 10–180 | 25 | v8.853. Asker siper yapisma / siper hedefinden bu kadar sn (hedef icin x1.6) icindeyse kontrol edilir (varsayilan 25). Buyuk = siperde daha uzun sure duzeltme. |
+| `siperMikroTemasGen` | Siper mikro duzeltme: temas penceresi genis (120 sn) | açık/kapalı | kapalı | v8.853. Acik: grup temasi son 120 sn icindeyse mikro duzeltme calisir (varsayilan kapali: 30 sn). Temas kesilip siperde bekleyen askerin gorusu de duzeltilir. |
 | `siperOnTarama` | Siper on tarama: gizli ama siper olmayan askere yakin gercek siper | açık/kapalı | açık | v8.732 (kullanici: 'cover %50 daha iyi, muazzam'). Acik: temasli, bosta, dusman 25-300 m, 'uzak engel' (arazi / uzak nesne ile gizli, sert siperde degil) askere siperOnTaramaM icindeki nesne / bina bulunursa gonderilir. COVER-OLCUM: gercek siper ~%1 -> hedef cok daha yuksek. Kapali = eski. |
 | `siperOnTaramaM` | Siper on tarama: en uzak siper (m) | 3–20 | 14 | v8.732. On tarama yalniz bu mesafedeki siperi kullanir (varsayilan 14; v8.737: botlari sipere yapistir). |
 | `siperOnTaramaS` | Siper on tarama: asker basina bekleme (sn) | 15–300 | 30 | v8.732. Ayni askere on tarama araligi (varsayilan 30; kucuk = daha cok hareket). |
@@ -557,6 +560,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `yolDolasMaks` | Yol tarama: en cok dolasma orani | 1.2–4 | 1.8 | v8.805. Duz hat kapaliysa kabul edilen en uzun dolasma (kord boyu / duz mesafe). 1.8 = varsayilan (duz 20 m'lik yer icin en cok 36 m kosu); kucuk = yalniz acik yollu siperler, buyuk = uzun duvar arkasi da secilir. |
 | `yolMaruziyetCeza` | Geri cekilme yolu: acik ornek basina ceza | 0–20 | 5 | v8.805. Geri cekilme WP adayina giden hat 3 noktada (fnc_rotaRiski) dusman gozunden taranir; dusmana ACIK her ornek WP puanina bu kadar ceza ekler (varsayilan 5; 0 = kapali). Mevcut +35 / +15 gizlenme puanlarina EK. |
 | `yolTara` | Yol tarama: siper / geri cekilme noktasina GIDIS YOLU raycast'i | açık/kapalı | açık | v8.805 (kullanici: 'raycast sisteminin hakkini son damlasina kadar ver'; RPT c69aff1e: 25 [SIPER-VARIS] ULASILAMADI, siper noktasina 5-35 m kala takilma). Acik: secilen siper (acikSiper) ve geri cekilme WP adaylari icin askerden noktaya GEOM hatti 3 yukseklikte + govde genisligi isinlariyla taranir; hat nesneyle (duvar / cit / kaya / bina kosesi) kapaliysa iki yana dolasma kordu denenir; kord yoksa / cok uzunsa (yolDolasMaks) ya da hat su / ucurumdan geciyorsa nokta ELENIR (60 sn kara liste) ve 1-2 sn icinde baska siper secilir. Kapali = eski (yalniz varis gozcusu). |
+| `yumusakKayHiz` | Siper oturma / mikro duzeltme: kayma hizi (m/sn) | 0.4–2 | 1 | v8.853 (kullanici: 'animasyon frame sayisini arttirabilir misin'). Siper noktasina oturma ve mikro duzeltme kaymasi her karede bir adim atilir (FPS kadar kare). Kayma hizi dusunce ayni mesafe daha UZUN surer = daha cok kare ve daha akici gorunur (varsayilan 1.0; 0.7 = ~%40 daha cok kare). Alt sinir 0.4. Sure en az 0.45, en cok 2.4 sn. |
 | `zirhKacis` | Zirhtan kacis (AT'siz grup) | açık/kapalı | açık | v8.759 (kullanici: 'araçtan kaçmasın'). ACIK (eski): kendi AT'si olmayan grup tank / APC'den sert sipere kacar. KAPALI: kacmaz, normal piyade karari (siper / bastirma / hucum). AT'li grup zaten kacmaz (AT taarruzu). |
 | `zirhKacisSinir` | Zirhtan kacis: zaman siniri (90 sn kacis, 60 sn mola) | açık/kapalı | açık | v8.550. AT'siz piyade grubunun ayni zirhtan kesintisiz kacisi 90 sn'yi gecerse 60 sn mola verilir (normal karar akisi: piyadeyle dovus / bounding / geri cekilme); ayrica kapali arazide (orman / sehir) dusman piyade ic ice ise (>= 2 bilinen, en yakin <= 130 m) ve zirh >= 60 m uzaktaysa zirhtan kacis uygulanmaz. Zirh < 60 m = kacis. Kapali: eski sinirsiz kacis (orman ic ice kural yine gecerli). |
 | `zorlaRisk` | Sipere zorla: risk esigi | 0–1 | 0.25 | v8.511. Risk = tehdit (bilinen dusman sayisi, agir silah / arac) x baski x mesafe (yakinda dusuk). Bu degerin altinda siper atilisi yapilmaz (tek hafif dusman = savas). Atilis suresi 1.2 + 2.3 x risk sn. 0 = her cover isteginde atilis. |
