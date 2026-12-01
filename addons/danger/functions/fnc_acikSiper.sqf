@@ -25,13 +25,24 @@ if (time < (_u getVariable [QGVAR(acikSiperT), 0])) exitWith {false};
 // v8.650 KENDI SIPERINDE KAL (kullanici: 'altisteki gibi almiyorlar'; RPT d6ee1c87: [SIPER-OTUR] oturtuldu 2.8-8.7 m, ayni asker 10-15 sn arayla yeniden secip yeniden kosuyor: coverHug CUP / A2 agacinda (FIRE LOD yok / dar) 'siperde' saymiyor -> acikta -> acikSiper 10 sn'de bir yeniden sec -> git-gel):
 //   asker son 60 sn'de KENDI sectigi siper noktasinin 1.5 m icindeyse ve dusman gozunden hala GIZLIyse (VIEW LOD hatti arada nesneye carpiyor) yeniden secim YOK (baski >= 0.9 ise yine de yeniden bakar)
 private _ah0 = _u getVariable [QGVAR(acikSiperHedef), []];
-// v8.854 (RPT 6e21c5d9: 'Error 0 elements provided, 3 expected' acikSiper.sqf satir 28): siper hedefi temizlenince [[], 0] kalir ((_ah0 select 0) = []); misyon ilk 60 sn'inde (time - 0 < 60) distance2D bos diziyle hata veriyordu -> hedef konumu bos degilse bak
+// v8.858 KARARSIZLIK (kullanici: 'kararsizligi duzelt'; RPT 8434b299: MOVE -> STOP -> MOVE ters donus 51 / 193, kaynak siperYeni 13): (1) 'KENDI SIPERINDE KAL' kurali (v8.650) 'exitWith' bir if-then BLOGU ICINDE oldugu icin yalniz o blogu birakiyordu, fonksiyondan CIKMIYORDU (kural fiilen devre disiydi: siperinde gizli asker yine yeniden secip kosuyordu); simdi bayrakla ust duzeyde cikar.
+//   (2) YENI: yoldayken yeniden secme yok (CBA siperYeniKilitS, varsayilan 0 = kapali): son siper hedefi KILIT sn icinde, hedefe > 2.5 m varsa, son 8 sn'de vurulmadiysa ve baski < 0.9 ise yeni siper secilmez (varis gozcusu mevcut hedefi zaten izler / yeniden emir verir).
+// v8.854: siper hedefi temizlenince [[], 0] kalir ((_ah0 select 0) = []): hedef konumu bos degilse bak
+private _kal = false;
 if (_ah0 isNotEqualTo [] && {(_ah0 param [0, []]) isNotEqualTo []} && {(time - (_u getVariable [QGVAR(vurulduT), -99])) > 20} && {(time - (_ah0 param [1, -999])) < 60} && {((getPosATL _u) distance2D (_ah0 select 0)) < 1.5} && {([_u] call FUNC(baskiEf)) < 0.9}) then {
     private _gz = (lineIntersectsSurfaces [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9], _en, _u, true, 1, "VIEW", "NONE"]) isNotEqualTo [];
-    if (_gz || {terrainIntersectASL [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9]]}) exitWith {
-        _u setVariable [QGVAR(acikSiperT), time + 6];
-        false
-    };
+    _kal = _gz || {terrainIntersectASL [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9]]};
+};
+if (_kal) exitWith {
+    _u setVariable [QGVAR(acikSiperT), time + 6];
+    false
+};
+private _kilitS = ((missionNamespace getVariable ["lambs_danger_siperYeniKilitS", 0]) max 0) min 40;
+if (_kilitS > 0 && {_ah0 isNotEqualTo []} && {(_ah0 param [0, []]) isNotEqualTo []} && {(time - (_ah0 param [1, -999])) < _kilitS} && {((getPosATL _u) distance2D (_ah0 select 0)) > 2.5} && {(time - (_u getVariable [QGVAR(vurulduT), -99])) > 8} && {([_u] call FUNC(baskiEf)) < 0.9}) exitWith {
+    private _sy0 = missionNamespace getVariable ["lambs_danger_acikSiperSay", createHashMap];
+    _sy0 set ["yoldayken_yeniden_secme_yok", (_sy0 getOrDefault ["yoldayken_yeniden_secme_yok", 0]) + 1];
+    _u setVariable [QGVAR(acikSiperT), time + 2];
+    false
 };
 // v8.312: tekrar 25 -> 10 sn (CBA lambs_danger_siperHizli), nesne arama yaricapi CBA lambs_danger_siperYaricap (varsayilan 22 m; eskiden 14), bina _yar + 10 m (eskiden 28)
 private _hizli = missionNamespace getVariable ["lambs_danger_siperHizli", true];
@@ -490,7 +501,7 @@ private _nesneGit = {
                                 _son = (time + 6) max _son;
                                 _a setVariable [QGVAR(oturDoMoveT), time];
                                 // v8.818 HAREKET KURTARMA (RPT 7ba225b8 + a8638e70: 35 basarisizligin 30'unda yol acik, 32'sinde baski 0, 35'inin hepsi COMBAT, 22'si komut ATTACK): ortak merdiven (hedef unut -> formasyon sifirla + CARELESS -> LEADER DIRECT); doMove'u kendisi verir
-                                if (([_a, _h, "varis", 4, 2] call FUNC(hareketKurtar)) < 0) then {   // v8.821: adim 2'den basla (RPT f4bf5df2: varis adim 1 yurudu 5 / 15 %33, adim 2 8 / 8, adim 3 4 / 5, adim 4 5 / 5)
+                                if (([_a, _h, "varis", 4, ((missionNamespace getVariable ["lambs_danger_siperKurtarBasla", 2]) max 1) min 4] call FUNC(hareketKurtar)) < 0) then {   // v8.821: adim 2'den basla (RPT f4bf5df2: varis adim 1 yurudu 5 / 15 %33, adim 2 8 / 8, adim 3 4 / 5, adim 4 5 / 5)
                                     if ((currentCommand _a) in ["ATTACK", "Suppress"]) then { [_a, 4, "varis"] call FUNC(kosuPatlamasi); };   // v8.807: motor ATTACK ile durdurduysa (RPT d03615e7: 18 basarisizligin 8'i ATTACK / Suppress, baski 0) hedef alma 6 sn kapanir
                                     _a doMove _h;
                                 };

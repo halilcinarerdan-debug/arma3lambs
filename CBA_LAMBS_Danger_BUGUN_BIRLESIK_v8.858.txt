@@ -417,3 +417,5 @@ force lambs_danger_parlamaTepki = true;
 force lambs_danger_stealthSesTepki = true;
 force lambs_danger_adimSesCarpan = 2;
 force lambs_danger_nefesM = 6;
+force lambs_danger_siperYeniKilitS = 12;
+force lambs_danger_siperKurtarBasla = 4;
