@@ -884,7 +884,7 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
         } else {
             _rushN = _rushN + 1;
             // ALPHA ileri sicrar (MG kosmaz); BRAVO durup ates eder
-            private _ak = [_alphaE, [1, ((ceil ((count _alphaE) * ((((missionNamespace getVariable ["lambs_danger_bndKosucuOran", 0.5]) max 0.3) min 1)))) max 2)] select (missionNamespace getVariable ["lambs_danger_bndAktifKosucu", true])   // v8.866: kosucu orani CBA bndKosucuOran (varsayilan 0.5 = eski)] call FUNC(rolManevra);   // v8.661; v8.674: en az ekibin yarisi (>= 2)
+            private _ak = [_alphaE, [1, ((ceil ((count _alphaE) * ((((missionNamespace getVariable ["lambs_danger_bndKosucuOran", 0.5]) max 0.3) min 1)))) max 2)] select (missionNamespace getVariable ["lambs_danger_bndAktifKosucu", true])] call FUNC(rolManevra);   // v8.661; v8.674: en az ekibin yarisi (>= 2); v8.866: kosucu orani CBA bndKosucuOran (varsayilan 0.5 = eski)
             if (_ak isEqualTo []) then { _ak = +_alphaE; };
             _hareketEdecek = _ak;
             _kapsama = _bravoE + (_alphaE - _ak);
