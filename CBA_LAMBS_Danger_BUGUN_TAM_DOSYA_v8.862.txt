@@ -741,3 +741,6 @@ force lambs_danger_sakinlik = 0.7;
 force lambs_danger_gorunurYer = true;
 force lambs_danger_gorunurYerS = 4;
 force lambs_danger_gorunurYerMaxM = 500;
+force lambs_danger_araziGuvenAci = 6;
+force lambs_danger_araziKirilganCeza = 12;
+force lambs_danger_hugMaxM = 600;

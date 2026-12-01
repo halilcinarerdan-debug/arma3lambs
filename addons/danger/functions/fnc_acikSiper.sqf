@@ -31,7 +31,7 @@ private _ah0 = _u getVariable [QGVAR(acikSiperHedef), []];
 private _kal = false;
 if (_ah0 isNotEqualTo [] && {(_ah0 param [0, []]) isNotEqualTo []} && {(time - (_u getVariable [QGVAR(vurulduT), -99])) > 20} && {(time - (_ah0 param [1, -999])) < 60} && {((getPosATL _u) distance2D (_ah0 select 0)) < 1.5} && {([_u] call FUNC(baskiEf)) < 0.9}) then {
     private _gz = (lineIntersectsSurfaces [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9], _en, _u, true, 1, "VIEW", "NONE"]) isNotEqualTo [];
-    _kal = _gz || {terrainIntersectASL [eyePos _en, (getPosASL _u) vectorAdd [0, 0, 0.9]]};
+    _kal = _gz || {[eyePos _en, getPosASL _u, 0.9] call FUNC(arazGuvenli)};   // v8.862: arazi ortusu DAYANIKLI olmali (yan aci + derinlik); kirilgan arazide kal denmez
 };
 if (_kal) exitWith {
     _u setVariable [QGVAR(acikSiperT), time + 6];
@@ -423,6 +423,8 @@ if ((([_u, "siperKentselArazi", 2] call FUNC(ayarTaraf)) > 0) && {([_u] call FUN
 private _araziHalkalar = [4, 8, 12, 18, 25];
 private _araziMaxM = ((missionNamespace getVariable ["lambs_danger_siperArazMaxM", 25]) max 25) min 45;
 if (_araziMaxM > 25) then { _araziHalkalar pushBack 32; if (_araziMaxM > 32) then { _araziHalkalar pushBack _araziMaxM; }; };
+private _araziKirilgan = ((missionNamespace getVariable ["lambs_danger_araziKirilganCeza", 0]) max 0) min 30;   // v8.862: kirilgan arazi adayi cezasi (0 = kapali)
+private _kirN = 0;
 if (missionNamespace getVariable ["lambs_danger_siperArazi", true]) then {
     {
         private _r = _x;
@@ -433,6 +435,7 @@ if (missionNamespace getVariable ["lambs_danger_siperArazi", true]) then {
                 private _dn = "";
                 private _dc = 0;
                 if (terrainIntersectASL [_eASL, _ptASL vectorAdd [0, 0, 1.0]]) then { _dn = "MIDDLE"; _dc = 2; } else { if (terrainIntersectASL [_eASL, _ptASL vectorAdd [0, 0, 0.4]]) then { _dn = "DOWN"; _dc = 5; }; };
+                if (_dn isNotEqualTo "" && {_araziKirilgan > 0} && {!([_eASL, _ptASL, [0.4, 1.0] select (_dn isEqualTo "MIDDLE")] call FUNC(arazGuvenli))}) then { _dc = _dc + _araziKirilgan; _kirN = _kirN + 1; };   // v8.862: tek isin kapali ama yan aci / derinlik testinden gecmeyen (kirilgan) arazi adayina ceza
                 if (_dn isNotEqualTo "") then {
                     private _sk = _r + _dc + 6 - (([_u, "siperArazOncelik", 8] call FUNC(ayarTaraf)) max 0 min 12) + _araziKentselCeza;   // v8.673: CBA siperArazOncelik (kullanici: 'cukurlara yamaclara siper alsinlar'); v8.749 + kentselde arazi cezasi
                     _sk = _sk - (0.6 * ([side group _u, _pt, getPosATL _en] call _mevziFn));
@@ -442,6 +445,7 @@ if (missionNamespace getVariable ["lambs_danger_siperArazi", true]) then {
             };
         };
     } forEach _araziHalkalar;   // v8.673: 18 / 25 m halkalari (yamac / cukur 25 m'ye kadar); v8.860: CBA siperArazMaxM ile 32 / 40 m halkalari
+    if (_kirN > 0) then { _sayAS set ["arazi_kirilgan_aday", (_sayAS getOrDefault ["arazi_kirilgan_aday", 0]) + _kirN]; };
 };
 
 // v8.520 KENTSEL ONCELIK (kullanici: 'ev ici ve meskun mahalde oncelik'; RPT 14:10 Altis 'cover': 55 kurtarmanin 0'i bina, 34'u cam agaci - cevrede dukkan / ev varken): girilebilir >= 2 bina varsa (_yar + 10 m)

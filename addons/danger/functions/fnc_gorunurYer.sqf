@@ -49,11 +49,12 @@ diag_log "[GORUNUR-YER] gorunur yer degistirme (yatsa bile gorunen asker yeni ye
             _say set ["kontrol", (_say get "kontrol") + 1];
             private _tgt = aimPos _e;
             private _gorunur = {
-                params ["_p"];
-                ((lineIntersectsSurfaces [_p, _tgt, _u, _e, true, 1, "VIEW", "NONE"]) isEqualTo []) && {!(terrainIntersectASL [_p, _tgt])}
+                params ["_h"];
+                private _p = (getPosASL _u) vectorAdd [0, 0, _h];
+                ((lineIntersectsSurfaces [_p, _tgt, _u, _e, true, 1, "VIEW", "NONE"]) isEqualTo []) && {!(terrainIntersectASL [_p, _tgt]) || {!([eyePos _e, getPosASL _u, _h] call FUNC(arazGuvenli))}}   // v8.862: gorunur YA DA kirilgan arazi (tek isinla gizli, yan aci / derinlik testinden gecmeyen)
             };
-            // yatik (0.4 m) yukseklikten bile gorunuyorsa hicbir durusta gizli degil
-            private _hep = ([(getPosASL _u) vectorAdd [0, 0, 0.4]] call _gorunur) && {[eyePos _u] call _gorunur};
+            // yatik (0.4 m) yukseklikten bile gorunuyorsa (ya da arazi ortusu kirilgansa) hicbir durusta gizli degil
+            private _hep = ([0.4] call _gorunur) && {[((eyePos _u) select 2) - ((getPosASL _u) select 2)] call _gorunur};
             if (!_hep) then { _u setVariable [QGVAR(gorunurT), nil]; continue };
             _say set ["gorunur", (_say get "gorunur") + 1];
             private _gt = _u getVariable [QGVAR(gorunurT), -1];

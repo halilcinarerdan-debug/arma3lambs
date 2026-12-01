@@ -93,7 +93,7 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
                 private _en = _u findNearestEnemy _u;
                 if (isNull _en || {!alive _en}) then { continue };
                 private _ed = _u distance2D _en;
-                if (_ed < 3 || {_ed > 400}) then { continue };   // v8.524 CQB: 6 -> 3 m (yakin mesafede de acikta kalan siper arasin)
+                if (_ed < 3 || {_ed > (((missionNamespace getVariable ["lambs_danger_hugMaxM", 400]) max 200) min 800)}) then { continue };   // v8.862: CBA hugMaxM (varsayilan 400 = eski)   // v8.524 CQB: 6 -> 3 m (yakin mesafede de acikta kalan siper arasin)
 
                 _u setVariable [QGVAR(hugT), time + ([3, 1.5] select _hizli)];
                 _butce = _butce - 1;
@@ -128,7 +128,7 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
                 } forEach [1.1, 0.4, 1.5];
                 // v8.516 ARAZI SIPERI (RPT 13:27 chernarus: agaclarin %75'inde FIRE LOD yok, gövde genisligi medyan 0.00 m -> agac mermi durdurmuyor): nesne yok ama arazi kivrimi (yamac / cukur / tumsek)
                 //   dusman hattini kesiyorsa (terrainIntersectASL) asker zaten siperde sayilir; yatma (0.4 m kapali) ya da comelme (1.1 m kapali) durusu uygulanir.
-                if (_hP isEqualTo [] && {(missionNamespace getVariable ["lambs_danger_siperArazi", true])} && {terrainIntersectASL [_eASL, _pASL vectorAdd [0, 0, 0.4]]}) then {
+                if (_hP isEqualTo [] && {(missionNamespace getVariable ["lambs_danger_siperArazi", true])} && {terrainIntersectASL [_eASL, _pASL vectorAdd [0, 0, 0.4]]} && {([_eASL, _pASL, 0.4] call FUNC(arazGuvenli)) || {_sayac set ["arazi_kirilgan", (_sayac getOrDefault ["arazi_kirilgan", 0]) + 1]; false}}) then {   // v8.862: tek isinla gizli sayilan (kirilgan) arazi siper DEGIL: acikta sayilir, acikSiper nesne / dayanikli arazi arar
                     _u setUnitPosWeak (["DOWN", "MIDDLE"] select (terrainIntersectASL [_eASL, _pASL vectorAdd [0, 0, 1.1]]));
                     _u doWatch _en;
                     _sayac set ["arazi", (_sayac getOrDefault ["arazi", 0]) + 1];

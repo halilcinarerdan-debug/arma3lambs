@@ -57,6 +57,8 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             private _pa = (getPosASL _u) vectorAdd [0, 0, 0.9];
             private _ht = lineIntersectsSurfaces [eyePos _e, _pa, _e, _u, true, 1, "VIEW", "NONE"];
             private _sinif = if (_ht isNotEqualTo []) then { ["uzak", "siper"] select ((((_ht select 0) select 0) distance _pa) < 4) } else { ["acik", "uzak"] select (terrainIntersectASL [eyePos _e, _pa]) };
+            // v8.862: arazi ortusu DAYANIKLI degilse (yan aci / derinlik testi; CBA araziGuvenAci) 'uzak engel' degil ACIK sayilir (kullanici: 'raycaste fazla guvenmemek lazim'); kirilgan sayaci ayrica tutulur
+            if (_sinif isEqualTo "uzak" && {_ht isEqualTo []} && {!([eyePos _e, getPosASL _u, 0.9] call FUNC(arazGuvenli))}) then { _sinif = "acik"; _sayac set ["kirilgan", (_sayac getOrDefault ["kirilgan", 0]) + 1]; };
             _sayac set [_sinif, (_sayac get _sinif) + 1];
             // v8.757: bina disi: hattin ilk vurusu BINA / EV ise (<= 8 m) 'bina arkasi'; herhangi nesne <= 6 m ise 'yakin nesne' (eski kural 4 m)
             _bsay set ["dis_n", (_bsay getOrDefault ["dis_n", 0]) + 1];
@@ -79,7 +81,7 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
                 private _gor = {
                     params ["_h"];
                     private _pp = (getPosASL _u) vectorAdd [0, 0, _h];
-                    ((lineIntersectsSurfaces [_ed, _pp, _e, _u, true, 1, "VIEW", "NONE"]) isEqualTo []) && {!(terrainIntersectASL [_ed, _pp])}
+                    ((lineIntersectsSurfaces [_ed, _pp, _e, _u, true, 1, "VIEW", "NONE"]) isEqualTo []) && {!(terrainIntersectASL [_ed, _pp]) || {!([_ed, getPosASL _u, _h] call FUNC(arazGuvenli))}}   // v8.862: gorunur YA DA kirilgan arazi (tek isinla gizli, yan aci / derinlik testinden gecmeyen)
                 };
                 private _hh = switch (_stn) do { case "PRONE": {0.45}; case "CROUCH": {1.1}; default {1.7} };
                 _sayac set ["dn", (_sayac getOrDefault ["dn", 0]) + 1];
@@ -117,6 +119,9 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             private _hsn = _sayac getOrDefault ["hs_n", 0];
             if (_hsn > 0) then {
                 diag_log format ["[COVER-OLCUM-HAREKETSIZ] 60 sn: hareketsiz ornek %1 | GERCEK SIPER (<= 4 m nesne) %%%2 | uzak engel %%%3 | acik %%%4 | dusmani su an goruyor (ates edebilir) %%%5", _hsn, round (100 * (_sayac getOrDefault ["hs_siper", 0]) / _hsn), round (100 * (_sayac getOrDefault ["hs_uzak", 0]) / _hsn), round (100 * (_sayac getOrDefault ["hs_acik", 0]) / _hsn), round (100 * (_sayac getOrDefault ["hs_gorur", 0]) / _hsn)];
+            };
+            if ((_sayac getOrDefault ["kirilgan", 0]) > 0) then {
+                diag_log format ["[COVER-OLCUM-KIRILGAN] 60 sn: ornek %1 | arazi ortusu KIRILGAN (tek isinla gizli, yan aci / derinlik testinden gecmedi; ACIK sayildi) %2 (CBA araziGuvenAci %3 derece)", _sayac get "n", _sayac get "kirilgan", missionNamespace getVariable ["lambs_danger_araziGuvenAci", 0]];
             };
             private _dn = _sayac getOrDefault ["dn", 0];
             if (_dn > 0) then {
