@@ -157,7 +157,24 @@ private _mod = _mode;
         private _sisPos = _aticiPos getPos [_atisMesafe, _yon];
         if (_perde) then {   // hareket eksenine DIK hat: ortada 0, yanlara +-aralik
             private _lat = (_i - ((_atisSayisi - 1) / 2)) * _aralik;
-            _sisPos = _sisPos getPos [abs _lat, _yon + ([90, -90] select (_lat < 0))];
+            // v8.863 PERDE MERKEZI (kullanici: 'sis kullanimini incele'; RPT 66e7fd4b: perde 7 sn sonra lider -> tehdit hattini 2 / 10 kesti; sis ATICININ konumundan tehdide atiliyordu, atici liderin hattindan > 14 m yandaysa duman hatta dusmuyordu): CBA sisPerdeMerkez (varsayilan ACIK) ile perde GRUP MERKEZI -> tehdit hattinin ortasina kurulur, atici o noktaya atar (<= 38 m degilse eski formul)
+            private _pMerkez = [];
+            if (missionNamespace getVariable ["lambs_danger_sisPerdeMerkez", true]) then {
+                private _gu = (units (group _atici)) select {alive _x && {isNull objectParent _x} && {(_x distance2D _atici) < 80}};
+                if (_gu isNotEqualTo []) then {
+                    private _cx = 0; private _cy = 0;
+                    { private _pp = getPosATL _x; _cx = _cx + (_pp select 0); _cy = _cy + (_pp select 1); } forEach _gu;
+                    private _c = [_cx / (count _gu), _cy / (count _gu), 0];
+                    private _dT = _c distance2D _targetPos;
+                    if (_dT > 30) then {
+                        private _dirC = _c getDir _targetPos;
+                        private _dd = if (_mod isEqualTo "BREAK_CONTACT") then { ((_dT * 0.4) max 20) min 32 } else { ((_dT * 0.65) max 22) min 38 };
+                        private _bp = (_c getPos [_dd, _dirC]) getPos [abs _lat, _dirC + ([90, -90] select (_lat < 0))];
+                        if ((_aticiPos distance2D _bp) <= 38) then { _pMerkez = _bp; };
+                    };
+                };
+            };
+            if (_pMerkez isNotEqualTo []) then { _sisPos = _pMerkez; } else { _sisPos = _sisPos getPos [abs _lat, _yon + ([90, -90] select (_lat < 0))]; };
         };
 
         // ruzgar telafisi: sis ruzgar yonune kayar -> ruzgar ustune nisan al

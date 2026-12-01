@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.862 · Preset: `CBA_LAMBS_Danger_v8.862.txt` · 718 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.863 · Preset: `CBA_LAMBS_Danger_v8.863.txt` · 722 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.862.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.863.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (411 ayar)
+### ELITE siper (415 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -479,6 +479,8 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `siperGizlenmeEsit` | Siper: gizlenme (agac / cali) sert siperle ESIT oncelikli | açık/kapalı | açık | v8.622. Acikken agac / cali / fidan arkasi gizlenme adaylari sert siperle (gövde / kaya / duvar) ayni anda yarisir (gizlenme cezasi +6 yerine +2 m); kapaliyken eski: sert siper yoksa gizlenme (+6). Gizlenme mermiyi durdurmaz, yalniz gorusu keser. |
 | `siperGorunurCeza` | Siper: dusmandan GORUNEN sert siper cezasi (m) | 0–20 | 8 | v8.667. Mermiyi durduran sert siper bile dusman gozunden (VIEW LOD) gorunuyorsa (gizlemiyorsa) eklenen ceza (varsayilan 8 m): mermi koruma + gizlenme birlikte aranir. |
 | `siperHizli` | Hizli siper alma / yapisma | açık/kapalı | açık | Siper yapisma kontrolu 0.8 sn'de bir (eskiden 1.5), asker basina 1.5 sn'de bir yeniden degerlendirme (eskiden 3), tick butcesi 12 (eskiden 8), acikta kalan asker icin siper arama tekrari 10 sn (eskiden 25). Kapaliyken eski degerler. |
+| `siperIlkOncelik` | Siper: ilk temasta once cover (refleks yolu) | açık/kapalı | kapalı | v8.863 (kullanici: 'ilk cover oncelikli olsun, ates etmektense'). Grup temasi >= 60 sn aradan sonra yeniden basladiysa siperIlkSn sn icinde acikta olan askerin siper arayisi REFLEKS yolundan gider: tekrar araligi / taktik kilidi / es zamanli hareket siniri atlanir (asker basina 6 sn'de bir). Varsayilan KAPALI. |
+| `siperIlkSn` | Siper: ilk temas penceresi (sn) | 5–60 | 25 | v8.863. siperIlkOncelik'in gecerli oldugu sure (5-60). |
 | `siperKapsamaAtesi` | Kapsama atesi: siper atilisina yakin dostun bastirma atesi | açık/kapalı | açık | v8.736 (kullanici: 'cover to cover daha profesyonel'). Acik: acikSiper bir askeri sipere gonderirken uygun MG yoksa, ayni gruptan 40 m icinde bosta / siperde, hatti acik bir dost (tufek / AT / nisanci) dusmana bastirma atesi acar (grup basina 5 sn'de bir). MG destegi (mgDestek) once denenir. |
 | `siperKarsilik` | Karsilik verebilen siper: hem korunsun hem ates etsin | açık/kapalı | açık | v8.737 (kullanici: 'hem karsilik versin hem vurulmasin'). Acik: siper adayinda korunan durusun bir ust kademesinde ya da 0.9 m yanda dusmana hat acikse (kalk-ates-alcal / yan adim) -3 bonus; hicbir yerde acik degilse (saf saklanma) +6 ceza (baski >= 0.5 haric). |
 | `siperKarsilikBonus` | Siper: karsilik verebilen siper bonusu (puan) | 0–20 | 6 | v8.751 (kullanici: '3 yap'). Dusmana ates edebilen (bir ust kademe / yan acik) siper adayindan dusulen puan. Eski sabit 3; varsayilan 6. |
@@ -494,6 +496,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `siperMikroMenzilM` | Siper mikro duzeltme: en uzak dusman (m) | 100–600 | 300 | v8.853 (kullanici: 'daha sik calissin'). Bilinen en yakin dusman bu mesafeden yakinsa mikro duzeltme kontrol edilir (varsayilan 300; alt sinir 10 m). |
 | `siperMikroPencereS` | Siper mikro duzeltme: siper yapisma penceresi (sn) | 10–180 | 25 | v8.853. Asker siper yapisma / siper hedefinden bu kadar sn (hedef icin x1.6) icindeyse kontrol edilir (varsayilan 25). Buyuk = siperde daha uzun sure duzeltme. |
 | `siperMikroTemasGen` | Siper mikro duzeltme: temas penceresi genis (120 sn) | açık/kapalı | kapalı | v8.853. Acik: grup temasi son 120 sn icindeyse mikro duzeltme calisir (varsayilan kapali: 30 sn). Temas kesilip siperde bekleyen askerin gorusu de duzeltilir. |
+| `siperNesneOnceM` | Siper: yakin nesne onceligi (m) | 0–30 | 0 | v8.863 (kullanici: 'sirf raycast kesiyor diye siperden 10 metre uzakta durmasinlar'). 0 = kapali. > 0: coverHug arazinin (tumsek / cukur) 'gizli' saydirdigi askerin bu yaricap icinde nesne / bina siperi varsa ONA gider (yalniz nesne adaylari; arazi aranmaz); nesne bulunamazsa arazi kabul edilir. Asker basina 25 sn'de bir. 15-25 onerilir. |
 | `siperOnTarama` | Siper on tarama: gizli ama siper olmayan askere yakin gercek siper | açık/kapalı | açık | v8.732 (kullanici: 'cover %50 daha iyi, muazzam'). Acik: temasli, bosta, dusman 25-300 m, 'uzak engel' (arazi / uzak nesne ile gizli, sert siperde degil) askere siperOnTaramaM icindeki nesne / bina bulunursa gonderilir. COVER-OLCUM: gercek siper ~%1 -> hedef cok daha yuksek. Kapali = eski. |
 | `siperOnTaramaM` | Siper on tarama: en uzak siper (m) | 3–20 | 14 | v8.732. On tarama yalniz bu mesafedeki siperi kullanir (varsayilan 14; v8.737: botlari sipere yapistir). |
 | `siperOnTaramaS` | Siper on tarama: asker basina bekleme (sn) | 15–300 | 30 | v8.732. Ayni askere on tarama araligi (varsayilan 30; kucuk = daha cok hareket). |
@@ -516,6 +519,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `siperliDisiplin` | Siperli hedefte ates disiplini | açık/kapalı | açık | v8.557. Siperde (gorunurluk < 0.3), hareketsiz dusmana CQB mesafesi (asagidaki esik) disinda ates etmez / acikta kalmaz: birim 'GREEN' (yalniz kendini savun) moduna alinir, hedef siperden cikinca (gorunurluk >= 0.45 / hareket / baski / yakinlasma) eski moda doner. Baski altindaki, bounding / taktik / geri cekilme halindeki grup ve CQB etkilenmez. |
 | `siperliIlkTemasSn` | Siperli hedef: ilk temas bekleme suresi (sn) | 5–90 | 40 | v8.558. Ates tutma (GREEN) yalniz grubun ILK TEMAS fazinda: grup siperdeki hedef ACIGA CIKANA (net gorunur / hareket / CQB) kadar en cok bu sure bekler; hedef acikta olunca TUM grup ayni anda ates acar. Sure dolarsa normal (eski) ates. Bastirma davranisi eskisi gibi. Grup 30 sn temassiz kalirsa faz basa doner. |
 | `siperliMinM` | Siperli hedef disiplini: CQB esigi (m) | 5–80 | 25 | v8.557. Dusman bu mesafeden yakinsa (CQB) ates disiplini uygulanmaz, normal ates. |
+| `sisPerdeMerkez` | Sis perdesi: grup merkezi -> tehdit hattina kur | açık/kapalı | açık | v8.863 (kullanici: 'sis kullanimini incele'; RPT 66e7fd4b: perde lider -> tehdit hattini 2 / 10 kesti). Acik: perde ATICININ konumundan degil GRUP MERKEZI -> tehdit hattinin ortasina kurulur (atici o noktaya atar; > 38 m ise eski formul). Varsayilan ACIK. |
 | `sniperTimAyri` | Keskin nisanci + gozlemciyi ana timden AYIR | açık/kapalı | açık | v8.652. Acikken grupta keskin nisanci varsa nisanci + gozlemci (2 kisi) AYRI bir '<grup> SNIPER' grubuna alinir, ana timden bagimsiz kesif / ates eder (kalan tim >= 2 kisi). Kapaliyken nisanci ana timde kalir. |
 | `stealthSesTepki` | STEALTH grubu ses / parlamaya tepki | açık/kapalı | açık | v8.368. STEALTH davranisindaki grup yuksek seviyeli ates sesi / parlama duyarsa AWARE'e gecer (silah hazir, yone doner); eskiden yalniz yone bakiyor, fnc_kamuflaj da yatip ufuk disina kaciriyordu. |
 | `susturucuAlt` | Susturucu: duyulma tabani (audibleFire alt siniri) | 0.1–1 | 0.3 | v8.739 (kullanici: 'susturucu farkindaliklarini arttir'). Susturuculu silahin (audibleFire < 0.5) duyulma menzili = taban menzil x max(audibleFire, bu deger) x 1.6 (en az 120 m). Varsayilan 0.3 (5.56 susturuculu ~215 m); 0.4 = ~290 m; 0.1 = eski (~60 m). Buyuk deger = susturucu daha az avantaj. |

@@ -47,7 +47,7 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
         if ((time - _sonOzet) >= 60) then {
             _sonOzet = time;
             private _a = _sayac get "ayarlandi";
-            diag_log format ["[SIPER-YAPIS-OZET] 60 sn: ayarlandi:%1 (ort kayma %2 m) | acikta:%3 reddedildi:%4 | arazi siperi:%8 | durus UP:%5 MIDDLE:%6 DOWN:%7", _a, ((_sayac get "kaymaTop") / (_a max 1)) toFixed 2, _sayac get "acikta", _sayac get "reddedildi", _sayac get "UP", _sayac get "MIDDLE", _sayac get "DOWN", _sayac getOrDefault ["arazi", 0]];
+            diag_log format ["[SIPER-YAPIS-OZET] 60 sn: ayarlandi:%1 (ort kayma %2 m) | acikta:%3 reddedildi:%4 | arazi siperi:%8 | durus UP:%5 MIDDLE:%6 DOWN:%7 | yakin nesne onceligi:%9 | ilk temas siperi:%10 | kirilgan arazi (acikta sayildi):%11", _a, ((_sayac get "kaymaTop") / (_a max 1)) toFixed 2, _sayac get "acikta", _sayac get "reddedildi", _sayac get "UP", _sayac get "MIDDLE", _sayac get "DOWN", _sayac getOrDefault ["arazi", 0], _sayac getOrDefault ["nesne_once", 0], _sayac getOrDefault ["ilk_siper", 0], _sayac getOrDefault ["arazi_kirilgan", 0]];
             if ((_sayac getOrDefault ["sahte_siper", 0]) > 0) then { diag_log format ["[SIPER-YAPIS-OZET] sahte_siper=%1 (v8.737: yakinda sert yuzey var ama gorunur + mermi geciren -> acikta sayildi)", _sayac getOrDefault ["sahte_siper", 0]]; };
             private _snO = missionNamespace getVariable ["lambs_danger_acikSinif", createHashMap];
             if (count _snO > 0) then {
@@ -74,6 +74,10 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
                 || {_g getVariable [QGVAR(isSweeping), false]}
             ) then { continue };
 
+            // v8.863 ILK SIPER ONCELIGI (kullanici: 'ilk cover oncelikli olsun, ates etmektense'): grup temasi >= 60 sn aradan sonra yeniden basladiysa ilk siperIlkSn sn icinde acikta olan askerin siper arayisi REFLEKS yolundan gider (tekrar araligi / taktik kilidi / es zamanli hareket siniri atlanir; asker basina 6 sn)
+            if ((time - (_g getVariable [QGVAR(hugSonT), -999])) > 60) then { _g setVariable [QGVAR(hugBasT), time]; };
+            _g setVariable [QGVAR(hugSonT), time];
+            private _ilk = (missionNamespace getVariable ["lambs_danger_siperIlkOncelik", false]) && {(time - (_g getVariable [QGVAR(hugBasT), -999])) < (((missionNamespace getVariable ["lambs_danger_siperIlkSn", 25]) max 5) min 60)};
             {
                 private _u = _x;
                 if (_butce <= 0) exitWith {};
@@ -128,6 +132,15 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
                 } forEach [1.1, 0.4, 1.5];
                 // v8.516 ARAZI SIPERI (RPT 13:27 chernarus: agaclarin %75'inde FIRE LOD yok, gövde genisligi medyan 0.00 m -> agac mermi durdurmuyor): nesne yok ama arazi kivrimi (yamac / cukur / tumsek)
                 //   dusman hattini kesiyorsa (terrainIntersectASL) asker zaten siperde sayilir; yatma (0.4 m kapali) ya da comelme (1.1 m kapali) durusu uygulanir.
+                // v8.863 YAKIN NESNE ONCELIGI (kullanici: 'sirf raycast kesiyor diye siperden 10 metre uzakta durmasinlar'): arazi 'gizli' saydirsa bile siperNesneOnceM icinde nesne / bina siperi varsa ONA git (yalniz nesne adaylari; arazi aranmaz); bulunamazsa arazi kabul edilir; asker basina 25 sn
+                private _nesM = ((missionNamespace getVariable ["lambs_danger_siperNesneOnceM", 0]) max 0) min 30;
+                if (_hP isEqualTo [] && {_nesM > 0} && {time >= (_u getVariable [QGVAR(nesneOnceT), 0])} && {terrainIntersectASL [_eASL, _pASL vectorAdd [0, 0, 0.4]]} && {([_u] call FUNC(baskiSeviye)) < 3}) then {
+                    _u setVariable [QGVAR(nesneOnceT), time + 25];
+                    if (([_u, _en, _nesM, _ilk, true] call FUNC(acikSiper)) isEqualTo true) then {
+                        _sayac set ["nesne_once", (_sayac getOrDefault ["nesne_once", 0]) + 1];
+                        continue
+                    };
+                };
                 if (_hP isEqualTo [] && {(missionNamespace getVariable ["lambs_danger_siperArazi", true])} && {terrainIntersectASL [_eASL, _pASL vectorAdd [0, 0, 0.4]]} && {([_eASL, _pASL, 0.4] call FUNC(arazGuvenli)) || {_sayac set ["arazi_kirilgan", (_sayac getOrDefault ["arazi_kirilgan", 0]) + 1]; false}}) then {   // v8.862: tek isinla gizli sayilan (kirilgan) arazi siper DEGIL: acikta sayilir, acikSiper nesne / dayanikli arazi arar
                     _u setUnitPosWeak (["DOWN", "MIDDLE"] select (terrainIntersectASL [_eASL, _pASL vectorAdd [0, 0, 1.1]]));
                     _u doWatch _en;
@@ -207,7 +220,9 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
                         };
                     };
                     // v8.303 ACIKTA + yakinda BINA (kullanici: 'arkada ev var adam acikta ama evi siper kullanmiyor'): sert yuzey yok / uzaksa 28 m icindeki binada dusmandan gizli bir noktaya git
-                    [_u, _en] call FUNC(acikSiper);
+                    private _ilkRf = _ilk && {time >= (_u getVariable [QGVAR(ilkSiperT), 0])};
+                    if (_ilkRf) then { _u setVariable [QGVAR(ilkSiperT), time + 6]; _sayac set ["ilk_siper", (_sayac getOrDefault ["ilk_siper", 0]) + 1]; };
+                    [_u, _en, -1, _ilkRf] call FUNC(acikSiper);
                     // v8.595 BOS HARITA: 20 m icinde hicbir siper sinifi yoksa arazi ortusu / yatis (fnc_aciktaGizlen)
                     if (_kat isEqualTo "hic yok") then { [_u, _en] call FUNC(aciktaGizlen); };
                     if (isNil "lambs_danger_hugAcikLogN") then { lambs_danger_hugAcikLogN = 0; };

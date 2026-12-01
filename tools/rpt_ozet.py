@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.862"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.863"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -702,6 +702,13 @@ def kabul(path):
         ekle("YAT-KALK (durus degisimi)", "BILGI", "%d ozet | birim basina dakikada %.1f durus degisimi (%d degisim / %.1f birim-dk) | kilit %d (dusuk iyi; v8.725 oncesi referans yok, 20 sn ornekleme tek botta ~39 degisim/dk gosterdi)" % (dn, dg / max(dk, 0.05), dg, dk, dl))
     else:
         ekle("YAT-KALK (durus degisimi)", "BILGI", "ozet yok (v8.725 oncesi RPT ya da temasli AI olmadi)")
+    ny_ = [0, 0, 0]; nyn_ = 0
+    for l in L:
+        m = re.search(r"\[SIPER-YAPIS-OZET\] 60 sn:.*?yakin nesne onceligi:(\d+) \| ilk temas siperi:(\d+) \| kirilgan arazi \(acikta sayildi\):(\d+)", l)
+        if m:
+            nyn_ += 1
+            for i in range(3): ny_[i] += int(m.group(i + 1))
+    ekle("YAKIN NESNE / ILK SIPER (v8.863)", "BILGI", ("%d ozet | yakin nesne onceligi (arazi gizli sayilsa da nesne siperine gonderilen) %d | ilk temas siperi (refleks yolu) %d | kirilgan arazi (coverHug acikta saydi) %d" % ((nyn_,) + tuple(ny_))) if nyn_ else "[SIPER-YAPIS-OZET] yeni alanlar yok (v8.863 oncesi RPT)")
     kg_n = kg_k = 0
     for l in L:
         m = re.search(r"\[COVER-OLCUM-KIRILGAN\] 60 sn: ornek (\d+) \| arazi ortusu KIRILGAN .*? (\d+) \(CBA", l)

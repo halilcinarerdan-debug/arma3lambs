@@ -18,7 +18,7 @@
  * Public: No
 */
 
-params [["_u", objNull, [objNull]], ["_en", objNull, [objNull]], ["_maxM", -1, [0]], ["_refleks", false, [false]]];   // v8.859: 4. arguman = REFLEKS (korku / isabet: hayatta kalma > komutan; tekrar araligi, taktik kilidi ve es zamanli hareket siniri atlanir)   // v8.732: 3. arguman = en uzak siper (m) (on tarama: yakin siper yukseltmesi); -1 = sinir yok
+params [["_u", objNull, [objNull]], ["_en", objNull, [objNull]], ["_maxM", -1, [0]], ["_refleks", false, [false]], ["_sadeceNesne", false, [false]]];   // v8.863: 5. arguman = yalniz NESNE / bina adaylari (arazi kivrimi aranmaz; coverHug 'yakin nesne onceligi')   // v8.859: 4. arguman = REFLEKS (korku / isabet: hayatta kalma > komutan; tekrar araligi, taktik kilidi ve es zamanli hareket siniri atlanir)   // v8.732: 3. arguman = en uzak siper (m) (on tarama: yakin siper yukseltmesi); -1 = sinir yok
 if (isNull _u || {isNull _en} || {isPlayer _u} || {missionNamespace getVariable ["lambs_danger_acikSiperOff", false]}) exitWith {false};   // v8.749: INSAN OYUNCUNUN kendi birimi siper secimine / oturtmaya girmez (RPT 64b4517e: [ACIK-SIPER] / [SIPER-OTUR] Alpha 1-1 | hcinar33 (oyuncu) satirlari)
 if (captive _u || {_u getVariable [QGVAR(teslim), false]}) exitWith {false};   // v8.352: teslim olan / esir asker nesne arkasina gonderilmez (STOP -> MOVE salinimi)
 if (!_refleks && {time < (_u getVariable [QGVAR(acikSiperT), 0])}) exitWith {false};
@@ -425,7 +425,7 @@ private _araziMaxM = ((missionNamespace getVariable ["lambs_danger_siperArazMaxM
 if (_araziMaxM > 25) then { _araziHalkalar pushBack 32; if (_araziMaxM > 32) then { _araziHalkalar pushBack _araziMaxM; }; };
 private _araziKirilgan = ((missionNamespace getVariable ["lambs_danger_araziKirilganCeza", 0]) max 0) min 30;   // v8.862: kirilgan arazi adayi cezasi (0 = kapali)
 private _kirN = 0;
-if (missionNamespace getVariable ["lambs_danger_siperArazi", true]) then {
+if (!_sadeceNesne && {missionNamespace getVariable ["lambs_danger_siperArazi", true]}) then {
     {
         private _r = _x;
         for "_ai" from 0 to 11 do {   // v8.673: 8 -> 12 yon (cukur / yamac aramasi daha sik)
