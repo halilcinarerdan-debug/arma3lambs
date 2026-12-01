@@ -455,3 +455,5 @@ force lambs_danger_bndKosucuOran = 0.75;
 force lambs_danger_doktrinIkili = true;
 force lambs_danger_sisRuzgarMaxKnot = 10;
 force lambs_danger_siperYakinM = 50;
+force lambs_danger_cephaneVericiMin = 4;
+force lambs_danger_cephaneVericiKalan = 3;

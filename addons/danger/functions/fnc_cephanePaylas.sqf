@@ -286,7 +286,7 @@ private _calis = {
                 missionNamespace setVariable ["lambs_danger_cephaneTaniN", (missionNamespace getVariable ["lambs_danger_cephaneTaniN", 0]) + 1];
                 diag_log format ["[CEPHANE-TANI] %1 | dusuk cephaneli: %2 | gruptaki asker %3, tabloya girenler %4 (forceMove / taktikKilit / bayilmis elenir) | sakin:%5 aktifAtes:%6 | >= 5 sarjorlu verici adayi: %7",
                     groupId _g, _dusukTbl apply {format ["%1 (%2 sarjor, sinif %3)", name (_x select 0), _x select 2, _x select 1]},
-                    count (units _g), count _us, _sakin, _aktif, {(_x select 2) >= 5} count _tablo];
+                    count (units _g), count _us, _sakin, _aktif, {(_x select 2) >= (((missionNamespace getVariable ["lambs_danger_cephaneVericiMin", 5]) max 3) min 8)} count _tablo];
             };
 
             // ---- v8.354 OYUNCU ALICI: oyuncunun ana silah yedegi azaldiysa AI vericiden DOGRUDAN envantere ----
@@ -375,7 +375,7 @@ private _calis = {
                             // v8.108: donor = envanterindeki (40 mm haric) ALICININ silahina uyan sarjorler; MG / AT asistani kendi agir silahcisina 2 sarjorda bile verir (kendinde >= 1 kalir), digerleri >= 5
                             private _asistEsi = ([_vu] call _asistFn) isNotEqualTo "" && {_vu isEqualTo _buddy || {_a isEqualTo (_vu getVariable [QGVAR(buddy), objNull])}};
                             private _vm = [_x select 11, _aUyum, _x select 10] call _uygunMag;
-                            (count _vm) >= ([5, 2] select _asistEsi)
+                            (count _vm) >= ([(((missionNamespace getVariable ["lambs_danger_cephaneVericiMin", 5]) max 3) min 8), 2] select _asistEsi)   // v8.872: verici esigi CBA cephaneVericiMin (varsayilan 5 = eski)
                         };
                         // v8.357: 40 mm alicinin ayni tur (compatible) atesleme mermisini >= 6 tasiyan verici (kendinde >= 5 kalir); eskiden 'false' idi -> alici secilip verici bulunamayan bosuna aday (RPT 31-10: 90 sn'de 13 kez)
                         case "40MM": { (({(toLower (_x select 0)) in (_aTbl select 10)} count (_x select 11)) >= 6) };
@@ -391,7 +391,7 @@ private _calis = {
                     if (_logN < 40 && {(time - (missionNamespace getVariable ["lambs_danger_cephaneNedenT", -999])) > 20}) then {
                         missionNamespace setVariable ["lambs_danger_cephaneNedenT", time];
                         _logN = _logN + 1;
-                        diag_log format ["[CEPHANE-NEDEN] %1 | alici %2 (%3: %4 sarjor / 40mm %7) | verici yok | sakin:%5 | grupta >= 5 sarjorlu: %6", groupId _g, name _a, _tur, _aTbl select 2, _sakin, {(_x select 2) >= 5} count _tablo, _aTbl select 4];
+                        diag_log format ["[CEPHANE-NEDEN] %1 | alici %2 (%3: %4 sarjor / 40mm %7) | verici yok | sakin:%5 | grupta >= 5 sarjorlu: %6", groupId _g, name _a, _tur, _aTbl select 2, _sakin, {(_x select 2) >= (((missionNamespace getVariable ["lambs_danger_cephaneVericiMin", 5]) max 3) min 8)} count _tablo, _aTbl select 4];
                     };
                     continue
                 };
@@ -429,7 +429,7 @@ private _calis = {
                 if (_tur isEqualTo "SARJOR") then {
                     private _vN = count ([_vTbl select 11, _aUyum, _vTbl select 10] call _uygunMag);
                     private _asistV = ([_v] call _asistFn) isNotEqualTo "" && {_v isEqualTo _buddy || {_a isEqualTo (_v getVariable [QGVAR(buddy), objNull])}};
-                    private _kalir = [4, 1] select _asistV;   // verici kendinde en az bu kadar birakir
+                    private _kalir = [(((missionNamespace getVariable ["lambs_danger_cephaneVericiKalan", 4]) max 2) min 7), 1] select _asistV;   // v8.872: CBA cephaneVericiKalan (varsayilan 4 = eski)   // verici kendinde en az bu kadar birakir
                     _adet = (((4 - (_aTbl select 2)) max 1) min 3) min ((_vN - _kalir) max 1);
                 };
                 private _sebep = format ["alici %1 (kalan %2 sarjor / %3 parcali / %4 duman) | verici stok %5 | %6", _tur, _aTbl select 2, _aTbl select 5, _aTbl select 6, _vTbl select 2, ["buddy / en cok stok", "esi"] select (_v isEqualTo _buddy)];
