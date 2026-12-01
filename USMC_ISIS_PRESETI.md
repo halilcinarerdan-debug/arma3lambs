@@ -1,6 +1,6 @@
 # USMC (BLUFOR) vs IS / DAESH (OPFOR + INDEPENDENT) preset'i (v8.844)
 
-Dosya: `CBA_LAMBS_Danger_USMC_ISIS_v8.865.txt` (deponun kökünde). Taban: `CBA_LAMBS_Danger_DOKTRIN_KORKU_v8.865.txt` (doktrin + korku, teslimiyet kapalı); üstüne **135 satır** değişiklik. Ana dosyana (`CBA_LAMBS_Danger_v8.865.txt`) dokunulmadı.
+Dosya: `CBA_LAMBS_Danger_USMC_ISIS_v8.866.txt` (deponun kökünde). Taban: `CBA_LAMBS_Danger_DOKTRIN_KORKU_v8.866.txt` (doktrin + korku, teslimiyet kapalı); üstüne **135 satır** değişiklik. Ana dosyana (`CBA_LAMBS_Danger_v8.866.txt`) dokunulmadı.
 Taraf ayarları artık **doktrine** göre uygulanır (aşağıda); `West` sütunu = düzenli ordu (ABD), `East / Ind` sütunu = IS.
 
 ## Güven uyarısı (önemli)

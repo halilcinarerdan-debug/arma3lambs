@@ -877,14 +877,14 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
 
         if (_fseSicrama) then {
             // BRAVO ileri sicrar (MG kosmaz, kapsamada kalir); ALPHA durup ates eder
-            private _bk = [_bravoE, [1, ((ceil ((count _bravoE) * 0.5)) max 2)] select (missionNamespace getVariable ["lambs_danger_bndAktifKosucu", true])] call FUNC(rolManevra);   // v8.674: en az ekibin yarisi (>= 2) kosar (RPT 8f8a8871: 8 askerde sicrama basina 1 kosucu)   // v8.661: yalniz MG degil: saglikci / nisanci / AT de kosucu olmaz (RIFLE / UGL oncelikli)
+            private _bk = [_bravoE, [1, ((ceil ((count _bravoE) * ((((missionNamespace getVariable ["lambs_danger_bndKosucuOran", 0.5]) max 0.3) min 1)))) max 2)] select (missionNamespace getVariable ["lambs_danger_bndAktifKosucu", true])] call FUNC(rolManevra);   // v8.674: en az ekibin yarisi (>= 2) kosar (RPT 8f8a8871: 8 askerde sicrama basina 1 kosucu)   // v8.661: yalniz MG degil: saglikci / nisanci / AT de kosucu olmaz (RIFLE / UGL oncelikli)
             if (_bk isEqualTo []) then { _bk = +_bravoE; };
             _hareketEdecek = _bk;
             _kapsama = _alphaE + (_bravoE - _bk);
         } else {
             _rushN = _rushN + 1;
             // ALPHA ileri sicrar (MG kosmaz); BRAVO durup ates eder
-            private _ak = [_alphaE, [1, ((ceil ((count _alphaE) * 0.5)) max 2)] select (missionNamespace getVariable ["lambs_danger_bndAktifKosucu", true])] call FUNC(rolManevra);   // v8.661; v8.674: en az ekibin yarisi (>= 2)
+            private _ak = [_alphaE, [1, ((ceil ((count _alphaE) * ((((missionNamespace getVariable ["lambs_danger_bndKosucuOran", 0.5]) max 0.3) min 1)))) max 2)] select (missionNamespace getVariable ["lambs_danger_bndAktifKosucu", true])   // v8.866: kosucu orani CBA bndKosucuOran (varsayilan 0.5 = eski)] call FUNC(rolManevra);   // v8.661; v8.674: en az ekibin yarisi (>= 2)
             if (_ak isEqualTo []) then { _ak = +_alphaE; };
             _hareketEdecek = _ak;
             _kapsama = _bravoE + (_alphaE - _ak);

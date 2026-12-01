@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.865 · Preset: `CBA_LAMBS_Danger_v8.865.txt` · 723 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.866 · Preset: `CBA_LAMBS_Danger_v8.866.txt` · 724 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.865.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.866.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (416 ayar)
+### ELITE siper (417 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -215,6 +215,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `bndAgresif` | Bounding agresifligi (siper-siper ilerleme temposu) | liste (Temkinli (eski), Dengeli, Agresif / yakin) | Agresif / yakin | v8.507. Temkinli = eski tempo (ates ustunlugu kapisi 3-5 sn, siperde uzun bekleme, hucum / bounding bitis mesafesi tam). Dengeli = ara. Agresif = kapi 1.2-2.2 sn, siperde kisa bekleme, ates altinda daha az donma, hucum / bounding bitis mesafesi x0.7 (daha yakina yaklasir), siper arama menzili 70 m. Ates altindaki gruplar daha cabuk siperden siper ilerler. |
 | `bndAktifKosucu` | Bounding: daha aktif kosucu sayisi | açık/kapalı | açık | v8.674. Sicrama basina kosucu en az hareket eden ekibin yarisi (>= 2); buddy kurali (ciftte yalniz biri kosar) yalniz >= 4 kosucuda. RPT 8f8a8871: 8 kisilik grupta rol filtresi + yarim ekip + buddy kurali ustuste binince sicrama basina 1 kosucu, 15 sn'de 40-100 m (hareket orani %10-27). Kapali = eski. |
 | `bndAtilimCarpan` | Bounding sicrama uzunlugu carpani | 0.5–3 | 2.2 | v8.388. Doktrin bant atilimlari (dusman mesafesine gore 25-75 m) bu carpanla buyur (varsayilan 2.2; kazanc esigi yariya kadar). Ust sinirlar: gozetleyen silahin etkili menzilinin 2/3u (tufek 307 m, MG 400 m), hucum menzilinden once dur (kalan mesafe x 0.85). Yakin siper yetmezse hedefe dogru ikinci (uzak) siper aramasi yapilir. Geri cekilme adimi en cok x1.5 uzar. |
+| `bndKosucuOran` | Bounding: ekipten sicrayan kosucu orani | 0.3–1 | 0.5 | v8.866 (kullanici: 'neden opfor cok yavas kaldi'; RPT 48a2271e: OPFOR 8 kisilik gruplarda sicrama basina yalniz 2 kosucu ([BND] hareket:2 kapsama:6; ekip 4 x 0.5 = 2) = askerin %25'i; BLUFOR 4 kisilik grupta 1-2 / 4; asker basina sicrama araligi OPFOR 45 sn, BLUFOR 32 sn, net ilerleme 1.2 vs 2.1 m/sn). Sicrayan kosucu sayisi = en az 2, ekip x bu oran (yukari yuvarlanir). 0.5 = eski. Dikkat: kosucu sayisi >= 4 ise eş kurali (ciftte tek kosucu) devreye girip yarisini kapsamaya alir; 4 kisilik ekipte 0.75 = 3 kosucu en iyisidir. 0.3-1. |
 | `bndPlanli` | Bounding: planli siper zinciri | açık/kapalı | açık | v8.658. Bounding basinda (ve hedef 40 m'den fazla oynayinca / 90 sn'de bir) grubun hedefe dogru en cok 8 bacakli SIPER zinciri onceden planlanir; kosucular siradaki planli siper noktasina gider (yoksa eski dinamik secim). Kapaliyken yalniz dinamik secim. |
 | `bndSiperSnap` | Siper: varis noktasini siperin arkasina oturt (sicrama / geri cekilme) | açık/kapalı | açık | v8.756 (kullanici: '1 yap'). ACIK: sicrama bacaklari ve geri cekilme WP'leri, noktanin yaricapi icinde sert nesnenin (duvar / cit / bina / kaya) dusmana gore arkasi gizli + mermi durdurucu ise oraya kaydirilir; asker acikta bitirip sonra siper aramaz. KAPALI = eski. |
 | `bndSiperSnapM` | Siper: varis noktasi siper arama yaricapi (m) | 4–25 | 12 | v8.756. Bacak / WP noktasinin cevresinde sert nesne arama yaricapi. Buyurse siper daha sik bulunur ama bacak noktasindan uzaklasir. Varsayilan 12. |
