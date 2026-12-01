@@ -452,3 +452,4 @@ force lambs_danger_hugBilinenM = 550;
 force lambs_danger_yigilmaAralik = 10;
 force lambs_danger_bndAtilimCarpan = 1;
 force lambs_danger_bndKosucuOran = 0.75;
+force lambs_danger_doktrinIkili = true;

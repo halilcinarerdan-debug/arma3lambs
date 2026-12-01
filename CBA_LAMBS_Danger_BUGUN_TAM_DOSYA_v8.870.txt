@@ -750,3 +750,4 @@ force lambs_danger_siperIlkSn = 25;
 force lambs_danger_sisPerdeMerkez = true;
 force lambs_danger_hugBilinenM = 550;
 force lambs_danger_bndKosucuOran = 0.75;
+force lambs_danger_doktrinIkili = true;

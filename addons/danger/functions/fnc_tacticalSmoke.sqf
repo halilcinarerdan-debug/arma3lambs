@@ -58,11 +58,18 @@ if (_mesafe < 30 || {_mesafe > _mesMaks}) exitWith {false};
 // ---------------------------------------------------------------------------
 // SIS TASIYANLAR — standart sis, ayakta, MG degil
 // ---------------------------------------------------------------------------
+// v8.870 EL SISI KAYNAGI (kullanici: 'sisi duzelt'; RPT ae90ca80 [SIS-PERDE-YER]: 12 perdenin 10'unda 'James Hall:10', 'Henry Moore:11', 'Terrence White:10-11' = bombaatar (GL) ve komutan: sis mermisi sayisi 10-11 ama ATILMADI (yeniden denendi); elinde 4 sis olan tufekli atti. Kok: 'sis tasiyan' tanimi AMMO sinifi SmokeShell olan HER sarjoru sayiyordu: 40 mm sis fisegi (G_40mm_Smoke : SmokeShell) dahil -> bombaatar 10 fisek 40 mm sisle 'sisli' sayilip secildi, ama doSmoke ELDEN ATILAN sis (Throw / SmokeShellMuzzle) ister; hic el sisi yok -> atis HICBIR ZAMAN olmaz; ayrica ek el sisi verme kosulu ('en az 2') da fisekle dolu sayildigi icin hic tetiklenmedi): yalniz 'Throw' silahinin SmokeShellMuzzle'i ile atilabilen sarjorler sayilir
+if (isNil "lambs_danger_elSisMag") then {
+    lambs_danger_elSisMag = (getArray (configFile >> "CfgWeapons" >> "Throw" >> "SmokeShellMuzzle" >> "magazines")) apply { toLower _x };
+    if (lambs_danger_elSisMag isEqualTo []) then { lambs_danger_elSisMag = ["smokeshell"]; };
+};
 private _sisliMi = {
     params ["_u"];
     ((magazines _u) findIf {
+        private _mn = toLower _x;
         private _ammo = getText (configFile >> "CfgMagazines" >> _x >> "ammo");
-        (_ammo isNotEqualTo "")
+        (_mn in lambs_danger_elSisMag)
+        && {_ammo isNotEqualTo ""}
         && {_ammo isKindOf ["SmokeShell", configFile >> "CfgAmmo"]}
         && {private _a = toLower _ammo; ((_a find "red") < 0) && {(_a find "green") < 0} && {(_a find "blue") < 0}
             && {(_a find "yellow") < 0} && {(_a find "purple") < 0} && {(_a find "orange") < 0}}
@@ -94,7 +101,7 @@ missionNamespace setVariable ["lambs_danger_sisPerdeSay", _sisSay];
 if (missionNamespace getVariable ["lambs_danger_sisPerdeTasi", true]) then {
     {
         private _u = _x;
-        private _n = {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _u);
+        private _n = {(toLower _x) in lambs_danger_elSisMag} count (magazines _u);   // v8.870: yalniz EL sisi (40 mm sis fisegi sayilmaz)
         if (_n < 2 && {_u canAdd "SmokeShell"}) then { _u addMagazine "SmokeShell"; _sisSay set ["ek_duman_verildi", (_sisSay getOrDefault ["ek_duman_verildi", 0]) + 1]; };
     } forEach (_aticilar select [0, 3]);
 };
@@ -210,7 +217,7 @@ private _mod = _mode;
             lambs_danger_sisListe pushBack [_sisPos, time];
             _atici setVariable [QGVAR(sisIzin), time + 15];   // v8.383: firedHub motor sisi kapisi bu atisi tanir
             // v8.868 ATIS DOGRULAMA (RPT caafe161: ayni atici art arda 3 kez cagrilinca yalniz ILK atis gerceklesti ('2 -> 1', '1 -> 1', '1 -> 1'): doSmoke atis animasyonu bitmeden gelen cagri yutuluyor; yuzustu aticida hic atilmadi): atistan sonra sis mermisi sayisi azaldi mi bekle (3.5 sn); azalmadiysa BIR KEZ yeniden dene (4 sn); log: atildi / yeniden
-            private _sisSayF = { params ["_a"]; {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _a) };
+            private _sisSayF = { params ["_a"]; {(toLower _x) in lambs_danger_elSisMag} count (magazines _a) };
             private _n0 = [_atici] call _sisSayF;
             private _durus0 = stance _atici;
             private _hiz0 = round (speed _atici);

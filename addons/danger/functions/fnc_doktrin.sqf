@@ -146,6 +146,8 @@ private _ad = "GENEL";
     if ((_fak find (_x select 0)) >= 0) exitWith { _ad = _x select 1; };
 } forEach _harita;
 if (_ovr isNotEqualTo "OTO") then { _ad = _ovr; };
+// v8.870 (kullanici: 'sadece amerika ve duzensiz doktrini istiyorum, su anlik'): CBA doktrinIkili acikken yalniz iki profil kullanilir: DUZENSIZ ya da ABD (USMC / RUS / CHN / PESHMERGA / WW2 / GENEL / bilinmeyen -> ABD); profil tanimlari silinmez (kapatinca geri gelir)
+if ((missionNamespace getVariable ["lambs_danger_doktrinIkili", false]) && {_ad isNotEqualTo "DUZENSIZ"}) then { _ad = "ABD"; };
 
 // --- KALITIM ZINCIRI: ad -> ust -> ... -> GENEL; en uzaktan uygula, en son kendi degerleri ---
 private _zincir = [];

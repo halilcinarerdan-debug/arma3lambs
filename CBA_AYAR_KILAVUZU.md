@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.869 · Preset: `CBA_LAMBS_Danger_v8.869.txt` · 724 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.870 · Preset: `CBA_LAMBS_Danger_v8.870.txt` · 725 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.869.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.870.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (417 ayar)
+### ELITE siper (418 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -260,6 +260,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `cqbV2` | ELITE CQB: yakin siper + kose/aralik temkini | açık/kapalı | açık | v8.351. Meskun mahal / yakin dovus. (1) Siper secimi: dusman < 70 m iken 25 m alt siniri dusmana mesafenin %30'una iner (eskiden dusman 25 m icindeyken hic siper bulunmuyordu), bina / duvar koselerinin dusmandan gizli yuzu aday olur, atis hatti olmayan nokta daha agir cezalanir; (2) 28 m icinde dusmana acik asker 6 m icindeki sert siper / koseye atilir; (3) temasta yuruyen asker gorusu kapali koseye bodoslama girmez: koseden once durur, bilinmeyen sektoru dilimler (pie), arkadakiler sirada bekler; (4) v8.354 bina: acikta kalan asker binada dusmani goren ATIS pozisyonu secer, bina icinde dusmani goremeyen asker ayni binada pencereye gecer. Kitap: TC 3-21.76 A-7..A-9, MCWP 3-11.2 9107. Sayilar… |
 | `dogrulukArtis` | Isabet artisi: sabit hedefe seri atis | açık/kapalı | açık | v8.557. Yerel AI ayni SABIT hedefe (hiz < 2 km/s) pes pese (aralik <= 3 sn) ates ettikce nisan dogrulugu (aimingAccuracy) 3. mermiden itibaren mermi basina +0.03, nisan titremesi (aimingShake) yariya yakin kadar iyilesir; ust sinir CBA 'Isabet artisi tavani'. 3 sn atis yoksa veya hedef hareketlenirse / degisirse sifirlanir (varsayilan beceri geri yazilir). |
 | `dogrulukMaks` | Isabet artisi tavani | 0–1 | 0.15 | v8.557. Seri atista nisan dogrulugunda (aimingAccuracy) en cok eklenebilecek deger (0.30 = +0.30; beceri 1.0'i asmaz). 0 = kapali gibi. |
+| `doktrinIkili` | Doktrin: yalniz ABD ve DUZENSIZ | açık/kapalı | kapalı | v8.870 (kullanici: 'sadece amerika ve duzensiz doktrini istiyorum, su anlik'). Acik: doktrin profili yalniz iki secenekten biri olur: DUZENSIZ ya da ABD; USMC, RUS, CHN, PESHMERGA, WW2 ve bilinmeyen fraksiyonlar ABD'ye doner (profil tanimlari silinmez). Taraf basina doktrin ayari ('ELITE doktrin: BLUFOR / OPFOR / INDEPENDENT') hangi tarafin hangi profili kullanacagini belirler: 'OTO' = fraksiyondan (Tura / insurgent vb. DUZENSIZ, digerleri ABD), 'ABD' = hepsi ABD (esit), 'DUZENSIZ' = hepsi duzensiz. Varsayilan KAPALI. |
 | `dostHatti` | Dost ates hatti: bastirma atesinda dost kontrolu | açık/kapalı | açık | v8.825 (kullanici: 'adamlar kendi askerlerinin oldugu yere supress atiyorlar, ozellikle squad icindeki MG atiyor, squadlar arasi da'). Acik: bastirma atesi (MG / tufek; ates-hareket taban atesi, MG destegi, hq destegi, hucum hazirligi, pusu tepkisi, kosarken ates ...) atici ile hedef noktasi arasindaki hatta (aticinin 6 m onunden hedefin 25 m arkasina kadar, yanal 3 + 0.012 x mesafe m, en cok 9 m) ya da hedef noktasinin 12 m icinde DOST (ayni takim, tum gruplar) varsa ATILMAZ. Kapali = eski (insan vurusu hatta sayilmaz). Log: [DOST-HATTI]. |
 | `dronFpvKis` | Saldiri tipi FPV / bomba dron: vurulma kisma carpani | 0–1 | 0.4 | v8.562. AI'nin FPV / bomba drona ates olasiligi bu carpanla kisilir (1 = eski, 0.4 = varsayilan ~ %60 az, 0 = FPV'ye hic ates etmez). Ates turlarinin olasiligi sqrt(carpan), zorla atis olasiligi da sqrt(carpan) ile carpilir (toplam ~ carpan). Gozlem dronlari etkilenmez. |
 | `dronHasarKatsayi` | FPV / bomba dron: mermi hasari katsayisi | 0.05–1 | 0.4 | v8.564. Saldiri tipi FPV (Crocus vb.) ve bomba dronlarina ISABET EDEN MERMI / TOP MERMISI (BulletBase + ShellBase; tank dahil) hasari bu katsayiyla carpilir: 0.4 = %60 daha az hasar (varsayilan), 1 = eski (kisma yok). Carpisma / patlama / kendi dalis imhasina dokunulmaz. Dron operatorunun makinesinde (yerel) calisir. AI'nin dron vurma OLASILIGINI degil, bir isabetin dusurme gucunu kisar (vanilla AI atesi dahil). |
