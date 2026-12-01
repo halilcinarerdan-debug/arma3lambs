@@ -122,6 +122,8 @@ private _tanim = [
 
 // --- FRAKSIYON ESLESMESI (editlenebilir) ---
 private _harita = missionNamespace getVariable ["lambs_danger_doktrinHaritasi", [
+    // v8.869 (kullanici: 'amac olabildiginca doktrinlere yakin olmasi'; RPT ae90ca80: opf_tura_lxws (Tura: thug / hireling / enforcer / deserter / defector = duzensiz milis) ve ef_b_mjtf_des (EF_B_Marine_* = deniz piyadesi) haritada YOKTU -> GENEL; TAM_ESIT presetindeki doktrin 'ABD' zorlamasi ikisini de ABD yapiyordu): Western Sahara fraksiyonlari
+    ["opf_tura", "DUZENSIZ"], ["ef_b_mjtf", "USMC"], ["ef_b_marine", "USMC"],
     ["rhs_faction_usmc", "USMC"], ["usmc", "USMC"],
     ["rhs_faction_usarmy", "ABD"], ["blu_f", "ABD"], ["blu_g_f", "ABD"],
     ["rhsusaf_ranger", "ABD"], ["ff_mfas", "DUZENSIZ"],   // v8.845: RPT c30f0e7f fraksiyonlari (fp_rhsusaf_ranger = ABD Ranger, ff_mfas = duzensiz milis); OTO modunda taraf fark etmez
