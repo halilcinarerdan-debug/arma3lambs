@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.860"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.861"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -805,6 +805,31 @@ def kabul(path):
              ("acikta %%%.0f (hedef <= %%%d, ornek %d) | hareketsiz ayakta %%%.0f / comel %%%.0f / yatan %%%.0f (ayakta hedef <= %%%d, ornek %d) | kendi durusunda GORUNUR %s" % (acik_, HB_ACIKTA_MAX, gk, stand_, gc_ / max(gn_, 1), gp_ / max(gn_, 1), HB_STAND_MAX, gn_, ("%%%.0f (hedef <= %%%d, ornek %d)" % (gor_, HB_GORUNUR_MAX, dkn_)) if dkn_ else "veri yok ([COVER-OLCUM-DURUS] yok)")) + ((" | SAPMA: " + ", ".join(ih_) + " (ayar: durusDisiplin / durusDisiplinSn / durusYatMesafe, siper*)") if ih_ else ""))
     else:
         ekle("GERCEKCILIK: GIZLENME / DURUS (hareketsiz)", "VERI YOK", "[COVER-OLCUM] yok: CBA 'coverOlcum' KAPALI olabilir (acik: coverOlcum = true; 60 sn ozetleri RPT'ye yazilir)")
+    # v8.861 SIPER KUSURSUZLUK (kullanici: 'maksimize etmek istiyorum'): tek satirda 4 hedef (hareketsiz korunakli >= 85, acikta (hepsi) <= 12, hareketsiz ayakta <= 10, yatsa bile gorunur <= 5)
+    kz_n = kz_s = kz_u = 0.0
+    for l in L:
+        m = re.search(r"\[COVER-OLCUM-HAREKETSIZ\] 60 sn: hareketsiz ornek (\d+) \| GERCEK SIPER \(<= 4 m nesne\) %(\d+) \| uzak engel %(\d+)", l)
+        if m:
+            k = int(m.group(1)); kz_n += k; kz_s += k * int(m.group(2)); kz_u += k * int(m.group(3))
+    kd_n = kd_h = 0
+    for l in L:
+        m = re.search(r"\[COVER-OLCUM-DURUS\] 60 sn: hareketsiz ornek (\d+) \|.*?hicbir durusta gizli degil (\d+)", l)
+        if m: kd_n += int(m.group(1)); kd_h += int(m.group(2))
+    if kz_n >= 20 or gk:
+        k1 = (kz_s + kz_u) / kz_n if kz_n else None
+        k2 = ga_ / max(gk, 1) if gk else None
+        k3 = gs_ / max(gn_, 1) if gn_ else None
+        k4 = 100.0 * kd_h / kd_n if kd_n else None
+        kz_ih = []
+        if k1 is not None and k1 < 85: kz_ih.append("korunakli %%%.0f < %%85" % k1)
+        if k2 is not None and k2 > 12: kz_ih.append("acikta (hepsi) %%%.0f > %%12" % k2)
+        if k3 is not None and k3 > 10: kz_ih.append("hareketsiz ayakta %%%.0f > %%10" % k3)
+        if k4 is not None and k4 > 5: kz_ih.append("yatsa bile gorunur %%%.0f > %%5" % k4)
+        f_ = lambda v: ("%%%.0f" % v) if v is not None else "veri yok"
+        ekle("SIPER KUSURSUZLUK (maksimize hedefi)", "GECTI" if (not kz_ih and (k1 is not None or k2 is not None)) else "KONTROL",
+             "hareketsiz KORUNAKLI %s (hedef >= %%85; ornek %d) | ACIKTA hepsi %s (hedef <= %%12; ornek %d) | hareketsiz AYAKTA %s (hedef <= %%10) | YATSA BILE GORUNUR %s (hedef <= %%5; ornek %d) | SAPMA: %s | ayar sirasi: siperArazMaxM / siperYaricap (aday yok), gorunurYer + gorunurYerS (yatsa gorunen), durusDisiplin (ayakta), sakinlik (hiperaktiflik)" % (f_(k1), kz_n, f_(k2), gk, f_(k3), f_(k4), kd_n, ", ".join(kz_ih) or "yok"))
+    else:
+        ekle("SIPER KUSURSUZLUK (maksimize hedefi)", "VERI YOK", "[COVER-OLCUM-HAREKETSIZ] / [COVER-OLCUM] yok (CBA coverOlcum kapali olabilir)")
     fark_n = hf_t + hf_m
     if fark_n >= 5:
         fo_ = (hf_ts + hf_ms) / fark_n
