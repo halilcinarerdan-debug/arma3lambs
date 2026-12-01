@@ -61,6 +61,14 @@ lambs_danger_atisYonuKaydet = {
     } forEach _bak;
     private _s = lambs_danger_korkuSay;
     _s set ["yon", (_s getOrDefault ["yon", 0]) + 1];
+    // v8.859 REFLEKS SIPER (kullanici: 'cover alma ic guduleri cok kotu'): VURULUNCA (isabet) acikta ise 3 sn'de bir hemen siper ara (tekrar araligi / taktik kilidi atlanir); retreat / kacis / kosucu / hekim / bina ici muaf
+    if (_kaynak isEqualTo "isabet" && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(refleksSiperT), 0])}
+        && {!((_u getVariable [QGVAR(forceMove), false]) isEqualTo true)} && {!(_g getVariable [QGVAR(isRetreating), false])} && {!(_g getVariable [QGVAR(isEvading), false])} && {!(_g getVariable [QGVAR(isBreakingContact), false])}
+        && {time >= (_u getVariable [QGVAR(tcccBusy), 0])} && {(insideBuilding _u) <= 0.5} && {!([_u] call FUNC(oyuncuKomutaMi))}) then {
+        _u setVariable [QGVAR(refleksSiperT), time + (((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 1) min 30)];
+        [_u, _f, -1, true] call FUNC(acikSiper);
+        _s set ["refleks_siper", (_s getOrDefault ["refleks_siper", 0]) + 1];
+    };
     if (["atisYonu", 20, 30] call FUNC(logIzin)) then {
         diag_log format ["[ATIS-YONU] %1 | %2 | kaynak %3 | atici %4 %5 m | tahmin hatasi ~%6 m | yone dondu %7 asker", groupId _g, name _u, _kaynak, typeOf _f, round _d, round ((_d * _hataOran) max 6), _n];
     };
@@ -107,8 +115,8 @@ lambs_danger_korkuIsle = {
     };
     // (3) siper arama
     if (!_muaf && {_v >= (missionNamespace getVariable ["lambs_danger_korkuSiperEsik", 0.5])} && {(_u getVariable [QGVAR(forceMove), false]) isNotEqualTo true} && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(korkuSiperT), 0])}) then {
-        _u setVariable [QGVAR(korkuSiperT), time + 10];
-        [_u, _f] call FUNC(acikSiper);
+        _u setVariable [QGVAR(korkuSiperT), time + (((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 1) min 30)];   // v8.859: CBA (varsayilan 10; preset 3)
+        [_u, _f, -1, true] call FUNC(acikSiper);   // v8.859 REFLEKS: tekrar araligi / taktik kilidi / es zamanli hareket siniri atlanir (hayatta kalma > komutan)
         _s set ["siper", (_s getOrDefault ["siper", 0]) + 1];
         _eylem pushBack "siper ara";
     };

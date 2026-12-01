@@ -51,7 +51,9 @@ private _leader = leader _group;
 if (isNull _leader) exitWith {false};
 
 private _mesafe = _leader distance2D _targetPos;
-if (_mesafe < 30 || {_mesafe > 400}) exitWith {false};
+// v8.859 PROFESYONEL SIS (kullanici: 'sis ve bomba kullanimini ele al, daha profesyonel kullansinlar'; RPT 8434b299: COVER_MOVE sisi 215-302 m tehditte atildi, grup araligini tuketti, temas kesmede (BREAK_CONTACT) 30 sis 'grup araligi < 50 sn' diye reddedildi; perde 7 sn sonra tehdit hattini 9 / 31 kesti): hareket ortusu (COVER_MOVE) yalniz CBA sisCoverMaxM icinde (varsayilan 400 = eski; preset 180), temas kesme eskisi gibi 400 m
+private _mesMaks = if (_mode isEqualTo "COVER_MOVE") then { ((missionNamespace getVariable ["lambs_danger_sisCoverMaxM", 400]) max 100) min 400 } else { 400 };
+if (_mesafe < 30 || {_mesafe > _mesMaks}) exitWith {false};
 
 // ---------------------------------------------------------------------------
 // SIS TASIYANLAR — standart sis, ayakta, MG degil

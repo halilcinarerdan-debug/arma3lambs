@@ -40,7 +40,10 @@ if (_liste isNotEqualTo [] && {(time - (_liste select -1)) < 25}) exitWith { ["t
 
 private _grupAralik = missionNamespace getVariable ["lambs_danger_sisGrupAralik", 90];
 if (_mod isEqualTo "BREAK_CONTACT") then { _grupAralik = _grupAralik * 0.67; };
-if ((time - (_g getVariable [QGVAR(sisButceT), -999])) < _grupAralik) exitWith { [format ["grup araligi (< %1 sn)", round _grupAralik]] call _ret };
+// v8.859 (RPT 8434b299: COVER_MOVE sisi grup araligini tuketiyor, ardindan TEMAS KESME sisi 30 kez 'grup araligi' diye reddedildi): temas kesme (BREAK_CONTACT) kendi araligini (kendi son atisi) kullanir; baska moddan (COVER_MOVE / DIGER) gelen son sis yalniz 20 sn bekletir. Diger modlar eskisi gibi (en son sis).
+private _sonT = if (_mod isEqualTo "BREAK_CONTACT") then { _g getVariable [QGVAR(sisButceTBC), -999] } else { _g getVariable [QGVAR(sisButceT), -999] };
+if ((time - _sonT) < _grupAralik) exitWith { [format ["grup araligi (< %1 sn)", round _grupAralik]] call _ret };
+if (_mod isEqualTo "BREAK_CONTACT" && {(time - (_g getVariable [QGVAR(sisButceT), -999])) < 20}) exitWith { ["baska moddan sis (< 20 sn)"] call _ret };
 
 private _l = leader _g;
 private _temas = (_g getVariable [QGVAR(contact), 0]) > time;
@@ -50,4 +53,5 @@ if (!_temas && {!_baski}) exitWith { ["gercek tehdit yok (temas / baski yok)"] c
 _liste pushBack time;
 missionNamespace setVariable [_anahtar, _liste];
 _g setVariable [QGVAR(sisButceT), time];
+if (_mod isEqualTo "BREAK_CONTACT") then { _g setVariable [QGVAR(sisButceTBC), time]; };
 true

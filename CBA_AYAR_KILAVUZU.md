@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.858 · Preset: `CBA_LAMBS_Danger_v8.858.txt` · 708 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.859 · Preset: `CBA_LAMBS_Danger_v8.859.txt` · 710 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.858.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.859.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (402 ayar)
+### ELITE siper (403 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -354,6 +354,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `korkuCarpan` | Supresyon: korku olay agirligi carpani | 0.5–4 | 1 | v8.856 (kullanici: 'supresyon cok hafif'). Mermi gecisi / yakin ates olaylarinin korku artisi (+0.35 / +0.20 / +0.10 ...) bu carpanla carpilir (varsayilan 1; 2 = iki kat; ust sinir 4). Yuksek = daha az mermiyle korku / baski dolar. |
 | `korkuM` | Korku: mermi gecis mesafesi (m) | 8–60 | 25 | v8.835. Dusman mermisi askerden bu mesafe icinde gecerse korku uretir (varsayilan 25 m; <= 5 m en guclu). |
 | `korkuSiper` | Korku: korkuyunca siper ara | açık/kapalı | açık | v8.835. Korku >= 0.5 iken asker 10 sn'de bir fnc_acikSiper ile siper arar (fonksiyonun kendi kapilari gecerli). Kapali = yalniz alcalir. |
+| `korkuSiperBekleS` | Refleks siper: tekrar bekleme suresi (sn) | 1–30 | 10 | v8.859 (kullanici: 'cover alma ic guduleri cok kotu'). Mermi gecisi korkusu ya da isabetle tetiklenen refleks siper aramasi ayni asker icin bu kadar sn'de bir yapilir (varsayilan 10; onerilen 3). Refleks aramada siper tekrar araligi, taktik kilidi ve es zamanli hareket siniri atlanir (hayatta kalma > komutan); retreat / kacis / kosucu / hekim / bina ici muaf. |
 | `korkuSiperEsik` | Korku: siper arama esigi | 0.25–0.9 | 0.5 | v8.850 (kullanici: 'biraz daha sipere gecsinler %20'). Korku bu degeri asinca asker siper arar (korkuSiper acikken). Varsayilan 0.5; 0.4 = yaklasik %20 daha erken (yakin mermi gecisinde tek olay +0.35, ikinci olayda siper). Dusuk deger = sipere daha cabuk gec. |
 | `korkuSure` | Korku: alcak durus suresi (sn) | 2–12 | 4 | v8.835. Korkuyla comelen / yatan asker bu kadar sn sonra AUTO'ya birakilir (varsayilan 4; siper duruşu tutuluyorsa dokunulmaz). |
 | `koseIcHassas` | Bina ici: kose temkini ekstra hassas | açık/kapalı | açık | v8.605. Bina icinde kose tespiti daha hassas (isin farki 3 -> 2.2 m, yakin taraf 8 -> 10 m, kose 7 -> 9 m, aci 52 -> 60 derece) ve bina temizleme / LAMBS CQB sirasinda temas damgasi olmadan da calisir: koseden once durur, bilinmeyen sektoru dilimler (pie), namlu koseye doner. |
@@ -592,7 +593,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `turnAgirlik` | Donus hizi agirliga gore yavaslasin | açık/kapalı | açık | v8.500u. Acik (varsayilan): askerin tasidigi agirlik (ACE ile ayni kg formulu) arttikca sag-sola donus hizi hafifce yavaslar (12 kg alti etki yok, 40 kg ve uzeri en fazla asagidaki oran). |
 | `turnAgirlikMax` | Donus yavaslama: en fazla oran | 0–0.3 | 0.15 | v8.500u. 40 kg ve uzeri yukte donus hizi katsayisindan en fazla bu oran kadar dusurulur (0.15 = %15; abartisiz tutmak icin 0.05-0.20 onerilir). |
 
-### ELITE patlayici (19 ayar)
+### ELITE patlayici (20 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -606,6 +607,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `elBombasiMaxMesafe` | El bombasi: azami atis mesafesi (m) | 20–60 | 40 | v8.383. Script atislari bu mesafeden uzak hedefe bomba atmaz; motorun kendi atislari dusus noktasi bu mesafe +8 m'yi (ya da bilinen hedef 55 m'yi) asarsa iptal edilir. Varsayilan 40. |
 | `elBombasiSinif` | El bombasi ekle: sarjor sinif adi | metin |  | v8.607. Askerlere eklenecek el bombasi sarjor sinif adi (CfgMagazines), virgullu liste olabilir: HandGrenade, rhs_mag_rgd5. Yalniz frag bombasi (duman / flare / sok haric). Bos = kapali. Sayi: 'El bombasi ekle: asker basina' ayari. |
 | `sisButceMax` | Sis (duman) butcesi: taraf basina 120 sn'de en cok olay | 0–8 | 3 | v8.330. Askerlerin sis atisi (saldiri, kanat, bounding, temas kesme) ortak butceye tabidir: taraf basina 120 sn'de bu kadar sis OLAYI (temas kesmedeki 2 atis 1 olay), olaylar arasi en az 25 sn, grup basina 90 sn, yalniz temasta / baski altindayken. 0 = hic sis atilmaz. Varsayilan 3 (v8.755; duman perdesi tek olay sayilir). |
+| `sisCoverMaxM` | Sis: hareket ortusu en uzak tehdit (m) | 100–400 | 400 | v8.859 (kullanici: 'sis kullanimini ele al, daha profesyonel'). COVER_MOVE (hucum / bounding ortusu) sisi tehdit bu mesafeden uzaksa atilmaz (varsayilan 400 = eski; onerilen 180). Uzak tehditte sis gorus hattini kesmiyor ve grubun sis butcesini temas kesme icin tuketiyordu. Temas kesme (BREAK_CONTACT) etkilenmez. |
 | `sisGrupAralik` | Sis (duman): ayni grup en az aralik (sn) | 20–300 | 90 | v8.330. Ayni grup iki sis atisi arasinda en az bu kadar bekler (temas kesmede x0.67). Varsayilan 90. |
 | `sisPerde` | Duman perdesi: okkali perde (cok dumanli) | açık/kapalı | açık | v8.755 (kullanici: 'smoke daha okkali atilsin'). ACIK: duman olayi basina birden cok duman (temas kesmede sisPerdeAdet, hareket onunde bir eksik), hareket eksenine dik hatta aralikli, 1.5 sn arayla; ayni olayin dumanlari ekonomi kapilarina takilmaz. KAPALI = eski (temas kesmede 2, hareket onunde 1). |
 | `sisPerdeAdet` | Duman perdesi: olay basina duman sayisi | 1–4 | 3 | v8.755. Temas kesmede (geri cekilme) bu kadar, hareket onunde bir eksik duman atilir (tek butce olayi). Varsayilan 3. |

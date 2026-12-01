@@ -18,10 +18,10 @@
  * Public: No
 */
 
-params [["_u", objNull, [objNull]], ["_en", objNull, [objNull]], ["_maxM", -1, [0]]];   // v8.732: 3. arguman = en uzak siper (m) (on tarama: yakin siper yukseltmesi); -1 = sinir yok
+params [["_u", objNull, [objNull]], ["_en", objNull, [objNull]], ["_maxM", -1, [0]], ["_refleks", false, [false]]];   // v8.859: 4. arguman = REFLEKS (korku / isabet: hayatta kalma > komutan; tekrar araligi, taktik kilidi ve es zamanli hareket siniri atlanir)   // v8.732: 3. arguman = en uzak siper (m) (on tarama: yakin siper yukseltmesi); -1 = sinir yok
 if (isNull _u || {isNull _en} || {isPlayer _u} || {missionNamespace getVariable ["lambs_danger_acikSiperOff", false]}) exitWith {false};   // v8.749: INSAN OYUNCUNUN kendi birimi siper secimine / oturtmaya girmez (RPT 64b4517e: [ACIK-SIPER] / [SIPER-OTUR] Alpha 1-1 | hcinar33 (oyuncu) satirlari)
 if (captive _u || {_u getVariable [QGVAR(teslim), false]}) exitWith {false};   // v8.352: teslim olan / esir asker nesne arkasina gonderilmez (STOP -> MOVE salinimi)
-if (time < (_u getVariable [QGVAR(acikSiperT), 0])) exitWith {false};
+if (!_refleks && {time < (_u getVariable [QGVAR(acikSiperT), 0])}) exitWith {false};
 // v8.650 KENDI SIPERINDE KAL (kullanici: 'altisteki gibi almiyorlar'; RPT d6ee1c87: [SIPER-OTUR] oturtuldu 2.8-8.7 m, ayni asker 10-15 sn arayla yeniden secip yeniden kosuyor: coverHug CUP / A2 agacinda (FIRE LOD yok / dar) 'siperde' saymiyor -> acikta -> acikSiper 10 sn'de bir yeniden sec -> git-gel):
 //   asker son 60 sn'de KENDI sectigi siper noktasinin 1.5 m icindeyse ve dusman gozunden hala GIZLIyse (VIEW LOD hatti arada nesneye carpiyor) yeniden secim YOK (baski >= 0.9 ise yine de yeniden bakar)
 private _ah0 = _u getVariable [QGVAR(acikSiperHedef), []];
@@ -53,7 +53,7 @@ private _g = group _u;
 //   Simdi yalniz geri cekilen grup, KOSUCU (forceMove) ve baska emirle kilitli (taktikKilit) asker atlanir; bounding'in kapsama / bekleyen uyeleri siperden yararlanir.
 private _sayAS = missionNamespace getVariable ["lambs_danger_acikSiperSay", createHashMap];
 missionNamespace setVariable ["lambs_danger_acikSiperSay", _sayAS];
-private _sebep = if (_g getVariable [QGVAR(isRetreating), false]) then {"geri cekilme"} else { if ((_u getVariable [QGVAR(forceMove), false]) isEqualTo true) then {"kosucu"} else { if ((_u getVariable [QGVAR(taktikKilit), 0]) > time) then {"kilitli"} else {""} } };
+private _sebep = if (_g getVariable [QGVAR(isRetreating), false]) then {"geri cekilme"} else { if ((_u getVariable [QGVAR(forceMove), false]) isEqualTo true) then {"kosucu"} else { if (!_refleks && {(_u getVariable [QGVAR(taktikKilit), 0]) > time}) then {"kilitli"} else {""} } };
 if (_sebep isNotEqualTo "") exitWith { _sayAS set [_sebep, (_sayAS getOrDefault [_sebep, 0]) + 1]; false };
 if (isNil "lambs_danger_acikSiperOzetT") then {
     lambs_danger_acikSiperOzetT = time + 60;
@@ -80,7 +80,7 @@ private _zor = (([_u] call FUNC(baskiEf)) >= 0.5) || {(lifeState _u) isEqualTo "
 // v8.736 AYNI ANDA HAREKET SINIRI (kullanici: 'cover to cover daha profesyonel'): grupta son 6 sn'de siper atilisina cikmis ve hala kosan asker sayisi siperAyniAnda'ya (2) ulastiysa bu asker (baski < 0.35, yakin dovus degil) 1.5 sn bekler: biri kosar, digerleri kapsar; 6 = kapali
 private _ayniA = (([_u, "siperAyniAnda", 2] call FUNC(ayarTaraf)) max 1) min 6;
 private _ertele = false;
-if (_ayniA < 6 && {!_yakinDovus} && {([_u] call FUNC(baskiEf)) < 0.35}) then {
+if (!_refleks && {_ayniA < 6} && {!_yakinDovus} && {([_u] call FUNC(baskiEf)) < 0.35}) then {
     private _kosan = ({ alive _x && {_x isNotEqualTo _u} && {(time - (_x getVariable [QGVAR(siperDoMoveT), -999])) < 6} && {(speed _x) > 2} } count (units _g));
     if (_kosan >= _ayniA) then { _ertele = true; };
 };
