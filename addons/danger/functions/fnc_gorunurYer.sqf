@@ -36,7 +36,7 @@ diag_log "[GORUNUR-YER] gorunur yer degistirme (yatsa bile gorunen asker yeni ye
                 !local _u || {isPlayer _u} || {!alive _u} || {!isNull objectParent _u} || {!((lifeState _u) in ["HEALTHY", "INJURED"])}
                 || {captive _u} || {_u getVariable [QGVAR(teslim), false]} || {(speed _u) > 1.5} || {(insideBuilding _u) > 0.5}
                 || {time < (_u getVariable [QGVAR(gorunurBekT), 0])}
-                || {([(group _u)] call FUNC(temasSeviye)) > 2}
+                || {(([(group _u)] call FUNC(temasSeviye)) > 2) && {!([group _u] call FUNC(bilinenYakin))}}   // v8.864: bilinen dusman yakinsa temasli gibi
                 || {(_u getVariable [QGVAR(forceMove), false]) isEqualTo true} || {(_u getVariable [QGVAR(taktikKilit), 0]) > time} || {!isNil {_u getVariable QGVAR(koseAktif)}} || {!isNil {_u getVariable QGVAR(yanGuv)}}
                 || {(_u getVariable [QGVAR(reloadState), []]) isNotEqualTo []} || {(_u getVariable [QGVAR(grState), []]) isNotEqualTo []} || {time < (_u getVariable [QGVAR(tcccBusy), 0])} || {time < (_u getVariable [QGVAR(panikBitis), 0])}
                 || {(group _u) getVariable [QGVAR(isRetreating), false]} || {(group _u) getVariable [QGVAR(isEvading), false]} || {(group _u) getVariable [QGVAR(isBreakingContact), false]}

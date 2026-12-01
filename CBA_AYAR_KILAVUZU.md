@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.863 · Preset: `CBA_LAMBS_Danger_v8.863.txt` · 722 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.864 · Preset: `CBA_LAMBS_Danger_v8.864.txt` · 723 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.863.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.864.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (415 ayar)
+### ELITE siper (416 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -326,6 +326,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hqDestekTemasli` | Destek atesi: temasli ama bosta grup da destek unsuru olabilsin | açık/kapalı | açık | v8.711 (mangalar arasi koordinasyon). Acik (varsayilan): yogun carpismada tum mangalar ayni anda temasta oldugu icin 'musait destek grubu yok' diyip destek atesi hic kurulmuyordu (3 RPT'de 0 emir). Artik temasta ama taktik bayragi / karari olmayan, dusmana >= 120 m, kayip < %30, baski altinda olmayan, LAMBS gorevi olmayan grup, saldiran mangaya yan tepeden destek atesi verebilir (bosta olan once). Kapali: yalniz tam bosta (musait) gruplar. Kanat / takviye tanimi degismedi. |
 | `hqIstihbaratM` | Istihbarat: telsiz menzili (m) | 300–3000 | 1500 | v8.710 (CBA; eskiden yalniz degisken). Dusman raporunu alabilecek komsu mangalarin lider telsizi menzili. Varsayilan 1500. Menzil sinirinda guvenilirlik duser (hqSisSiddet'e bagli). |
 | `hqSisSiddet` | Istihbarat: sis siddeti (rapor gecikmesi / kaybi) | 0–1 | 0.4 | v8.710 (CBA; eskiden yalniz degisken). Mangalar arasi dusman raporlarinin ne kadar gec / eksik / belirsiz geldigi. 0 = mukemmel paylasim (rapor 2-6 sn, kayip yok), 1 = tam sis (gecikme ~20-45 sn, menzil sinirinda %35 guvenilirlik). Varsayilan 0.4 (ornek gecikme ~10 sn). Dusurmek botlari koordineli ve olumcul yapar; hile degil, rapor yine gecikmeli ve hatali gelir. Telsiz sarti (muhbir + alici lider) aynen kalir. |
+| `hugBilinenM` | Siper katmanlari: bilinen dusman yakinsa temasli say (m) | 0–800 | 0 | v8.864 (kullanici: 'opfor full acikta savasiyor'; RPT a8d44c3a: OPFOR gruplari dusman 355-468 m'de ilerlerken temas damgasi 485-595 sn eskiydi, temas penceresine bagli katmanlar uykudaydi). 0 = kapali (eski). > 0: grup liderinin en yakin BILINEN (SUPHE+) dusmani bu mesafe icindeyse coverHug (siper yapisma / acikSiper), durusDisiplin (ayakta kalmaz) ve gorunurYer grubu 'temasli' sayar. 450-600 onerilir. |
 | `hugMaxM` | Siper yapisma: en uzak dusman (m) | 200–800 | 400 | v8.862. fnc_coverHug bu mesafeden uzaktaki en yakin dusman icin siper aramaz / yapismaz (eskiden sabit 400 m; dusman 400-600 m'de bilinirken asker acikta kaliyordu). 200-800. |
 | `icBakisKose` | Bina ici: namlu ses / dusman yonune degil, koselere | açık/kapalı | açık | v8.605. Bina ICINDEKI asker ses / bilinen dusman yonune duvar boyunca doWatch (namlu kaldirma) yapmaz; bunun yerine (v8.614) dusmanin GELEBILECEGI acik yone (kapi / pencere / koridor) ve KAT GECISINE (merdiven, dusman farkli katta ise) bakar; koseler fnc_koseTemkin ile taranir. Bina disi degismez. Kapali: eski davranis. |
 | `ikiliSicrama` | Ikili sicrama: 2-3 kisilik ekip buddy bounding | açık/kapalı | açık | v8.822 (yol haritasi Asama 15 / 4). Komutan beyni ve bounding >= 4 kisilik gruplar icin; 2-3 kisilik ates timi / kalan manga temas kesme tetigi (tek kalan / kayip >= %50 / baski >= 0.7) yoksa LAMBS'in duz akisina dusuyordu. Acik: biri gozetler, digeri 8-35 m ileri siperden siperye sicrar (dusmana >= 45 m, yol taramasi erisilebilir), her sicramada baska asker; bilinen dusman 60-350 m ve gorulen dusman <= kendi sayimiz, baski < 0.5, retreat / evade / temas kes / taktik yok. Aday siper yoksa eski akis. Ilke: ATP 3-21.8 / MCWP 3-11.2 (ates timi ikili sicrama); sayilar TASARIM. Log: [IKILI-SICRAMA]. |

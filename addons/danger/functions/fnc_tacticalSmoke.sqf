@@ -230,9 +230,27 @@ private _mod = _mode;
             diag_log format ["[SIS-PERDE] %1 | mod:%2 | %3 duman (plan %4) | aralik %5 m | tehdit %6 m | ruzgar %7 m/sn | atici %8", groupId group (_aticilar select 0), _mod, _atilan, _atisSayisi, _aralik, round ((_aticilar select 0) distance2D _targetPos), (vectorMagnitude wind) toFixed 1, count _aticilar];
         };
         [{
-            params ["_l", "_tp", "_mod2"];
+            params ["_l", "_tp", "_mod2", "_poz2"];
             if (!alive _l) exitWith {};
             private _k = [eyePos _l, (AGLToASL _tp) vectorAdd [0, 0, 1.5], 14] call FUNC(dumanPerde);
+            // v8.864 TESHIS (RPT a8d44c3a: perde 0 / 7 hattini kesti): planlanan nokta ile gercek bulut arasindaki sapma + bulutlarin lider -> tehdit hattina yatay uzakligi
+            private _lp = getPosATL _l;
+            private _ab = [(_tp select 0) - (_lp select 0), (_tp select 1) - (_lp select 1)];
+            private _abL = ((_ab select 0) ^ 2 + (_ab select 1) ^ 2) max 1;
+            private _bulutlar = nearestObjects [_lp, ["SmokeShell"], 140];
+            private _hatU = _bulutlar apply {
+                private _pp = getPosATL _x;
+                private _t = ((((_pp select 0) - (_lp select 0)) * (_ab select 0)) + (((_pp select 1) - (_lp select 1)) * (_ab select 1))) / _abL;
+                private _t2 = (_t max 0) min 1;
+                private _nx = (_lp select 0) + ((_ab select 0) * _t2);
+                private _ny = (_lp select 1) + ((_ab select 1) * _t2);
+                round (sqrt ((((_pp select 0) - _nx) ^ 2) + (((_pp select 1) - _ny) ^ 2)))
+            };
+            private _sapma = _poz2 apply { private _sp = _x; private _nb = _bulutlar select {(_x distance2D _sp) < 60}; if (_nb isEqualTo []) then {-1} else { round (selectMin (_nb apply {_x distance2D _sp})) } };
+            if ((missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) < 20) then {
+                missionNamespace setVariable ["lambs_danger_sisPerdeYerLogN", (missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) + 1];
+                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp)];
+            };
             private _s2 = missionNamespace getVariable ["lambs_danger_sisPerdeSay", createHashMap];
             _s2 set ["olcum", (_s2 getOrDefault ["olcum", 0]) + 1];
             if (_k > 0) then { _s2 set ["olcum_kesen", (_s2 getOrDefault ["olcum_kesen", 0]) + 1]; };
@@ -241,7 +259,7 @@ private _mod = _mode;
                 missionNamespace setVariable ["lambs_danger_sisPerdeOlcLogN", _n2 + 1];
                 diag_log format ["[SIS-PERDE-OLCUM] %1 | mod:%2 | 7 sn sonra lider -> tehdit hattini kesen duman bulutu: %3 (0 = perde ise yaramadi)", groupId group _l, _mod2, _k];
             };
-        }, [leader group (_aticilar select 0), _targetPos, _mod], 7] call CBA_fnc_waitAndExecute;
+        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar], 7] call CBA_fnc_waitAndExecute;
     };
 };
 

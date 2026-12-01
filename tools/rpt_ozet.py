@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.863"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.864"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -709,6 +709,8 @@ def kabul(path):
             nyn_ += 1
             for i in range(3): ny_[i] += int(m.group(i + 1))
     ekle("YAKIN NESNE / ILK SIPER (v8.863)", "BILGI", ("%d ozet | yakin nesne onceligi (arazi gizli sayilsa da nesne siperine gonderilen) %d | ilk temas siperi (refleks yolu) %d | kirilgan arazi (coverHug acikta saydi) %d" % ((nyn_,) + tuple(ny_))) if nyn_ else "[SIPER-YAPIS-OZET] yeni alanlar yok (v8.863 oncesi RPT)")
+    sy_ = [l for l in L if "[SIS-PERDE-YER]" in l]
+    ekle("SIS PERDE YER TESHISI (v8.864)", "BILGI", ("%d kayit | ornek: %s | OKUMA: sapma buyukse (> 15 m) atis (doSmoke) planlanan noktaya dusmuyor; bulut hatti yatay uzakligi > 14 m ise perde hatti kesmiyor" % (len(sy_), re.sub(r'^.*?"\[SIS-PERDE-YER\] ', '', sy_[0]).strip().rstrip('"')[:260])) if sy_ else "[SIS-PERDE-YER] yok (v8.864 oncesi RPT ya da perde atilmadi)")
     kg_n = kg_k = 0
     for l in L:
         m = re.search(r"\[COVER-OLCUM-KIRILGAN\] 60 sn: ornek (\d+) \| arazi ortusu KIRILGAN .*? (\d+) \(CBA", l)

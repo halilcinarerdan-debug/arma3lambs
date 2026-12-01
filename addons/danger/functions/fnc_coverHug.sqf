@@ -66,7 +66,7 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
             if (_butce <= 0) exitWith {};
             if (isNull _g || {!local _g}) then { continue };
             if (((units _g) findIf {isPlayer _x}) > -1) then { continue };   // v8.589: oyuncu gruplari muaf (setPos / durus / doWatch oyuncu emirlerini eziyordu; koseTemkin / cqbCevik ile ayni kural)
-            if ((_g getVariable [QGVAR(contact), 0]) <= time) then { continue };
+            if ((_g getVariable [QGVAR(contact), 0]) <= time && {!([_g] call FUNC(bilinenYakin))}) then { continue };   // v8.864: bilinen dusman CBA hugBilinenM icindeyse temasli gibi
             if (
                 (_g getVariable [QGVAR(isRetreating), false])
                 || {_g getVariable [QGVAR(isEvading), false]}
@@ -342,7 +342,7 @@ for "_k" from 1 to _dusukKH do {
     private _eu = _x findNearestEnemy _x;
     if (isNull _eu) then {1e9} else {_x distance2D _eu}
 }, "ASCEND"] call BIS_fnc_sortBy);
-        } forEach ([allGroups select {local _x && {(_x getVariable [QGVAR(contact), 0]) > time}}, [], {   // v8.522 ONCELIK: dusmana EN YAKIN grup / asker once (cok adam varsa ilk siper en one cikanlara; kullanici istegi)
+        } forEach ([allGroups select {local _x && {((_x getVariable [QGVAR(contact), 0]) > time) || {[_x] call FUNC(bilinenYakin)}}}, [], {   // v8.522 ONCELIK: dusmana EN YAKIN grup / asker once (cok adam varsa ilk siper en one cikanlara; kullanici istegi)
     private _lg = leader _x;
     private _eg = if (isNull _lg) then {objNull} else {_lg findNearestEnemy _lg};
     if (isNull _eg) then {1e9} else {_lg distance2D _eg}
