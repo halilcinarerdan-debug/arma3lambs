@@ -106,6 +106,7 @@ private _mod = _mode;
     private _aralik = ((missionNamespace getVariable ["lambs_danger_sisPerdeAralik", 9]) max 3) min 20;
     private _atilan = 0;
     private _pozlar = [];
+    private _atisKayit = [];   // v8.867 TESHIS: atis aninda [atici, sis mermisi sayisi, durus, hiz] (RPT 4d1dfc6b: 9 perdenin 5'inde 14 sn sonra lider cevresinde (140 m) HIC duman nesnesi yok = doSmoke cagrildi ama atis gerceklesmedi mi?)
 
     // v8.10: temas kesmede 3 atici (derin + GENIS perde: yanlara +-14 derece), 2.5 sn arayla (eskiden 2 atici, 5 sn: sis yetmiyordu)
     private _atisSayisi = if (_perde) then { if (_mod isEqualTo "BREAK_CONTACT") then {_perdeN} else {(_perdeN - 1) max 1} } else { if (_mod isEqualTo "BREAK_CONTACT") then { 2 min (count _aticilar) } else { 1 } };   // v8.330: derin perde 3 -> 2 atis (tek butce olayi); v8.755: perde modunda sisPerdeAdet
@@ -205,6 +206,7 @@ private _mod = _mode;
         if (!surfaceIsWater _sisPos) then {
             lambs_danger_sisListe pushBack [_sisPos, time];
             _atici setVariable [QGVAR(sisIzin), time + 15];   // v8.383: firedHub motor sisi kapisi bu atisi tanir
+            _atisKayit pushBack [_atici, {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _atici), stance _atici, round (speed _atici)];
             [_atici, _sisPos] call EFUNC(main,doSmoke);
             _atilan = _atilan + 1;
             _pozlar pushBack _sisPos;
@@ -230,7 +232,7 @@ private _mod = _mode;
             diag_log format ["[SIS-PERDE] %1 | mod:%2 | %3 duman (plan %4) | aralik %5 m | tehdit %6 m | ruzgar %7 m/sn | atici %8", groupId group (_aticilar select 0), _mod, _atilan, _atisSayisi, _aralik, round ((_aticilar select 0) distance2D _targetPos), (vectorMagnitude wind) toFixed 1, count _aticilar];
         };
         [{
-            params ["_l", "_tp", "_mod2", "_poz2"];
+            params ["_l", "_tp", "_mod2", "_poz2", ["_atisK", []]];
             if (!alive _l) exitWith {};
             private _k = [eyePos _l, (AGLToASL _tp) vectorAdd [0, 0, 1.5], 14] call FUNC(dumanPerde);
             // v8.864 TESHIS (RPT a8d44c3a: perde 0 / 7 hattini kesti): planlanan nokta ile gercek bulut arasindaki sapma + bulutlarin lider -> tehdit hattina yatay uzakligi
@@ -247,9 +249,11 @@ private _mod = _mode;
                 round (sqrt ((((_pp select 0) - _nx) ^ 2) + (((_pp select 1) - _ny) ^ 2)))
             };
             private _sapma = _poz2 apply { private _sp = _x; private _nb = _bulutlar select {(_x distance2D _sp) < 60}; if (_nb isEqualTo []) then {-1} else { round (selectMin (_nb apply {_x distance2D _sp})) } };
+            // v8.867 TESHIS: atici basina sis mermisi (atistan once -> 14 sn sonra), durus, hiz, canli mi: azalmadiysa atis GERCEKLESMEDI
+            private _atisOzet = _atisK apply { _x params ["_a", "_once", "_dur", "_hz"]; format ["%1:%2->%3 %4 %5km/s%6", name _a, _once, if (alive _a) then { {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _a) } else {-1}, _dur, _hz, ["", " OLU"] select (!alive _a)] };
             if ((missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) < 20) then {
                 missionNamespace setVariable ["lambs_danger_sisPerdeYerLogN", (missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) + 1];
-                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp)];
+                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m | atici (sis mermisi once->sonra, durus, hiz) %6 | ruzgar %7 m/sn", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp), _atisOzet, (vectorMagnitude wind) toFixed 1];
             };
             private _s2 = missionNamespace getVariable ["lambs_danger_sisPerdeSay", createHashMap];
             _s2 set ["olcum", (_s2 getOrDefault ["olcum", 0]) + 1];
@@ -259,7 +263,7 @@ private _mod = _mode;
                 missionNamespace setVariable ["lambs_danger_sisPerdeOlcLogN", _n2 + 1];
                 diag_log format ["[SIS-PERDE-OLCUM] %1 | mod:%2 | 14 sn sonra lider -> tehdit hattini kesen duman bulutu: %3 (0 = perde ise yaramadi)", groupId group _l, _mod2, _k];
             };
-        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar], 14] call CBA_fnc_waitAndExecute;   // v8.865: olcum 7 -> 14 sn (RPT 1552c5ed: 7 sn'de 5 perdenin 3'unde lider cevresinde (140 m) hic duman nesnesi yok = AI atis animasyonu + 1.5 sn aralik henuz bitmemis; olcum erken)
+        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar, +_atisKayit], 14] call CBA_fnc_waitAndExecute;   // v8.865: olcum 7 -> 14 sn (RPT 1552c5ed: 7 sn'de 5 perdenin 3'unde lider cevresinde (140 m) hic duman nesnesi yok = AI atis animasyonu + 1.5 sn aralik henuz bitmemis; olcum erken)
     };
 };
 
