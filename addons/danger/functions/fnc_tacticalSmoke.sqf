@@ -257,9 +257,9 @@ private _mod = _mode;
             private _n2 = missionNamespace getVariable ["lambs_danger_sisPerdeOlcLogN", 0];
             if (_n2 < 30) then {
                 missionNamespace setVariable ["lambs_danger_sisPerdeOlcLogN", _n2 + 1];
-                diag_log format ["[SIS-PERDE-OLCUM] %1 | mod:%2 | 7 sn sonra lider -> tehdit hattini kesen duman bulutu: %3 (0 = perde ise yaramadi)", groupId group _l, _mod2, _k];
+                diag_log format ["[SIS-PERDE-OLCUM] %1 | mod:%2 | 14 sn sonra lider -> tehdit hattini kesen duman bulutu: %3 (0 = perde ise yaramadi)", groupId group _l, _mod2, _k];
             };
-        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar], 7] call CBA_fnc_waitAndExecute;
+        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar], 14] call CBA_fnc_waitAndExecute;   // v8.865: olcum 7 -> 14 sn (RPT 1552c5ed: 7 sn'de 5 perdenin 3'unde lider cevresinde (140 m) hic duman nesnesi yok = AI atis animasyonu + 1.5 sn aralik henuz bitmemis; olcum erken)
     };
 };
 
