@@ -419,6 +419,10 @@ private _araziKentselCeza = 0;
 if ((([_u, "siperKentselArazi", 2] call FUNC(ayarTaraf)) > 0) && {([_u] call FUNC(cevreProfil)) isEqualTo "KENTSEL"}) then {
     _araziKentselCeza = ([_u, "siperKentselArazi", 2] call FUNC(ayarTaraf)) min 20;
 };
+// v8.860 ARAZI (kullanici: 'araziyi de bak'; RPT 8434b299: hareketsiz askerlerin %32'si KENDI duruşunda gorunur ve bunlarin 162 / 188'i yatsa bile gizli degil = yer degistirme gerekir; arazi kivrimi secimi 43 / nesne 118; halkalar en cok 25 m): CBA siperArazMaxM (25-45; varsayilan 25 = eski) ile 32 ve azami halka eklenir; uzak halka puana mesafe kadar ceza ekler (yakin kivrim yine once)
+private _araziHalkalar = [4, 8, 12, 18, 25];
+private _araziMaxM = ((missionNamespace getVariable ["lambs_danger_siperArazMaxM", 25]) max 25) min 45;
+if (_araziMaxM > 25) then { _araziHalkalar pushBack 32; if (_araziMaxM > 32) then { _araziHalkalar pushBack _araziMaxM; }; };
 if (missionNamespace getVariable ["lambs_danger_siperArazi", true]) then {
     {
         private _r = _x;
@@ -437,7 +441,7 @@ if (missionNamespace getVariable ["lambs_danger_siperArazi", true]) then {
                 };
             };
         };
-    } forEach [4, 8, 12, 18, 25];   // v8.673: 18 / 25 m halkalari (yamac / cukur 25 m'ye kadar)
+    } forEach _araziHalkalar;   // v8.673: 18 / 25 m halkalari (yamac / cukur 25 m'ye kadar); v8.860: CBA siperArazMaxM ile 32 / 40 m halkalari
 };
 
 // v8.520 KENTSEL ONCELIK (kullanici: 'ev ici ve meskun mahalde oncelik'; RPT 14:10 Altis 'cover': 55 kurtarmanin 0'i bina, 34'u cam agaci - cevrede dukkan / ev varken): girilebilir >= 2 bina varsa (_yar + 10 m)

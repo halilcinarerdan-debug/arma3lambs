@@ -41,6 +41,7 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
         private _yatM = ((missionNamespace getVariable ["lambs_danger_durusYatMesafe", 100]) max 40) min 400;
         private _esik = ["SUPHE"] call FUNC(bilgiEsik);
         private _katiDurus = missionNamespace getVariable ["lambs_danger_durusKati", true];
+        private _sk = 1 + (2 * ([] call FUNC(sakinlik)));   // v8.860: sakinlik freni (tekrar araliklari x1-x3)
         private _n = 0;
         {
             private _u = _x;
@@ -108,7 +109,7 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
             private _e = _u findNearestEnemy _u;
             private _ed = if (isNull _e || {!alive _e}) then {-1} else {_u distance2D _e};
             if (_ed >= 0 && {_ed < 25}) then {
-                _u setVariable [QGVAR(durusBekT), time + 5];
+                _u setVariable [QGVAR(durusBekT), time + (5 * _sk)];
                 _say set ["yakin", (_say get "yakin") + 1];
                 continue
             };
@@ -147,16 +148,16 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
             };
             if (_hedef isEqualTo "") then {
                 // alcak durusta hat kapali: ayakta durmak ates icin gerekli -> birak (sik tekrar etmesin)
-                _u setVariable [QGVAR(durusBekT), time + 8];
+                _u setVariable [QGVAR(durusBekT), time + (8 * _sk)];
                 _say set ["gorusYok", (_say get "gorusYok") + 1];
                 continue
             };
 
             if (_katiDurus) then { _u setUnitPos _hedef; } else { _u setUnitPosWeak _hedef; };   // v8.830: CBA durusKati: sert durus (AI ayaga kaldiramaz; hat kapaliysa zaten ayakta birakiliyor)
             _u setVariable [QGVAR(durusDusT), time];
-            _u setVariable [QGVAR(durusBekT), time + 4];
-            private _sk = ["comel", "yat"] select (_hedef isEqualTo "DOWN");
-            _say set [_sk, (_say get _sk) + 1];
+            _u setVariable [QGVAR(durusBekT), time + (4 * _sk)];
+            private _sk2 = ["comel", "yat"] select (_hedef isEqualTo "DOWN");
+            _say set [_sk2, (_say get _sk2) + 1];
             if (_logN < 25) then {
                 _logN = _logN + 1;
                 diag_log format [

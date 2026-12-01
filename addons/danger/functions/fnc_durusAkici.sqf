@@ -32,6 +32,11 @@ diag_log "[DURUS-AKICI] yat-kalk sonumleyici (durus degisimi sinirlayici) baslat
         private _pen = ((missionNamespace getVariable ["lambs_danger_durusAkiciPencere", 12]) max 5) min 40;
         private _fN = ((missionNamespace getVariable ["lambs_danger_durusAkiciFlip", 3]) max 2) min 8;
         private _kS = ((missionNamespace getVariable ["lambs_danger_durusAkiciKilitS", 10]) max 2) min 20;
+        // v8.860 sakinlik: pencere x(1+s) (en cok 40 sn), esik s >= 0.5'te bir kademe dusuk (en az 2), kilit x(1+s) (en cok 30 sn): ayni sayida dur-kalk daha erken kilitlenir
+        private _sak = [] call FUNC(sakinlik);
+        _pen = (_pen * (1 + _sak)) min 40;
+        _fN = (_fN - (round _sak)) max 2;
+        _kS = (_kS * (1 + _sak)) min 30;
         {
             private _u = _x;
             if (!local _u || {isPlayer _u} || {!alive _u} || {!isNull objectParent _u}) then { continue };

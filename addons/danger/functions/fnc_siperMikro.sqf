@@ -32,7 +32,8 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
         private _menzilM = ((missionNamespace getVariable ["lambs_danger_siperMikroMenzilM", 300]) max 100) min 600;
         private _hugP = ((missionNamespace getVariable ["lambs_danger_siperMikroPencereS", 25]) max 10) min 180;
         private _temasMax = [1, 2] select (missionNamespace getVariable ["lambs_danger_siperMikroTemasGen", false]);
-        private _bekleS = ((missionNamespace getVariable ["lambs_danger_siperMikroBeklemeS", 4]) max 1) min 10;   // v8.852: CBA (varsayilan 4; bulunamazsa 1.5 kat)
+        private _sak = [] call FUNC(sakinlik);   // v8.860: sakinlik freni
+        private _bekleS = (((missionNamespace getVariable ["lambs_danger_siperMikroBeklemeS", 4]) max 1) min 10) * (1 + (1.5 * _sak));   // v8.852: CBA (varsayilan 4; bulunamazsa 1.5 kat); v8.860: x(1 + 1.5 sakinlik)
         private _n = 0;
         {
             private _u = _x;
@@ -57,7 +58,7 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
             if (_ht isEqualTo [] || {((_ht select 0) select 0) distance _eye > 3.5}) then { _u setVariable [QGVAR(mikroKapaliT), nil]; continue };
             private _kt = _u getVariable [QGVAR(mikroKapaliT), -1];
             if (_kt < 0) then { _u setVariable [QGVAR(mikroKapaliT), time]; continue };
-            if ((time - _kt) < (((missionNamespace getVariable ["lambs_danger_siperMikroKapaliS", 2]) max 0.5) min 5)) then { continue };   // v8.852: CBA (varsayilan 2)
+            if ((time - _kt) < ((((missionNamespace getVariable ["lambs_danger_siperMikroKapaliS", 2]) max 0.5) min 5) * (1 + _sak))) then { continue };   // v8.852: CBA (varsayilan 2)
             _say set ["kapali", (_say get "kapali") + 1];
             private _d = vectorNormalized [(_tgt select 0) - (_eye select 0), (_tgt select 1) - (_eye select 1), 0];
             private _perp = [-(_d select 1), _d select 0, 0];

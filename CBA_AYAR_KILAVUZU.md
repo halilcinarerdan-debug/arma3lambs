@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.859 · Preset: `CBA_LAMBS_Danger_v8.859.txt` · 710 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.860 · Preset: `CBA_LAMBS_Danger_v8.860.txt` · 715 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.859.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.860.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (403 ayar)
+### ELITE siper (408 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -301,6 +301,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `gafilSure` | Gafil avlama: en cok bekleme (sn) | 30–300 | 150 | v8.703. Bu sure icinde tetiklenmezse bekleme sessizce biter (ates yok, eski mod geri) (varsayilan 150). |
 | `gafilTetikM` | Gafil avlama: tetik mesafesi (m) | 30–200 | 70 | v8.703. Oyuncu gruba bu kadar yaklasinca (olum alani) botlar hep birden ates acar (varsayilan 70). |
 | `gelisYonu` | Dusman gelis yonlerine bakis (yol / kapi) | açık/kapalı | açık | v8.573. Bilinen (spotlanmis) dusman <= 400 m iken bosta, hedefini gormeyen AI askerler dusman yonune bakar; o yonde gorus acisi yoksa dusmanin gelebilecegi YOLLARA / BINA KAPILARINA (ayni adaya en cok 2 asker), o da yoksa en acik yone bakar (12 sn sabit bakis). Bounding / geri cekilme / hucum yapan, oyunculu, LAMBS gorevli gruplar haric. |
+| `gorunurYer` | Gorunur yer degistirme (yatsa bile gorunen asker yeni siper arar) | açık/kapalı | kapalı | v8.860 (kullanici: 'siperi gercekten kusursuz kullanmiyorlar'; RPT 8434b299: hareketsiz askerin %32'si kendi duruşunda gorunur, 162 / 188'i yatsa bile gizli degil). Temasta duran, bilinen dusman 25 m - gorunurYerMaxM arasindaki asker hem goz hem yatik (0.4 m) yukseklikten gorunuyorsa ve gorunurYerS sn surerse acikSiper ile yeni yer aranir (arazi kivrimi, cok acili, cok tehdit testleri dahil; tekrar araligi / kendi siperinde kal kurallari gecerli). Yer degistirdikten sonra 20 sn (x sakinlik) yeniden denenmez. Varsayilan KAPALI. |
+| `gorunurYerMaxM` | Gorunur yer degistirme: en uzak dusman (m) | 60–600 | 400 | v8.860. Bu mesafeden uzaktaki dusman icin yer degistirme yapilmaz (60-600). |
+| `gorunurYerS` | Gorunur yer degistirme: gorunme suresi (sn) | 2–30 | 5 | v8.860. Asker yatsa bile dusmana bu kadar sn BOYUNCA gorunurse yeni yer aranir (2-30). Kisa = hizli yer degistirir ama hiperaktiflesir (sakinlik ile birlikte kullan). |
 | `hakimNokta` | MG / nisanci / AT: planli hakim nokta (elevation) | açık/kapalı | açık | v8.669 (yol haritasi madde 12 + 7). Bounding ates ussu kurulurken MG / nisanci / AT (FSE) icin 3 halka x 12 yonde yukseklik avantaji, atis alani kapsami (tehdit merkezi +-18 / +-12 m, yatik goz), menzil bandi (MG 120-500, nisanci 200-700, AT 80-350 m), sert siper ve ufuk cizgisi (-22) puanlanir; mevcut konumdan en az 8 puan iyiyse oraya gider (yenilemede 14, 45 sn'de bir). Dusmana lambs_danger_hakimYaklasma'dan fazla yaklasmaz. Kapali = eski araziAnaliz hakim noktasi / findCover. Log: [MG-HAKIM]. |
 | `hakimYaklasma` | Hakim nokta: dusmana en cok yaklasma (m) | 0–60 | 15 | v8.669. Hakim nokta mevcut konumdan dusmana bu kadardan fazla yaklasamaz (varsayilan 15 m; 0 = hic yaklasmaz). MG one kosmasin diye. |
 | `hakimYaricap` | Hakim nokta: arama yaricapi (m) | 20–80 | 45 | v8.669. MG / nisanci / AT icin hakim nokta aramasinin ust siniri (varsayilan 45 m; uzak nokta = gec kurulum, ates ussu kurulum tavani mesafeye gore 16 sn'ye kadar uzar). |
@@ -442,6 +445,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `sahteMinAsker` | Sahte cekilme: grupta en az asker | 4–16 | 6 | v8.693. Varsayilan 6. |
 | `sahteSans` | Sahte cekilme: olasilik | 0–1 | 0.5 | v8.693. Her uygun denemede sahte cekilmenin baslama olasiligi (varsayilan 0.5). |
 | `sahteSure` | Sahte cekilme: bekleme suresi (sn) | 30–180 | 75 | v8.693. Savunma noktasina varildiktan sonra kurulu bekleme suresi (varsayilan 75). |
+| `sakinlik` | Sakinlik (hiperaktiflik freni) | 0–1 | 0 | v8.860 (kullanici: 'cok hiperaktifler'; RPT 8434b299: durus degisimi birim basina dakikada ~7). 0 = eski davranis. Yukseldikce kendi baslattigi yer / durus degisiminden sonraki bekleme sureleri BIRLIKTE uzar: durus disiplini (x1-x3), yat-kalk sinirlayici (pencere x(1+s), esik s >= 0.5'te 1 dusuk, kilit x(1+s)), siper mikro duzeltme (bekleme x(1+1.5s), kapali suresi x(1+s)), korku siper / refleks tekrar araligi x(1+s), atis yonune bakis x(1+2s). Isabet, yakin mermi ve bomba tepkisi KAPANMAZ; yalniz tekrar araliklari uzar. 0.6-0.8 onerilir. |
 | `savunmaMesafe` | Savunma mesafesi (m) | 40–160 | 100 | v8.552. Savunma tercihinin gecerli oldugu azami dusman mesafesi (varsayilan 100). |
 | `savunmaSilahOran` | Savunma silah orani | 0.8–2 | 1.15 | v8.552. Kendi ortalama silah gucunun dusmanin kac kati olmasi gerektigi (varsayilan 1.15; 1.0 = esit silahla da savun). |
 | `savunmaTercihi` | 100 m ici savunma tercihi (silah ustunlugu) | açık/kapalı | açık | v8.552. Kapali arazide (orman / sehir) dusman 25 m ile Savunma mesafesi arasindayken, binada degilse, guc orani < 2.2 ise ve KENDI ortalama silah gucumuz dusmanin Savunma silah orani kati ya da fazlaysa komutan HOLD secer: mevzide kal, siperden ates et, yaklasma (iyi silahli taraf kisa mesafede 'sarilan' dusmana yaklasmaz). Silah ustunlugu yoksa normal akis (bounding / kanat / hucum). |
@@ -453,6 +457,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `sesTavir` | Silah sesine gore tavir (comel / siper al) | açık/kapalı | kapalı | v8.717. Acik: temasta olmayan grup, duydugu / gordugu atisin bilgi seviyesine gore tavir alir. Orta seviye (0.7-1.0, uzak / hafif ses): en yakin 4 asker 8 sn comelir. Yuksek seviye (>= 1.0, yakin ses ya da gorulen namlu alevi): en yakin 3 asker siper arar (acikSiper). Grup basina 12 sn'de bir. Binada, geri cekilme / bounding / taktik / pusu, LAMBS gorevi ve kosucu askerde uygulanmaz. Varsayilan kapali; ses seviyesi sesCarpan / sesSeviyeEk ile artar. |
 | `silahGucu` | Komutan guc orani: silah kalitesi | açık/kapalı | açık | v8.541. Komutanin guc orani (kendi / dusman) artik sayi + rol agirliginin yani sira birincil silahin ates gucuyle de carpilir: otomatik ates modu yoksa (bolt-action / SKS / yari otomatik) x0.65, sarjor kapasitesi kucukse daha da dusuk (5 mermi ~0.45, 10 ~0.5, 20 otomatik ~0.94, 30 otomatik ~1.1). Eski silahli taraf (ornek VC bolt-action / SKS) kendini ve rakibini dogru degerlendirir; yakin bounding / gecikme / cekilme kararlari buna gore. Kapali: yalniz sayi + rol. |
 | `siperAgacGevsek` | Siper: agaci gevsek kullan (son care) | açık/kapalı | açık | v8.642. Hicbir siper / cali / gizlenme adayi bulunamazsa 30-45 m'deki agaclardan en yakininin govdesinin dusmana gore ARKASINA gecer (raycast yok, geri cekilme siniri 16 m, ileri 15 m). CUP / A2 agaclarinda (FIRE LOD yok) agaclarin kullanilmamasi icin. |
+| `siperArazMaxM` | Siper: arazi kivrimi en uzak halka (m) | 25–45 | 25 | v8.860 (kullanici: 'araziyi de bak'). Cukur / yamac / arazi sirti arkasi siper aramasi bu yaricapa kadar yapilir (halkalar 4 / 8 / 12 / 18 / 25; > 25 ise 32 ve bu deger de eklenir; 12 yon). Varsayilan 25 = eski. Uzak halka puana mesafe kadar ceza ekler: yakin kivrim yine once secilir; kosu uzar (zorla kosu kapaliysa asker kendi yurumesiyle gider). |
 | `siperArazOncelik` | Siper: arazi (cukur / yamac) onceligi | 0–12 | 8 | v8.673. Arazi kivrimi adaylarinin (dusman gozunden yer sirti / cukur / yamac ile gizli, 4-25 m) puanindan dusulen deger (varsayilan 8; 0 = nesneyle esit, 12 = arazi neredeyse her zaman once). v8.788 (kullanici: 'bu oyunda sert siper yok hicbir terrainde, ona gore kalibre et'): eski deger 4, yeni 8. Arazi gizler VE mermiyi durdurur; kullanici istegi: Altis'te cukur / yamac siperi. [ACIK-SIPER-OZET] arazi_kivrimi sayaci. |
 | `siperAyaktaYok` | Siper: siper pozisyonunda AYAKTA durma yok | açık/kapalı | açık | v8.830 (kullanici: 'askerler ayakta durmasin cover pozisyonunda, ya yatsin ya comelsin, ona oncelik gosterin'; RPT 5ed58e66: hareketsiz askerlerin %40'i ayakta, hedef <= %30). Acik: ACIK-SIPER siper durusu hic UP olmaz (UP -> comel); siperDusuk / siperDurusCesit ayarlari ustune uygulanir. Kapali = eski (nesne arkasi yalniz ayakta gizliyse ayakta). |
 | `siperAyniAnda` | Siper atilisi: ayni anda en cok kosan asker (grup basina) | 1–6 | 2 | v8.736 (kullanici: 'cover to cover daha profesyonel'). Grupta son 6 sn'de siper atilisina cikmis ve hala kosan asker sayisi buna ulastiysa digerleri (baski < 0.35, yakin dovus degil) 1.5 sn bekler: biri kosar, digerleri kapsar. 6 = sinir yok (eski), 2 = varsayilan. |
