@@ -54,6 +54,14 @@ private _mesafe = _leader distance2D _targetPos;
 // v8.859 PROFESYONEL SIS (kullanici: 'sis ve bomba kullanimini ele al, daha profesyonel kullansinlar'; RPT 8434b299: COVER_MOVE sisi 215-302 m tehditte atildi, grup araligini tuketti, temas kesmede (BREAK_CONTACT) 30 sis 'grup araligi < 50 sn' diye reddedildi; perde 7 sn sonra tehdit hattini 9 / 31 kesti): hareket ortusu (COVER_MOVE) yalniz CBA sisCoverMaxM icinde (varsayilan 400 = eski; preset 180), temas kesme eskisi gibi 400 m
 private _mesMaks = if (_mode isEqualTo "COVER_MOVE") then { ((missionNamespace getVariable ["lambs_danger_sisCoverMaxM", 400]) max 100) min 400 } else { 400 };
 if (_mesafe < 30 || {_mesafe > _mesMaks}) exitWith {false};
+// v8.871 RUZGAR (ATP 3-11.50 Ek E-2, Tablo E-1: < 5 knot elverisli, 5-10 orta, > 10 knot elverissiz; sis hizla dagilir / kayar): CBA sisRuzgarMaxKnot (0 = kapali) ustunde el sisi atilmaz (sayac: sis_ruzgar_red)
+private _ruzgarMaxKn = ((missionNamespace getVariable ["lambs_danger_sisRuzgarMaxKnot", 0]) max 0) min 30;
+if (_ruzgarMaxKn > 0 && {((vectorMagnitude wind) * 1.944) > _ruzgarMaxKn}) exitWith {
+    private _ss0 = missionNamespace getVariable ["lambs_danger_sisPerdeSay", createHashMap];
+    missionNamespace setVariable ["lambs_danger_sisPerdeSay", _ss0];
+    _ss0 set ["sis_ruzgar_red", (_ss0 getOrDefault ["sis_ruzgar_red", 0]) + 1];
+    false
+};
 
 // ---------------------------------------------------------------------------
 // SIS TASIYANLAR — standart sis, ayakta, MG degil

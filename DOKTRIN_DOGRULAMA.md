@@ -52,8 +52,8 @@ Kitaplar **ilke** verir, **sayı** neredeyse vermez. Aşağıdaki profil sayıla
 
 ## Kodda uygulanabilir, henüz yapılmamış (kitaptan, sayı gerektirmeyen)
 1. Rush ≤ 5 sn ve "açıkta durma, örtü arkasına yat" (ATP 3-21.8 s.3-27).
-2. Duman: rüzgâr > 10 knot'ta atma; ilk bombayı rüzgâr probu say (ATP 3-11.50 3-13).
+2. ~~Duman: rüzgâr > 10 knot'ta atma~~ YAPILDI (v8.871, CBA `sisRuzgarMaxKnot` 10). Kalan: ilk bombayı rüzgâr probu say (ATP 3-11.50 3-13).
 3. Çekilme sırası pusu → destek → güvenlik (DÜZENSİZ).
 4. Temas kesmede yalnız güvenlik elemanı temasta kalır (TC s.5-5).
-5. Yakın (≤ 50 m) ve uzak pusuya tepki ayrımı (MCRP s.5-30/31).
+5. ~~Yakın (≤ 50 m) pusuya tepki~~ KISMEN YAPILDI (v8.871, `siperYakinM` 25 → 50: ≤ 50 m'de görünür düşmana uzak siper için koşmaz, dövüşür; > 50 m ayrımı mevcut mantıkla).
 6. TC 7-100.3 ve ATP 3-21.8'in şekil sayfaları (3-28 … 3-35; metinde yok) görsel kontrol.
