@@ -81,6 +81,9 @@ if (_aticilar isEqualTo []) exitWith {false};
 
 // tehdide en yakin (en onde) olandan basla
 _aticilar = [_aticilar, [], {_x distance2D _targetPos}, "ASCEND"] call BIS_fnc_sortBy;
+// v8.868 ATICI HAZIRLIGI (RPT caafe161 [SIS-PERDE-YER] teshisi: yuzustu (PRONE) atici 'sis mermisi 2 -> 2' = atis GERCEKLESMEDI; kosan (11 km/sa) atici 9 -> 9; ayakta / comelen atici atti): once ayakta / comelen ve yavas (< 8 km/sa) aticilar
+private _hazirA = _aticilar select {((stance _x) isNotEqualTo "PRONE") && {(speed _x) < 8}};
+if (_hazirA isNotEqualTo []) then { _aticilar = _hazirA + (_aticilar - _hazirA); };
 
 // v8.330 SIS BUTCESI: ortak taraf / grup butcesi + gercek tehdit kapisi (fnc_sisButce); olay basina tek kayit
 if !([_group, _mode] call (missionNamespace getVariable ["lambs_danger_fnc_sisButce", {true}])) exitWith {false};
@@ -206,10 +209,25 @@ private _mod = _mode;
         if (!surfaceIsWater _sisPos) then {
             lambs_danger_sisListe pushBack [_sisPos, time];
             _atici setVariable [QGVAR(sisIzin), time + 15];   // v8.383: firedHub motor sisi kapisi bu atisi tanir
-            _atisKayit pushBack [_atici, {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _atici), stance _atici, round (speed _atici)];
+            // v8.868 ATIS DOGRULAMA (RPT caafe161: ayni atici art arda 3 kez cagrilinca yalniz ILK atis gerceklesti ('2 -> 1', '1 -> 1', '1 -> 1'): doSmoke atis animasyonu bitmeden gelen cagri yutuluyor; yuzustu aticida hic atilmadi): atistan sonra sis mermisi sayisi azaldi mi bekle (3.5 sn); azalmadiysa BIR KEZ yeniden dene (4 sn); log: atildi / yeniden
+            private _sisSayF = { params ["_a"]; {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _a) };
+            private _n0 = [_atici] call _sisSayF;
+            private _durus0 = stance _atici;
+            private _hiz0 = round (speed _atici);
             [_atici, _sisPos] call EFUNC(main,doSmoke);
-            _atilan = _atilan + 1;
-            _pozlar pushBack _sisPos;
+            private _t0 = time;
+            waitUntil { sleep 0.5; !alive _atici || {([_atici] call _sisSayF) < _n0} || {time > (_t0 + 3.5)} };
+            private _atildi = alive _atici && {([_atici] call _sisSayF) < _n0};
+            private _yenid = false;
+            if (!_atildi && {alive _atici} && {_perde}) then {
+                _yenid = true;
+                [_atici, _sisPos] call EFUNC(main,doSmoke);
+                _t0 = time;
+                waitUntil { sleep 0.5; !alive _atici || {([_atici] call _sisSayF) < _n0} || {time > (_t0 + 4)} };
+                _atildi = alive _atici && {([_atici] call _sisSayF) < _n0};
+            };
+            _atisKayit pushBack [_atici, _n0, _durus0, _hiz0, _atildi, _yenid];
+            if (_atildi) then { _atilan = _atilan + 1; _pozlar pushBack _sisPos; };
 
             if (EGVAR(main,debug_functions)) then {
                 diag_log format [
@@ -222,7 +240,7 @@ private _mod = _mode;
         if (_i < (_atisSayisi - 1)) then { sleep ([2.5, 1.5] select _perde); };
     };
     // v8.755 OLCUM: olay logu + 7 sn sonra liderin gozunden tehdit noktasina hatti kesen duman bulutu sayisi (fnc_dumanPerde)
-    if (_perde && {_atilan > 0}) then {
+    if (_perde && {(_atilan > 0) || {_atisKayit isNotEqualTo []}}) then {   // v8.868: hic atis dogrulanmasa da (atici hazir degil) teshis logu yazilir
         private _sy = missionNamespace getVariable ["lambs_danger_sisPerdeSay", createHashMap];
         _sy set ["olay", (_sy getOrDefault ["olay", 0]) + 1];
         _sy set ["atis", (_sy getOrDefault ["atis", 0]) + _atilan];
@@ -250,10 +268,10 @@ private _mod = _mode;
             };
             private _sapma = _poz2 apply { private _sp = _x; private _nb = _bulutlar select {(_x distance2D _sp) < 60}; if (_nb isEqualTo []) then {-1} else { round (selectMin (_nb apply {_x distance2D _sp})) } };
             // v8.867 TESHIS: atici basina sis mermisi (atistan once -> 14 sn sonra), durus, hiz, canli mi: azalmadiysa atis GERCEKLESMEDI
-            private _atisOzet = _atisK apply { _x params ["_a", "_once", "_dur", "_hz"]; format ["%1:%2->%3 %4 %5km/s%6", name _a, _once, if (alive _a) then { {(getText (configFile >> "CfgMagazines" >> _x >> "ammo")) isKindOf ["SmokeShell", configFile >> "CfgAmmo"]} count (magazines _a) } else {-1}, _dur, _hz, ["", " OLU"] select (!alive _a)] };
+            private _atisOzet = _atisK apply { _x params ["_a", "_once", "_dur", "_hz", "_ok", "_yn"]; format ["%1:%2 %3 %4km/s %5%6", name _a, _once, _dur, _hz, ["ATILMADI", "atildi"] select _ok, ["", " (yeniden denendi)"] select _yn] };
             if ((missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) < 20) then {
                 missionNamespace setVariable ["lambs_danger_sisPerdeYerLogN", (missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) + 1];
-                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m | atici (sis mermisi once->sonra, durus, hiz) %6 | ruzgar %7 m/sn", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp), _atisOzet, (vectorMagnitude wind) toFixed 1];
+                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m | atici (sis mermisi, durus, hiz, sonuc) %6 | ruzgar %7 m/sn", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp), _atisOzet, (vectorMagnitude wind) toFixed 1];
             };
             private _s2 = missionNamespace getVariable ["lambs_danger_sisPerdeSay", createHashMap];
             _s2 set ["olcum", (_s2 getOrDefault ["olcum", 0]) + 1];
