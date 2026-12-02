@@ -235,7 +235,8 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
             private _durus0 = stance _atici;
             // v8.876: yuzustu atici (RPT adc73629: 'Mohamed El Meliani PRONE' 3 / 3 ATILMADI) once comelir (atis sonrasi serbest birakilir)
             private _yatikti = (stance _atici) isEqualTo "PRONE";
-            if (_yatikti) then { _atici setUnitPosWeak "MIDDLE"; sleep 1.3; };
+            private _up0 = toUpper (unitPos _atici);   // v8.878: RPT 8031b8fb: yuzustu atici (Derevenko / Kuznetsov / Volk) setUnitPosWeak ile comelmedi (siper / duruş katmanlari SERT setUnitPos DOWN verir; Weak yetmez) -> SERT MIDDLE, atistan sonra eski deger
+            if (_yatikti) then { _atici setUnitPos "MIDDLE"; sleep 1.5; };
             private _hiz0 = round (speed _atici);
             [_atici, _sisPos] call EFUNC(main,doSmoke);
             private _t0 = time;
@@ -249,7 +250,7 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
                 waitUntil { sleep 0.5; !alive _atici || {([_atici] call _sisSayF) < _n0} || {time > (_t0 + 4)} };
                 _atildi = alive _atici && {([_atici] call _sisSayF) < _n0};
             };
-            if (_yatikti && {alive _atici}) then { _atici setUnitPosWeak "AUTO"; };
+            if (_yatikti && {alive _atici}) then { _atici setUnitPos _up0; };
             _atisKayit pushBack [_atici, _n0, _durus0, _hiz0, _atildi, _yenid];
             if (_atildi) then { _atilan = _atilan + 1; _pozlar pushBack _sisPos; _pozAtici pushBack (getPosATL _atici); };
 
