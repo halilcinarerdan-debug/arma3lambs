@@ -755,4 +755,5 @@ force lambs_danger_sisRuzgarMaxKnot = 10;
 force lambs_danger_cephaneVericiMin = 4;
 force lambs_danger_cephaneVericiKalan = 3;
 force lambs_danger_doktrinAgirlik = 1.6;
-force lambs_danger_sisRuzgarTelafiSn = 8;
+force lambs_danger_sisRuzgarTelafiSn = 2;
+force lambs_danger_sisYuvarlanmaM = 15;

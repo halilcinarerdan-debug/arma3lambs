@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.874 · Preset: `CBA_LAMBS_Danger_v8.874.txt` · 730 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.876 · Preset: `CBA_LAMBS_Danger_v8.876.txt` · 731 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.874.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.876.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (423 ayar)
+### ELITE siper (424 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -528,6 +528,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `sisPerdeMerkez` | Sis perdesi: grup merkezi -> tehdit hattina kur | açık/kapalı | açık | v8.863 (kullanici: 'sis kullanimini incele'; RPT 66e7fd4b: perde lider -> tehdit hattini 2 / 10 kesti). Acik: perde ATICININ konumundan degil GRUP MERKEZI -> tehdit hattinin ortasina kurulur (atici o noktaya atar; > 38 m ise eski formul). Varsayilan ACIK. |
 | `sisRuzgarMaxKnot` | Sis: rüzgar ust siniri (knot) | 0–30 | 0 | v8.871 (ATP 3-11.50 Ek E-2 / Tablo E-1: < 5 knot elverisli, 5-10 orta, > 10 knot elverissiz). 0 = kapali. > 0: ruzgar bu hizin (knot; 1 m/sn = 1.944) ustundeyse el sisi atilmaz. Doktrine uygun deger 10. |
 | `sisRuzgarTelafiSn` | Sis: ruzgar telafisi suresi (sn) | 2–12 | 4 | v8.874 (RPT 7c1df605: ruzgar 4.7-4.9 m/sn iken dumanlar planlanan noktadan 18-41 m kaymisti, perde tehdit hattini 0 / 3 kesti). El sisi ruzgar yonune kayar: atis noktasi ruzgar ustune ruzgar hizi x bu sure kadar (en cok 4 x sure m) kaydirilir. Varsayilan 4 = eski (sinir 16 m); 8 onerilir (sinir 32 m). 2-12. |
+| `sisYuvarlanmaM` | Sis: yuvarlanma telafisi (m) | 0–40 | 0 | v8.876 (kullanici: 'sis yerde yuvarlaniyor, fizigi var, baya yuvarlaniyor'; RPT adc73629: bulut planlanan noktadan 16-44 m, lider - tehdit hattindan 24-83 m). El sisi yere dusunce atis yonunde yuvarlanir; hedef nokta bu kadar atici tarafina cekilir (en az 10 m atis mesafesi). 0 = kapali. [SIS-PERDE-YER] 'isaretli sapma' (ileri + = yuvarlanma) ile ayarla; 10-20 baslangic. |
 | `sniperTimAyri` | Keskin nisanci + gozlemciyi ana timden AYIR | açık/kapalı | açık | v8.652. Acikken grupta keskin nisanci varsa nisanci + gozlemci (2 kisi) AYRI bir '<grup> SNIPER' grubuna alinir, ana timden bagimsiz kesif / ates eder (kalan tim >= 2 kisi). Kapaliyken nisanci ana timde kalir. |
 | `stealthSesTepki` | STEALTH grubu ses / parlamaya tepki | açık/kapalı | açık | v8.368. STEALTH davranisindaki grup yuksek seviyeli ates sesi / parlama duyarsa AWARE'e gecer (silah hazir, yone doner); eskiden yalniz yone bakiyor, fnc_kamuflaj da yatip ufuk disina kaciriyordu. |
 | `susturucuAlt` | Susturucu: duyulma tabani (audibleFire alt siniri) | 0.1–1 | 0.3 | v8.739 (kullanici: 'susturucu farkindaliklarini arttir'). Susturuculu silahin (audibleFire < 0.5) duyulma menzili = taban menzil x max(audibleFire, bu deger) x 1.6 (en az 120 m). Varsayilan 0.3 (5.56 susturuculu ~215 m); 0.4 = ~290 m; 0.1 = eski (~60 m). Buyuk deger = susturucu daha az avantaj. |

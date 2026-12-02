@@ -124,6 +124,7 @@ private _mod = _mode;
     private _aralik = ((missionNamespace getVariable ["lambs_danger_sisPerdeAralik", 9]) max 3) min 20;
     private _atilan = 0;
     private _pozlar = [];
+    private _pozAtici = [];   // v8.876: planlanan noktanin atici konumu (isaretli sapma teshisi)
     private _atisKayit = [];   // v8.867 TESHIS: atis aninda [atici, sis mermisi sayisi, durus, hiz] (RPT 4d1dfc6b: 9 perdenin 5'inde 14 sn sonra lider cevresinde (140 m) HIC duman nesnesi yok = doSmoke cagrildi ama atis gerceklesmedi mi?)
 
     // v8.10: temas kesmede 3 atici (derin + GENIS perde: yanlara +-14 derece), 2.5 sn arayla (eskiden 2 atici, 5 sn: sis yetmiyordu)
@@ -205,6 +206,9 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
         _sisPos = _sisPos vectorAdd _ofs;
         // sis atici ile hedef arasinda kalsin (ruzgar dostun ustune de, menzil disina da tasimasin)
         _sisPos = _aticiPos getPos [(((_aticiPos distance2D _sisPos) max 12) min 38), _aticiPos getDir _sisPos];
+        // v8.876 YUVARLANMA (kullanici: 'sis yerde yuvarlaniyor, fizigi var, baya yuvarlaniyor'; RPT adc73629: bulut planlanan noktadan 16-44 m, lider-tehdit hattindan 24-83 m uzakta): el sisi yere dusunce ATIS YONUNDE yuvarlanir -> hedef nokta CBA sisYuvarlanmaM kadar atici tarafina cekilir (en az 10 m atis mesafesi)
+        private _yuvM = ((missionNamespace getVariable ["lambs_danger_sisYuvarlanmaM", 0]) max 0) min 40;
+        if (_yuvM > 0) then { _sisPos = _aticiPos getPos [(((_aticiPos distance2D _sisPos) - _yuvM) max 10), _aticiPos getDir _sisPos]; };
         _sisPos set [2, 0];
 
         // v8.112: AYNI NOKTA kontrolu (RPT 6cdc8fa0: bir bolgede 3 farkli sis). Aci kontrolu atici konumuna gore oldugu icin FARKLI grup / askerlerin ayni noktaya attigi sisleri yakalamiyordu:
@@ -229,6 +233,9 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
             private _sisSayF = { params ["_a"]; {(toLower _x) in lambs_danger_elSisMag} count (magazines _a) };
             private _n0 = [_atici] call _sisSayF;
             private _durus0 = stance _atici;
+            // v8.876: yuzustu atici (RPT adc73629: 'Mohamed El Meliani PRONE' 3 / 3 ATILMADI) once comelir (atis sonrasi serbest birakilir)
+            private _yatikti = (stance _atici) isEqualTo "PRONE";
+            if (_yatikti) then { _atici setUnitPosWeak "MIDDLE"; sleep 1.3; };
             private _hiz0 = round (speed _atici);
             [_atici, _sisPos] call EFUNC(main,doSmoke);
             private _t0 = time;
@@ -242,8 +249,9 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
                 waitUntil { sleep 0.5; !alive _atici || {([_atici] call _sisSayF) < _n0} || {time > (_t0 + 4)} };
                 _atildi = alive _atici && {([_atici] call _sisSayF) < _n0};
             };
+            if (_yatikti && {alive _atici}) then { _atici setUnitPosWeak "AUTO"; };
             _atisKayit pushBack [_atici, _n0, _durus0, _hiz0, _atildi, _yenid];
-            if (_atildi) then { _atilan = _atilan + 1; _pozlar pushBack _sisPos; };
+            if (_atildi) then { _atilan = _atilan + 1; _pozlar pushBack _sisPos; _pozAtici pushBack (getPosATL _atici); };
 
             if (EGVAR(main,debug_functions)) then {
                 diag_log format [
@@ -266,7 +274,7 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
             diag_log format ["[SIS-PERDE] %1 | mod:%2 | %3 duman (plan %4) | aralik %5 m | tehdit %6 m | ruzgar %7 m/sn | atici %8", groupId group (_aticilar select 0), _mod, _atilan, _atisSayisi, _aralik, round ((_aticilar select 0) distance2D _targetPos), (vectorMagnitude wind) toFixed 1, count _aticilar];
         };
         [{
-            params ["_l", "_tp", "_mod2", "_poz2", ["_atisK", []]];
+            params ["_l", "_tp", "_mod2", "_poz2", ["_atisK", []], ["_pozA2", []]];
             if (!alive _l) exitWith {};
             private _k = [eyePos _l, (AGLToASL _tp) vectorAdd [0, 0, 1.5], 14] call FUNC(dumanPerde);
             // v8.864 TESHIS (RPT a8d44c3a: perde 0 / 7 hattini kesti): planlanan nokta ile gercek bulut arasindaki sapma + bulutlarin lider -> tehdit hattina yatay uzakligi
@@ -283,11 +291,26 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
                 round (sqrt ((((_pp select 0) - _nx) ^ 2) + (((_pp select 1) - _ny) ^ 2)))
             };
             private _sapma = _poz2 apply { private _sp = _x; private _nb = _bulutlar select {(_x distance2D _sp) < 60}; if (_nb isEqualTo []) then {-1} else { round (selectMin (_nb apply {_x distance2D _sp})) } };
+            // v8.876 ISARETLI SAPMA: planlanan noktaya en yakin bulutun atis dogrultusuna gore konumu: + = atis yonunde ileride (yuvarlanma), - = kisa; yanal + = sag
+            private _isaretli = [];
+            {
+                private _sp = _x;
+                private _ap = _pozA2 param [_forEachIndex, _sp];
+                private _nb = (_bulutlar select {(_x distance2D _sp) < 80}) apply { [(_x distance2D _sp), _x] };
+                if (_nb isNotEqualTo []) then {
+                    _nb sort true;
+                    private _cp = getPosATL ((_nb select 0) select 1);
+                    private _yon = _ap getDir _sp;
+                    private _ileri = ((_cp select 0) - (_sp select 0)) * (sin _yon) + ((_cp select 1) - (_sp select 1)) * (cos _yon);
+                    private _yan = ((_cp select 0) - (_sp select 0)) * (cos _yon) - ((_cp select 1) - (_sp select 1)) * (sin _yon);
+                    _isaretli pushBack [round _ileri, round _yan, round (_ap distance2D _sp)];
+                };
+            } forEach _poz2;
             // v8.867 TESHIS: atici basina sis mermisi (atistan once -> 14 sn sonra), durus, hiz, canli mi: azalmadiysa atis GERCEKLESMEDI
             private _atisOzet = _atisK apply { _x params ["_a", "_once", "_dur", "_hz", "_ok", "_yn"]; format ["%1:%2 %3 %4km/s %5%6", name _a, _once, _dur, _hz, ["ATILMADI", "atildi"] select _ok, ["", " (yeniden denendi)"] select _yn] };
             if ((missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) < 20) then {
                 missionNamespace setVariable ["lambs_danger_sisPerdeYerLogN", (missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) + 1];
-                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m | atici (sis mermisi, durus, hiz, sonuc) %6 | ruzgar %7 m/sn", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp), _atisOzet, (vectorMagnitude wind) toFixed 1];
+                diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m | atici (sis mermisi, durus, hiz, sonuc) %6 | ruzgar %7 m/sn | isaretli sapma [ileri, yan, atis mesafesi] (m; ileri + = yuvarlanma) %8", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp), _atisOzet, (vectorMagnitude wind) toFixed 1, _isaretli];
             };
             private _s2 = missionNamespace getVariable ["lambs_danger_sisPerdeSay", createHashMap];
             _s2 set ["olcum", (_s2 getOrDefault ["olcum", 0]) + 1];
@@ -297,7 +320,7 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
                 missionNamespace setVariable ["lambs_danger_sisPerdeOlcLogN", _n2 + 1];
                 diag_log format ["[SIS-PERDE-OLCUM] %1 | mod:%2 | 14 sn sonra lider -> tehdit hattini kesen duman bulutu: %3 (0 = perde ise yaramadi)", groupId group _l, _mod2, _k];
             };
-        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar, +_atisKayit], 14] call CBA_fnc_waitAndExecute;   // v8.865: olcum 7 -> 14 sn (RPT 1552c5ed: 7 sn'de 5 perdenin 3'unde lider cevresinde (140 m) hic duman nesnesi yok = AI atis animasyonu + 1.5 sn aralik henuz bitmemis; olcum erken)
+        }, [leader group (_aticilar select 0), _targetPos, _mod, +_pozlar, +_atisKayit, +_pozAtici], 14] call CBA_fnc_waitAndExecute;   // v8.865: olcum 7 -> 14 sn (RPT 1552c5ed: 7 sn'de 5 perdenin 3'unde lider cevresinde (140 m) hic duman nesnesi yok = AI atis animasyonu + 1.5 sn aralik henuz bitmemis; olcum erken)
     };
 };
 
