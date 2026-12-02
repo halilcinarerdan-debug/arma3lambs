@@ -458,3 +458,4 @@ force lambs_danger_siperYakinM = 50;
 force lambs_danger_cephaneVericiMin = 4;
 force lambs_danger_cephaneVericiKalan = 3;
 force lambs_danger_doktrinAgirlik = 1.6;
+force lambs_danger_sisRuzgarTelafiSn = 8;

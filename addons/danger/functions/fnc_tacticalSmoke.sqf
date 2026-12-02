@@ -98,7 +98,7 @@ if (_aticilar isEqualTo []) exitWith {false};
 _aticilar = [_aticilar, [], {_x distance2D _targetPos}, "ASCEND"] call BIS_fnc_sortBy;
 // v8.868 ATICI HAZIRLIGI (RPT caafe161 [SIS-PERDE-YER] teshisi: yuzustu (PRONE) atici 'sis mermisi 2 -> 2' = atis GERCEKLESMEDI; kosan (11 km/sa) atici 9 -> 9; ayakta / comelen atici atti): once ayakta / comelen ve yavas (< 8 km/sa) aticilar
 private _hazirA = _aticilar select {((stance _x) isNotEqualTo "PRONE") && {(speed _x) < 8}};
-if (_hazirA isNotEqualTo []) then { _aticilar = _hazirA + (_aticilar - _hazirA); };
+if (_hazirA isNotEqualTo []) then { _aticilar = _hazirA; };   // v8.874: RPT 7c1df605: yuzustu atici 2 / 2 ATILMADI (yeniden denemeyle de) -> hazir (ayakta / comelen, yavas) atici varsa yuzustu / kosan atici HIC secilmez (ayni atici art arda atar; dogrulama atislari ayirir)
 
 // v8.330 SIS BUTCESI: ortak taraf / grup butcesi + gercek tehdit kapisi (fnc_sisButce); olay basina tek kayit
 if !([_group, _mode] call (missionNamespace getVariable ["lambs_danger_fnc_sisButce", {true}])) exitWith {false};
@@ -198,9 +198,10 @@ private _mod = _mode;
 
         // ruzgar telafisi: sis ruzgar yonune kayar -> ruzgar ustune nisan al
         private _ruzgar = wind;
-        private _rk = [3, 4] select (_perde && {missionNamespace getVariable ["lambs_danger_sisPerdeRuzgar", true]});   // v8.755: perde modunda 4 sn'lik ruzgar kaymasi
+        private _rk = [3, (((missionNamespace getVariable ["lambs_danger_sisRuzgarTelafiSn", 4]) max 2) min 12)] select (_perde && {missionNamespace getVariable ["lambs_danger_sisPerdeRuzgar", true]});   // v8.755: perde modunda 4 sn'lik ruzgar kaymasi; v8.874: CBA sisRuzgarTelafiSn (RPT 7c1df605: ruzgar 4.7-4.9 m/sn, bulut planlanandan 18-41 m kaymis = telafi 10 m ile sinirliydi)
         private _ofs = [-(_ruzgar select 0) * _rk, -(_ruzgar select 1) * _rk, 0];
-        if ((vectorMagnitude _ofs) > (2 * _rk + 2)) then { _ofs = (vectorNormalized _ofs) vectorMultiply (2 * _rk + 2); };
+        private _ofsMax = (2 * _rk + 2) max (4 * _rk);   // v8.874: sinir 4 x _rk (4 sn: 16 m, 8 sn: 32 m); eski 2 x _rk + 2
+if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vectorMultiply _ofsMax; };
         _sisPos = _sisPos vectorAdd _ofs;
         // sis atici ile hedef arasinda kalsin (ruzgar dostun ustune de, menzil disina da tasimasin)
         _sisPos = _aticiPos getPos [(((_aticiPos distance2D _sisPos) max 12) min 38), _aticiPos getDir _sisPos];
