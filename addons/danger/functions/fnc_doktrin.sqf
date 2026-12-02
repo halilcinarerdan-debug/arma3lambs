@@ -70,7 +70,8 @@ private _ovr = switch (side _g) do {
     default { "OTO" };
 };
 if !(_ovr isEqualType "") then { _ovr = "OTO"; };
-private _imza = _fak + "|" + _ovr;
+private _agirlik = ((missionNamespace getVariable ["lambs_danger_doktrinAgirlik", 1]) max 0.5) min 3;   // v8.873: doktrin agirligi (profilin GENEL taban degerinden sapmasi bu carpanla buyur)
+private _imza = _fak + "|" + _ovr + "|" + (str _agirlik);
 if ((count _onb) > 0 && {(_onb getOrDefault ["imza", ""]) isEqualTo _imza}) exitWith { _onb };
 
 // --- TABAN (GENEL) ---
@@ -87,6 +88,8 @@ private _p = createHashMapFromArray [
     ["yorgunlukEtki", 1], ["teslim", true], ["teslimEsik", 0.15], ["cekilTopluM", 350], ["sonDirenis", true], ["konsolidasyonS", 90], ["toparlan", true],
     ["mekInisM", 300], ["yereAtes", 0], ["yereAtesMermi", 30]
 ];
+
+private _taban = createHashMapFromArray (_p toArray false);   // v8.873: GENEL taban kopyasi (doktrin agirligi icin)
 
 // --- ORDU TANIMLARI: [ad, ust, [[anahtar, deger], ...]] ---
 private _tanim = [
@@ -166,11 +169,40 @@ reverse _zincir;
 {
     { _p set [_x select 0, _x select 1]; } forEach (_x select 2);
 } forEach _zincir;
+// v8.873 DOKTRIN AGIRLIGI (kullanici: 'doktrinlerin agirliklarini biraz daha arttir, elemanlar hissetsin'): CBA doktrinAgirlik (0.5-3; 1 = eski). Profil degeri = GENEL taban + (profil - taban) x agirlik: ABD / DUZENSIZ'in GENEL'den farki belirginlesir (ornegin DUZENSIZ assaultM 30 vs 45 -> agirlik 2'de 15; cekilKayip 0.30 vs 0.40 -> 0.20). Sayi sinirlari asagida; mantiksal (true / false) anahtarlar degismez.
+if (_agirlik != 1 && {_ad isNotEqualTo "GENEL"}) then {
+    private _sinir = createHashMapFromArray [["assaultM", [15, 80]], ["bndBitisM", [15, 80]], ["cekilKayip", [0.1, 0.9]], ["peelOran", [1, 3]], ["peelKayip", [0.02, 0.5]], ["yakinM", [20, 150]], ["pusuAtesM", [30, 150]], ["pusuMaxS", [30, 400]], ["konsolidasyonS", [15, 300]], ["teslimEsik", [0.02, 0.5]], ["kamuflajMin", [0.3, 0.9]]];
+    {
+        private _k = _x;
+        private _b = _taban getOrDefault [_k, nil];
+        private _v = _p getOrDefault [_k, nil];
+        if (!isNil "_b" && {!isNil "_v"} && {_b isEqualType 0} && {_v isEqualType 0}) then {
+            private _lim = _sinir get _k;
+            _p set [_k, (((_b + ((_v - _b) * _agirlik)) max (_lim select 0)) min (_lim select 1))];
+        };
+    } forEach (keys _sinir);
+    // sicrama bantlari [[mesafe_ustu, atilimMax, kazancMin], ...] ve cekilme adimlari: atilim / adim uzunlugu agirlikla sapar
+    private _bb = _taban getOrDefault ["bantlar", []];
+    private _bv = _p getOrDefault ["bantlar", []];
+    if ((count _bb) isEqualTo (count _bv) && {_bb isNotEqualTo _bv}) then {
+        private _yb = [];
+        { private _i = _forEachIndex; private _a = _bb select _i; _yb pushBack [_x select 0, (((_a select 1) + (((_x select 1) - (_a select 1)) * _agirlik)) max 10) min 150, _x select 2]; } forEach _bv;
+        _p set ["bantlar", _yb];
+    };
+    private _rb = _taban getOrDefault ["retreatAdim", []];
+    private _rv = _p getOrDefault ["retreatAdim", []];
+    if ((count _rb) isEqualTo (count _rv) && {_rb isNotEqualTo _rv}) then {
+        private _yr = [];
+        { private _i = _forEachIndex; _yr pushBack ((((_rb select _i) + ((_x - (_rb select _i)) * _agirlik)) max 10) min 120); } forEach _rv;
+        _p set ["retreatAdim", _yr];
+    };
+    _p set ["kucukEkip", ((round (((_taban get "kucukEkip") + (((_p get "kucukEkip") - (_taban get "kucukEkip")) * _agirlik)))) max 1) min 6];
+};
 _p set ["ad", _ad];
 _p set ["imza", _imza];
 
 _g setVariable [QGVAR(doktrin), _p];
 if ((count _onb) isEqualTo 0 || {(_onb getOrDefault ["ad", ""]) isNotEqualTo _ad}) then {
-    diag_log format ["[DOKTRIN-PROFIL] %1 | faction:%2 -> %3 | assaultM:%4 bndBitisM:%5 cekilKayip:%6", groupId _g, _imza, _ad, _p get "assaultM", _p get "bndBitisM", _p get "cekilKayip"];
+    diag_log format ["[DOKTRIN-PROFIL] %1 | faction:%2 -> %3 | assaultM:%4 bndBitisM:%5 cekilKayip:%6 | agirlik:%7 bantlar:%8", groupId _g, _imza, _ad, _p get "assaultM", _p get "bndBitisM", _p get "cekilKayip", _agirlik, _p get "bantlar"];
 };
 _p
