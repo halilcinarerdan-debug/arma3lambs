@@ -121,11 +121,21 @@ diag_log "[ONGORU-OLCUM] ongoru olcum sistemi (tahmin hatasi + kontrollu karsila
                 private _k1 = if ((_acc getOrDefault ["K1_ornek", 0]) > 0) then {100 * (_acc getOrDefault ["K1_acik", 0]) / (_acc getOrDefault ["K1_ornek", 0])} else {-1};
                 private _guc = if (_k0 >= 0 && {_k1 >= 0}) then { (_k1 - _k0) toFixed 0 } else {"-"};
                 private _etki = if (_kAr >= 0 && {_tAr >= 0}) then { (_tAr - _kAr) toFixed 0 } else {"-"};
-                private _yeter = ((_acc getOrDefault ["K0_n", 0]) + (_acc getOrDefault ["K1_n", 0])) >= 12 && {_tN >= 12};
-                private _hukum = if (!_yeter) then {"VERI AZ (kontrol >= 12 ve tedavi >= 12 kayit gerekir)"} else {
+                // v8.877 HUKUM DUZELTMESI (RPT 45f9f86a: 7 dk, kontrol 29 / tedavi 77 olcumle 'YARAMIYOR' hukmu verildi; kontrol acik 0 / 29, tedavi 11 / 77 - K0 yalniz 3 olcum, T0 (ham ceza 0 = ongoru secimi degistirmedi) 5 / 41 = %12: ayni tedavisiz gruplar arasi fark gurultu): (1) yeterli veri: her kolda >= 30 SECIM ve >= 60 OLCUM (eskiden 12 kayit); (2) iki oran z-testi (birlesik varyans): |z| >= 1.64 (tek kuyruk %5) degilse BELIRSIZ (eskiden yalniz 5 puan farki); olcumler ayni secimden tekrar ornek oldugu icin z iyimser: hukum kesin degil, yonlendiricidir
+                private _kSec = (_acc getOrDefault ["K0_n", 0]) + (_acc getOrDefault ["K1_n", 0]);
+                private _yeter = _kSec >= 30 && {_tN >= 30} && {_kO >= 60} && {_tO >= 60};
+                private _zS = 0;
+                if (_kO > 0 && {_tO > 0}) then {
+                    private _pk = _kA / _kO;
+                    private _pt = _tA / _tO;
+                    private _pp = (_kA + _tA) / (_kO + _tO);
+                    private _se = sqrt ((_pp * (1 - _pp) * ((1 / _kO) + (1 / _tO))) max 1e-6);
+                    _zS = (_pt - _pk) / _se;
+                };
+                private _hukum = if (!_yeter) then {format ["VERI AZ (her kolda >= 30 secim ve >= 60 olcum gerekir; simdi kontrol %1 secim / %2 olcum, tedavi %3 secim / %4 olcum)", _kSec, _kO, _tN, _tO]} else {
                     if (_kAr < 0 || {_tAr < 0}) then {"VERI AZ"} else {
-                        if (_tAr <= (_kAr - 5)) then {"ISE YARIYOR (tedavide daha az acik)"} else {
-                            if (_tAr >= (_kAr + 5)) then {"YARAMIYOR (tedavide daha cok acik)"} else {"BELIRSIZ (fark < 5 puan)"}
+                        if (_zS <= -1.64) then {format ["ISE YARIYOR (tedavide daha az acik, z=%1)", _zS toFixed 2]} else {
+                            if (_zS >= 1.64) then {format ["YARAMIYOR (tedavide daha cok acik, z=%1)", _zS toFixed 2]} else {format ["BELIRSIZ (fark anlamli degil, z=%1)", _zS toFixed 2]}
                         }
                     }
                 };
