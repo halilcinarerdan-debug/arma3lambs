@@ -236,7 +236,8 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
             // v8.876: yuzustu atici (RPT adc73629: 'Mohamed El Meliani PRONE' 3 / 3 ATILMADI) once comelir (atis sonrasi serbest birakilir)
             private _yatikti = (stance _atici) isEqualTo "PRONE";
             private _up0 = toUpper (unitPos _atici);   // v8.878: RPT 8031b8fb: yuzustu atici (Derevenko / Kuznetsov / Volk) setUnitPosWeak ile comelmedi (siper / duruş katmanlari SERT setUnitPos DOWN verir; Weak yetmez) -> SERT MIDDLE, atistan sonra eski deger
-            if (_yatikti) then { _atici setUnitPos "MIDDLE"; sleep 1.5; };
+            if (_yatikti) then { _atici setUnitPos "MIDDLE"; private _t1 = time; waitUntil { sleep 0.3; !alive _atici || {(stance _atici) isNotEqualTo "PRONE"} || {time > (_t1 + 3)} }; sleep 0.4; };   // v8.879: duruş degisene dek bekle (en cok 3 sn) + teshis
+            private _durus1 = stance _atici;
             private _hiz0 = round (speed _atici);
             [_atici, _sisPos] call EFUNC(main,doSmoke);
             private _t0 = time;
@@ -251,7 +252,7 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
                 _atildi = alive _atici && {([_atici] call _sisSayF) < _n0};
             };
             if (_yatikti && {alive _atici}) then { _atici setUnitPos _up0; };
-            _atisKayit pushBack [_atici, _n0, _durus0, _hiz0, _atildi, _yenid];
+            _atisKayit pushBack [_atici, _n0, _durus0, _hiz0, _atildi, _yenid, _durus1, if (alive _atici) then { animationState _atici } else { "" }];
             if (_atildi) then { _atilan = _atilan + 1; _pozlar pushBack _sisPos; _pozAtici pushBack (getPosATL _atici); };
 
             if (EGVAR(main,debug_functions)) then {
@@ -308,7 +309,7 @@ if ((vectorMagnitude _ofs) > _ofsMax) then { _ofs = (vectorNormalized _ofs) vect
                 };
             } forEach _poz2;
             // v8.867 TESHIS: atici basina sis mermisi (atistan once -> 14 sn sonra), durus, hiz, canli mi: azalmadiysa atis GERCEKLESMEDI
-            private _atisOzet = _atisK apply { _x params ["_a", "_once", "_dur", "_hz", "_ok", "_yn"]; format ["%1:%2 %3 %4km/s %5%6", name _a, _once, _dur, _hz, ["ATILMADI", "atildi"] select _ok, ["", " (yeniden denendi)"] select _yn] };
+            private _atisOzet = _atisK apply { _x params ["_a", "_once", "_dur", "_hz", "_ok", "_yn", ["_d1", ""], ["_an", ""]]; format ["%1:%2 %3%7 %4km/s %5%6%8", name _a, _once, _dur, _hz, ["ATILMADI", "atildi"] select _ok, ["", " (yeniden denendi)"] select _yn, ["", format [" -> %1", _d1]] select (_d1 isNotEqualTo _dur && {_d1 isNotEqualTo ""}), ["", format [" [anim %1]", _an]] select (!_ok)] };
             if ((missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) < 20) then {
                 missionNamespace setVariable ["lambs_danger_sisPerdeYerLogN", (missionNamespace getVariable ["lambs_danger_sisPerdeYerLogN", 0]) + 1];
                 diag_log format ["[SIS-PERDE-YER] %1 | mod:%2 | planlanan nokta ile gercek bulut sapmasi (m, -1 = bulut yok) %3 | lider -> tehdit hattina yatay uzaklik (bulut basina m; perde yaricapi 14) %4 | tehdit %5 m | atici (sis mermisi, durus, hiz, sonuc) %6 | ruzgar %7 m/sn | isaretli sapma [ileri, yan, atis mesafesi] (m; ileri + = yuvarlanma) %8", groupId group _l, _mod2, _sapma, _hatU, round (_lp distance2D _tp), _atisOzet, (vectorMagnitude wind) toFixed 1, _isaretli];
