@@ -146,7 +146,8 @@ if (missionNamespace getVariable ["lambs_danger_ongoru", true]) then {   // v8.7
             _pp set [2, (getTerrainHeightASL _pp) + _yuk + 1.6];
             _senE pushBack [_pp, _ogA, "ileri"];
         };
-        if (missionNamespace getVariable ["lambs_danger_ongoruKanat", false]) then {
+        // v8.880 (kullanici: 'kanat senaryosunu oyuncu tavri mantiginda kaldir, botlar kendi arasinda da yapsin'): kanat senaryosu (+-55 derece) YALNIZ dusman AI iken (botlar gercekten kanat manevrasi yapar: tacticsFlank); insan oyuncuya karsi uygulanmaz (gerceklesme %8, sabit aci kaliba uymuyor)
+        if ((missionNamespace getVariable ["lambs_danger_ongoruKanat", false]) && {!isPlayer _en}) then {
             private _br = _u getDir _en;
             private _dm = (_ed max 20) min 150;
             {

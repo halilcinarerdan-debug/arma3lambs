@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.879 · Preset: `CBA_LAMBS_Danger_v8.879.txt` · 731 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.880 · Preset: `CBA_LAMBS_Danger_v8.880.txt` · 731 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.879.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.880.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -391,7 +391,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `noktaOnM` | Nokta elemani (ileri gozcu): ana govdenin onunde (m) | 25–200 | 55 | v8.689. Hareket halindeki grupta nokta elemani ana govdenin bu kadar onunde gider (varsayilan 55; yerlesim yerinde en cok 25 m). Buyuk deger = daha uzak on gozetleme (daha erken temas, ama ana govdeden kopar). |
 | `ongoru` | Ongoru: siper secimi dusmanin TAHMINI konumlarina da bakar (coklu senaryo) | açık/kapalı | açık | v8.724. Acik: nesne arkasi siper secerken yalniz dusmanin su anki konumuna ve diger bilinen dusmanlara degil, tahmini konumlarina da bakilir: S1 dusman hareket yonunde ilerlerse (hiz > 1 m/sn, ongoruSure sn sonra), S2 / S3 dusman ayni mesafeyi koruyup +-55 derece yana kanat acarsa (ongoruKanat). Bu konumlara acik siper noktasi cezalanir (ongoruAgirlik). Kapali = eski secim. |
 | `ongoruAgirlik` | Ongoru: tahmini konuma acik siper cezasi (m) | 0–12 | 3 | v8.724. Ileri senaryosuna acik siper adayina eklenen ceza (mesafe / durus puani ile ayni birim; kanat senaryosu yarisi). 0 = ongoru kapali, 3 = varsayilan, 12 = tahmini konuma acik siper neredeyse hic secilmez. |
-| `ongoruKanat` | Ongoru: kanat senaryosu (+-55 derece) | açık/kapalı | kapalı | v8.724. Acik: dusmanin ayni mesafeyi koruyup gruba gore +-55 derece yana kayacagi iki varsayimsal konum da siper secimine katilir (yan korunma). v8.735: varsayilan KAPALI (kanat gerceklesmesi %8). |
+| `ongoruKanat` | Ongoru: kanat senaryosu (+-55 derece; yalniz dusman AI iken) | açık/kapalı | kapalı | v8.880: INSAN OYUNCUYA karsi uygulanmaz, yalniz dusman bot iken (botlar kendi aralarinda kanat manevrasi yapar). v8.724. Acik: dusmanin ayni mesafeyi koruyup gruba gore +-55 derece yana kayacagi iki varsayimsal konum da siper secimine katilir (yan korunma). v8.735: varsayilan KAPALI (kanat gerceklesmesi %8). |
 | `ongoruKontrolOran` | Ongoru olcumu: kontrol grubu orani | 0–0.5 | 0.25 | v8.730. Siper secimlerinin bu orani KONTROL (ongoru cezasi uygulanmaz, secim eski gibi); digerleri TEDAVI. Gercek karsilastirma icin gerekli (varsayilan 0.25). 0 = kontrol yok (yalniz tahmin hatasi olculur; ongoru her secimde aktif). |
 | `ongoruOlcum` | Ongoru olcumu: tahmin hatasi + kontrollu karsilastirma | açık/kapalı | açık | v8.730. Acik: nesne arkasi siper secimleri 12 sn izlenir; ongoru tahmini ('ileri' senaryo) ile gercek dusman konumu arasi hata, siperin gercek dusman goz hattindan acikligi ve hasar / olum olculur; [ONGORU-OLCUM] 120 sn'de bir kumulatif HUKUM yazar (ISE YARIYOR / YARAMIYOR / BELIRSIZ / VERI AZ). Kapali = olcum yok. |
 | `ongoruSure` | Ongoru: ileri senaryo suresi (sn) | 1–10 | 2 | v8.724. Hareketli dusmanin kac sn sonraki konumuna gore siper secilir (varsayilan 2; v8.735: en cok 2.5 sn x %70 sonumlu kullanilir; buyuk = daha cok yanlis alarm). |
