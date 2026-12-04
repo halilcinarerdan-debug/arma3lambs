@@ -1,5 +1,7 @@
 # arma3lambs
 
+> **Modu tanıtan belge: [`MOD_TANITIMI.md`](MOD_TANITIMI.md)** (ne yapıyor, kaynaklar, ölçülen durum, bilinen eksikler). Özellik listesi: [`OZELLIKLER_LISTESI.md`](OZELLIKLER_LISTESI.md).
+
 LAMBS Danger FSM 2.6.2 ELITE fork (Cinar) — Global/NATO piyade doktrini yamaları.
 
 Dosyalar orijinal proje yollarıyla aynı yerleşimde; ilgili `.sqf` dosyalarının üzerine kopyalayıp `hemt build` alın.
