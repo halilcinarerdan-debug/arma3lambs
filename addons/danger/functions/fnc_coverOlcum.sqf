@@ -22,6 +22,7 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
 [] spawn {
     private _sayac = createHashMapFromArray [["n", 0], ["siper", 0], ["uzak", 0], ["acik", 0], ["kume", 0], ["dostMes", 0], ["sSTAND", 0], ["sCROUCH", 0], ["sPRONE", 0], ["sN", 0], ["hN", 0], ["lider", 0], ["fmRIFLE", 0], ["fmMG", 0], ["fmAT", 0], ["fmMEDIC", 0], ["fmMARKSMAN", 0], ["rolMG", 0], ["rolAT", 0], ["rolMEDIC", 0], ["rolRIFLE", 0], ["rolMARKSMAN", 0]];
     private _bsay = createHashMap;   // v8.757 BINA / EV OLCUMU (kullanici: 'evler var onlarda siper sayilmiyor, afganistan burasi')
+    private _tsay = createHashMap;   // v8.882 TARAF KIRILIMI (kullanici: 'bluforun konumu'; karne taraf ayirmiyordu, bina ici asker istatistige girmiyordu): anahtar 'TARAF|sayac'
     private _ozetT = time + 60;
     private _rf = missionNamespace getVariable ["lambs_danger_fnc_getUnitRole", {"RIFLE"}];
     while {true} do {
@@ -41,11 +42,15 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             // v8.757: bina ICINDEKI asker eski siper olcumune girmez (ayri sayilir; eskiden hic sayilmiyordu -> Afgan koyunde 'gercek siper %0' yaniltici)
             if ((insideBuilding _u) > 0.5) then {
                 _bsay set ["ic_n", (_bsay getOrDefault ["ic_n", 0]) + 1];
-                if (([_u, "VIEW", _e] checkVisibility [eyePos _u, eyePos _e]) >= 0.3) then { _bsay set ["ic_gorur", (_bsay getOrDefault ["ic_gorur", 0]) + 1]; };
+                private _sdI = str (side group _u);
+                _tsay set [_sdI + "|ic", (_tsay getOrDefault [_sdI + "|ic", 0]) + 1];
+                if (([_u, "VIEW", _e] checkVisibility [eyePos _u, eyePos _e]) >= 0.3) then { _bsay set ["ic_gorur", (_bsay getOrDefault ["ic_gorur", 0]) + 1]; _tsay set [_sdI + "|icgor", (_tsay getOrDefault [_sdI + "|icgor", 0]) + 1]; };
                 continue
             };
             _k = _k + 1;
             _sayac set ["n", (_sayac get "n") + 1];
+            private _sd = str (side group _u);   // v8.882: taraf kirilimi
+            _tsay set [_sd + "|dis", (_tsay getOrDefault [_sd + "|dis", 0]) + 1];
             private _lider = _u isEqualTo (leader group _u);
             private _rol = [_u] call _rf;
             if (_lider) then { _sayac set ["lider", (_sayac get "lider") + 1]; } else {
@@ -60,6 +65,7 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             // v8.862: arazi ortusu DAYANIKLI degilse (yan aci / derinlik testi; CBA araziGuvenAci) 'uzak engel' degil ACIK sayilir (kullanici: 'raycaste fazla guvenmemek lazim'); kirilgan sayaci ayrica tutulur
             if (_sinif isEqualTo "uzak" && {_ht isEqualTo []} && {!([eyePos _e, getPosASL _u, 0.9] call FUNC(arazGuvenli))}) then { _sinif = "acik"; _sayac set ["kirilgan", (_sayac getOrDefault ["kirilgan", 0]) + 1]; };
             _sayac set [_sinif, (_sayac get _sinif) + 1];
+            if (_sinif isEqualTo "acik") then { _tsay set [_sd + "|acik", (_tsay getOrDefault [_sd + "|acik", 0]) + 1]; };
             // v8.757: bina disi: hattin ilk vurusu BINA / EV ise (<= 8 m) 'bina arkasi'; herhangi nesne <= 6 m ise 'yakin nesne' (eski kural 4 m)
             _bsay set ["dis_n", (_bsay getOrDefault ["dis_n", 0]) + 1];
             if (_ht isNotEqualTo []) then {
@@ -85,11 +91,15 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
                 };
                 private _hh = switch (_stn) do { case "PRONE": {0.45}; case "CROUCH": {1.1}; default {1.7} };
                 _sayac set ["dn", (_sayac getOrDefault ["dn", 0]) + 1];
+                _tsay set [_sd + "|hs", (_tsay getOrDefault [_sd + "|hs", 0]) + 1];
+                if (_stn isEqualTo "STAND") then { _tsay set [_sd + "|ayak", (_tsay getOrDefault [_sd + "|ayak", 0]) + 1]; };
                 if ([_hh] call _gor) then {
                     _sayac set ["dg", (_sayac getOrDefault ["dg", 0]) + 1];
+                    _tsay set [_sd + "|gor", (_tsay getOrDefault [_sd + "|gor", 0]) + 1];
                     // v8.881 (kullanici: 'hareketsiz ayakta ve gorunuru duzelt'): 'ayakta' tek basina yaniltici (durusDisiplin alcak durusta hat kapaliysa askeri bilincli AYAKTA birakir; gizli ayakta sorun degil). Asil hata = AYAKTA VE dusmana GORUNUR. Ayrim: comelse gizli (durus disiplini yetersiz) / yatsa gizli / hicbir durusta gizli degil (yer degistirme gerekir)
                     if (_stn isEqualTo "STAND") then {
                         _sayac set ["ag", (_sayac getOrDefault ["ag", 0]) + 1];
+                        _tsay set [_sd + "|ag", (_tsay getOrDefault [_sd + "|ag", 0]) + 1];
                         private _agK = if !([1.1] call _gor) then { "ag_c" } else { if !([0.45] call _gor) then { "ag_y" } else { "ag_h" } };
                         _sayac set [_agK, (_sayac getOrDefault [_agK, 0]) + 1];
                     };
@@ -139,6 +149,17 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             if ((_bi + _bd) > 0) then {
                 diag_log format ["[COVER-OLCUM-BINA] 60 sn: bina ICI %1 (dusmani goren %2) | bina DISI %3: bina / ev ARKASI (<= 8 m) %4 | herhangi nesne <= 6 m %5 | TOPLAM siper benzeri (bina ici + bina arkasi) %6 / %7", _bi, _bsay getOrDefault ["ic_gorur", 0], _bd, _bsay getOrDefault ["bina_arka", 0], _bsay getOrDefault ["yakin6", 0], _bi + (_bsay getOrDefault ["bina_arka", 0]), _bi + _bd];
             };
+            // v8.882 TARAF KIRILIMI: bina disi ornek (dis), acikta (acik), hareketsiz (hs), hareketsiz ayakta (ayak), kendi durusunda gorunur (gor), ayakta VE gorunur (ag), bina ici (ic), bina icinde dusmani goren (icgor)
+            private _tTaraf = [];
+            { _tTaraf pushBackUnique ((_x splitString "|") select 0); } forEach (keys _tsay);
+            if (_tTaraf isNotEqualTo []) then {
+                private _tParca = _tTaraf apply {
+                    private _sk = _x;
+                    format ["%1 dis=%2 acik=%3 hs=%4 ayak=%5 gor=%6 ag=%7 ic=%8 icgor=%9", _sk, _tsay getOrDefault [_sk + "|dis", 0], _tsay getOrDefault [_sk + "|acik", 0], _tsay getOrDefault [_sk + "|hs", 0], _tsay getOrDefault [_sk + "|ayak", 0], _tsay getOrDefault [_sk + "|gor", 0], _tsay getOrDefault [_sk + "|ag", 0], _tsay getOrDefault [_sk + "|ic", 0], _tsay getOrDefault [_sk + "|icgor", 0]]
+                };
+                diag_log ("[COVER-OLCUM-TARAF] 60 sn: " + (_tParca joinString " | ") + " (dis = bina disi ornek, acik = acikta, hs = hareketsiz, ayak = hareketsiz ayakta, gor = kendi durusunda gorunur, ag = ayakta VE gorunur, ic = bina ici ornek, icgor = bina icinde dusmani goren)");
+            };
+            { _tsay set [_x, 0]; } forEach (keys _tsay);
             { _bsay set [_x, 0]; } forEach (keys _bsay);
             { _sayac set [_x, 0]; } forEach (keys _sayac);
         };

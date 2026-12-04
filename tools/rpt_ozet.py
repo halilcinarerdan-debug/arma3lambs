@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.881"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.882"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -529,6 +529,34 @@ def kabul(path):
     uh = len([1 for l in L if "[UZAK-HUCUM]" in l])
     ekle("UZAK HUCUM YOK", "BILGI", "%d olay (SUPPRESS_ASSAULT / ASSAULT -> BOUNDING, dusman > uzakHucumM); karne: acikta orani (ACIKTA-SINIF-OZET) ve 'hucum ailesi' gruplarin acik arazide formasyonla yurumesi azalmali" % uh)
     ost = [l for l in L if "[ONGORU-STABILITE]" in l]
+    # v8.882 TARAF KIRILIMI (kullanici: 'bluforun konumu'): taraf bazli cover + bina ici / disi ([COVER-OLCUM-TARAF]); karne eskiden taraf ayirmiyor, bina ici asker istatistige girmiyordu
+    tk_t = {}
+    for l in L:
+        m_ = re.search(r"\[COVER-OLCUM-TARAF\] 60 sn: (.*?) \(dis = ", l)
+        if not m_: continue
+        for parca_ in m_.group(1).split(" | "):
+            mm_ = re.match(r"(\w+) dis=(\d+) acik=(\d+) hs=(\d+) ayak=(\d+) gor=(\d+) ag=(\d+) ic=(\d+) icgor=(\d+)", parca_.strip())
+            if mm_:
+                tv_ = tk_t.setdefault(mm_.group(1), [0] * 8)
+                for i_, v_ in enumerate(mm_.groups()[1:]): tv_[i_] += int(v_)
+    if tk_t:
+        tk_pc = lambda a_, b_: ("%%%.0f" % (100.0 * a_ / b_)) if b_ else "-"
+        tk_parts = []
+        for tn_, tv_ in sorted(tk_t.items()):
+            tk_parts.append("%s: bina disi %d (acikta %s) | hareketsiz %d: ayakta %s, gorunur %s, AYAKTA+GORUNUR %s | bina ici %d (dusmani goren %d)" % (tn_, tv_[0], tk_pc(tv_[1], tv_[0]), tv_[2], tk_pc(tv_[3], tv_[2]), tk_pc(tv_[4], tv_[2]), tk_pc(tv_[5], tv_[2]), tv_[6], tv_[7]))
+        ekle("COVER: TARAF KIRILIMI (bina ici / disi)", "BILGI", " || ".join(tk_parts) + " | NOT: bina ici asker 'korunakli / acikta / ayakta-gorunur' istatistiklerine girmez, burada ayri sayilir (v8.882)")
+        tk_w = tk_t.get("WEST"); tk_e = tk_t.get("EAST")
+        if tk_w and tk_e and tk_w[0] >= 60 and tk_e[0] >= 60:
+            d_acik = abs(100.0 * tk_w[1] / tk_w[0] - 100.0 * tk_e[1] / tk_e[0])
+            d_ag = abs(100.0 * tk_w[5] / max(tk_w[2], 1) - 100.0 * tk_e[5] / max(tk_e[2], 1)) if (tk_w[2] >= 30 and tk_e[2] >= 30) else None
+            tk_ih = []
+            if d_acik > 8: tk_ih.append("acikta farki %.0f puan > 8" % d_acik)
+            if d_ag is not None and d_ag > 8: tk_ih.append("ayakta+gorunur farki %.0f puan > 8" % d_ag)
+            ekle("COVER: TARAF ESITLIGI (BLUFOR - OPFOR)", "GECTI" if not tk_ih else "KONTROL", "acikta farki %.0f puan | ayakta+gorunur farki %s | ornek: WEST bina disi %d, EAST bina disi %d | SAPMA: %s (esitlik hedefi: iki taraf ayni cover kalitesi; tek oturum az orneklidir, ayni sahneyi tekrarla)" % (d_acik, ("%.0f puan" % d_ag) if d_ag is not None else "az ornek (< 30 hareketsiz)", tk_w[0], tk_e[0], ", ".join(tk_ih) or "yok"))
+        else:
+            ekle("COVER: TARAF ESITLIGI (BLUFOR - OPFOR)", "VERI YOK", "her iki tarafta >= 60 bina disi ornek gerekir (WEST %d, EAST %d)" % (tk_w[0] if tk_w else 0, tk_e[0] if tk_e else 0))
+    else:
+        ekle("COVER: TARAF KIRILIMI (bina ici / disi)", "VERI YOK", "[COVER-OLCUM-TARAF] yok (v8.882 oncesi RPT ya da cover olcumu kapali)")
     ekle("ONGORU STABILITE", "BILGI", (re.sub(r"^.*?\"\[ONGORU-STABILITE\] ", "", ost[-1]).strip().rstrip('"')[:330]) if ost else "stabilite satiri yok (v8.733 oncesi RPT ya da olcum kaydi yok)")
     yk_k = 0; yk_u = 0
     for l in L:
@@ -672,6 +700,32 @@ def kabul(path):
     bm = [l for l in L if "[EL-BOMBASI-MESAFE]" in l]
     bmy = len([1 for l in bm if "yuz yuze:true" in l])
     ekle("EL BOMBASI YUZ YUZE (motor atisi)", "BILGI", "motor atisi iptal %d (yuz yuze %d, uzak / baygin %d); iptal yoksa motor yuz yuze bomba atmadi ya da v8.743 oncesi" % (len(bm), bmy, len(bm) - bmy))
+    # v8.882 ONGORU TANI (RPT 0525ce4d: 69 nesne secimi, 0 olcum kaydi): kayit hattinin neresinde kayit dustu
+    ot_l = [l for l in L if "[ONGORU-TANI] 120 sn" in l]
+    if ot_l:
+        ot_m = re.search(r"nesne secimi (\d+) \| kayit cagrisi (\d+) -> eklendi (\d+) \| red: gecersiz (\d+), kuyruk dolu (\d+) \| atlandi: senaryo bos (\d+), olcum kapali (\d+) \| kuyrukta bekleyen (\d+) \| isleyici dongu (\d+) \| tamamlanan olcum (\d+) \(tahmin puani (\d+)\) \| CBA: ongoru (\S+), ongoruOlcum (\S+), ongoruKanat (\S+), kontrol orani (\S+)", ot_l[-1])
+        if ot_m:
+            ns_, kc_, ke_, rg_, rk_, as_, ak_, kb_, dg_, tm_, tp_, c1_, c2_, c3_, c4_ = ot_m.groups()
+            c4_ = c4_.rstrip('"')
+            ns_, kc_, ke_, rg_, rk_, as_, ak_, kb_, dg_, tm_, tp_ = [int(x_) for x_ in (ns_, kc_, ke_, rg_, rk_, as_, ak_, kb_, dg_, tm_, tp_)]
+            if ns_ >= 5 and ke_ == 0:
+                dur_t = "KALDI"
+                if ak_: sb_t = "olcum CBA kapali %d" % ak_
+                elif as_: sb_t = "senaryo bos %d" % as_
+                elif rg_ or rk_: sb_t = "gecersiz arguman %d, kuyruk dolu %d" % (rg_, rk_)
+                else: sb_t = "kayit cagrisi %d / nesne secimi %d: acikSiper'den ongoruKayit'e ulasmiyor" % (kc_, ns_)
+                neden_t = "nesne secimi var ama KAYIT EKLENMEDI (" + sb_t + ")"
+            elif ke_ > 0 and tm_ == 0 and dg_ >= 120:
+                dur_t = "KALDI"; neden_t = "kayit eklendi (%d) ama islemci hic olcum tamamlamadi (dongu %d): fnc_ongoruOlcum islemcisi takiliyor / olu" % (ke_, dg_)
+            elif ns_ < 5:
+                dur_t = "VERI YOK"; neden_t = "nesne secimi az (%d): kayit hattini sinamak icin yeterli degil" % ns_
+            else:
+                dur_t = "GECTI"; neden_t = "kayit hatti calisiyor"
+            ekle("ONGORU TANI (kayit hatti)", dur_t, "%s | nesne secimi %d -> kayit cagrisi %d -> eklendi %d | red: gecersiz %d, kuyruk dolu %d | atlandi: senaryo bos %d, olcum kapali %d | kuyrukta %d | islemci dongu %d | tamamlanan olcum %d (tahmin puani %d) | CBA: ongoru %s, ongoruOlcum %s, ongoruKanat %s, kontrol orani %s" % (neden_t, ns_, kc_, ke_, rg_, rk_, as_, ak_, kb_, dg_, tm_, tp_, c1_, c2_, c3_, c4_))
+        else:
+            ekle("ONGORU TANI (kayit hatti)", "BILGI", "[ONGORU-TANI] satiri okunamadi: " + ot_l[-1][:200])
+    else:
+        ekle("ONGORU TANI (kayit hatti)", "VERI YOK", "[ONGORU-TANI] yok (v8.882 oncesi RPT ya da ongoru olcum islemcisi 120 sn calismadi)")
     og = [l for l in L if "[ONGORU-OLCUM] TAHMIN:" in l]
     if og:
         son = og[-1]

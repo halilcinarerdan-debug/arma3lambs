@@ -1,4 +1,4 @@
-# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.881)
+# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.882)
 
 > **v8.503 (dal `claude/sade-waypoint`) — SADELESTIRME NOTU:** komutan plani / ELITE Objektif (Saldiri-Savunma) / Harekat / personel nakli (V2) / recon / HQ-US / hendek-mevzi kurulumu / tank duellosu katmani KALDIRILDI. Bu belgede bu konulara ait bolumler TARIHSELDIR (eski dallarda gecerli: `claude/nakil-v2`, `claude/tasarimci-makro`). Gecerli omurga: waypoint + tetik + makro koordinasyon (Kumanda, Karakol, Garnizon, Gozetleme, Gorev Ata) + FPV / IHA + taktik tepkiler + senaryo modu. Ayrinti: DEVIR_LOGU_v7.0.txt v8.503, YOL_HARITASI_v8.4xx.md Asama 10.
 
@@ -280,6 +280,7 @@ Konu özeti (kapatma anahtarı / CBA ayarı ilgili maddede):
 - **Sis (duman)**: atıcı seçimi yalnız **el sisi** taşıyanlardan (40 mm sis fişeği sayılmaz), yüzüstü atıcı çömelir **(T)**, atış doğrulama + bir kez yeniden deneme, perde grup merkezi → tehdit hattına, yuvarlanma telafisi (`sisYuvarlanmaM`) **(T)**, rüzgâr sınırı (`sisRuzgarMaxKnot` 10 knot, ATP 3-11.50) ve telafisi, teşhis logları `[SIS-PERDE-YER]`.
 - **Bounding**: sıçrayan koşucu oranı (`bndKosucuOran`; 8 kişilik grupta sıçrama başına yalnız 2 koşucu sorununu çözer).
 - **Cephane paslama**: verici eşikleri CBA (`cephaneVericiMin` / `cephaneVericiKalan`).
+- **Ölçüm: taraf kırılımı + öngörü tanısı (v8.882)**: karne cover istatistiğini BLUFOR / OPFOR / INDEPENDENT ve bina içi / dışı diye ayırır (`[COVER-OLCUM-TARAF]`, "COVER: TARAF KIRILIMI" ve "TARAF EŞİTLİĞİ" satırları; bina içi asker eskiden istatistiğe girmiyordu). Öngörü ölçüm hattının neresinde kayıt düştüğünü `[ONGORU-TANI]` (120 sn, kümülatif) ve karne "ONGORU TANI" satırı gösterir. Davranış kodu değişmedi.
 - **Ölçüm: hareketsiz "ayakta ve görünür" (v8.881)**: karne artık hareketsiz askerin yalnız "ayakta" olmasını değil "ayakta **ve** düşmana görünür" olmasını ölçer (çömelse / yatsa gizli / hiçbir duruşta gizli değil ayrımıyla). Gizli ayakta durmak sorun değil (`durusDisiplin` alçak duruşta hat kapanıyorsa askeri bilerek ayakta bırakır). Hedef ≤ %12 (kusursuzluk satırında ≤ %10). Davranış kodu değişmedi.
 - **Öngörü kanat senaryosu (v8.880)**: ±55° kanat varsayımı yalnız düşman **bot** iken uygulanır, insan oyuncuya karşı uygulanmaz (botlar kendi aralarında gerçek kanat manevrası yapar).
 - **Öngörü**: ölçüm hükmü düzeltildi (her kolda ≥ 30 seçim + ≥ 60 ölçüm + z-testi; eskiden 12 kayıtla "YARAMIYOR" diyordu).

@@ -452,7 +452,8 @@ if (!_sadeceNesne && {missionNamespace getVariable ["lambs_danger_siperArazi", t
 // v8.520 KENTSEL ONCELIK (kullanici: 'ev ici ve meskun mahalde oncelik'; RPT 14:10 Altis 'cover': 55 kurtarmanin 0'i bina, 34'u cam agaci - cevrede dukkan / ev varken): girilebilir >= 2 bina varsa (_yar + 10 m)
 //   NESNE (agac / kaya / duvar) sonucu ERTELENIR, once BINA (atis pozisyonu / gizli nokta) aranir; bina bulunamazsa ertelenen nesne uygulanir. CBA lambs_danger_kentselOncelik (varsayilan acik).
 private _nesneGit = {
-    if (_senE isNotEqualTo [] && {missionNamespace getVariable ["lambs_danger_ongoruOlcum", true]}) then { [_u, _en, _obj, _senE, _ogKontrol, _ogSureG] call FUNC(ongoruKayit); };
+    ["nesne_secim"] call FUNC(ogTaniSay);   // v8.882 tani
+    if (_senE isNotEqualTo [] && {missionNamespace getVariable ["lambs_danger_ongoruOlcum", true]}) then { [_u, _en, _obj, _senE, _ogKontrol, _ogSureG] call FUNC(ongoruKayit); } else { [["atlandi_senaryo_bos", "atlandi_olcum_kapali"] select (_senE isNotEqualTo [])] call FUNC(ogTaniSay); };
     _sayAS set ["nesne", (_sayAS getOrDefault ["nesne", 0]) + 1];
     if (_objAd isEqualTo "ARAZI KIVRIMI") then { _sayAS set ["arazi_kivrimi", (_sayAS getOrDefault ["arazi_kivrimi", 0]) + 1]; };   // v8.673: arazi (cukur / yamac) secimi sayaci
     _dolu pushBack [_obj, time];

@@ -26,8 +26,10 @@ diag_log "[ONGORU-OLCUM] ongoru olcum sistemi (tahmin hatasi + kontrollu karsila
     private _ekle = { params ["_k", "_v"]; _acc set [_k, (_acc getOrDefault [_k, 0]) + _v]; };
     private _oran = { params ["_a", "_b"]; if (_b <= 0) then {"-"} else { (100 * _a / _b) toFixed 0 }; };
     private _ozetT = time + 120;
+    private _dongu = 0;   // v8.882 tani: isleyici dongu sayaci
     while {true} do {
         sleep 1;
+        _dongu = _dongu + 1;
         private _list = missionNamespace getVariable ["lambs_danger_ogKayit", []];
         private _kalan = [];
         {
@@ -102,6 +104,12 @@ diag_log "[ONGORU-OLCUM] ongoru olcum sistemi (tahmin hatasi + kontrollu karsila
             private _n = _acc getOrDefault ["pr_n", 0];
             private _toplamKayit = 0;
             { _toplamKayit = _toplamKayit + (_acc getOrDefault [_x + "_n", 0]); } forEach ["K0", "K1", "T0", "T1"];
+            // v8.882 TANI (RPT 0525ce4d: 69 nesne secimi, 0 kayit): kayit hattinin her adimi + CBA durumu + islemci canlilik; kayit olmasa da HER 120 sn yazilir
+            private _ot = missionNamespace getVariable ["lambs_danger_ogTani", createHashMap];
+            diag_log format ["[ONGORU-TANI] 120 sn (kumulatif): nesne secimi %1 | kayit cagrisi %2 -> eklendi %3 | red: gecersiz %4, kuyruk dolu %5 | atlandi: senaryo bos %6, olcum kapali %7 | kuyrukta bekleyen %8 | isleyici dongu %9 | tamamlanan olcum %10 (tahmin puani %11) | CBA: ongoru %12, ongoruOlcum %13, ongoruKanat %14, kontrol orani %15",
+                _ot getOrDefault ["nesne_secim", 0], _ot getOrDefault ["kayit_cagri", 0], _ot getOrDefault ["kayit_eklendi", 0], _ot getOrDefault ["red_gecersiz", 0], _ot getOrDefault ["red_kuyruk_dolu", 0],
+                _ot getOrDefault ["atlandi_senaryo_bos", 0], _ot getOrDefault ["atlandi_olcum_kapali", 0], count (missionNamespace getVariable ["lambs_danger_ogKayit", []]), _dongu, _toplamKayit, _n,
+                missionNamespace getVariable ["lambs_danger_ongoru", true], missionNamespace getVariable ["lambs_danger_ongoruOlcum", true], missionNamespace getVariable ["lambs_danger_ongoruKanat", false], missionNamespace getVariable ["lambs_danger_ongoruKontrolOran", 0.25]];
             if (_toplamKayit > 0 || {_n > 0}) then {
                 private _s1N = _acc getOrDefault ["pr_s1N", 0];
                 private _grup = {
