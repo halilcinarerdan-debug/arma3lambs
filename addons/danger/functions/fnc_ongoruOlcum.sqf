@@ -84,8 +84,12 @@ diag_log "[ONGORU-OLCUM] ongoru olcum sistemi (tahmin hatasi + kontrollu karsila
             if (_age >= 12 || {!alive _u}) then { _bitti = true; };
             if (_bitti) then {
                 private _g = (["T", "K"] select _kon) + (["0", "1"] select (_ham > 0));
-                private _hasar = (!alive _u) || {((damage _u) - _d0) >= 0.05};
+                // v8.884 SONUC = YARA (kullanici: 'ongoru neden ise yaramiyor'): vanilla damage ACE altinda yukselmez -> 'hasar' hep %0'di; secimden sonraki 12 sn'de ACE yarasi (ace_medical_woundReceived, fnc_vurulmaTepki) ya da olum sayilir
+                private _yaraT = _u getVariable [QGVAR(aceYaraT), -999];
+                private _yara = (_yaraT >= _t0) && {_yaraT <= (_t0 + 13)};
+                private _hasar = (!alive _u) || {((damage _u) - _d0) >= 0.05} || _yara;
                 [_g + "_n", 1] call _ekle;
+                if ((_st select 1) > 0) then { [_g + "_acikSec", 1] call _ekle; };   // SECIM duzeyi: ayni secimin 5 ornegi bagimsiz degil (eskiden ornek duzeyi z-testi sahte anlamlilik uretebiliyordu)
                 [_g + "_acik", _st select 1] call _ekle;
                 [_g + "_ornek", _st select 2] call _ekle;
                 [_g + "_yol", _st select 4] call _ekle;
@@ -114,7 +118,7 @@ diag_log "[ONGORU-OLCUM] ongoru olcum sistemi (tahmin hatasi + kontrollu karsila
                 private _s1N = _acc getOrDefault ["pr_s1N", 0];
                 private _grup = {
                     params ["_g"];
-                    format ["%1 n=%2 acik=%%%3 (%4/%5) hasar=%%%6", _g, _acc getOrDefault [_g + "_n", 0], [_acc getOrDefault [_g + "_acik", 0], _acc getOrDefault [_g + "_ornek", 0]] call _oran, _acc getOrDefault [_g + "_acik", 0], _acc getOrDefault [_g + "_ornek", 0], [_acc getOrDefault [_g + "_hasar", 0], _acc getOrDefault [_g + "_n", 0]] call _oran]
+                    format ["%1 n=%2 acik=%%%3 (%4/%5; secim %6) yara/olum=%%%7 (%8)", _g, _acc getOrDefault [_g + "_n", 0], [_acc getOrDefault [_g + "_acik", 0], _acc getOrDefault [_g + "_ornek", 0]] call _oran, _acc getOrDefault [_g + "_acik", 0], _acc getOrDefault [_g + "_ornek", 0], _acc getOrDefault [_g + "_acikSec", 0], [_acc getOrDefault [_g + "_hasar", 0], _acc getOrDefault [_g + "_n", 0]] call _oran, _acc getOrDefault [_g + "_hasar", 0]]
                 };
                 // toplamlar: kontrol / tedavi
                 private _kN = (_acc getOrDefault ["K0_n", 0]) + (_acc getOrDefault ["K1_n", 0]);
@@ -130,21 +134,34 @@ diag_log "[ONGORU-OLCUM] ongoru olcum sistemi (tahmin hatasi + kontrollu karsila
                 private _guc = if (_k0 >= 0 && {_k1 >= 0}) then { (_k1 - _k0) toFixed 0 } else {"-"};
                 private _etki = if (_kAr >= 0 && {_tAr >= 0}) then { (_tAr - _kAr) toFixed 0 } else {"-"};
                 // v8.877 HUKUM DUZELTMESI (RPT 45f9f86a: 7 dk, kontrol 29 / tedavi 77 olcumle 'YARAMIYOR' hukmu verildi; kontrol acik 0 / 29, tedavi 11 / 77 - K0 yalniz 3 olcum, T0 (ham ceza 0 = ongoru secimi degistirmedi) 5 / 41 = %12: ayni tedavisiz gruplar arasi fark gurultu): (1) yeterli veri: her kolda >= 30 SECIM ve >= 60 OLCUM (eskiden 12 kayit); (2) iki oran z-testi (birlesik varyans): |z| >= 1.64 (tek kuyruk %5) degilse BELIRSIZ (eskiden yalniz 5 puan farki); olcumler ayni secimden tekrar ornek oldugu icin z iyimser: hukum kesin degil, yonlendiricidir
-                private _kSec = (_acc getOrDefault ["K0_n", 0]) + (_acc getOrDefault ["K1_n", 0]);
-                private _yeter = _kSec >= 30 && {_tN >= 30} && {_kO >= 60} && {_tO >= 60};
-                private _zS = 0;
-                if (_kO > 0 && {_tO > 0}) then {
-                    private _pk = _kA / _kO;
-                    private _pt = _tA / _tO;
-                    private _pp = (_kA + _tA) / (_kO + _tO);
-                    private _se = sqrt ((_pp * (1 - _pp) * ((1 / _kO) + (1 / _tO))) max 1e-6);
-                    _zS = (_pt - _pk) / _se;
+                // v8.884 HUKUM: SECIM duzeyi z-testi (kontrol vs tedavi). Birincil sonuc YARA / OLUM (>= 10 olay), olay azsa ikincil sonuc ACIK (en az 8 acik secim); ikisi de azsa VERI AZ.
+                private _zf = {
+                    params ["_x1", "_n1", "_x2", "_n2"];
+                    if (_n1 <= 0 || {_n2 <= 0}) then {0} else {
+                        private _pp = (_x1 + _x2) / (_n1 + _n2);
+                        private _se = sqrt ((_pp * (1 - _pp) * ((1 / _n1) + (1 / _n2))) max 1e-6);
+                        ((_x2 / _n2) - (_x1 / _n1)) / _se
+                    }
                 };
-                private _hukum = if (!_yeter) then {format ["VERI AZ (her kolda >= 30 secim ve >= 60 olcum gerekir; simdi kontrol %1 secim / %2 olcum, tedavi %3 secim / %4 olcum)", _kSec, _kO, _tN, _tO]} else {
-                    if (_kAr < 0 || {_tAr < 0}) then {"VERI AZ"} else {
-                        if (_zS <= -1.64) then {format ["ISE YARIYOR (tedavide daha az acik, z=%1)", _zS toFixed 2]} else {
-                            if (_zS >= 1.64) then {format ["YARAMIYOR (tedavide daha cok acik, z=%1)", _zS toFixed 2]} else {format ["BELIRSIZ (fark anlamli degil, z=%1)", _zS toFixed 2]}
+                private _kYara = (_acc getOrDefault ["K0_hasar", 0]) + (_acc getOrDefault ["K1_hasar", 0]);
+                private _tYara = (_acc getOrDefault ["T0_hasar", 0]) + (_acc getOrDefault ["T1_hasar", 0]);
+                private _kAS = (_acc getOrDefault ["K0_acikSec", 0]) + (_acc getOrDefault ["K1_acikSec", 0]);
+                private _tAS = (_acc getOrDefault ["T0_acikSec", 0]) + (_acc getOrDefault ["T1_acikSec", 0]);
+                private _zYara = [_kYara, _kN, _tYara, _tN] call _zf;
+                private _zAcik = [_kAS, _kN, _tAS, _tN] call _zf;
+                private _ozetH = format ["yara/olum: kontrol %1/%2, tedavi %3/%4 (z=%5) | acik secim: kontrol %6/%2, tedavi %7/%4 (z=%8)", _kYara, _kN, _tYara, _tN, _zYara toFixed 2, _kAS, _tAS, _zAcik toFixed 2];
+                private _yeter = _kN >= 30 && {_tN >= 30};
+                private _hukum = if (!_yeter) then {format ["VERI AZ (her kolda >= 30 secim gerekir; simdi kontrol %1 secim, tedavi %2 secim | %3)", _kN, _tN, _ozetH]} else {
+                    if ((_kYara + _tYara) >= 10) then {
+                        if (_zYara <= -1.64) then {format ["ISE YARIYOR (tedavide daha az yara / olum; %1)", _ozetH]} else {
+                            if (_zYara >= 1.64) then {format ["YARAMIYOR (tedavide daha cok yara / olum; %1)", _ozetH]} else {format ["BELIRSIZ (yara / olum farki anlamli degil; %1)", _ozetH]}
                         }
+                    } else {
+                        if ((_kAS + _tAS) >= 8) then {
+                            if (_zAcik <= -1.64) then {format ["ISE YARIYOR (yara verisi az: %1 olay; tedavide daha az acik secim; %2)", _kYara + _tYara, _ozetH]} else {
+                                if (_zAcik >= 1.64) then {format ["YARAMIYOR (yara verisi az: %1 olay; tedavide daha cok acik secim; %2)", _kYara + _tYara, _ozetH]} else {format ["BELIRSIZ (yara verisi az: %1 olay; acik secim farki anlamli degil; %2)", _kYara + _tYara, _ozetH]}
+                            }
+                        } else {format ["VERI AZ (yara / olum %1 olay (>= 10 gerekir), acik secim %2 (>= 8 gerekir); %3)", _kYara + _tYara, _kAS + _tAS, _ozetH]}
                     }
                 };
                 // STABILITE: yeniden siper secimi % ve ort. yol (kontrol vs tedavi) -> 'ongoru stabilite / smoothluk / zaman kazandiriyor mu'

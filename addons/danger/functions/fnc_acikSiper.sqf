@@ -138,9 +138,11 @@ if (missionNamespace getVariable ["lambs_danger_ongoru", true]) then {   // v8.7
         private _hizE = sqrt (((_ev select 0) ^ 2) + ((_ev select 1) ^ 2));
         private _yuk = ((_ep select 2) - (getTerrainHeightASL _ep)) max 0;
         // v8.735 1) OLASI SIPER KUMESI: dusmanin 15 m icinde bizden gizli 3 nesne arkasi (insan dusman durur / siper degistirir; hiz tahmininden daha dogru varsayim)
-        {
-            _senE pushBack [AGLToASL [_x select 0, _x select 1, 1.1], _ogA, "siper"];
-        } forEach ([_en, getPosATL _u, 3, 15] call FUNC(dusmanSiperKumesi));
+        if (missionNamespace getVariable ["lambs_danger_ongoruSiperKume", false]) then {   // v8.884: kume senaryosu varsayilan KAPALI (tahmin tabandan kotu: %66 / %82)
+            {
+                _senE pushBack [AGLToASL [_x select 0, _x select 1, 1.1], _ogA, "siper"];
+            } forEach ([_en, getPosATL _u, 3, 15] call FUNC(dusmanSiperKumesi));
+        };
         if (_hizE > 1.5) then {
             // hiz tahmini yalniz kisa ufuk (<= 2.5 sn) ve %70 sonumlu
             private _ogK = (_ogS min 2.5) * 0.7;

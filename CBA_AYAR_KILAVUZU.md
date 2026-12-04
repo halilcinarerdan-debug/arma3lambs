@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.883 · Preset: `CBA_LAMBS_Danger_v8.883.txt` · 736 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.884 · Preset: `CBA_LAMBS_Danger_v8.884.txt` · 737 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.883.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.884.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (429 ayar)
+### ELITE siper (430 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -283,7 +283,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `dusunHiziOnemli` | AI dusunme hizi: onemli izleyiciler (sicak temas) | 0.5–3 | 1.3 | v8.601. Ates ustunlugu, ates-hareket, pusu tepkisi, patlayici, kacis, hedef siper, ufuk / sektor / gizli algi, yeniden doldurma siperi, lider senkronu ve komutan karar onbellegi icin carpan (1.30 = %30 daha hizli). Temas yokken degismez. |
 | `egitimsizlik` | Egitimsizlik etkisi (DUZENSIZ doktrin / tecrubesiz asker) | 0–1 | 0 | v8.845 (kullanici: 'ISIS gercekten egitimsizligini bir noktada hissettirsin'). 0 = kapali. Ates altinda (yakin mermi korkusu >= 0.35) EGITIMSIZ asker (DUZENSIZ doktrinli grup, ya da tecrubesiz isaretli asker) olasilikla SABITLENIR: yere yatar, 3-6 sn basini kaldirmaz (hedef alma / karsilik ates kapali), 15 sn'de bir. Olasilik = bu deger x (tecrubesiz 1, diger DUZENSIZ 0.6, egitimli doktrinde tecrubesiz 0.3) x (0.5 + korku). Kaynak: egitimsiz birliklerde yogun atesin altinda ates disiplini cokusu (genel bilgi; sayi tasarim). |
 | `erkenAsinmaOran` | Asinma (attrition): kayip orani | 0.1–0.6 | 0.25 | v8.883. erkenAsinmaS penceresinde baslangica gore kayip orani (varsayilan 0.25; en az 2 asker). |
-| `erkenAsinmaS` | Asinma (attrition): pencere (sn) | 0–300 | 180 | v8.883 (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar'; RPT a0bafebd: EAST Alpha 1-2 dakikada ~1 kayipla 8 -> 2, 60 sn'de >= 2 kayip esigi hic gecilmedi). Son bu kadar sn'de baslangicin erkenAsinmaOran'i (en az 2 asker) kaybedilmis, dusman >= 100 m ve guc orani >= 0.6 (ya da gorunen dusman <= 3) ise yavas eriyen grup geri cekilir. 0 = kapali. |
+| `erkenAsinmaS` | Asinma (attrition): pencere (sn) | 0–300 | 180 | v8.883 (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar'; RPT a0bafebd: EAST Alpha 1-2 dakikada ~1 kayipla 8 -> 2, 60 sn'de >= 2 kayip esigi hic gecilmedi). Son bu kadar sn'de baslangicin erkenAsinmaOran'i (en az 2 asker) kaybedilmis, dusman >= 120 m ve guc orani >= 0.6 (ya da gorunen dusman <= 3) ise yavas eriyen grup geri cekilir. 0 = kapali. |
 | `erkenCekilme` | Erken geri cekilme (kayip hizi / uzak mesafe) | açık/kapalı | açık | v8.553. Dusman >= 120 m iken son 60 sn'de Kayip hizi kadar etkin kayip (varsayilan 3) ya da dusman >= 150 m iken kayip orani Erken kayip orani'ni (0.25) asarsa ve biz ustun degilsek (guc orani >= 0.7 / 0.8) komutan WITHDRAW secer; eskiden %40 kayiptan sonra + karar gecikmesiyle ~40 sn gec cekiliyordu. Acik arazide uzaktan ates altinda erimeyi onler. |
 | `erkenKayipHiz` | Erken cekilme: 60 sn'de kayip (kisi) | 2–8 | 3 | v8.553. Son 60 sn'de bu kadar etkin asker kaybi (dusman >= 120 m) geri cekilmeyi tetikler (varsayilan 3). |
 | `erkenKayipOran` | Erken cekilme: kayip orani (dusman >= 150 m) | 0.1–0.5 | 0.25 | v8.553. Dusman >= 150 m iken baslangica gore kayip orani bunu asarsa geri cekilme (varsayilan 0.25). |
@@ -398,6 +398,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `ongoruKanat` | Ongoru: kanat senaryosu (+-55 derece; yalniz dusman AI iken) | açık/kapalı | kapalı | v8.880: INSAN OYUNCUYA karsi uygulanmaz, yalniz dusman bot iken (botlar kendi aralarinda kanat manevrasi yapar). v8.724. Acik: dusmanin ayni mesafeyi koruyup gruba gore +-55 derece yana kayacagi iki varsayimsal konum da siper secimine katilir (yan korunma). v8.735: varsayilan KAPALI (kanat gerceklesmesi %8). |
 | `ongoruKontrolOran` | Ongoru olcumu: kontrol grubu orani | 0–0.5 | 0.25 | v8.730. Siper secimlerinin bu orani KONTROL (ongoru cezasi uygulanmaz, secim eski gibi); digerleri TEDAVI. Gercek karsilastirma icin gerekli (varsayilan 0.25). 0 = kontrol yok (yalniz tahmin hatasi olculur; ongoru her secimde aktif). |
 | `ongoruOlcum` | Ongoru olcumu: tahmin hatasi + kontrollu karsilastirma | açık/kapalı | açık | v8.730. Acik: nesne arkasi siper secimleri 12 sn izlenir; ongoru tahmini ('ileri' senaryo) ile gercek dusman konumu arasi hata, siperin gercek dusman goz hattindan acikligi ve hasar / olum olculur; [ONGORU-OLCUM] 120 sn'de bir kumulatif HUKUM yazar (ISE YARIYOR / YARAMIYOR / BELIRSIZ / VERI AZ). Kapali = olcum yok. |
+| `ongoruSiperKume` | Ongoru: olasi siper kumesi senaryosu | açık/kapalı | kapalı | v8.884 (kullanici: 'ongoru neden ise yaramiyor'; RPT 33319190: kume tahmini %66, 'oldugu yerde kalir' tabani %82 -> tahmin tabandan kotu; kontrol / tedavi karsilastirmasi 'YARAMIYOR'). Acik: dusmanin 15 m icindeki gizli 3 nokta (olasi siper) varsayimsal goz noktasi olarak siper secimine ceza ekler ve [ONGORU-KUME] olcumu tutulur. Kapali (varsayilan): yalniz 'ileri' (hiz tahmini) ve acik ise 'kanat' senaryosu kalir; kume olcumu da durur. |
 | `ongoruSure` | Ongoru: ileri senaryo suresi (sn) | 1–10 | 2 | v8.724. Hareketli dusmanin kac sn sonraki konumuna gore siper secilir (varsayilan 2; v8.735: en cok 2.5 sn x %70 sonumlu kullanilir; buyuk = daha cok yanlis alarm). |
 | `orphanAktif` | Yetim asker toplama | açık/kapalı | açık | v8.365 (orphan watchdog canlandirildi). Gorevi / mevzisi / hekim-forceMove bayragi olmayan ve liderden >= 40 m kopuk asker, ilk tespitten ~16 sn sonra hala ayni durumdaysa gruba doFollow ile geri cagrilir. Gorev atanmis, planli, mevzideki, temasta, COMBAT davranisindaki gruplara ve yarali / hekim / esir / tasiyici askere DOKUNULMAZ. Tarama basina en fazla 6 asker, 30 sn tekrar yok. |
 | `oyuncuGrubuBot` | Oyuncu grubundaki botlar da dusman kadar guclu / hizli olsun (esitlik) | açık/kapalı | kapalı | v8.721 + v8.745. Kapali: oyuncunun KENDI grubundaki botlar isabet yardimi, isabet seviyesi (isabetSeviye > 1), sabit hedefe dogruluk artisi, GENEL ANIMASYON HIZI (animHiz) + ev ici ek hiz ve ortam beceri dususu katmanlarindan MUAF (yalniz temel beceri / hiz; dusman botlar bu katmanlari alir, oyuncu grubu daha zayif / yavas kalir). Acik (onerilen): hepsi oyuncu grubundaki botlara da uygulanir = dusmanla ayni beceri ve hiz ([SKILL-ESIT] logu 60 sn'de bir yan yana gosterir). Oyuncunun kendisi hicbir zaman etkilenmez. v8.851: ACIKKEN oyuncu komutasindaki botlar BASKI -> NISAN CEZASINA (ozguven) da girer (eskiden hep muaf). Oyuncu grubunun ELITE komutan / taktik katmanlarinin disinda kalmasi (oyu… |

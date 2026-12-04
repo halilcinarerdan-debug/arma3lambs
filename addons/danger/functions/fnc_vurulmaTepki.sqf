@@ -24,6 +24,7 @@ if (isNil "lambs_danger_aceVurulEH") then {
         if (!local _unit || {isPlayer _unit} || {!alive _unit}) exitWith {};
         private _t = lambs_danger_vurulTani;
         _t set ["ace_olay", (_t getOrDefault ["ace_olay", 0]) + 1];
+        _unit setVariable [QGVAR(aceYaraT), time];   // v8.884: ongoru olcumu 'secimden sonra 12 sn icinde yara' sonucu icin (vurulmaAce kapali olsa da isaretlenir)
         if !(missionNamespace getVariable ["lambs_danger_vurulmaAce", true]) exitWith {};
         _unit setVariable [QGVAR(aceVurulduT), time];
         private _f = if (_shooter isEqualType objNull && {!isNull _shooter}) then { if (_shooter isKindOf "CAManBase") then {_shooter} else {effectiveCommander _shooter} } else {objNull};
@@ -50,8 +51,21 @@ if (isNil "lambs_danger_aceVurulEH") then {
             private _aceVurulan = (time - (_u getVariable [QGVAR(aceVurulduT), -999])) < 3;   // v8.883: ACE yarasi (hasar degeri yukselmese de)
             private _hasarVurulan = _d0 >= 0 && {(_d1 - _d0) >= 0.03};
             if (!_hasarVurulan && {!_aceVurulan}) then { continue };
-            if (((group _u) getVariable [QGVAR(contact), 0]) <= time || {(speed _u) >= 2} || {time < (_u getVariable [QGVAR(vurulTepkiT), 0])}) then { continue };
-            if (!((lifeState _u) in ["HEALTHY", "INJURED"]) || {captive _u} || {_u getVariable ["ACE_isUnconscious", false]}) then { continue };
+            // v8.884 KAPI TANISI (RPT 33319190: 53 ACE yarasi, yalniz 2 tepki): hangi kapi tepkiyi engelledi (yara bir kez sayilir)
+            private _vtK = lambs_danger_vurulTani;
+            private _kapi = "";
+            if (((group _u) getVariable [QGVAR(contact), 0]) <= time) then { _kapi = "kapi_temas_yok"; } else {
+                if ((speed _u) >= 2) then { _kapi = "kapi_hareketli"; } else {
+                    if (time < (_u getVariable [QGVAR(vurulTepkiT), 0])) then { _kapi = "kapi_bekleme_8sn"; } else {
+                        if (!((lifeState _u) in ["HEALTHY", "INJURED"]) || {captive _u} || {_u getVariable ["ACE_isUnconscious", false]}) then { _kapi = "kapi_yasam_durumu"; };
+                    };
+                };
+            };
+            if (_kapi isNotEqualTo "") then {
+                _vtK set [_kapi, (_vtK getOrDefault [_kapi, 0]) + 1];
+                _u setVariable [QGVAR(aceVurulduT), -999];
+                continue
+            };
             _u setVariable [QGVAR(vurulTepkiT), time + 8];
             _u setVariable [QGVAR(vurulduT), time];
             _u setVariable [QGVAR(aceVurulduT), -999];
@@ -65,7 +79,7 @@ if (isNil "lambs_danger_aceVurulEH") then {
             // v8.751 GERCEK VURUS YONU (kullanici: '2 yap'): son 4 sn icinde bizi vuran dusman (Hit EH kaynagi) varsa siper o yone gore aranir (eskiden en yakin dusman); CBA vurulmaGercekYon
             private _vk = _u getVariable [QGVAR(vuranKaynak), []];
             private _en = if ((missionNamespace getVariable ["lambs_danger_vurulmaGercekYon", true]) && {_vk isNotEqualTo []} && {(time - (_vk select 1)) < 4} && {alive (_vk select 0)}) then { _vk select 0 } else { _u findNearestEnemy _u };
-            if (isNull _en || {!alive _en}) then { continue };
+            if (isNull _en || {!alive _en}) then { _vt set ["kapi_dusman_yok", (_vt getOrDefault ["kapi_dusman_yok", 0]) + 1]; continue };
             // v8.750 TESHIS: acikSiper'in hangi sayaclarinin degistigi (neden yeni siper yok) - kayit oncesi / sonrasi fark
             private _s0 = +(missionNamespace getVariable ["lambs_danger_acikSiperSay", createHashMap]);
             // v8.753: hareketsiz (forceMove degil) asker taktik kilidindeyken vurulduysa kilit bu arama icin asilir (RPT 635b383c: 'YENI SIPER YOK' 35 / 35'te sayac 'kilitli' / 'kosucu'); siper bulunamazsa kilit geri
@@ -91,7 +105,7 @@ if (isNil "lambs_danger_aceVurulEH") then {
             _ozetT = time + 60;
             private _vt2 = lambs_danger_vurulTani;
             if ((count _vt2) > 0) then {
-                diag_log format ["[VURULDU-TANI] 60 sn (kumulatif): ACE yara olayi %1 | Hit olayi %2 | tepki tetikleyen: hasar yoklamasi %3, ACE yarasi %4 | CBA vurulmaAce %5", _vt2 getOrDefault ["ace_olay", 0], _vt2 getOrDefault ["hit_eh", 0], _vt2 getOrDefault ["tespit_hasar", 0], _vt2 getOrDefault ["tespit_ace", 0], missionNamespace getVariable ["lambs_danger_vurulmaAce", true]];
+                diag_log format ["[VURULDU-TANI] 60 sn (kumulatif): ACE yara olayi %1 | Hit olayi %2 | tepki tetikleyen: hasar yoklamasi %3, ACE yarasi %4 | CBA vurulmaAce %5 | engelleyen kapi: temas yok %6, hareketli %7, 8 sn bekleme %8, yasam durumu %9, dusman yok %10", _vt2 getOrDefault ["ace_olay", 0], _vt2 getOrDefault ["hit_eh", 0], _vt2 getOrDefault ["tespit_hasar", 0], _vt2 getOrDefault ["tespit_ace", 0], missionNamespace getVariable ["lambs_danger_vurulmaAce", true], _vt2 getOrDefault ["kapi_temas_yok", 0], _vt2 getOrDefault ["kapi_hareketli", 0], _vt2 getOrDefault ["kapi_bekleme_8sn", 0], _vt2 getOrDefault ["kapi_yasam_durumu", 0], _vt2 getOrDefault ["kapi_dusman_yok", 0]];
             };
             if ((_say get "vurulan") > 0) then {
                 diag_log format ["[VURULDU-TEPKI-OZET] 60 sn: hareketsizken vurulan %1 | yeni siper bulunup gonderilen %2", _say get "vurulan", _say get "siperBulundu"];

@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.883"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.884"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -711,7 +711,9 @@ def kabul(path):
             elif v_ace > 0 and (v_as + v_hs) == 0: v_dur = "KONTROL"; v_not = "ACE yarasi var (%d) ama tepki tetiklenmedi (asker hareketli / temassiz / baygin olabilir)" % v_ace
             elif v_ace + v_hit == 0: v_dur = "VERI YOK"; v_not = "isabet olayi yok"
             else: v_dur = "GECTI"; v_not = "vurulunca yeniden degerlendirme calisiyor"
-            ekle("VURULMA ALGISI (ACE uyumu)", v_dur, "%s | ACE yara olayi %d, Hit olayi %d | tepki tetikleyen: hasar yoklamasi %d, ACE yarasi %d | CBA vurulmaAce %s (v8.883; v8.882 oncesi 'hareketsizken vurulan' hep 0'di)" % (v_not, v_ace, v_hit, v_hs, v_as, v_cba))
+            vk_m = re.search(r"engelleyen kapi: temas yok (\d+), hareketli (\d+), 8 sn bekleme (\d+), yasam durumu (\d+), dusman yok (\d+)", vt_l[-1])
+            vk_t = (" | TEPKIYI ENGELLEYEN KAPI (v8.884): temas yok %s, hareketli %s, 8 sn bekleme %s, yasam durumu (baygin / esir) %s, dusman yok %s" % vk_m.groups()) if vk_m else ""
+            ekle("VURULMA ALGISI (ACE uyumu)", v_dur, "%s | ACE yara olayi %d, Hit olayi %d | tepki tetikleyen: hasar yoklamasi %d, ACE yarasi %d | CBA vurulmaAce %s (v8.883; v8.882 oncesi 'hareketsizken vurulan' hep 0'di)%s" % (v_not, v_ace, v_hit, v_hs, v_as, v_cba, vk_t))
         else:
             ekle("VURULMA ALGISI (ACE uyumu)", "BILGI", "[VURULDU-TANI] okunamadi: " + vt_l[-1][:200])
     else:
@@ -762,7 +764,7 @@ def kabul(path):
     if og:
         son = og[-1]
         hk = re.search(r"HUKUM: (.*)$", son)
-        ekle("ONGORU OLCUMU", "GECTI" if (hk and hk.group(1).startswith("ISE YARIYOR")) else ("KALDI" if (hk and hk.group(1).startswith("YARAMIYOR")) else "BILGI"), "HUKUM: %s | %s" % (hk.group(1).rstrip('"')[:70] if hk else "?", re.sub(r"^.*?\"\[ONGORU-OLCUM\] ", "", son).strip().rstrip('"')[:330]))
+        ekle("ONGORU OLCUMU", "GECTI" if (hk and hk.group(1).startswith("ISE YARIYOR")) else ("KALDI" if (hk and hk.group(1).startswith("YARAMIYOR")) else "BILGI"), "HUKUM: %s | %s" % (hk.group(1).rstrip('"')[:300] if hk else "?", re.sub(r"^.*?\"\[ONGORU-OLCUM\] ", "", son).strip().rstrip('"')[:330]))
     else:
         ekle("ONGORU OLCUMU", "BILGI", "olcum satiri yok (v8.730 oncesi RPT ya da nesne arkasi siper secimi olmadi)")
     yd = [0, 0]
@@ -786,12 +788,17 @@ def kabul(path):
     else:
         ekle("MOVE TIKANMA (kurtarici)", "BILGI", "ozet yok (v8.726 oncesi RPT ya da tikanan asker olmadi)")
     dk = 0.0; dg = 0; dl = 0; dn = 0
+    da_neden = collections.Counter(); da_gecis = collections.Counter()
     for l in L:
         m = re.search(r"\[DURUS-AKICI-OZET\] 60 sn: izlenen birim-dk ([\d.]+) \| durus degisimi (\d+) \| birim basina dakikada ([\d.]+) \| kilit (\d+) \| muaf (\d+)", l)
         if m:
             dn += 1; dk += float(m.group(1)); dg += int(m.group(2)); dl += int(m.group(4))
+            mn = re.search(r"\| neden: (.*?) \| gecis: (.*?)\"?$", l.strip())
+            if mn:
+                for k_, v_ in re.findall(r"(\w+)=(\d+)", mn.group(1)): da_neden[k_] += int(v_)
+                for k_, v_ in re.findall(r"([A-Z]+>[A-Z]+)=(\d+)", mn.group(2)): da_gecis[k_] += int(v_)
     if dn:
-        ekle("YAT-KALK (durus degisimi)", "BILGI", "%d ozet | birim basina dakikada %.1f durus degisimi (%d degisim / %.1f birim-dk) | kilit %d (dusuk iyi; v8.725 oncesi referans yok, 20 sn ornekleme tek botta ~39 degisim/dk gosterdi)" % (dn, dg / max(dk, 0.05), dg, dk, dl))
+        ekle("YAT-KALK (durus degisimi)", "BILGI", "%d ozet | birim basina dakikada %.1f durus degisimi (%d degisim / %.1f birim-dk) | kilit %d (dusuk iyi; v8.725 oncesi referans yok, 20 sn ornekleme tek botta ~39 degisim/dk gosterdi) | NEDEN (v8.884; degisim anindaki durum): %s | GECIS: %s" % (dn, dg / max(dk, 0.05), dg, dk, dl, (", ".join("%s %d (%%%.0f)" % (k_, v_, 100.0 * v_ / max(sum(da_neden.values()), 1)) for k_, v_ in da_neden.most_common())) or "veri yok (v8.884 oncesi)", (", ".join("%s %d" % (k_, v_) for k_, v_ in da_gecis.most_common(6))) or "-"))
     else:
         ekle("YAT-KALK (durus degisimi)", "BILGI", "ozet yok (v8.725 oncesi RPT ya da temasli AI olmadi)")
     ny_ = [0, 0, 0]; nyn_ = 0

@@ -50,6 +50,15 @@ diag_log "[DURUS-AKICI] yat-kalk sonumleyici (durus degisimi sinirlayici) baslat
             _d params ["_son", "_fl", "_sb"];
             if (_st isNotEqualTo _son) then {
                 _fl pushBack time;
+                // v8.884 NEDEN KIRILIMI (kullanici: 'sapitiyor'; RPT 33319190: korku kilidi duruş degisimini dusurmedi, 6.3 / dk): degisim ANINDA askerin durumu: cekilme / bounding (hareketli-durgun) / hareketli / durgun temasta / durgun diger + gecis tipi
+                private _hz = speed _u;
+                private _kynk = if (_g getVariable [QGVAR(isRetreating), false]) then {"cekilme"} else {
+                    if (_g getVariable [QGVAR(isBounding), false]) then { ["bnd_durgun", "bnd_hareketli"] select (_hz >= 2) } else {
+                        if (_hz >= 2) then {"hareketli"} else { ["durgun_temassiz", "durgun_temasli"] select (((_g getVariable [QGVAR(contact), 0]) > time) || {(time - ((_u getVariable [QGVAR(korkuD), [0, -999]]) select 1)) < 12}) }
+                    }
+                };
+                _say set ["k_" + _kynk, (_say getOrDefault ["k_" + _kynk, 0]) + 1];
+                _say set ["g_" + _son + ">" + _st, (_say getOrDefault ["g_" + _son + ">" + _st, 0]) + 1];
                 _d set [0, _st];
                 _say set ["degisim", (_say get "degisim") + 1];
             };
@@ -103,9 +112,11 @@ diag_log "[DURUS-AKICI] yat-kalk sonumleyici (durus degisimi sinirlayici) baslat
             _ozetT = time + 60;
             private _bdk = (_say get "tick") * 0.5 / 60;
             if ((_say get "tick") > 0) then {
-                diag_log format ["[DURUS-AKICI-OZET] 60 sn: izlenen birim-dk %1 | durus degisimi %2 | birim basina dakikada %3 | kilit %4 | muaf %5", _bdk toFixed 1, _say get "degisim", ((_say get "degisim") / (_bdk max 0.05)) toFixed 1, _say get "kilit", _say get "muaf"];
+                private _kList = ((keys _say) select {((_x select [0, 2]) isEqualTo "k_") && {(_say get _x) > 0}}) apply { format ["%1=%2", _x select [2], _say get _x] };
+                private _gList = ((keys _say) select {((_x select [0, 2]) isEqualTo "g_") && {(_say get _x) > 0}}) apply { format ["%1=%2", _x select [2], _say get _x] };
+                diag_log format ["[DURUS-AKICI-OZET] 60 sn: izlenen birim-dk %1 | durus degisimi %2 | birim basina dakikada %3 | kilit %4 | muaf %5 | neden: %6 | gecis: %7", _bdk toFixed 1, _say get "degisim", ((_say get "degisim") / (_bdk max 0.05)) toFixed 1, _say get "kilit", _say get "muaf", _kList joinString ", ", _gList joinString ", "];
             };
-            { _say set [_x, 0]; } forEach ["tick", "degisim", "kilit", "muaf"];
+            { _say set [_x, 0]; } forEach (keys _say);
         };
     };
 };

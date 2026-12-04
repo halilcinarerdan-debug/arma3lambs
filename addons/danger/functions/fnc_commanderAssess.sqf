@@ -363,7 +363,7 @@ if ((count _asinGecmis) > 90) then { _asinGecmis deleteAt 0; };
 _group setVariable [QGVAR(kayipGecmis2), _asinGecmis];
 private _asinKayip = (selectMax ([_ownCount] + ((_asinGecmis select {(time - (_x select 0)) <= _asinS}) apply { _x select 1 }))) - _ownCount;
 private _asinEsik = 2 max (ceil ((((missionNamespace getVariable ["lambs_danger_erkenAsinmaOran", 0.25]) max 0.05) min 0.9) * (_initialCount max _ownCount)));
-private _erkenC = _erkenOn && {_asinS > 0} && {_asinKayip >= _asinEsik} && {_closest >= 100} && {(_pwrRatio >= 0.6) || _erkenGorunmeyen};
+private _erkenC = _erkenOn && {_asinS > 0} && {_asinKayip >= _asinEsik} && {_closest >= 120} && {(_pwrRatio >= 0.6) || _erkenGorunmeyen};
 private _erkenA = _erkenOn && {_erkenKayip60 >= (([_group, "erkenKayipHiz", 3] call FUNC(ayarTaraf)) + ([0, 1] select _erkenWW2))} && {_closest >= 120} && {(_pwrRatio >= 0.7) || _erkenGorunmeyen};
 private _erkenB = _erkenOn && {_lossRatio >= (([_group, "erkenKayipOran", 0.25] call FUNC(ayarTaraf)) * ([1, 1.4] select _erkenWW2))} && {_closest >= 150} && {(_pwrRatio >= 0.8) || _erkenGorunmeyen};
 // v8.812 TANI: esik asildi ama erken cekilme TETIKLENMEDI ise nedeni (grup basina 20 sn'de bir, ilk 25)
