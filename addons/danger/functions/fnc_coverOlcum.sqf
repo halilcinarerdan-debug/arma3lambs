@@ -87,6 +87,12 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
                 _sayac set ["dn", (_sayac getOrDefault ["dn", 0]) + 1];
                 if ([_hh] call _gor) then {
                     _sayac set ["dg", (_sayac getOrDefault ["dg", 0]) + 1];
+                    // v8.881 (kullanici: 'hareketsiz ayakta ve gorunuru duzelt'): 'ayakta' tek basina yaniltici (durusDisiplin alcak durusta hat kapaliysa askeri bilincli AYAKTA birakir; gizli ayakta sorun degil). Asil hata = AYAKTA VE dusmana GORUNUR. Ayrim: comelse gizli (durus disiplini yetersiz) / yatsa gizli / hicbir durusta gizli degil (yer degistirme gerekir)
+                    if (_stn isEqualTo "STAND") then {
+                        _sayac set ["ag", (_sayac getOrDefault ["ag", 0]) + 1];
+                        private _agK = if !([1.1] call _gor) then { "ag_c" } else { if !([0.45] call _gor) then { "ag_y" } else { "ag_h" } };
+                        _sayac set [_agK, (_sayac getOrDefault [_agK, 0]) + 1];
+                    };
                     private _kz = "dh";
                     if (_stn isNotEqualTo "PRONE" && {!([0.45] call _gor)}) then { _kz = "dy"; } else {
                         if (_stn isEqualTo "STAND" && {!([1.1] call _gor)}) then { _kz = "dc"; };
@@ -126,7 +132,7 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             private _dn = _sayac getOrDefault ["dn", 0];
             if (_dn > 0) then {
                 private _dg = _sayac getOrDefault ["dg", 0];
-                diag_log format ["[COVER-OLCUM-DURUS] 60 sn: hareketsiz ornek %1 | KENDI DURUSUNDA GIZLI %%%2 | GORUNUR %%%3 | gorunurlerin icinde: YATSA gizli %4 / COMELSE gizli %5 / hicbir durusta gizli degil %6 (sert siper beklenmez: arazi + nesne)", _dn, round (100 * (_dn - _dg) / _dn), round (100 * _dg / _dn), _sayac getOrDefault ["dy", 0], _sayac getOrDefault ["dc", 0], _sayac getOrDefault ["dh", 0]];
+                diag_log format ["[COVER-OLCUM-DURUS] 60 sn: hareketsiz ornek %1 | KENDI DURUSUNDA GIZLI %%%2 | GORUNUR %%%3 | gorunurlerin icinde: YATSA gizli %4 / COMELSE gizli %5 / hicbir durusta gizli degil %6 (sert siper beklenmez: arazi + nesne) | AYAKTA VE GORUNUR %%%7 (%8 / %9 hareketsiz) : comelse gizli %10 / yatsa gizli %11 / hicbir durusta gizli degil %12", _dn, round (100 * (_dn - _dg) / _dn), round (100 * _dg / _dn), _sayac getOrDefault ["dy", 0], _sayac getOrDefault ["dc", 0], _sayac getOrDefault ["dh", 0], round (100 * (_sayac getOrDefault ["ag", 0]) / _dn), _sayac getOrDefault ["ag", 0], _dn, _sayac getOrDefault ["ag_c", 0], _sayac getOrDefault ["ag_y", 0], _sayac getOrDefault ["ag_h", 0]];
             };
             private _bi = _bsay getOrDefault ["ic_n", 0];
             private _bd = _bsay getOrDefault ["dis_n", 0];

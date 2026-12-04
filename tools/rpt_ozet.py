@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.880"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.881"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -517,7 +517,13 @@ def kabul(path):
         m = re.search(r"\[COVER-OLCUM-DURUS\] 60 sn: hareketsiz ornek (\d+) \| KENDI DURUSUNDA GIZLI %(\d+) \| GORUNUR %(\d+) \| gorunurlerin icinde: YATSA gizli (\d+) / COMELSE gizli (\d+) / hicbir durusta gizli degil (\d+)", l)
         if m:
             k = int(m.group(1)); dn += k; dg += round(k * int(m.group(3)) / 100.0); dy += int(m.group(4)); dc += int(m.group(5)); dh += int(m.group(6))
-    ekle("DURUS / ARAZI GIZLENME (hareketsiz)", "BILGI", ("hareketsiz ornek %d | KENDI DURUSUNDA GORUNUR %%%.0f | gorunenlerden: yatsa gizli %d, comelse gizli %d, hicbir durusta gizli degil %d (yatsa / comelse gizli yuksekse durus disiplini eksik; hicbiri yuksekse yer degistirme gerekir)" % (dn, 100.0 * dg / max(dn, 1), dy, dc, dh)) if dn else "[COVER-OLCUM-DURUS] yok (v8.788 oncesi RPT)")
+    # v8.881: AYAKTA VE GORUNUR (tek basina 'ayakta' yaniltici: gizli ayakta sorun degil); v8.881 oncesi RPT'de bu alan yok
+    ag_n = ag_t = ag_c = ag_y = ag_h = 0
+    for l in L:
+        m = re.search(r"\[COVER-OLCUM-DURUS\] 60 sn: hareketsiz ornek (\d+) .*AYAKTA VE GORUNUR %(\d+) \((\d+) / (\d+) hareketsiz\) : comelse gizli (\d+) / yatsa gizli (\d+) / hicbir durusta gizli degil (\d+)", l)
+        if m:
+            ag_n += int(m.group(4)); ag_t += int(m.group(3)); ag_c += int(m.group(5)); ag_y += int(m.group(6)); ag_h += int(m.group(7))
+    ekle("DURUS / ARAZI GIZLENME (hareketsiz)", "BILGI", ("hareketsiz ornek %d | KENDI DURUSUNDA GORUNUR %%%.0f | gorunenlerden: yatsa gizli %d, comelse gizli %d, hicbir durusta gizli degil %d (yatsa / comelse gizli yuksekse durus disiplini eksik; hicbiri yuksekse yer degistirme gerekir)%s" % (dn, 100.0 * dg / max(dn, 1), dy, dc, dh, (" | AYAKTA VE GORUNUR %%%.0f (%d / %d hareketsiz): comelse gizli %d / yatsa gizli %d / hicbir durusta gizli degil %d (v8.881; ayakta + gorunur = asil hata, gizli ayakta sorun degil; comelse / yatsa gizli yuksekse durusDisiplin, 'hicbir durusta' yuksekse yer degistirme: gorunurYer)" % (100.0 * ag_t / max(ag_n, 1), ag_t, ag_n, ag_c, ag_y, ag_h)) if ag_n else " | AYAKTA VE GORUNUR: veri yok (v8.881 oncesi RPT)")) if dn else "[COVER-OLCUM-DURUS] yok (v8.788 oncesi RPT)")
     mgd = len([1 for l in L if "[MG-DESTEK]" in l]); mgo = len([1 for l in L if "[MG-ONDE]" in l and "baslatildi" not in l])
     ekle("MG DESTEK / ONDE", "BILGI", "MG destek (bastirma) logu %d (ilk 15) | MG one alinan %d (ilk 20)" % (mgd, mgo))
     uh = len([1 for l in L if "[UZAK-HUCUM]" in l])
@@ -771,6 +777,7 @@ def kabul(path):
     HB_ACIKTA_MAX = 20                # hareketsiz askerin acikta orani % (en cok)
     HB_STAND_MAX = 30                 # hareketsiz askerde ayakta (STAND) orani % (en cok)
     HB_GORUNUR_MAX = 40               # hareketsiz askerin KENDI DURUSUNDA gorunur orani % (en cok)
+    HB_AYAK_GOR_MAX = 12              # v8.881: hareketsiz askerin AYAKTA VE gorunur orani % (en cok; tahmini baslangic hedefi, ilk RPT'den sonra ayarla)
     HB_FARK = (0.2, 2.5)              # gorunur -> fark etme ort. sn (v8.878: kullanici "oyuncu gibi aninda": alt sinir 0.8 -> 0.2)
     MIN_ATIS = 30                     # bant basina en az nisanli atis (altinda 'az veri')
     bant = collections.OrderedDict()
@@ -813,10 +820,13 @@ def kabul(path):
         acik_ = ga_ / max(gk, 1); stand_ = gs_ / max(gn_, 1); gor_ = gk_g / max(dkn_, 1)
         ih_ = []
         if gk and acik_ > HB_ACIKTA_MAX: ih_.append("acikta %%%.0f > %%%d" % (acik_, HB_ACIKTA_MAX))
-        if gn_ and stand_ > HB_STAND_MAX: ih_.append("ayakta %%%.0f > %%%d" % (stand_, HB_STAND_MAX))
+        ag_ = 100.0 * ag_t / ag_n if ag_n else None   # v8.881: AYAKTA VE GORUNUR (varsa); yoksa eski 'ayakta' olcusu
+        if ag_ is not None:
+            if ag_ > HB_AYAK_GOR_MAX: ih_.append("AYAKTA VE GORUNUR %%%.0f > %%%d" % (ag_, HB_AYAK_GOR_MAX))
+        elif gn_ and stand_ > HB_STAND_MAX: ih_.append("ayakta %%%.0f > %%%d (v8.881 oncesi RPT: gorunurluk ayrimi yok)" % (stand_, HB_STAND_MAX))
         if dkn_ and gor_ > HB_GORUNUR_MAX: ih_.append("kendi durusunda gorunur %%%.0f > %%%d" % (gor_, HB_GORUNUR_MAX))
         ekle("GERCEKCILIK: GIZLENME / DURUS (hareketsiz)", "GECTI" if not ih_ else "KONTROL",
-             ("acikta %%%.0f (hedef <= %%%d, ornek %d) | hareketsiz ayakta %%%.0f / comel %%%.0f / yatan %%%.0f (ayakta hedef <= %%%d, ornek %d) | kendi durusunda GORUNUR %s" % (acik_, HB_ACIKTA_MAX, gk, stand_, gc_ / max(gn_, 1), gp_ / max(gn_, 1), HB_STAND_MAX, gn_, ("%%%.0f (hedef <= %%%d, ornek %d)" % (gor_, HB_GORUNUR_MAX, dkn_)) if dkn_ else "veri yok ([COVER-OLCUM-DURUS] yok)")) + ((" | SAPMA: " + ", ".join(ih_) + " (ayar: durusDisiplin / durusDisiplinSn / durusYatMesafe, siper*)") if ih_ else ""))
+             ("acikta %%%.0f (hedef <= %%%d, ornek %d) | hareketsiz ayakta %%%.0f / comel %%%.0f / yatan %%%.0f (BILGI: gizli ayakta sorun degil; ornek %d) | AYAKTA VE GORUNUR %s | kendi durusunda GORUNUR %s" % (acik_, HB_ACIKTA_MAX, gk, stand_, gc_ / max(gn_, 1), gp_ / max(gn_, 1), gn_, (("%%%.0f (hedef <= %%%d; %d / %d; comelse gizli %d, yatsa gizli %d, hicbir durusta degil %d)" % (ag_, HB_AYAK_GOR_MAX, ag_t, ag_n, ag_c, ag_y, ag_h)) if ag_n else "veri yok (v8.881 oncesi RPT)"), ("%%%.0f (hedef <= %%%d, ornek %d)" % (gor_, HB_GORUNUR_MAX, dkn_)) if dkn_ else "veri yok ([COVER-OLCUM-DURUS] yok)")) + ((" | SAPMA: " + ", ".join(ih_) + " (ayar: durusDisiplin / durusDisiplinSn / durusYatMesafe, siper*)") if ih_ else ""))
     else:
         ekle("GERCEKCILIK: GIZLENME / DURUS (hareketsiz)", "VERI YOK", "[COVER-OLCUM] yok: CBA 'coverOlcum' KAPALI olabilir (acik: coverOlcum = true; 60 sn ozetleri RPT'ye yazilir)")
     # v8.861 SIPER KUSURSUZLUK (kullanici: 'maksimize etmek istiyorum'): tek satirda 4 hedef (hareketsiz korunakli >= 85, acikta (hepsi) <= 12, hareketsiz ayakta <= 10, yatsa bile gorunur <= 5)
@@ -832,16 +842,16 @@ def kabul(path):
     if kz_n >= 20 or gk:
         k1 = (kz_s + kz_u) / kz_n if kz_n else None
         k2 = ga_ / max(gk, 1) if gk else None
-        k3 = gs_ / max(gn_, 1) if gn_ else None
+        k3 = (100.0 * ag_t / ag_n) if ag_n else (gs_ / max(gn_, 1) if gn_ else None)   # v8.881: AYAKTA VE GORUNUR (varsa); yoksa eski 'ayakta'
         k4 = 100.0 * kd_h / kd_n if kd_n else None
         kz_ih = []
         if k1 is not None and k1 < 85: kz_ih.append("korunakli %%%.0f < %%85" % k1)
         if k2 is not None and k2 > 12: kz_ih.append("acikta (hepsi) %%%.0f > %%12" % k2)
-        if k3 is not None and k3 > 10: kz_ih.append("hareketsiz ayakta %%%.0f > %%10" % k3)
+        if k3 is not None and k3 > 10: kz_ih.append("hareketsiz %s %%%.0f > %%10" % (("AYAKTA VE GORUNUR" if ag_n else "ayakta (gorunurluk ayrimi yok)"), k3))
         if k4 is not None and k4 > 5: kz_ih.append("yatsa bile gorunur %%%.0f > %%5" % k4)
         f_ = lambda v: ("%%%.0f" % v) if v is not None else "veri yok"
         ekle("SIPER KUSURSUZLUK (maksimize hedefi)", "GECTI" if (not kz_ih and (k1 is not None or k2 is not None)) else "KONTROL",
-             "hareketsiz KORUNAKLI %s (hedef >= %%85; ornek %d) | ACIKTA hepsi %s (hedef <= %%12; ornek %d) | hareketsiz AYAKTA %s (hedef <= %%10) | YATSA BILE GORUNUR %s (hedef <= %%5; ornek %d) | SAPMA: %s | ayar sirasi: siperArazMaxM / siperYaricap (aday yok), gorunurYer + gorunurYerS (yatsa gorunen), durusDisiplin (ayakta), sakinlik (hiperaktiflik)" % (f_(k1), kz_n, f_(k2), gk, f_(k3), f_(k4), kd_n, ", ".join(kz_ih) or "yok"))
+             "hareketsiz KORUNAKLI %s (hedef >= %%85; ornek %d) | ACIKTA hepsi %s (hedef <= %%12; ornek %d) | hareketsiz AYAKTA%s %s (hedef <= %%10) | YATSA BILE GORUNUR %s (hedef <= %%5; ornek %d) | SAPMA: %s | ayar sirasi: siperArazMaxM / siperYaricap (aday yok), gorunurYer + gorunurYerS (yatsa gorunen), durusDisiplin (ayakta), sakinlik (hiperaktiflik)" % (f_(k1), kz_n, f_(k2), gk, (" VE GORUNUR" if ag_n else ""), f_(k3), f_(k4), kd_n, ", ".join(kz_ih) or "yok"))
     else:
         ekle("SIPER KUSURSUZLUK (maksimize hedefi)", "VERI YOK", "[COVER-OLCUM-HAREKETSIZ] / [COVER-OLCUM] yok (CBA coverOlcum kapali olabilir)")
     fark_n = hf_t + hf_m
