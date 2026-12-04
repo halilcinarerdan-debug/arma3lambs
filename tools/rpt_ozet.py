@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.882"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.883"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -700,6 +700,38 @@ def kabul(path):
     bm = [l for l in L if "[EL-BOMBASI-MESAFE]" in l]
     bmy = len([1 for l in bm if "yuz yuze:true" in l])
     ekle("EL BOMBASI YUZ YUZE (motor atisi)", "BILGI", "motor atisi iptal %d (yuz yuze %d, uzak / baygin %d); iptal yoksa motor yuz yuze bomba atmadi ya da v8.743 oncesi" % (len(bm), bmy, len(bm) - bmy))
+    # v8.883 VURULMA ALGISI (ACE uyumu) + NET KARAR + ASINMA (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar', 'daha net kararlar')
+    vt_l = [l for l in L if "[VURULDU-TANI] 60 sn" in l]
+    if vt_l:
+        vt_m = re.search(r"ACE yara olayi (\d+) \| Hit olayi (\d+) \| tepki tetikleyen: hasar yoklamasi (\d+), ACE yarasi (\d+) \| CBA vurulmaAce (\S+)", vt_l[-1])
+        if vt_m:
+            v_ace, v_hit, v_hs, v_as, v_cba = vt_m.groups(); v_ace, v_hit, v_hs, v_as = int(v_ace), int(v_hit), int(v_hs), int(v_as); v_cba = v_cba.rstrip('"')
+            if v_cba == "false": v_dur = "KONTROL"; v_not = "CBA vurulmaAce KAPALI (ACE yarasi dinlenmiyor)"
+            elif v_ace == 0 and v_hit > 0: v_dur = "KALDI"; v_not = "Hit olayi var (%d) ama ACE yara olayi yok: 'ace_medical_woundReceived' bu surumde gelmiyor / ACE Medical kapali" % v_hit
+            elif v_ace > 0 and (v_as + v_hs) == 0: v_dur = "KONTROL"; v_not = "ACE yarasi var (%d) ama tepki tetiklenmedi (asker hareketli / temassiz / baygin olabilir)" % v_ace
+            elif v_ace + v_hit == 0: v_dur = "VERI YOK"; v_not = "isabet olayi yok"
+            else: v_dur = "GECTI"; v_not = "vurulunca yeniden degerlendirme calisiyor"
+            ekle("VURULMA ALGISI (ACE uyumu)", v_dur, "%s | ACE yara olayi %d, Hit olayi %d | tepki tetikleyen: hasar yoklamasi %d, ACE yarasi %d | CBA vurulmaAce %s (v8.883; v8.882 oncesi 'hareketsizken vurulan' hep 0'di)" % (v_not, v_ace, v_hit, v_hs, v_as, v_cba))
+        else:
+            ekle("VURULMA ALGISI (ACE uyumu)", "BILGI", "[VURULDU-TANI] okunamadi: " + vt_l[-1][:200])
+    else:
+        ekle("VURULMA ALGISI (ACE uyumu)", "VERI YOK", "[VURULDU-TANI] yok (v8.883 oncesi RPT)")
+    kk_c = collections.Counter()
+    for l in L:
+        if "[KORKU-OZET]" in l:
+            for k_, v_ in re.findall(r'""?([a-z_]+)=(\d+)', l): kk_c[k_] += int(v_)
+    if kk_c.get("olay", 0) >= 20:
+        ekle("NET KARAR (korku kilidi)", "BILGI", "yakin mermi olayi %d | alcalma %d, siper arama %d, kilit nedeniyle atlanan karar %d | KONTROL: duruş degisimi / dk / birim ('YAT-KALK' satiri) <= 4 ve siper varisi yeniden emri / oturtulamadi orani dusmeli (v8.883 korkuKararKilitS; oncesi 6.2 / dk, yeniden emir 295, oturtulamadi %%22)" % (kk_c.get("olay", 0), kk_c.get("alcalma", 0), kk_c.get("siper", 0), kk_c.get("kilit_atlandi", 0)))
+    asn_l = [l for l in L if "[ASINMA] " in l]
+    if asn_l:
+        asn_dur = []
+        for l_ in asn_l:
+            m_ = re.search(r"\[ASINMA\] (\S+ \S+) \| karar (\w+) .*?\| pencere (\d+) sn'de kayip (\d+) \(esik (\d+), baslangic (\d+)\) \| etkin (\d+) .*?erkenA (\w+) B (\w+) C (\w+) .*?grup hizi ([\d.]+) m/s", l_)
+            if m_: asn_dur.append(m_.groups())
+        sit_ = [x for x in asn_dur if x[1] in ("DELAY", "HOLD") and float(x[10]) < 0.5]
+        ekle("ASINMA (yavas eriyen grup)", "KONTROL" if sit_ else "BILGI", "[ASINMA] satiri %d (esik asilan 20 sn'lik ornekler) | bunlardan karar DELAY / HOLD ve grup hizi < 0.5 m/s (yerinde eriyen): %d %s | karar dagilimi: %s | NOT: karar WITHDRAW degilse satirdaki erkenA / B / C ve kacisKilit alanlari nedenini gosterir" % (len(asn_l), len(sit_), ("(ilk: " + sit_[0][0] + ")") if sit_ else "", dict(collections.Counter(x[1] for x in asn_dur))))
+    else:
+        ekle("ASINMA (yavas eriyen grup)", "VERI YOK", "[ASINMA] yok (esik asilmadi ya da v8.883 oncesi RPT)")
     # v8.882 ONGORU TANI (RPT 0525ce4d: 69 nesne secimi, 0 olcum kaydi): kayit hattinin neresinde kayit dustu
     ot_l = [l for l in L if "[ONGORU-TANI] 120 sn" in l]
     if ot_l:

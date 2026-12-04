@@ -16,6 +16,7 @@ if (!isNil "lambs_danger_korkuStarted") exitWith {false};
 lambs_danger_korkuStarted = true;
 diag_log "[KORKU] yakin mermi korkusu (FiredNear) baslatildi (v8.835)";
 lambs_danger_korkuSay = createHashMap;
+if (isNil "lambs_danger_vurulTani") then { lambs_danger_vurulTani = createHashMap; };   // v8.883: vurulma algisi tanisi (fnc_vurulmaTepki ile ortak)
 [] spawn {
     while {true} do {
         sleep 60;
@@ -89,6 +90,11 @@ lambs_danger_korkuIsle = {
     if (_v < 0.25) exitWith {};
     private _g = group _u;
     private _eylem = [];
+    // v8.883 NET KARAR (kullanici: 'daha smooth, daha net kararlar alsinlar'; RPT a0bafebd: duruş degisimi 6.2 / dk / birim, siper varisi yeniden emri 295, 'sapitiyor'): alcalma / siper arama karari verilince CBA korkuKararKilitS sn boyunca ayni asker yeni karar vermez (grup uyarisi / yon bilgisi yine calisir);
+    //   kilit yalniz korku karar anindakinden korkuKararArtis kadar artarsa ya da asker VURULURSA ('isabet') kirilir.
+    private _kkS = ((missionNamespace getVariable ["lambs_danger_korkuKararKilitS", 6]) max 0) min 15;
+    private _kk = _u getVariable [QGVAR(korkuKarar), [0, 0]];
+    private _kararKilit = _kkS > 0 && {time < (_kk select 0)} && {_v < ((_kk select 1) + ((missionNamespace getVariable ["lambs_danger_korkuKararArtis", 0.25]) max 0.05))} && {_kaynak isNotEqualTo "isabet"};
     // (1) grup uyarisi
     if (time > (_g getVariable [QGVAR(korkuGrupT), 0])) then {
         _g setVariable [QGVAR(korkuGrupT), time + 3];
@@ -101,7 +107,9 @@ lambs_danger_korkuIsle = {
     // v8.840 (RPT eaa99885: 'korku 0.66' sonrasi hicbir eylem yok; asker forceMove=true iken ayakta durdugu icin alcalma muaf sayiliyordu): YUKSEK korkuda (>= 0.55) forceMove tek basina muafiyet DEGIL (hayatta kalma > komutan); kosarken (hiz >= 2) alcalma zaten yapilmaz
     private _muaf = (((_u getVariable [QGVAR(forceMove), false]) isEqualTo true) && {_v < 0.55}) || {_g getVariable [QGVAR(isRetreating), false]} || {_g getVariable [QGVAR(isEvading), false]} || {_g getVariable [QGVAR(isBreakingContact), false]}
         || {time < (_u getVariable [QGVAR(tcccBusy), 0])} || {_u getVariable [QGVAR(disableAI), false]} || {(insideBuilding _u) > 0.5} || {(_u getVariable [QGVAR(bombaKosuyor), false]) isEqualTo true} || {[_u] call FUNC(oyuncuKomutaMi)} || {captive _u} || {!isNull objectParent _u};
-    if (!_muaf && {(speed _u) < 2} && {(stance _u) isEqualTo "STAND" || {(_v >= 0.55) && {(stance _u) isEqualTo "CROUCH"}}}) then {
+    if (_kararKilit && {!_muaf}) then { _s set ["kilit_atlandi", (_s getOrDefault ["kilit_atlandi", 0]) + 1]; };
+    if (!_muaf && {!_kararKilit} && {(speed _u) < 2} && {(stance _u) isEqualTo "STAND" || {(_v >= 0.55) && {(stance _u) isEqualTo "CROUCH"}}}) then {
+        _u setVariable [QGVAR(korkuKarar), [time + _kkS, _v]];
         private _hd = ["MIDDLE", "DOWN"] select (_v >= 0.55);
         private _tok = time + (random 0.001);
         _u setVariable [QGVAR(korkuTok), _tok];
@@ -114,7 +122,8 @@ lambs_danger_korkuIsle = {
         }, [_u, _tok], ((missionNamespace getVariable ["lambs_danger_korkuSure", 4]) max 2) min 12] call CBA_fnc_waitAndExecute;
     };
     // (3) siper arama
-    if (!_muaf && {_v >= (missionNamespace getVariable ["lambs_danger_korkuSiperEsik", 0.5])} && {(_u getVariable [QGVAR(forceMove), false]) isNotEqualTo true} && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(korkuSiperT), 0])}) then {
+    if (!_muaf && {!_kararKilit} && {_v >= (missionNamespace getVariable ["lambs_danger_korkuSiperEsik", 0.5])} && {(_u getVariable [QGVAR(forceMove), false]) isNotEqualTo true} && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(korkuSiperT), 0])}) then {
+        _u setVariable [QGVAR(korkuKarar), [time + _kkS, _v]];
         _u setVariable [QGVAR(korkuSiperT), time + ((((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 1) min 30) * (1 + ([] call FUNC(sakinlik))))];   // v8.859: CBA (varsayilan 10; preset 3)
         [_u, _f, -1, true] call FUNC(acikSiper);   // v8.859 REFLEKS: tekrar araligi / taktik kilidi / es zamanli hareket siniri atlanir (hayatta kalma > komutan)
         _s set ["siper", (_s getOrDefault ["siper", 0]) + 1];
@@ -160,7 +169,7 @@ lambs_danger_korkuIsle = {
             if (local _u && {!isPlayer _u} && {isNil {_u getVariable QGVAR(korkuEH)}}) then {
                 _u setVariable [QGVAR(korkuEH), true];
                 _u addEventHandler ["Suppressed", { params ["_unit", "_dist", "_shooter", "_instigator"]; private _f = if (isNull _shooter) then {_instigator} else {_shooter}; [_unit, _f, _dist, (if (_dist <= 1.5) then {0.35} else { if (_dist <= 4) then {0.2} else {0.1} }), "gecis"] call lambs_danger_korkuIsle; }];
-                _u addEventHandler ["Hit", { params ["_unit", "_source", "_damage", "_instigator"]; private _f = if (isNull _instigator) then {_source} else {_instigator}; [_unit, _f, 0.06, "isabet"] call lambs_danger_atisYonuKaydet; }];
+                _u addEventHandler ["Hit", { params ["_unit", "_source", "_damage", "_instigator"]; private _f = if (isNull _instigator) then {_source} else {_instigator}; private _vtH = lambs_danger_vurulTani; _vtH set ["hit_eh", (_vtH getOrDefault ["hit_eh", 0]) + 1]; [_unit, _f, 0.06, "isabet"] call lambs_danger_atisYonuKaydet; }];
                 _u addEventHandler ["FiredNear", {
                     params ["_unit", "_firer", "_dist", "_w", "_mz", "_mod", "_ammo"];
                     private _m = ((missionNamespace getVariable ["lambs_danger_korkuM", 25]) max 8) min 60;

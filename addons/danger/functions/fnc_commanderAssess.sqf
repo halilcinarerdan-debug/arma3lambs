@@ -354,10 +354,20 @@ private _erkenWW2 = (["cag"] call FUNC(cag)) >= 2;
 //   guc orani = (gorulen dusman gucu x sayi / 12) / bizim guc; gorunen dusman az (<= 3) iken eriyen grup 'ustunuz' sanip (oran < 0.7 / 0.8) erken cekilmeyi hic tetiklemiyordu. Agir kayip + az gorunen dusman = gorunmeyen / uzak nisanci (kayip hizi gercek gucu gosterir):
 //   guc orani kosulu yerine (oran >= esik VEYA gorunen dusman <= 3). CBA erkenCekilme / erkenKayipHiz / erkenKayipOran degerleri DEGISMEZ. Reddedilen tetikler [ERKEN-CEKILME-RED] ile loglanir.
 private _erkenGorunmeyen = _enemyCount <= 3;
+// v8.883 ASINMA / ATTRITION (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar'; RPT a0bafebd: EAST Alpha 1-2 dakikada ~1 kayipla 8 -> 2 (5:23-5:29), grup hizi 0 m/s, dusman 190-325 m): kayip HIZI (60 sn'de >= erkenKayipHiz) yavas erimeyi yakalamiyordu.
+//   Uzun pencere (CBA erkenAsinmaS, varsayilan 180 sn): pencerede baslangicin erkenAsinmaOran'i (en az 2 asker) kaybedildiyse, dusman >= 100 m ve guc orani >= 0.6 (ya da gorunen dusman <= 3) ise WITHDRAW. Tani: [ASINMA] (grup basina 20 sn'de bir, ilk 40).
+private _asinS = ((missionNamespace getVariable ["lambs_danger_erkenAsinmaS", 180]) max 0) min 300;
+private _asinGecmis = (_group getVariable [QGVAR(kayipGecmis2), []]) select {(time - (_x select 0)) < 310};
+if (((count _asinGecmis) isEqualTo 0) || {(time - ((_asinGecmis select ((count _asinGecmis) - 1)) select 0)) >= 4}) then { _asinGecmis pushBack [time, _ownCount]; };
+if ((count _asinGecmis) > 90) then { _asinGecmis deleteAt 0; };
+_group setVariable [QGVAR(kayipGecmis2), _asinGecmis];
+private _asinKayip = (selectMax ([_ownCount] + ((_asinGecmis select {(time - (_x select 0)) <= _asinS}) apply { _x select 1 }))) - _ownCount;
+private _asinEsik = 2 max (ceil ((((missionNamespace getVariable ["lambs_danger_erkenAsinmaOran", 0.25]) max 0.05) min 0.9) * (_initialCount max _ownCount)));
+private _erkenC = _erkenOn && {_asinS > 0} && {_asinKayip >= _asinEsik} && {_closest >= 100} && {(_pwrRatio >= 0.6) || _erkenGorunmeyen};
 private _erkenA = _erkenOn && {_erkenKayip60 >= (([_group, "erkenKayipHiz", 3] call FUNC(ayarTaraf)) + ([0, 1] select _erkenWW2))} && {_closest >= 120} && {(_pwrRatio >= 0.7) || _erkenGorunmeyen};
 private _erkenB = _erkenOn && {_lossRatio >= (([_group, "erkenKayipOran", 0.25] call FUNC(ayarTaraf)) * ([1, 1.4] select _erkenWW2))} && {_closest >= 150} && {(_pwrRatio >= 0.8) || _erkenGorunmeyen};
 // v8.812 TANI: esik asildi ama erken cekilme TETIKLENMEDI ise nedeni (grup basina 20 sn'de bir, ilk 25)
-if (_erkenOn && {!_erkenA} && {!_erkenB}) then {
+if (_erkenOn && {!_erkenA} && {!_erkenB} && {!_erkenC}) then {
     private _hizE = ([_group, "erkenKayipHiz", 3] call FUNC(ayarTaraf)) + ([0, 1] select _erkenWW2);
     private _oranE = ([_group, "erkenKayipOran", 0.25] call FUNC(ayarTaraf)) * ([1, 1.4] select _erkenWW2);
     if ((_erkenKayip60 >= _hizE || {_lossRatio >= _oranE}) && {time >= (_group getVariable [QGVAR(erkenRedT), 0])} && {(missionNamespace getVariable ["lambs_danger_erkenRedN", 0]) < 25}) then {
@@ -401,7 +411,7 @@ private _result = call {
         && {_lossRatio >= 0.15}
         && {_lossRatio < 0.8}
         && {_armorCount isEqualTo 0}
-        && {!(_erkenA || _erkenB)}) exitWith {   // v8.812: agir kayip uzaktan geliyorsa (erken cekilme esigi asildi, dusman >= 120 / 150 m) PUSH degil WITHDRAW (RPT beabaf64: 4-5 kisi / <= 3 gorulen dusman = PUSH, 80 sn'de grup yok oldu)
+        && {!(_erkenA || _erkenB || _erkenC)}) exitWith {   // v8.812: agir kayip uzaktan geliyorsa (erken cekilme esigi asildi, dusman >= 120 / 150 m) PUSH degil WITHDRAW (RPT beabaf64: 4-5 kisi / <= 3 gorulen dusman = PUSH, 80 sn'de grup yok oldu)
         [
             ["SUPPRESS_ASSAULT", "ASSAULT"] select (_closest < 120),
             format ["PUSH: ustun guc (%1v%2, oran %3) kayip %4%% - cekilme, bastir + hucum", _ownCount, _enemyCount, _pwrRatio toFixed 2, round (_lossRatio * 100)]
@@ -420,6 +430,9 @@ private _result = call {
     };
     if (_erkenB) exitWith {
         ["WITHDRAW", format ["erken cekilme: kayip %1%%, dusman %2 m (>= 150), oran %3", round (_lossRatio * 100), round _closest, _pwrRatio toFixed 2]]
+    };
+    if (_erkenC) exitWith {   // v8.883
+        ["WITHDRAW", format ["asinma: son %1 sn'de %2 kayip (esik %3, baslangic %4), dusman %5 m (yavas eriyoruz)", _asinS, _asinKayip, _asinEsik, _initialCount, round _closest]]
     };
 
     // =======================================================================
@@ -703,6 +716,13 @@ if (_decision in ["WITHDRAW", "PEEL"] && {_enemyCount > 0}) then {
 
 // Karari kaydet (hafiza + koordinasyon icin)
 _group setVariable [QGVAR(cmdSonKarar), _decision];
+// v8.883 TANI [ASINMA]: pencerede esik asildiysa nihai karar + grup durumu (yavas eriyen grup neden yerinde kaliyor?): grup basina 20 sn'de bir, ilk 40
+if (_asinS > 0 && {_asinKayip >= _asinEsik} && {time >= (_group getVariable [QGVAR(asinmaLogT), 0])} && {(missionNamespace getVariable ["lambs_danger_asinmaLogN", 0]) < 40}) then {
+    _group setVariable [QGVAR(asinmaLogT), time + 20];
+    missionNamespace setVariable ["lambs_danger_asinmaLogN", (missionNamespace getVariable ["lambs_danger_asinmaLogN", 0]) + 1];
+    private _hizOrt = if (_ownCount > 0) then { ((((units _group) select {alive _x}) apply {speed _x}) call BIS_fnc_arithmeticMean) / 3.6 } else {0};
+    diag_log format ["[ASINMA] %1 | karar %2 (%3) | pencere %4 sn'de kayip %5 (esik %6, baslangic %7) | etkin %8 | dusman %9 m, gorulen %10, guc orani %11 | erkenA %12 B %13 C %14 | kacisKilit %15 | retreat %16 temasKes %17 taktik %18 | grup hizi %19 m/s", groupId _group, _decision, _reason select [0, 70], _asinS, _asinKayip, _asinEsik, _initialCount, _ownCount, round _closest, _enemyCount, _pwrRatio toFixed 2, _erkenA, _erkenB, _erkenC, _kilitSure, _group getVariable [QGVAR(isRetreating), false], _group getVariable [QGVAR(isBreakingContact), false], _group getVariable [QGVAR(isExecutingTactic), false], _hizOrt toFixed 1];
+};
 _group setVariable [QGVAR(cmdSonKararZaman), time];
 
 // ---------------------------------------------------------------------------

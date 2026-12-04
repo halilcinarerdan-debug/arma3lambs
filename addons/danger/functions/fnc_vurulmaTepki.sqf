@@ -13,6 +13,25 @@
 if (!isNil "lambs_danger_vurulmaTepkiStarted") exitWith {false};
 lambs_danger_vurulmaTepkiStarted = true;
 diag_log "[VURULDU-TEPKI] vurulunca siperi yeniden degerlendirme (hareketsiz asker hasar alirsa) baslatildi (v8.737)";
+// v8.883 ACE UYUMU (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar'; RPT a0bafebd: 28 isabet, 'hareketsizken vurulan' 0, onceki iki RPT'de de 0): ACE Medical altinda vanilla damage degeri yukselmez -> asagidaki hasar yoklamasi kordu.
+//   'ace_medical_woundReceived' olayi (unit, hasarlar, atici, mermi; birim yerel makinede) her yarada: ace zamani isaretlenir, asker yasiyorsa KORKU sistemine 'isabet' olarak bildirilir (korku + grup uyarisi + yon + refleks siper), hareketsizse yoklama dongusu siperi yeniden degerlendirir.
+//   Tani: lambs_danger_vurulTani (ace_olay / hit_eh / tespit_hasar / tespit_ace), 60 sn'de bir [VURULDU-TANI]. CBA vurulmaAce (varsayilan acik).
+if (isNil "lambs_danger_vurulTani") then { lambs_danger_vurulTani = createHashMap; };
+if (isNil "lambs_danger_aceVurulEH") then {
+    lambs_danger_aceVurulEH = true;
+    ["ace_medical_woundReceived", {
+        params ["_unit", "", "_shooter"];
+        if (!local _unit || {isPlayer _unit} || {!alive _unit}) exitWith {};
+        private _t = lambs_danger_vurulTani;
+        _t set ["ace_olay", (_t getOrDefault ["ace_olay", 0]) + 1];
+        if !(missionNamespace getVariable ["lambs_danger_vurulmaAce", true]) exitWith {};
+        _unit setVariable [QGVAR(aceVurulduT), time];
+        private _f = if (_shooter isEqualType objNull && {!isNull _shooter}) then { if (_shooter isKindOf "CAManBase") then {_shooter} else {effectiveCommander _shooter} } else {objNull};
+        if (isNull _f || {!alive _f}) exitWith {};
+        _unit setVariable [QGVAR(vuranKaynak), [_f, time]];
+        if (!isNil "lambs_danger_korkuIsle" && {(lifeState _unit) in ["HEALTHY", "INJURED"]}) then { [_unit, _f, _unit distance _f, 0.35, "isabet"] call lambs_danger_korkuIsle; };
+    }] call CBA_fnc_addEventHandler;
+};
 
 [] spawn {
     private _logR = 0;   // v8.750: basarisiz yeniden degerlendirme logu
@@ -28,11 +47,17 @@ diag_log "[VURULDU-TEPKI] vurulunca siperi yeniden degerlendirme (hareketsiz ask
             private _d0 = _u getVariable [QGVAR(hasar0), -1];
             private _d1 = damage _u;
             _u setVariable [QGVAR(hasar0), _d1];
-            if (_d0 < 0 || {(_d1 - _d0) < 0.03}) then { continue };
+            private _aceVurulan = (time - (_u getVariable [QGVAR(aceVurulduT), -999])) < 3;   // v8.883: ACE yarasi (hasar degeri yukselmese de)
+            private _hasarVurulan = _d0 >= 0 && {(_d1 - _d0) >= 0.03};
+            if (!_hasarVurulan && {!_aceVurulan}) then { continue };
             if (((group _u) getVariable [QGVAR(contact), 0]) <= time || {(speed _u) >= 2} || {time < (_u getVariable [QGVAR(vurulTepkiT), 0])}) then { continue };
             if (!((lifeState _u) in ["HEALTHY", "INJURED"]) || {captive _u} || {_u getVariable ["ACE_isUnconscious", false]}) then { continue };
             _u setVariable [QGVAR(vurulTepkiT), time + 8];
             _u setVariable [QGVAR(vurulduT), time];
+            _u setVariable [QGVAR(aceVurulduT), -999];
+            private _vt = lambs_danger_vurulTani;
+            private _vk2 = ["tespit_ace", "tespit_hasar"] select _hasarVurulan;
+            _vt set [_vk2, (_vt getOrDefault [_vk2, 0]) + 1];
             _u setVariable [QGVAR(acikSiperT), 0];
             _u setVariable [QGVAR(onTaramaT), 0];
             _u setVariable [QGVAR(acikSiperHedef), nil];   // v8.742: [] DEGIL nil (okuyucular [] ise 'select' hatasi veriyordu: RPT 5289ea85 acikSiper:451 / mevziHafiza:52)
@@ -64,6 +89,10 @@ diag_log "[VURULDU-TEPKI] vurulunca siperi yeniden degerlendirme (hareketsiz ask
         } forEach allUnits;
         if (time > _ozetT) then {
             _ozetT = time + 60;
+            private _vt2 = lambs_danger_vurulTani;
+            if ((count _vt2) > 0) then {
+                diag_log format ["[VURULDU-TANI] 60 sn (kumulatif): ACE yara olayi %1 | Hit olayi %2 | tepki tetikleyen: hasar yoklamasi %3, ACE yarasi %4 | CBA vurulmaAce %5", _vt2 getOrDefault ["ace_olay", 0], _vt2 getOrDefault ["hit_eh", 0], _vt2 getOrDefault ["tespit_hasar", 0], _vt2 getOrDefault ["tespit_ace", 0], missionNamespace getVariable ["lambs_danger_vurulmaAce", true]];
+            };
             if ((_say get "vurulan") > 0) then {
                 diag_log format ["[VURULDU-TEPKI-OZET] 60 sn: hareketsizken vurulan %1 | yeni siper bulunup gonderilen %2", _say get "vurulan", _say get "siperBulundu"];
             };

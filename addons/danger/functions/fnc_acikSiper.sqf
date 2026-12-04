@@ -86,6 +86,8 @@ if (!_refleks && {_ayniA < 6} && {!_yakinDovus} && {([_u] call FUNC(baskiEf)) < 
 };
 if (_ertele) exitWith {
     _sayAS set ["ertelendi", (_sayAS getOrDefault ["ertelendi", 0]) + 1];
+    // v8.883 NET KARAR (kullanici: 'olduğu yerde kalıyor'): 1.5 sn beklerken ayakta bosta durma; hareketsiz ve ayaktaysa hemen COMEL (kosan arkadasini kapsar; yurumeye baslayinca AUTO'ya doner)
+    if ((speed _u) < 2 && {(stance _u) isEqualTo "STAND"} && {isNil {_u getVariable QGVAR(siperDurusTut)}}) then { _u setUnitPosWeak "MIDDLE"; _sayAS set ["ertele_comel", (_sayAS getOrDefault ["ertele_comel", 0]) + 1]; };
     _u setVariable [QGVAR(acikSiperT), time + 1.5];
     false
 };

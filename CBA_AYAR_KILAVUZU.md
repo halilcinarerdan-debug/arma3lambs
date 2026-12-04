@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.882 · Preset: `CBA_LAMBS_Danger_v8.882.txt` · 731 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.883 · Preset: `CBA_LAMBS_Danger_v8.883.txt` · 736 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.882.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.883.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (424 ayar)
+### ELITE siper (429 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -282,6 +282,8 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `dusunHiziCqb` | AI dusunme hizi: CQB izleyicileri (sicak temas) | 0.5–3 | 1.1 | v8.603. CQB izleyicileri (cqbCevik / cqbKume / cqbReflex / bina pencere / kose temkin / yakin hareket / yakin ates / bina saldirisi / kapi / oda pususu) icin carpan (1.10 = %10 daha hizli dusunur; 1 = eski). CPU maliyeti artar. Temas yokken degismez. |
 | `dusunHiziOnemli` | AI dusunme hizi: onemli izleyiciler (sicak temas) | 0.5–3 | 1.3 | v8.601. Ates ustunlugu, ates-hareket, pusu tepkisi, patlayici, kacis, hedef siper, ufuk / sektor / gizli algi, yeniden doldurma siperi, lider senkronu ve komutan karar onbellegi icin carpan (1.30 = %30 daha hizli). Temas yokken degismez. |
 | `egitimsizlik` | Egitimsizlik etkisi (DUZENSIZ doktrin / tecrubesiz asker) | 0–1 | 0 | v8.845 (kullanici: 'ISIS gercekten egitimsizligini bir noktada hissettirsin'). 0 = kapali. Ates altinda (yakin mermi korkusu >= 0.35) EGITIMSIZ asker (DUZENSIZ doktrinli grup, ya da tecrubesiz isaretli asker) olasilikla SABITLENIR: yere yatar, 3-6 sn basini kaldirmaz (hedef alma / karsilik ates kapali), 15 sn'de bir. Olasilik = bu deger x (tecrubesiz 1, diger DUZENSIZ 0.6, egitimli doktrinde tecrubesiz 0.3) x (0.5 + korku). Kaynak: egitimsiz birliklerde yogun atesin altinda ates disiplini cokusu (genel bilgi; sayi tasarim). |
+| `erkenAsinmaOran` | Asinma (attrition): kayip orani | 0.1–0.6 | 0.25 | v8.883. erkenAsinmaS penceresinde baslangica gore kayip orani (varsayilan 0.25; en az 2 asker). |
+| `erkenAsinmaS` | Asinma (attrition): pencere (sn) | 0–300 | 180 | v8.883 (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar'; RPT a0bafebd: EAST Alpha 1-2 dakikada ~1 kayipla 8 -> 2, 60 sn'de >= 2 kayip esigi hic gecilmedi). Son bu kadar sn'de baslangicin erkenAsinmaOran'i (en az 2 asker) kaybedilmis, dusman >= 100 m ve guc orani >= 0.6 (ya da gorunen dusman <= 3) ise yavas eriyen grup geri cekilir. 0 = kapali. |
 | `erkenCekilme` | Erken geri cekilme (kayip hizi / uzak mesafe) | açık/kapalı | açık | v8.553. Dusman >= 120 m iken son 60 sn'de Kayip hizi kadar etkin kayip (varsayilan 3) ya da dusman >= 150 m iken kayip orani Erken kayip orani'ni (0.25) asarsa ve biz ustun degilsek (guc orani >= 0.7 / 0.8) komutan WITHDRAW secer; eskiden %40 kayiptan sonra + karar gecikmesiyle ~40 sn gec cekiliyordu. Acik arazide uzaktan ates altinda erimeyi onler. |
 | `erkenKayipHiz` | Erken cekilme: 60 sn'de kayip (kisi) | 2–8 | 3 | v8.553. Son 60 sn'de bu kadar etkin asker kaybi (dusman >= 120 m) geri cekilmeyi tetikler (varsayilan 3). |
 | `erkenKayipOran` | Erken cekilme: kayip orani (dusman >= 150 m) | 0.1–0.5 | 0.25 | v8.553. Dusman >= 150 m iken baslangica gore kayip orani bunu asarsa geri cekilme (varsayilan 0.25). |
@@ -364,6 +366,8 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `korkuAzalmaS` | Supresyon: korku azalma suresi (sn) | 2–30 | 6 | v8.856. Korku degeri ussel azalirken zaman sabiti (varsayilan 6 sn). Buyuk deger = baski daha uzun sure surer (10 = yaklasik 1.7 kat). |
 | `korkuBaskiCarpan` | Supresyon: korku -> etkin baski carpani | 0.3–1.5 | 0.7 | v8.856. Etkin baski = max(motor baskisi, korku x bu carpan) (varsayilan 0.7; 1.0 = korku tam baski sayilir; 1.5 azami, sonuc en cok 1). Baski nisan cezasini, siper durusunu, paniği ve morali surer. |
 | `korkuCarpan` | Supresyon: korku olay agirligi carpani | 0.5–4 | 1 | v8.856 (kullanici: 'supresyon cok hafif'). Mermi gecisi / yakin ates olaylarinin korku artisi (+0.35 / +0.20 / +0.10 ...) bu carpanla carpilir (varsayilan 1; 2 = iki kat; ust sinir 4). Yuksek = daha az mermiyle korku / baski dolar. |
+| `korkuKararArtis` | Net karar: kilidi kiran korku artisi | 0.1–0.6 | 0.25 | v8.883. korkuKararKilitS suresince yeni karar icin korkunun karar anindakine gore en az bu kadar artmasi gerekir (varsayilan 0.25). |
+| `korkuKararKilitS` | Net karar: yakin mermi karar kilidi (sn) | 0–15 | 6 | v8.883 (kullanici: 'daha smooth, daha net kararlar alsinlar'; RPT a0bafebd: duruş degisimi 6.2 / dk / birim, siper varisi yeniden emri 295). Korku kaynakli alcalma / siper arama karari verildikten sonra bu sure boyunca ayni asker yeni karar vermez; yalniz korku, karar anindakinden korkuKararArtis kadar artarsa ya da VURULURSA (isabet) kilit kirilir. 0 = kapali (eski: her olayda yeniden karar). |
 | `korkuM` | Korku: mermi gecis mesafesi (m) | 8–60 | 25 | v8.835. Dusman mermisi askerden bu mesafe icinde gecerse korku uretir (varsayilan 25 m; <= 5 m en guclu). |
 | `korkuSiper` | Korku: korkuyunca siper ara | açık/kapalı | açık | v8.835. Korku >= 0.5 iken asker 10 sn'de bir fnc_acikSiper ile siper arar (fonksiyonun kendi kapilari gecerli). Kapali = yalniz alcalir. |
 | `korkuSiperBekleS` | Refleks siper: tekrar bekleme suresi (sn) | 1–30 | 10 | v8.859 (kullanici: 'cover alma ic guduleri cok kotu'). Mermi gecisi korkusu ya da isabetle tetiklenen refleks siper aramasi ayni asker icin bu kadar sn'de bir yapilir (varsayilan 10; onerilen 3). Refleks aramada siper tekrar araligi, taktik kilidi ve es zamanli hareket siniri atlanir (hayatta kalma > komutan); retreat / kacis / kosucu / hekim / bina ici muaf. |
@@ -558,6 +562,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `uglMinM` | UGL alt mesafe sinirI (m) | 10–40 | 20 | v8.522. Bu mesafenin altindaki hedefe 40 mm atilmaz (kendi guvenligi: HE oldurme yaricapi ~5 m, kurulma mesafesi). Varsayilan 20; eskiden 30. |
 | `uglYanAdim` | UGL: engel varsa temiz atis noktasina gec | açık/kapalı | açık | v8.508. Namlu onunde dal / cali / agac / duvar varsa (orman) UGL'li asker 10 m icinde temiz bir atis noktasina, tercihen siper kenarina gider ve oradan atar (eskiden o atis iptal olup UGL felc oluyordu). |
 | `uzakHucumM` | Uzak hucum yok: duz hucum mesafe siniri (m) | 0–400 | 100 | v8.733 (kullanici: 'botlarin hepsi aciga cikti, makro duzeyde'; RPT 871b54c9: 5 grup SUPPRESS_ASSAULT ile 80-260 m'de acikta yurudu). Dusman bu mesafeden uzaksa (PUSH haric) komutanin SUPPRESS_ASSAULT / ASSAULT karari BOUNDING'e (siperden siper ates-manevra) cevrilir. 0 = kapali (eski), 100 = varsayilan. |
+| `vurulmaAce` | Vurulma algisi: ACE Medical yarasi | açık/kapalı | açık | v8.883 (kullanici: 'olmemek icin ellerinden gelenleri yapsinlar'; RPT a0bafebd: 28 isabet, 'hareketsizken vurulan' 0). ACE Medical altinda vanilla 'damage' degeri yukselmedigi icin hasar yoklamasi kordu; ACE 'ace_medical_woundReceived' olayi dinlenir. Acik: isabet alan AI (yasiyorsa) korku + grup uyarisi + refleks siper alir ve (hareketsizse) siper yeniden degerlendirilir. Kapali: eski (yalniz hasar yoklamasi). |
 | `vurulmaGercekYon` | Vurulunca: gercek vurus yonune gore siper ara | açık/kapalı | açık | v8.751 (kullanici: '2 yap'). ACIK: hareketsizken vurulan asker, son 4 sn icinde kendisini vuran dusmana (Hit olayi kaynagi) gore yeni siper arar; kapali: en yakin dusman (eski). |
 | `vurulmaKilitAs` | Vurulunca: taktik kilidini as | açık/kapalı | açık | v8.753. ACIK: hareketsiz asker taktik kilidindeyken (bounding / emir bekleme) vurulursa yeni siper aramasi icin kilit asilir; siper bulunamazsa kilit geri konur. Kosucu (forceMove) etkilenmez. Kapali: kilitli asker vurulsa da yerinde kalir (eski). |
 | `vurulmaTepki` | Vurulunca siperi yeniden degerlendir | açık/kapalı | açık | v8.737 (kullanici: 'bir yerden yemesin'). Acik: hareketsiz AI asker temasta hasar alirsa (>= 0.03, 8 sn'de bir) 'kendi siperimde kal' hafizasi 20 sn atlanir, cok yonlu kapalilik cezasi x3 olur ve acikSiper hemen cagrilir. |
