@@ -1,6 +1,6 @@
 # ELITE (LAMBS Danger FSM 2.6.2 fork) — Mod Tanıtımı
 
-**Sürüm:** v8.884 · **Dal:** `claude/tutarli-karar` · **Platform:** Arma 3 (CBA zorunlu; ACE ve RHS / CUP ile uyumlu denendi, bkz. `MOD_UYUMLULUK.md`)
+**Sürüm:** v8.885 · **Dal:** `claude/tutarli-karar` · **Platform:** Arma 3 (CBA zorunlu; ACE ve RHS / CUP ile uyumlu denendi, bkz. `MOD_UYUMLULUK.md`)
 
 ## 1. Ne bu?
 LAMBS Danger'ın üzerine kurulu, **piyade yapay zekâsını doktrine ve gerçekçiliğe yaklaştırmayı** hedefleyen bir fork. Hedef: botlar hile yapmadan (görmedikleri şeyi bilmeden), korkabilen, siper kullanan, birbirini kollayan, kayıp verince çekilen insana benzer askerler gibi davransın. Zorluk düğmesi değil, **doktrin + ölçüm** yaklaşımıdır.
@@ -48,13 +48,13 @@ LAMBS Danger'ın üzerine kurulu, **piyade yapay zekâsını doktrine ve gerçek
 3. **Doktrin sayılarının çoğu tahmin.** Kitaplar ilke verir, sayı vermez (bound uzunluğu, hücum mesafesi, kayıp eşiği, duman adedi). Düzensiz profilin yazılı kaynağı (TC 7-100.3) elimizde yok; TC 7-100.2 düzenli OPFOR'u anlatır.
 4. **Motor sınırları.** `MOVE` emirlerinin bir kısmı yutuluyor (özellikle siper varışı / retreat); zorla koşu kapalı, asker kendi yürümesiyle gider.
 5. **Köşeden eğilerek ateş (corner shooting) oyunda yok;** dönüş hızı bunu kısmen telafi etmek için artırıldı, tam karşılığı değil.
-6. **Veri tek senaryoya dayanıyor** (aynı harita, küçük gruplar, durağan oyuncu); öngörünün kanat senaryosu hiç sınanmadı.
+6. **Veri tek senaryoya dayanıyor** (aynı harita, küçük gruplar, durağan oyuncu); öngörü katmanı ölçüldü ve v8.885'te kaldırıldı (üç oturumda faydası görünmedi).
 7. **Doğrulanmamış özellikler** `DOGRULANMAYANLAR.md`'de ve `OZELLIKLER_LISTESI.md`'de **(T)** ile işaretli.
 8. **Çalışmayan / kısmen çalışan:** mermi paslama (aktarım tamamlanması düşük), roket paslama (görevde yedek füze taşıyan yok), araçlı medevac.
 
 ## 7. Nasıl denenir / raporlanır
-1. Paketin yüklendiğini doğrula: oyun içi RPT'de `[ELITE-BOOT] ... v8.884-SADE`.
-2. Preset: `CBA_LAMBS_Danger_BUGUN_TAM_DOSYA_v8.884.txt` (tam) veya `..._BIRLESIK_...` (yalnız son satırlar); doktrin dosyaları `CBA_LAMBS_Danger_DOKTRIN_*`.
+1. Paketin yüklendiğini doğrula: oyun içi RPT'de `[ELITE-BOOT] ... v8.885-SADE`.
+2. Preset: `CBA_LAMBS_Danger_BUGUN_TAM_DOSYA_v8.885.txt` (tam) veya `..._BIRLESIK_...` (yalnız son satırlar); doktrin dosyaları `CBA_LAMBS_Danger_DOKTRIN_*`.
 3. ~15 dk oyna, RPT'yi yükle, `python3 tools/rpt_ozet.py --kabul <rpt>` ile karneyi çıkar. Test senaryoları: `TEST_SENARYOLARI.md`, `TEST_PROTOKOLU.md`.
 4. Yakın dövüş verisi için 20–50 m'lik köy / sokak senaryosu önerilir (şu an en büyük bilgi boşluğu).
 

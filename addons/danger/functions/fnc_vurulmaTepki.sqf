@@ -24,7 +24,6 @@ if (isNil "lambs_danger_aceVurulEH") then {
         if (!local _unit || {isPlayer _unit} || {!alive _unit}) exitWith {};
         private _t = lambs_danger_vurulTani;
         _t set ["ace_olay", (_t getOrDefault ["ace_olay", 0]) + 1];
-        _unit setVariable [QGVAR(aceYaraT), time];   // v8.884: ongoru olcumu 'secimden sonra 12 sn icinde yara' sonucu icin (vurulmaAce kapali olsa da isaretlenir)
         if !(missionNamespace getVariable ["lambs_danger_vurulmaAce", true]) exitWith {};
         _unit setVariable [QGVAR(aceVurulduT), time];
         private _f = if (_shooter isEqualType objNull && {!isNull _shooter}) then { if (_shooter isKindOf "CAManBase") then {_shooter} else {effectiveCommander _shooter} } else {objNull};

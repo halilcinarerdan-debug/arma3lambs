@@ -123,67 +123,13 @@ private _coklu = {
     private _pa = (AGLToASL [_pt select 0, _pt select 1, 0]) vectorAdd [0, 0, 1.0];
     (([_u, "siperCokluAgirlik", 10] call FUNC(ayarTaraf)) max 0) * ({ ((lineIntersectsSurfaces [_x, _pa, objNull, _u, true, 1, "FIRE", "NONE"]) isEqualTo []) && {!(terrainIntersectASL [_x, _pa])} } count _digerE)   // v8.737: 5 -> CBA siperCokluAgirlik (10 m / acik dusman)
 };
-// v8.724 ONGORU / COKLU SENARYO (kullanici: 'botlar yapacaklari taktikleri onceden dusunsun', 'cover yerleri dusman bilinen yonune gore', 'coklu senaryo / coklu durum'): siper secimi yalniz dusmanin SU ANKI konumuna degil, tahmini konumlarina da bakar:
-//   S1 ILERI: dusman hizi > 1 m/sn ise hareket yonunde ongoruSure (4 sn) sonraki konum (agirlik = ongoruAgirlik, 3 m);  S2 / S3 KANAT: dusman ayni mesafeyi koruyup gruba gore +-55 derece yana kayarsa (kanat; agirlik yarisi, CBA ongoruKanat).
-//   Aday siper noktasinin (1.0 m) FIRE LOD hatti bu varsayimsal goz noktalarindan ACIKSA ilgili agirlik cezaya eklenir (mesafe / durus puani ile ayni birim: m). Bilinen konum + diger bilinen dusmanlar (v8.657) mantigi aynen korunur; yalniz NESNE ARKASI adaylarinda uygulanir.
-private _senE = [];
-private _ogSureG = 4;
-if (missionNamespace getVariable ["lambs_danger_ongoru", true]) then {   // v8.735: yeniden tasarim (olasi siper kumesi; hiz tahmini kisa ufuk + sonumlu); v8.734'te kapatilmisti (ileri senaryo hatasi 14.1 m vs yerinde kalir 3.4 m)
-    private _ogS = ((missionNamespace getVariable ["lambs_danger_ongoruSure", 2]) max 1) min 10;
-    _ogSureG = _ogS;
-    private _ogA = (([_u, "ongoruAgirlik", 3] call FUNC(profilDeger)) max 0) min 12;
-    if (_ogA > 0) then {
-        private _ep = getPosASL _en;
-        private _ev = velocity _en;
-        private _hizE = sqrt (((_ev select 0) ^ 2) + ((_ev select 1) ^ 2));
-        private _yuk = ((_ep select 2) - (getTerrainHeightASL _ep)) max 0;
-        // v8.735 1) OLASI SIPER KUMESI: dusmanin 15 m icinde bizden gizli 3 nesne arkasi (insan dusman durur / siper degistirir; hiz tahmininden daha dogru varsayim)
-        if (missionNamespace getVariable ["lambs_danger_ongoruSiperKume", false]) then {   // v8.884: kume senaryosu varsayilan KAPALI (tahmin tabandan kotu: %66 / %82)
-            {
-                _senE pushBack [AGLToASL [_x select 0, _x select 1, 1.1], _ogA, "siper"];
-            } forEach ([_en, getPosATL _u, 3, 15] call FUNC(dusmanSiperKumesi));
-        };
-        if (_hizE > 1.5) then {
-            // hiz tahmini yalniz kisa ufuk (<= 2.5 sn) ve %70 sonumlu
-            private _ogK = (_ogS min 2.5) * 0.7;
-            private _pp = [(_ep select 0) + ((_ev select 0) * _ogK), (_ep select 1) + ((_ev select 1) * _ogK), 0];
-            _pp set [2, (getTerrainHeightASL _pp) + _yuk + 1.6];
-            _senE pushBack [_pp, _ogA, "ileri"];
-        };
-        // v8.880 (kullanici: 'kanat senaryosunu oyuncu tavri mantiginda kaldir, botlar kendi arasinda da yapsin'): kanat senaryosu (+-55 derece) YALNIZ dusman AI iken (botlar gercekten kanat manevrasi yapar: tacticsFlank); insan oyuncuya karsi uygulanmaz (gerceklesme %8, sabit aci kaliba uymuyor)
-        if ((missionNamespace getVariable ["lambs_danger_ongoruKanat", false]) && {!isPlayer _en}) then {
-            private _br = _u getDir _en;
-            private _dm = (_ed max 20) min 150;
-            {
-                private _kp = (getPosATL _u) getPos [_dm, _br + _x];
-                if (!surfaceIsWater _kp) then {
-                    _senE pushBack [AGLToASL [_kp select 0, _kp select 1, 1.6], _ogA * 0.5, "kanat"];
-                };
-            } forEach [55, -55];
-        };
-    };
-};
-// v8.730 OLCUM (kullanici: 'on gorunun gercekten ise yarayip yaramayacagini olcecek sistem ekle'): secimlerin CBA ongoruKontrolOran'i (varsayilan %25) KONTROL grubudur: senaryolar hesaplanir ama ceza UYGULANMAZ (secim eski gibi);
-//   sonuc fnc_ongoruKayit + fnc_ongoruOlcum ile 12 sn izlenir (gercek dusmanin goz hatti acikligi, hasar / olum) ve TEDAVI (ceza uygulandi) ile KONTROL karsilastirilir; ayrica senaryo tahmin hatasi olculur.
-private _ogKontrol = (_senE isNotEqualTo []) && {(random 1) < (((missionNamespace getVariable ["lambs_danger_ongoruKontrolOran", 0.25]) max 0) min 0.9)};
-// v8.735 rota riski goz noktalari: gercek dusman (agirlik 1) + olasi siper noktalari (0.5); kontrol grubunda uygulanmaz (olcum)
-private _yolOn = (missionNamespace getVariable ["lambs_danger_rotaRiski", true]) && {!_ogKontrol};
+// v8.885: ONGORU / COKLU SENARYO KALDIRILDI (kullanici: "gercekten ise yaramayacaksa kaldir"; 3 oturumda tedavi kontrolden daha cok aciga cikti: %9.2 / %4.0; kume tahmini %66 < olduğu yerde kalir %82; kanat %0). Siper puani: mesafe / durus / siper tipi / karsilik / cok yonlu guvence / rota riski (gercek dusman).
+// v8.735 rota riski goz noktalari: gercek dusman (agirlik 1)
+private _yolOn = missionNamespace getVariable ["lambs_danger_rotaRiski", true];
 private _yolAg = (([_u, "rotaRiskAgirlik", 2] call FUNC(profilDeger)) max 0) min 8;
 private _gercekCezaM = ([_u, "siperGercekCezaM", 60] call FUNC(profilDeger)) max 0;   // v8.738: profile gore (bir kez / cagri)
 private _yanAg = (([_u, "siperYanAgirlik", 2] call FUNC(profilDeger)) max 0) min 8;
-private _yolEyes = [[_eASL, 1]] + ((_senE select {(_x param [2, ""]) isEqualTo "siper"}) apply {[_x select 0, 0.5]});
-private _ongoruCeza = {
-    params ["_pt"];
-    if (_senE isEqualTo [] || {_ogKontrol}) exitWith {0};
-    private _pa = (AGLToASL [_pt select 0, _pt select 1, 0]) vectorAdd [0, 0, 1.0];
-    private _c = 0;
-    {
-        _x params ["_ge", "_w"];
-        if (((lineIntersectsSurfaces [_ge, _pa, objNull, _u, true, 1, "FIRE", "NONE"]) isEqualTo []) && {!(terrainIntersectASL [_ge, _pa])}) then { _c = _c + _w; };
-    } forEach _senE;
-    if (_c > 0) then { _sayAS set ["ongoru_cezali_aday", (_sayAS getOrDefault ["ongoru_cezali_aday", 0]) + 1]; };
-    _c
-};
+private _yolEyes = [[_eASL, 1]];
 // govde genisligi testi: istenen durus yuksekliginde hedef noktanin +-0.25 m yanindan da isin nesneye carpmali
 private _govdeKapali = {
     params ["_eA", "_gA", "_hh", "_enm", "_unt"];
@@ -253,7 +199,6 @@ private _objAd = "";
                 private _sk = (_u distance2D _pos) + (_ds select 1);
                 _sk = _sk - (0.6 * ([side group _u, _pos, getPosATL _en] call _mevziFn));   // v8.529 mevzi hafizasi (puan yuksek = iyi -> maliyet duser)
                 _sk = _sk + ([_pos] call _coklu);   // v8.657: diger bilinen dusmanlara acik nokta +5 / dusman
-                _sk = _sk + ([_pos] call _ongoruCeza);   // v8.724: tahmini (ileri / kanat) senaryolara acik nokta + agirlik
                 // v8.735 2) ROTA RISKI (bireysel): oraya KOSARKEN (hat 3 ornek) dusmanin gozunden / olasi siper noktalarindan acikta kalir miyim? risk x rotaRiskAgirlik (m)
                 if (_yolOn) then { _sk = _sk + (([getPosATL _u, _pos, _yolEyes, _u] call FUNC(rotaRiski)) * _yolAg); };
                 private _yumusakB = false;
@@ -456,8 +401,6 @@ if (!_sadeceNesne && {missionNamespace getVariable ["lambs_danger_siperArazi", t
 // v8.520 KENTSEL ONCELIK (kullanici: 'ev ici ve meskun mahalde oncelik'; RPT 14:10 Altis 'cover': 55 kurtarmanin 0'i bina, 34'u cam agaci - cevrede dukkan / ev varken): girilebilir >= 2 bina varsa (_yar + 10 m)
 //   NESNE (agac / kaya / duvar) sonucu ERTELENIR, once BINA (atis pozisyonu / gizli nokta) aranir; bina bulunamazsa ertelenen nesne uygulanir. CBA lambs_danger_kentselOncelik (varsayilan acik).
 private _nesneGit = {
-    ["nesne_secim"] call FUNC(ogTaniSay);   // v8.882 tani
-    if (_senE isNotEqualTo [] && {missionNamespace getVariable ["lambs_danger_ongoruOlcum", true]}) then { [_u, _en, _obj, _senE, _ogKontrol, _ogSureG] call FUNC(ongoruKayit); } else { [["atlandi_senaryo_bos", "atlandi_olcum_kapali"] select (_senE isNotEqualTo [])] call FUNC(ogTaniSay); };
     _sayAS set ["nesne", (_sayAS getOrDefault ["nesne", 0]) + 1];
     if (_objAd isEqualTo "ARAZI KIVRIMI") then { _sayAS set ["arazi_kivrimi", (_sayAS getOrDefault ["arazi_kivrimi", 0]) + 1]; };   // v8.673: arazi (cukur / yamac) secimi sayaci
     _dolu pushBack [_obj, time];

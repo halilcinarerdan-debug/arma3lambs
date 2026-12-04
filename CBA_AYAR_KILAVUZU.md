@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.884 · Preset: `CBA_LAMBS_Danger_v8.884.txt` · 737 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.885 · Preset: `CBA_LAMBS_Danger_v8.885.txt` · 727 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.884.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.885.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (430 ayar)
+### ELITE siper (423 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -393,13 +393,6 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `nefesM` | Oyuncu nefesi: duyulma menzili (m) | 0–20 | 0 | v8.857. Durgun oyuncunun (< 1.5 km/s) nefesi bu mesafeye kadar duyulur (0 = kapali). Durus (ayakta 1 / comelmis 0.8 / yatik 0.6) ve yorgunlukla (getFatigue) olceklenir, en cok 25 m; dusuk bilgi seviyesi (0.35-0.65) + yaklasik yon. Kosu / yurume ayak sesi ayri. |
 | `noktaMaxM` | Nokta elemani: lidere azami uzaklik (m) | 60–300 | 95 | v8.689. Nokta elemani lidere bu mesafeden fazla uzaklasirsa lidere geri cekilir (varsayilan 95; en az noktaOnM + 40 uygulanir). |
 | `noktaOnM` | Nokta elemani (ileri gozcu): ana govdenin onunde (m) | 25–200 | 55 | v8.689. Hareket halindeki grupta nokta elemani ana govdenin bu kadar onunde gider (varsayilan 55; yerlesim yerinde en cok 25 m). Buyuk deger = daha uzak on gozetleme (daha erken temas, ama ana govdeden kopar). |
-| `ongoru` | Ongoru: siper secimi dusmanin TAHMINI konumlarina da bakar (coklu senaryo) | açık/kapalı | açık | v8.724. Acik: nesne arkasi siper secerken yalniz dusmanin su anki konumuna ve diger bilinen dusmanlara degil, tahmini konumlarina da bakilir: S1 dusman hareket yonunde ilerlerse (hiz > 1 m/sn, ongoruSure sn sonra), S2 / S3 dusman ayni mesafeyi koruyup +-55 derece yana kanat acarsa (ongoruKanat). Bu konumlara acik siper noktasi cezalanir (ongoruAgirlik). Kapali = eski secim. |
-| `ongoruAgirlik` | Ongoru: tahmini konuma acik siper cezasi (m) | 0–12 | 3 | v8.724. Ileri senaryosuna acik siper adayina eklenen ceza (mesafe / durus puani ile ayni birim; kanat senaryosu yarisi). 0 = ongoru kapali, 3 = varsayilan, 12 = tahmini konuma acik siper neredeyse hic secilmez. |
-| `ongoruKanat` | Ongoru: kanat senaryosu (+-55 derece; yalniz dusman AI iken) | açık/kapalı | kapalı | v8.880: INSAN OYUNCUYA karsi uygulanmaz, yalniz dusman bot iken (botlar kendi aralarinda kanat manevrasi yapar). v8.724. Acik: dusmanin ayni mesafeyi koruyup gruba gore +-55 derece yana kayacagi iki varsayimsal konum da siper secimine katilir (yan korunma). v8.735: varsayilan KAPALI (kanat gerceklesmesi %8). |
-| `ongoruKontrolOran` | Ongoru olcumu: kontrol grubu orani | 0–0.5 | 0.25 | v8.730. Siper secimlerinin bu orani KONTROL (ongoru cezasi uygulanmaz, secim eski gibi); digerleri TEDAVI. Gercek karsilastirma icin gerekli (varsayilan 0.25). 0 = kontrol yok (yalniz tahmin hatasi olculur; ongoru her secimde aktif). |
-| `ongoruOlcum` | Ongoru olcumu: tahmin hatasi + kontrollu karsilastirma | açık/kapalı | açık | v8.730. Acik: nesne arkasi siper secimleri 12 sn izlenir; ongoru tahmini ('ileri' senaryo) ile gercek dusman konumu arasi hata, siperin gercek dusman goz hattindan acikligi ve hasar / olum olculur; [ONGORU-OLCUM] 120 sn'de bir kumulatif HUKUM yazar (ISE YARIYOR / YARAMIYOR / BELIRSIZ / VERI AZ). Kapali = olcum yok. |
-| `ongoruSiperKume` | Ongoru: olasi siper kumesi senaryosu | açık/kapalı | kapalı | v8.884 (kullanici: 'ongoru neden ise yaramiyor'; RPT 33319190: kume tahmini %66, 'oldugu yerde kalir' tabani %82 -> tahmin tabandan kotu; kontrol / tedavi karsilastirmasi 'YARAMIYOR'). Acik: dusmanin 15 m icindeki gizli 3 nokta (olasi siper) varsayimsal goz noktasi olarak siper secimine ceza ekler ve [ONGORU-KUME] olcumu tutulur. Kapali (varsayilan): yalniz 'ileri' (hiz tahmini) ve acik ise 'kanat' senaryosu kalir; kume olcumu da durur. |
-| `ongoruSure` | Ongoru: ileri senaryo suresi (sn) | 1–10 | 2 | v8.724. Hareketli dusmanin kac sn sonraki konumuna gore siper secilir (varsayilan 2; v8.735: en cok 2.5 sn x %70 sonumlu kullanilir; buyuk = daha cok yanlis alarm). |
 | `orphanAktif` | Yetim asker toplama | açık/kapalı | açık | v8.365 (orphan watchdog canlandirildi). Gorevi / mevzisi / hekim-forceMove bayragi olmayan ve liderden >= 40 m kopuk asker, ilk tespitten ~16 sn sonra hala ayni durumdaysa gruba doFollow ile geri cagrilir. Gorev atanmis, planli, mevzideki, temasta, COMBAT davranisindaki gruplara ve yarali / hekim / esir / tasiyici askere DOKUNULMAZ. Tarama basina en fazla 6 asker, 30 sn tekrar yok. |
 | `oyuncuGrubuBot` | Oyuncu grubundaki botlar da dusman kadar guclu / hizli olsun (esitlik) | açık/kapalı | kapalı | v8.721 + v8.745. Kapali: oyuncunun KENDI grubundaki botlar isabet yardimi, isabet seviyesi (isabetSeviye > 1), sabit hedefe dogruluk artisi, GENEL ANIMASYON HIZI (animHiz) + ev ici ek hiz ve ortam beceri dususu katmanlarindan MUAF (yalniz temel beceri / hiz; dusman botlar bu katmanlari alir, oyuncu grubu daha zayif / yavas kalir). Acik (onerilen): hepsi oyuncu grubundaki botlara da uygulanir = dusmanla ayni beceri ve hiz ([SKILL-ESIT] logu 60 sn'de bir yan yana gosterir). Oyuncunun kendisi hicbir zaman etkilenmez. v8.851: ACIKKEN oyuncu komutasindaki botlar BASKI -> NISAN CEZASINA (ozguven) da girer (eskiden hep muaf). Oyuncu grubunun ELITE komutan / taktik katmanlarinin disinda kalmasi (oyu… |
 | `ozguven` | Ozguven (0 = misyon courage'i, 1 = en yuksek) | 0–1 | 0.5 | courage = taban + (1 - taban) x ozguven x 0.6 (yalniz artar). 0.5 varsayilan: courage 0.50 -> 0.65. 1.0: 0.50 -> 0.80. |
@@ -751,7 +744,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `isaretZeusTum` | Zeus tum ELITE isaretlerini gorur | açık/kapalı | kapalı | Isaretli ise Zeus (curator) olan oyuncu dusman isaretlerini de gorur. Varsayilan KAPALI (v8.274): Zeus oyuncu da kendi gorunum tarafi disindakileri gormez; hepsini gormek icin asagidaki gorunumu 'Hepsi' yap. |
 | `skillSabit` | Isabet becerisini ELITE katmanlari yukseltmesin | açık/kapalı | kapalı | v8.774 (kullanici: accuracy 0 olmasina ragmen vuruyorlar). ACIK: bina temizleme (cqbOlumcul: isabet >= 0.8), tank / taret murettebati (tankEkipSkill / turretEkipSkill) gibi katmanlar aimingAccuracy ve aimingShake becerisini YUKSELTMEZ; CBA isabet ayarlari (skillIsabet*) oldugu gibi kalir. Kapali: eski (bu katmanlar isabeti gecici yukseltir). |
 
-### ELITE BLUFOR (61 ayar)
+### ELITE BLUFOR (60 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -772,7 +765,6 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hizliFarkAciWest` | BLUFOR \| Reaksiyon / tempo: Hizli fark etme: onden bakis acisi (derece) | -1–90 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Hizli fark etme: onden bakis acisi (derece)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `hizliFarkSWest` | BLUFOR \| Reaksiyon / tempo: Hizli fark etme: taban gorme suresi (sn) | -1–3 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Hizli fark etme: taban gorme suresi (sn)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `hizliFarkSeviyeWest` | BLUFOR \| Reaksiyon / tempo: Hizli fark etme: bilgi seviyesi | -1–4 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Hizli fark etme: bilgi seviyesi) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
-| `ongoruAgirlikWest` | BLUFOR \| Cover: Ongoru: tahmini konuma acik siper cezasi (m) | -1–12 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Ongoru: tahmini konuma acik siper cezasi (m)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `ozguvenWest` | BLUFOR \| Baski / ozguven: Ozguven (0 = misyon courage'i, 1 = en yuksek) | -1–1 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Ozguven (0 = misyon courage'i, 1 = en yuksek)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `rotaRiskAgirlikWest` | BLUFOR \| Cover: Rota riski: ceza agirligi (m) | -1–8 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Rota riski: ceza agirligi (m)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `rpgAktifWest` | BLUFOR \| RPG: karar katmani | açık/kapalı | açık | v8.803 taraf bazli (BLUFOR). ACIK: bu tarafin roketatarli AI hedef secimi yapar (genel 'RPG sistemi: hedef secimi' de acik olmali). KAPALI: bu tarafin roketatarlilari ELITE karar katmanindan roket emri almaz (atis kapisi / guvenlik kurallari yine calisir). Varsayilan ACIK. |
@@ -817,7 +809,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `uglMinMWest` | BLUFOR \| UGL: UGL alt mesafe sinirI (m) | -1–40 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (UGL alt mesafe sinirI (m)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `uzakHucumMWest` | BLUFOR \| Cover: Uzak hucum yok: duz hucum mesafe siniri (m) | -1–400 | -1 | v8.803 taraf bazli (BLUFOR). -1 = genel ayar (Uzak hucum yok: duz hucum mesafe siniri (m)) gecerli; baska deger = yalniz BLUFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 
-### ELITE OPFOR (61 ayar)
+### ELITE OPFOR (60 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -838,7 +830,6 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hizliFarkAciEast` | OPFOR \| Reaksiyon / tempo: Hizli fark etme: onden bakis acisi (derece) | -1–90 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Hizli fark etme: onden bakis acisi (derece)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `hizliFarkSEast` | OPFOR \| Reaksiyon / tempo: Hizli fark etme: taban gorme suresi (sn) | -1–3 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Hizli fark etme: taban gorme suresi (sn)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `hizliFarkSeviyeEast` | OPFOR \| Reaksiyon / tempo: Hizli fark etme: bilgi seviyesi | -1–4 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Hizli fark etme: bilgi seviyesi) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
-| `ongoruAgirlikEast` | OPFOR \| Cover: Ongoru: tahmini konuma acik siper cezasi (m) | -1–12 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Ongoru: tahmini konuma acik siper cezasi (m)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `ozguvenEast` | OPFOR \| Baski / ozguven: Ozguven (0 = misyon courage'i, 1 = en yuksek) | -1–1 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Ozguven (0 = misyon courage'i, 1 = en yuksek)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `rotaRiskAgirlikEast` | OPFOR \| Cover: Rota riski: ceza agirligi (m) | -1–8 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Rota riski: ceza agirligi (m)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `rpgAktifEast` | OPFOR \| RPG: karar katmani | açık/kapalı | açık | v8.803 taraf bazli (OPFOR). ACIK: bu tarafin roketatarli AI hedef secimi yapar (genel 'RPG sistemi: hedef secimi' de acik olmali). KAPALI: bu tarafin roketatarlilari ELITE karar katmanindan roket emri almaz (atis kapisi / guvenlik kurallari yine calisir). Varsayilan ACIK. |
@@ -883,7 +874,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `uglMinMEast` | OPFOR \| UGL: UGL alt mesafe sinirI (m) | -1–40 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (UGL alt mesafe sinirI (m)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `uzakHucumMEast` | OPFOR \| Cover: Uzak hucum yok: duz hucum mesafe siniri (m) | -1–400 | -1 | v8.803 taraf bazli (OPFOR). -1 = genel ayar (Uzak hucum yok: duz hucum mesafe siniri (m)) gecerli; baska deger = yalniz OPFOR icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 
-### ELITE INDEPENDENT (61 ayar)
+### ELITE INDEPENDENT (60 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -904,7 +895,6 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hizliFarkAciInd` | INDEPENDENT \| Reaksiyon / tempo: Hizli fark etme: onden bakis acisi (derece) | -1–90 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Hizli fark etme: onden bakis acisi (derece)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `hizliFarkSInd` | INDEPENDENT \| Reaksiyon / tempo: Hizli fark etme: taban gorme suresi (sn) | -1–3 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Hizli fark etme: taban gorme suresi (sn)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `hizliFarkSeviyeInd` | INDEPENDENT \| Reaksiyon / tempo: Hizli fark etme: bilgi seviyesi | -1–4 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Hizli fark etme: bilgi seviyesi) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
-| `ongoruAgirlikInd` | INDEPENDENT \| Cover: Ongoru: tahmini konuma acik siper cezasi (m) | -1–12 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Ongoru: tahmini konuma acik siper cezasi (m)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `ozguvenInd` | INDEPENDENT \| Baski / ozguven: Ozguven (0 = misyon courage'i, 1 = en yuksek) | -1–1 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Ozguven (0 = misyon courage'i, 1 = en yuksek)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `rotaRiskAgirlikInd` | INDEPENDENT \| Cover: Rota riski: ceza agirligi (m) | -1–8 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Rota riski: ceza agirligi (m)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `rpgAktifInd` | INDEPENDENT \| RPG: karar katmani | açık/kapalı | açık | v8.803 taraf bazli (INDEPENDENT). ACIK: bu tarafin roketatarli AI hedef secimi yapar (genel 'RPG sistemi: hedef secimi' de acik olmali). KAPALI: bu tarafin roketatarlilari ELITE karar katmanindan roket emri almaz (atis kapisi / guvenlik kurallari yine calisir). Varsayilan ACIK. |

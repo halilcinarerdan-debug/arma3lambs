@@ -11,7 +11,7 @@ TEMALAR = [
     ("Beceri", ["skillIsabetMin", "skillIsabetMax", "skillIsabetCarpan", "skillTavanIsabet", "skillTitremeMin", "skillTitremeMax", "skillHizMin", "skillHizMax", "skillTavanHiz", "skillFarkMin", "skillFarkMax", "skillOptiksizCarpan", "skillAcemiOran", "skillAcemiCarpan", "skillCarpan", "dogrulukMaks"]),
     ("Baski / ozguven", ["ozguven", "baskiEtki", "baskiLambsCarpan", "baskiYakinM", "baskiGozlemciM"]),
     ("Reaksiyon / tempo", ["hizliFarkS", "hizliFarkAci", "hizliFarkSeviye", "animHiz", "cqbAnimEk", "donusHizi", "botAdimCarpan"]),
-    ("Cover", ["siperYaricap", "siperYakinM", "siperYakinKosuM", "siperGercekCezaM", "siperYanAgirlik", "rotaRiskAgirlik", "ongoruAgirlik", "siperOnTaramaM", "uzakHucumM", "siperUzaklik", "siperYakinlik", "coverHugMesafe", "siperDostAralik", "siperCokluAgirlik", "siperMermiOncelik", "siperGorunurCeza", "siperKarsilikBonus", "siperSafCeza", "siperAyniAnda", "siperDurusCesit", "siperArazOncelik", "siperKentselArazi"]),
+    ("Cover", ["siperYaricap", "siperYakinM", "siperYakinKosuM", "siperGercekCezaM", "siperYanAgirlik", "rotaRiskAgirlik", "siperOnTaramaM", "uzakHucumM", "siperUzaklik", "siperYakinlik", "coverHugMesafe", "siperDostAralik", "siperCokluAgirlik", "siperMermiOncelik", "siperGorunurCeza", "siperKarsilikBonus", "siperSafCeza", "siperAyniAnda", "siperDurusCesit", "siperArazOncelik", "siperKentselArazi"]),
     ("Durus", ["durusDisiplinSn", "durusYatMesafe"]),
     ("UGL", ["uglCooldown", "uglMinM", "uglMaxM"]),
     ("Cekilme", ["erkenKayipOran", "erkenKayipHiz"]),
