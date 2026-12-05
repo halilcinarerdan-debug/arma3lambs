@@ -43,8 +43,23 @@ private _kaldir = [];
     private _m = _y;
     _m params ["_yG", "_iG", "_hedef", "_enP", "_t0", "_durum"];
     if (isNull _yG || {!alive (leader _yG)}) then { _kaldir pushBack _k; continue };
+    if ((side (leader _yG)) isNotEqualTo _taraf) then { continue };   // v8.887: kayit baska tarafin; o taraf kendi cagrisinda isler (RPT 933c3371: log etiketi yanlis tarafi gosteriyordu)
     if (_durum isEqualTo "YOLDA") then {
+        // v8.887 (RPT 933c3371: manevra unsuru olarak secilen 4 kisilik grup WITHDRAW kararindaydi, karari hic degismedi): manevra sirasinda grup cekilmeye / temas kesmeye / son direnise gectiyse ya da komutan kayittan sonra WITHDRAW / PEEL verdiyse manevra IPTAL
+        private _yKr = _yG getVariable ["lambs_danger_cmdSonKarar", ""];
+        if ((_yG getVariable ["lambs_danger_isRetreating", false]) || {_yG getVariable ["lambs_danger_isBreakingContact", false]} || {_yG getVariable ["lambs_danger_isSonDirenis", false]}
+            || {(_yKr in ["WITHDRAW", "PEEL"]) && {(_yG getVariable ["lambs_danger_cmdSonKararZaman", -999]) > _t0}}) then {
+            _kaldir pushBack _k;
+            diag_log format ["[HQ-KANAT] %1 | IPTAL %2 (grup cekiliyor: karar %3; kanat noktasina %4 m)", _taraf, groupId _yG, _yKr, round ((leader _yG) distance2D _hedef)];
+            continue
+        };
         if (((leader _yG) distance2D _hedef) < 60 || {(time - _t0) > 150}) then {
+            // v8.887 (RPT 933c3371: zaman asiminda kanat noktasina 318 m kala SALDIRI emri verildi): zaman asimi + kanat noktasina > 150 m = kanat yurutulemedi -> SALDIRI degil IPTAL
+            if (((leader _yG) distance2D _hedef) > 150) then {
+                _kaldir pushBack _k;
+                diag_log format ["[HQ-KANAT] %1 | IPTAL %2 (zaman asimi: kanat noktasina %3 m, > 150 m; uzaktan saldiri verilmedi)", _taraf, groupId _yG, round ((leader _yG) distance2D _hedef)];
+                continue
+            };
             // sabitleyenin guncel dusman noktasi
             private _sit = _iG getVariable ["lambs_danger_cmdSit", []];
             private _hp = if (_sit isEqualType [] && {(count _sit) >= 8} && {(_sit select 7) isEqualType []} && {(_sit select 7) isNotEqualTo [0, 0, 0]}) then {_sit select 7} else {_enP};
@@ -64,10 +79,17 @@ private _kaldir = [];
 { lambs_danger_hqKanatlar deleteAt _x; } forEach _kaldir;
 
 // 2) yeni manevra
-private _calisan = {!isNull (_x select 0)} count (values lambs_danger_hqKanatlar);
+private _calisan = {!isNull (_x select 0) && {(side (leader (_x select 0))) isEqualTo _taraf}} count (values lambs_danger_hqKanatlar);   // v8.887: taraf basina en cok 2 (eskiden iki taraf toplami)
 if (_calisan >= 2) exitWith {false};
 
-private _musaitlar = _tahta select {(_x get "musait") && {(_x get "n") >= 4}};
+// v8.887 (RPT 933c3371): 'musait' taktik bayragi yoksa true; komutan karari WITHDRAW / PEEL / DELAY olan (son 150 sn) ya da kacis kilidindeki grup manevra unsuru OLAMAZ (hucum ailesi yasak, emir bosa gidiyordu)
+private _musaitlar = _tahta select {
+    private _mg = _x get "g";
+    private _mKr = _mg getVariable ["lambs_danger_cmdSonKarar", ""];
+    (_x get "musait") && {(_x get "n") >= 4}
+    && {!((_mKr in ["WITHDRAW", "PEEL", "DELAY"]) && {(time - (_mg getVariable ["lambs_danger_cmdSonKararZaman", -999])) < 150})}
+    && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
+};
 if (_musaitlar isEqualTo []) exitWith {false};
 
 private _istekler = _tahta select {
@@ -127,7 +149,7 @@ private _verilen = 0;
     _kullanilanYan pushBack _yan;
 
     if ([_yG, "KANAT", [_hedef, groupId _iG]] call FUNC(hqEmir)) then {
-        lambs_danger_hqKanatlar set [groupId _yG, [_yG, _iG, _hedef, _enP, time, "YOLDA"]];
+        lambs_danger_hqKanatlar set [str _yG, [_yG, _iG, _hedef, _enP, time, "YOLDA"]];   // v8.887: anahtar str grup (groupId 'Alpha 1-1' iki tarafta ayni; kayit ezilebiliyordu)
         _verilen = _verilen + 1;
         if (isNil "lambs_danger_hqKanatN") then { lambs_danger_hqKanatN = 0; };
         if (lambs_danger_hqKanatN < 150) then {
