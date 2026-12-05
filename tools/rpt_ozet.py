@@ -524,6 +524,34 @@ def kabul(path):
         if m:
             ag_n += int(m.group(4)); ag_t += int(m.group(3)); ag_c += int(m.group(5)); ag_y += int(m.group(6)); ag_h += int(m.group(7))
     ekle("DURUS / ARAZI GIZLENME (hareketsiz)", "BILGI", ("hareketsiz ornek %d | KENDI DURUSUNDA GORUNUR %%%.0f | gorunenlerden: yatsa gizli %d, comelse gizli %d, hicbir durusta gizli degil %d (yatsa / comelse gizli yuksekse durus disiplini eksik; hicbiri yuksekse yer degistirme gerekir)%s" % (dn, 100.0 * dg / max(dn, 1), dy, dc, dh, (" | AYAKTA VE GORUNUR %%%.0f (%d / %d hareketsiz): comelse gizli %d / yatsa gizli %d / hicbir durusta gizli degil %d (v8.881; ayakta + gorunur = asil hata, gizli ayakta sorun degil; comelse / yatsa gizli yuksekse durusDisiplin, 'hicbir durusta' yuksekse yer degistirme: gorunurYer)" % (100.0 * ag_t / max(ag_n, 1), ag_t, ag_n, ag_c, ag_y, ag_h)) if ag_n else " | AYAKTA VE GORUNUR: veri yok (v8.881 oncesi RPT)")) if dn else "[COVER-OLCUM-DURUS] yok (v8.788 oncesi RPT)")
+    # v8.882 TARAF KIRILIMI (kullanici: 'bluforun konumu'): taraf bazli cover + bina ici / disi ([COVER-OLCUM-TARAF]); karne eskiden taraf ayirmiyor, bina ici asker istatistige girmiyordu
+    tk_t = {}
+    for l in L:
+        m_ = re.search(r"\[COVER-OLCUM-TARAF\] 60 sn: (.*?) \(dis = ", l)
+        if not m_: continue
+        for parca_ in m_.group(1).split(" | "):
+            mm_ = re.match(r"(\w+) dis=(\d+) acik=(\d+) hs=(\d+) ayak=(\d+) gor=(\d+) ag=(\d+) ic=(\d+) icgor=(\d+)", parca_.strip())
+            if mm_:
+                tv_ = tk_t.setdefault(mm_.group(1), [0] * 8)
+                for i_, v_ in enumerate(mm_.groups()[1:]): tv_[i_] += int(v_)
+    if tk_t:
+        tk_pc = lambda a_, b_: ("%%%.0f" % (100.0 * a_ / b_)) if b_ else "-"
+        tk_parts = []
+        for tn_, tv_ in sorted(tk_t.items()):
+            tk_parts.append("%s: bina disi %d (acikta %s) | hareketsiz %d: ayakta %s, gorunur %s, AYAKTA+GORUNUR %s | bina ici %d (dusmani goren %d)" % (tn_, tv_[0], tk_pc(tv_[1], tv_[0]), tv_[2], tk_pc(tv_[3], tv_[2]), tk_pc(tv_[4], tv_[2]), tk_pc(tv_[5], tv_[2]), tv_[6], tv_[7]))
+        ekle("COVER: TARAF KIRILIMI (bina ici / disi)", "BILGI", " || ".join(tk_parts) + " | NOT: bina ici asker 'korunakli / acikta / ayakta-gorunur' istatistiklerine girmez, burada ayri sayilir (v8.882)")
+        tk_w = tk_t.get("WEST"); tk_e = tk_t.get("EAST")
+        if tk_w and tk_e and tk_w[0] >= 60 and tk_e[0] >= 60:
+            d_acik = abs(100.0 * tk_w[1] / tk_w[0] - 100.0 * tk_e[1] / tk_e[0])
+            d_ag = abs(100.0 * tk_w[5] / max(tk_w[2], 1) - 100.0 * tk_e[5] / max(tk_e[2], 1)) if (tk_w[2] >= 30 and tk_e[2] >= 30) else None
+            tk_ih = []
+            if d_acik > 8: tk_ih.append("acikta farki %.0f puan > 8" % d_acik)
+            if d_ag is not None and d_ag > 8: tk_ih.append("ayakta+gorunur farki %.0f puan > 8" % d_ag)
+            ekle("COVER: TARAF ESITLIGI (BLUFOR - OPFOR)", "GECTI" if not tk_ih else "KONTROL", "acikta farki %.0f puan | ayakta+gorunur farki %s | ornek: WEST bina disi %d, EAST bina disi %d | SAPMA: %s (esitlik hedefi: iki taraf ayni cover kalitesi; tek oturum az orneklidir, ayni sahneyi tekrarla)" % (d_acik, ("%.0f puan" % d_ag) if d_ag is not None else "az ornek (< 30 hareketsiz)", tk_w[0], tk_e[0], ", ".join(tk_ih) or "yok"))
+        else:
+            ekle("COVER: TARAF ESITLIGI (BLUFOR - OPFOR)", "VERI YOK", "her iki tarafta >= 60 bina disi ornek gerekir (WEST %d, EAST %d)" % (tk_w[0] if tk_w else 0, tk_e[0] if tk_e else 0))
+    else:
+        ekle("COVER: TARAF KIRILIMI (bina ici / disi)", "VERI YOK", "[COVER-OLCUM-TARAF] yok (v8.882 oncesi RPT ya da cover olcumu kapali)")
     mgd = len([1 for l in L if "[MG-DESTEK]" in l]); mgo = len([1 for l in L if "[MG-ONDE]" in l and "baslatildi" not in l])
     ekle("MG DESTEK / ONDE", "BILGI", "MG destek (bastirma) logu %d (ilk 15) | MG one alinan %d (ilk 20)" % (mgd, mgo))
     uh = len([1 for l in L if "[UZAK-HUCUM]" in l])
