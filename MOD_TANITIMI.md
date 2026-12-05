@@ -55,6 +55,7 @@ LAMBS Danger'ın üzerine kurulu, **piyade yapay zekâsını doktrine ve gerçek
 ## 7. Nasıl denenir / raporlanır
 1. Paketin yüklendiğini doğrula: oyun içi RPT'de `[ELITE-BOOT] ... v8.888-SADE`.
 2. Preset: `CBA_LAMBS_Danger_BUGUN_TAM_DOSYA_v8.888.txt` (tam) veya `..._BIRLESIK_...` (yalnız son satırlar); doktrin dosyaları `CBA_LAMBS_Danger_DOKTRIN_*`.
+   Sert / ölümcül oyun için: `CBA_LAMBS_Danger_HARDCORE_v8.888.txt` (BUGUN_TAM_DOSYA tabanı; isabet, algı, istihbarat, taktik sertleştirilmiş, iki taraf aynı; sunucu FPS ≥ 45 şart).
 3. ~15 dk oyna, RPT'yi yükle, `python3 tools/rpt_ozet.py --kabul <rpt>` ile karneyi çıkar. Test senaryoları: `TEST_SENARYOLARI.md`, `TEST_PROTOKOLU.md`.
 4. Yakın dövüş verisi için 20–50 m'lik köy / sokak senaryosu önerilir (şu an en büyük bilgi boşluğu).
 
