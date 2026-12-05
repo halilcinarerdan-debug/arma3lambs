@@ -89,6 +89,7 @@ private _musaitlar = _tahta select {
     (_x get "musait") && {(_x get "n") >= 4}
     && {!((_mKr in ["WITHDRAW", "PEEL", "DELAY"]) && {(time - (_mg getVariable ["lambs_danger_cmdSonKararZaman", -999])) < 150})}
     && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
+    && {(time - (_mg getVariable ["lambs_danger_hqGorevT", -999])) > 5}   // v8.887: ayni HQ turunda baska emir (destek / takviye) almis grup (tahta bayat) alinmaz
 };
 if (_musaitlar isEqualTo []) exitWith {false};
 

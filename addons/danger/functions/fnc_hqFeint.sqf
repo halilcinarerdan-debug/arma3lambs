@@ -35,6 +35,7 @@ private _kaldir = [];
     private _k = _x;
     _y params ["_fG", "_iG", "_enP", "_t0", "_n0"];
     if (isNull _fG || {!alive (leader _fG)}) then { _kaldir pushBack _k; continue };
+    if ((side (leader _fG)) isNotEqualTo _taraf) then { continue };   // v8.887: kayit baska tarafin (log etiketi yanlis tarafi gosteriyordu)
     private _n = {alive _x} count (units _fG);
     private _kayip = if (_n0 > 0) then {(_n0 - _n) / _n0} else {0};
     private _bask = 0;
@@ -60,14 +61,14 @@ private _kaldir = [];
 { lambs_danger_hqFeintler deleteAt _x; } forEach _kaldir;
 
 // 2) yeni feint: aktif kanat manevrasi + 3. musait grup
-if ((count lambs_danger_hqFeintler) >= 1) exitWith {false};
+if (({!isNull (_x select 0) && {(side (leader (_x select 0))) isEqualTo _taraf}} count (values lambs_danger_hqFeintler)) >= 1) exitWith {false};   // v8.887: taraf basina 1 feint
 private _kanatlar = missionNamespace getVariable ["lambs_danger_hqKanatlar", createHashMap];
 if ((count _kanatlar) isEqualTo 0) exitWith {false};
 
 private _hedefIstek = grpNull;
 private _kanatM = [];
 {
-    if ((_y select 5) isEqualTo "YOLDA" && {!isNull (_y select 1)} && {(time - ((_y select 1) getVariable ["lambs_danger_hqFeintT", -999])) > 240}) exitWith { _hedefIstek = _y select 1; _kanatM = _y; };
+    if ((_y select 5) isEqualTo "YOLDA" && {!isNull (_y select 1)} && {(side (leader (_y select 1))) isEqualTo _taraf} && {(time - ((_y select 1) getVariable ["lambs_danger_hqFeintT", -999])) > 240}) exitWith { _hedefIstek = _y select 1; _kanatM = _y; };
 } forEach _kanatlar;
 if (isNull _hedefIstek) exitWith {false};
 if (!([_hedefIstek, "hqFeint", true] call FUNC(dk))) exitWith {false};
@@ -81,9 +82,13 @@ private _enP = +(_sit select 7);
 private _iPoz = (_giris select 0) get "poz";
 private _menzil = [_hedefIstek, "hqKanatM", 900] call FUNC(dk);
 
+// v8.887 (RPT 719f4e6f: ayni grup (Alpha 1-2) 1:29:01'de hem KANAT hem FEINT emri aldi, flank hic yurutulmedi): kanat manevra unsuru (kayittaki yurutucu) feint olamaz; ayni turda baska emir almis grup (tahta bayat) da alinmaz
 private _adaylar = (_tahta select {(_x get "musait") && {(_x get "n") >= 4}}) select {
     private _d = (_x get "poz") distance2D _iPoz;
-    (_x get "g") isNotEqualTo _hedefIstek && {_d >= 80} && {_d <= _menzil}
+    private _ag = _x get "g";
+    _ag isNotEqualTo _hedefIstek && {_d >= 80} && {_d <= _menzil}
+    && {(time - (_ag getVariable ["lambs_danger_hqGorevT", -999])) > 5}
+    && {(values _kanatlar) findIf {(_x select 0) isEqualTo _ag} < 0}
 };
 if (_adaylar isEqualTo []) exitWith {false};
 private _f = ([_adaylar, [], { -((_x get "poz") distance2D _iPoz) + (10 * (_x get "n")) }, "DESCEND"] call BIS_fnc_sortBy) select 0;
@@ -97,7 +102,7 @@ private _hedef = [_c2, _c1] select (((_f get "poz") distance2D _c1) < ((_f get "
 if (surfaceIsWater _hedef) exitWith {false};
 
 if ([_fG, "FEINT", [_hedef, groupId _hedefIstek]] call FUNC(hqEmir)) then {
-    lambs_danger_hqFeintler set [groupId _fG, [_fG, _hedefIstek, _enP, time, _f get "n"]];
+    lambs_danger_hqFeintler set [str _fG, [_fG, _hedefIstek, _enP, time, _f get "n"]];
     _hedefIstek setVariable ["lambs_danger_hqFeintT", time];
     diag_log format [
         "[HQ-FEINT] %1 | EMIR: ana cabasi = kanat manevrasi (%2 grup sabitleyen %3) | feint %4 (%5 kisi, %6 m) -> on cephe %7 | ayrilma: kayip >= %%25 / bastirma >= 0.7 / 100 sn / ana saldiri",

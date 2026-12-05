@@ -28,7 +28,7 @@
 
 params [["_taraf", sideUnknown, [sideUnknown]], ["_tahta", [], [[]]]];
 
-private _musaitlar = _tahta select {_x get "musait"};
+private _musaitlar = _tahta select {(_x get "musait") && {(time - ((_x get "g") getVariable ["lambs_danger_hqGorevT", -999])) > 5}};   // v8.887: ayni HQ turunda baska emir almis grup (tahta bayat) alinmaz
 if (_musaitlar isEqualTo []) exitWith {false};
 
 // yardim isteyenler

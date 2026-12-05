@@ -133,7 +133,7 @@ private _kaldir = [];
 private _calisanTaraf = {(side (_x select 0)) isEqualTo _taraf} count (values lambs_danger_hqDestekler);
 if (_calisanTaraf >= 2) exitWith { "es zamanli limit (2)" call _neden; false };
 
-private _musaitlar = _tahta select {(_x getOrDefault ["destekUygun", _x get "musait"]) && {(_x get "n") >= 3}};
+private _musaitlar = _tahta select {(_x getOrDefault ["destekUygun", _x get "musait"]) && {(_x get "n") >= 3} && {(time - ((_x get "g") getVariable ["lambs_danger_hqGorevT", -999])) > 5}};   // v8.887: ayni HQ turunda baska emir almis grup (tahta bayat) alinmaz
 if (_musaitlar isEqualTo []) exitWith { "musait destek grubu yok" call _neden; false };
 
 private _istekler = _tahta select {
