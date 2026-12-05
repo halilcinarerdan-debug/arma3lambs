@@ -48,7 +48,27 @@ diag_log "[DURUS-AKICI] yat-kalk sonumleyici (durus degisimi sinirlayici) baslat
             private _d = _u getVariable [QGVAR(akiciD), []];
             if (_d isEqualTo []) then { _u setVariable [QGVAR(akiciD), [_st, [], 0]]; continue };
             _d params ["_son", "_fl", "_sb"];
+            // v8.886 GERCEK DURGUN DEGISIM (RPT a5f2f8f3: degisimin %48'i 'bounding durgun', STAND<->CROUCH %63; sayac her atilis baslangic / bitisini de sayiyor): degisimden ONCE ve SONRA en az 3 sn hareketsiz (hiz < 2 km/s) kalan askerdeki degisim = gercek yat-kalk
+            if ((speed _u) >= 2) then { _u setVariable [QGVAR(akiciHrkT), time]; };
+            private _pend = _u getVariable [QGVAR(akiciPend), []];
+            if (_pend isNotEqualTo []) then {
+                private _hm = _u getVariable [QGVAR(akiciHrkT), -999];
+                private _kalanP = [];
+                {
+                    _x params ["_pt", "_pg"];
+                    if ((time - _pt) >= 3) then {
+                        if (_hm <= (_pt - 3)) then {
+                            _say set ["gercek", (_say getOrDefault ["gercek", 0]) + 1];
+                            _say set ["r_" + _pg, (_say getOrDefault ["r_" + _pg, 0]) + 1];
+                        };
+                    } else { _kalanP pushBack _x; };
+                } forEach _pend;
+                _u setVariable [QGVAR(akiciPend), _kalanP];
+            };
             if (_st isNotEqualTo _son) then {
+                private _pend2 = _u getVariable [QGVAR(akiciPend), []];
+                _pend2 pushBack [time, _son + ">" + _st];
+                _u setVariable [QGVAR(akiciPend), _pend2];
                 _fl pushBack time;
                 // v8.884 NEDEN KIRILIMI (kullanici: 'sapitiyor'; RPT 33319190: korku kilidi duruş degisimini dusurmedi, 6.3 / dk): degisim ANINDA askerin durumu: cekilme / bounding (hareketli-durgun) / hareketli / durgun temasta / durgun diger + gecis tipi
                 private _hz = speed _u;
@@ -114,7 +134,8 @@ diag_log "[DURUS-AKICI] yat-kalk sonumleyici (durus degisimi sinirlayici) baslat
             if ((_say get "tick") > 0) then {
                 private _kList = ((keys _say) select {((_x select [0, 2]) isEqualTo "k_") && {(_say get _x) > 0}}) apply { format ["%1=%2", _x select [2], _say get _x] };
                 private _gList = ((keys _say) select {((_x select [0, 2]) isEqualTo "g_") && {(_say get _x) > 0}}) apply { format ["%1=%2", _x select [2], _say get _x] };
-                diag_log format ["[DURUS-AKICI-OZET] 60 sn: izlenen birim-dk %1 | durus degisimi %2 | birim basina dakikada %3 | kilit %4 | muaf %5 | neden: %6 | gecis: %7", _bdk toFixed 1, _say get "degisim", ((_say get "degisim") / (_bdk max 0.05)) toFixed 1, _say get "kilit", _say get "muaf", _kList joinString ", ", _gList joinString ", "];
+private _rList = ((keys _say) select {((_x select [0, 2]) isEqualTo "r_") && {(_say get _x) > 0}}) apply { format ["%1=%2", _x select [2], _say get _x] };
+                diag_log format ["[DURUS-AKICI-OZET] 60 sn: izlenen birim-dk %1 | durus degisimi %2 | birim basina dakikada %3 | kilit %4 | muaf %5 | neden: %6 | gecis: %7 | GERCEK DURGUN (3 sn once ve sonra hareketsiz) %8 (%9 / dk / birim) | gercek gecis: %10", _bdk toFixed 1, _say get "degisim", ((_say get "degisim") / (_bdk max 0.05)) toFixed 1, _say get "kilit", _say get "muaf", _kList joinString ", ", _gList joinString ", ", _say getOrDefault ["gercek", 0], ((_say getOrDefault ["gercek", 0]) / (_bdk max 0.05)) toFixed 1, _rList joinString ", "];
             };
             { _say set [_x, 0]; } forEach (keys _say);
         };

@@ -722,6 +722,22 @@ if (_asinS > 0 && {_asinKayip >= _asinEsik} && {time >= (_group getVariable [QGV
     missionNamespace setVariable ["lambs_danger_asinmaLogN", (missionNamespace getVariable ["lambs_danger_asinmaLogN", 0]) + 1];
     private _hizOrt = if (_ownCount > 0) then { ((((units _group) select {alive _x}) apply {speed _x}) call BIS_fnc_arithmeticMean) / 3.6 } else {0};
     diag_log format ["[ASINMA] %1 | karar %2 (%3) | pencere %4 sn'de kayip %5 (esik %6, baslangic %7) | etkin %8 | dusman %9 m, gorulen %10, guc orani %11 | erkenA %12 B %13 C %14 | kacisKilit %15 | retreat %16 temasKes %17 taktik %18 | grup hizi %19 m/s", groupId _group, _decision, _reason select [0, 70], _asinS, _asinKayip, _asinEsik, _initialCount, _ownCount, round _closest, _enemyCount, _pwrRatio toFixed 2, _erkenA, _erkenB, _erkenC, _kilitSure, _group getVariable [QGVAR(isRetreating), false], _group getVariable [QGVAR(isBreakingContact), false], _group getVariable [QGVAR(isExecutingTactic), false], _hizOrt toFixed 1];
+    // v8.886 KOORD-ASINMA (kullanici: 'grup koordinasyonunu incele'; RPT: kanat / takviye / feint emri 0, 'musait destek grubu yok' 21-24): asinan grubun en yakin 3 dost grubu o sirada ne yapiyordu (mesafe, karar, etkin, bayraklar, dusmana mesafe)
+    private _yk = ((allGroups select {(side _x) isEqualTo (side _group) && {_x isNotEqualTo _group} && {!isNull (leader _x)} && {({alive _x} count (units _x)) > 0}}) apply { [(leader _group) distance2D (leader _x), _x] });
+    _yk = [_yk, [], {_x select 0}, "ASCEND"] call BIS_fnc_sortBy;
+    private _ykTxt = (_yk select [0, 3]) apply {
+        _x params ["_dd", "_gg"];
+        private _le = (leader _gg) findNearestEnemy (leader _gg);
+        private _ykF = [];
+        if (_gg getVariable [QGVAR(isRetreating), false]) then { _ykF pushBack "RTR"; };
+        if (_gg getVariable [QGVAR(isBounding), false]) then { _ykF pushBack "BND"; };
+        if (_gg getVariable [QGVAR(isExecutingTactic), false]) then { _ykF pushBack "TKT"; };
+        if (_gg getVariable [QGVAR(isBreakingContact), false]) then { _ykF pushBack "BRK"; };
+        private _ykD = if (isNull _le) then {-1} else {round ((leader _gg) distance2D _le)};
+        private _ykN = {alive _x} count (units _gg);
+        format ["%1 %2 m: karar %3, etkin %4, bayrak [%5], dusman %6 m", groupId _gg, round _dd, _gg getVariable [QGVAR(cmdSonKarar), "-"], _ykN, _ykF joinString "+", _ykD]
+    };
+    diag_log format ["[KOORD-ASINMA] %1 | etkin %2 | karar %3 | yakin dost gruplar: %4", groupId _group, _ownCount, _decision, if (_ykTxt isEqualTo []) then {"yok"} else {_ykTxt joinString " || "}];
 };
 _group setVariable [QGVAR(cmdSonKararZaman), time];
 

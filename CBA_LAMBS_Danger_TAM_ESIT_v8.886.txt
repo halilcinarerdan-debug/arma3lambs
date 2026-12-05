@@ -57,6 +57,7 @@ force lambs_danger_erkenKayipOranInd = 0.2;
 force lambs_danger_eypKurWest = false;
 force lambs_danger_eypKurEast = false;
 force lambs_danger_eypKurInd = false;
+force lambs_danger_flankIzle = true;
 force lambs_danger_hizliFarkAciWest = 80;
 force lambs_danger_hizliFarkAciEast = 80;
 force lambs_danger_hizliFarkAciInd = 80;

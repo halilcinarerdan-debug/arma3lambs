@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.885 · Preset: `CBA_LAMBS_Danger_v8.885.txt` · 727 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.886 · Preset: `CBA_LAMBS_Danger_v8.886.txt` · 728 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.885.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.886.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (423 ayar)
+### ELITE siper (424 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -297,6 +297,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `eypPatlamaGucu` | EYP: patlama gucu (0 hafif, 1 orta, 2 referans) | 0–2 | 1 | v8.777 (referans kodlar). 0: yalniz DemoCharge. 1: piyade DemoCharge + 40 mm TBG32V, arac Mk82 bombasi, EYP DemoCharge + TBG32V. 2: arac GBU-12 + buyuk patlama, EYP GBU-12 (olum yaricapi cok buyuk; kendi tarafa da zarar verir). Varsayilan 1. |
 | `eypStandoffCarpan` | EYP / defuse: emniyet cemberi carpani | 0.5–3 | 1 | v8.775 (ATP 3-34.20: olay kategorisine gore cember). fnc_iedFarkindalik emniyet cemberi (IED menzili x 6, 30-80 m; buyuk IED 55 m) bu carpanla olceklenir: 1 = eski, 2 = iki kat guvenli mesafe. Varsayilan 1. |
 | `fireLineOn` | Dost ates hatti: hattin icindeki dost kayar (MG oncelikli) | açık/kapalı | açık | v8.388. Ates eden askerin hattinda dost varsa (1.6 m, +-40 derece) dusuk oncelikli olan 3.5-5.5 m yana kayar: MG 3 > nisanci 2 > digerleri; MG yerinden oynamaz, hattindaki herkes kayar. Bounding / geri cekilmede kosucular kaymaz, kapsama askerleri kayar. Yalniz GERCEKTEN ates edildiginde tetiklenir. |
+| `flankIzle` | Flank temas izleyici (olcum) | açık/kapalı | açık | v8.886 (RPT a5f2f8f3: FLANK karariyla 50 m'de dusmana giren grup 100 sn'de 8 kisiden 6'sini kaybetti). Acik: komutan karari FLANK olan grubun ilk temas mesafesi / hizi / formasyonu ve temastan 60 sn sonraki kaybi [FLANK-TEMAS] satirina yazilir. Yalniz olcum, davranisa dokunmaz. |
 | `fovOlcum` | FOV olcumu (yalniz log, davranis degistirmez) | açık/kapalı | açık | v8.669 (yol haritasi madde 13, once olc). Temasli AI icin hatti acik dusmanin bakis acisina (0-30 / 30-60 / 60-90 / 90-120 / 120-180 derece) gore 'bilinen' oranini 60 sn'de bir [FOV-OLCUM] olarak yazar. Oranlar kovalar arasinda esitse AI arkasini da goruyor demektir. |
 | `gafilAci` | Gafil avlama: bakis konisi (derece) | 10–60 | 30 | v8.703. Oyuncunun bakis dogrultusu grubun en yakin 3 askerinden birine bu acidan yakinsa (gorus hatti acik) oyuncu farkinda sayilir (varsayilan 30; gozlemde x1.5). |
 | `gafilAvla` | Gafil avlama: oyuncu farkinda degilse sis yok, botlar hazirda bekler | açık/kapalı | kapalı | v8.703. Acik: oyuncuyu bilen AI grubu, oyuncu gozlem penceresi (gafilGozlemS) boyunca bakis konisine girmediyse ve ates etmediyse (savas henuz baslamadan) STEALTH + hold fire ile hazirda bekler, SIS KULLANMAZ; oyuncu olum alanina girince (gafilTetikM) / bakisi eslesince / ates edilince hep birden ates acar (gafil avlar). Yalniz insan oyunculara karsi. Varsayilan kapali. |
