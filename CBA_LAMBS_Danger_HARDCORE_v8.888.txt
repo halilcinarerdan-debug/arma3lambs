@@ -1,4 +1,4 @@
-// HARDCORE (EN ZOR, +%30): profesyonel, olumcul, zeki, yuksek algi. Iki taraf AYNI profil; yalniz OPFOR roket / UGL / EYP / canli bomba ekstra.
+// HARDCORE: profesyonel, olumcul, zeki, yuksek algi (gerceklik biraz esnetildi). Iki taraf AYNI profil.
 // Taban: BUGUN_TAM_DOSYA. Degisen: isabet / beceri / algi / istihbarat / taktik. Sunucu FPS >= 45 sart.
 // LAMBS Danger
 force lambs_danger_aciktaGizlen = true;
@@ -9,11 +9,11 @@ force lambs_danger_aktifEast = true;
 force lambs_danger_aktifInd = true;
 force lambs_danger_aktifWest = true;
 force lambs_danger_aliveUyum = 1;
-force lambs_danger_animHiz = 0;
+force lambs_danger_animHiz = 15;
 force lambs_danger_animHizAktif = true;
-force lambs_danger_animHizEast = 0;
-force lambs_danger_animHizInd = 0;
-force lambs_danger_animHizWest = 0;
+force lambs_danger_animHizEast = 15;
+force lambs_danger_animHizInd = 15;
+force lambs_danger_animHizWest = 15;
 force lambs_danger_aracUnstuck = true;
 force lambs_danger_atAtisGecikme = 0.3;
 force lambs_danger_atDirekt = true;
@@ -145,10 +145,10 @@ force lambs_danger_dogrulukMaksWest = 0.34;
 force lambs_danger_doktrinEast = "ABD";
 force lambs_danger_doktrinInd = "ABD";
 force lambs_danger_doktrinWest = "ABD";
-force lambs_danger_donusHizi = 2.75;
-force lambs_danger_donusHiziEast = 2.75;
-force lambs_danger_donusHiziInd = 2.75;
-force lambs_danger_donusHiziWest = 2.75;
+force lambs_danger_donusHizi = 1.5;
+force lambs_danger_donusHiziEast = 1.5;
+force lambs_danger_donusHiziInd = 1.5;
+force lambs_danger_donusHiziWest = 1.5;
 force lambs_danger_dronAtesModu = 2;
 force lambs_danger_dronAviAktif = true;
 force lambs_danger_dronAviArac = true;
