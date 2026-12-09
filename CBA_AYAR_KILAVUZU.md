@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.888 · Preset: `CBA_LAMBS_Danger_v8.888.txt` · 728 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.889 · Preset: `CBA_LAMBS_Danger_v8.889.txt` · 730 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.888.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.889.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (424 ayar)
+### ELITE siper (426 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -237,6 +237,8 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `canliBombaWest` | EYP: canli bomba - BLUFOR (WEST) kullanabilsin | açık/kapalı | açık | v8.808 (kullanici: 'hangi taraflarin bomber olup olmayacagini ayarlayabilelim'). Acik (varsayilan): BLUFOR grubu agir kayipta canli bomba (piyade / arac bombasi) ve teslim bombasi secebilir. Kapali: BLUFOR hic bomber kullanmaz. Genel 'canli bomba' ayari ana salterdir (ikisi de acik olmali). Zeus 'EYP Bomba' modulu ile isaretlenen bombaci bu ayardan etkilenmez. |
 | `cekilBacakYenile` | Geri cekilme: bacaklari yeniden planla + olu arazi puani | açık/kapalı | açık | v8.669 (yol haritasi madde 4 / 6). Geri cekilmede ilk bacak disindakiler her sicramadan once o anki durumdan yeniden secilir (grubun dusmandan en uzak askeri baslangic = leapfrog, guncel dusman yonu) ve bacak ortasi dusman gozunden gizliyse +15 puan alir. Kapali = baslangicta bir kez planlanan noktalar. Log: [GERI-CEKILME-BACAK]. |
 | `cekilKosuModu` | Geri cekilme: kosu modu (takilan asker hedef almayi birakir) | açık/kapalı | kapalı | v8.671 / v8.692. Acik: geri cekilmede ilk takilmada (3.5-7 sn hareketsiz, baski < 0.3) o asker AWARE + hedef alma kapali kosar; sicrama sonunda COMBAT + hedef alma geri verilir. Neden: RPT 29ac2821 geri cekilme sicramalarinin ilk saniyelerinde asker-saniyelerin %86'si hareketsiz (saldiri hedefi var, MOVE komutu, hiz 0). Dezavantaj: kosarken karsilik atesi verilmez. Varsayilan kapali. |
+| `cephane40Kalan` | Cephane paylasimi: 40 mm vericide kalacak en az mermi | 1–8 | 2 | v8.889. 40 mm verici aktarimdan sonra kendinde en az bu kadar 40 mm birakir; bir aktarimda en cok 3 mermi verilir (alici 3'e tamamlanir). Varsayilan 2 (eski: 5, tek mermi). 1-8. |
+| `cephane40Min` | Cephane paylasimi: 40 mm verici icin en az mermi | 3–12 | 4 | v8.889 (RPT 8329f5b4: 40 mm alicisi 30 kez 'verici yok'; her bombaatar 4-5 mermi tasiyor, esik koda >= 6 sabitti). 40 mm mermisi biten bombaatara ayni gruptan verici, alicinin silahina uyan en az bu kadar 40 mm tasimali. Varsayilan 4 (eski sabit 6). 3-12. Verici kendinde cephane40Kalan kadar birakir. |
 | `cephaneVericiKalan` | Cephane paylasimi: vericide kalacak en az sarjor | 2–7 | 4 | v8.872. Verici aktarimdan sonra kendinde en az bu kadar uyumlu sarjor birakir (MG / AT asistani esi haric: 1). Varsayilan 4 = eski; 3 onerilir. 2-7. |
 | `cephaneVericiMin` | Cephane paylasimi: verici icin en az sarjor | 3–8 | 5 | v8.872 (RPT ae90ca80 / 6fa791ad: 23 aliciden 22'sinde 'verici yok', tamamlanan aktarim 0; verici esigi koda >= 5 sabitti). Tufek / MG icin verici, alicinin silahina uyan en az bu kadar sarjor tasimali. Varsayilan 5 = eski; 4 onerilir. 3-8. Verici kendinde cephaneVericiKalan kadar birakir (en az bir sarjor verebilmesi icin Min > Kalan olmali). |
 | `cevreProfil` | Cevre profili: cover ayarlari bulunulan yere gore degissin (bukalemun) | liste (Kapali (statik, eski), Otomatik (konuma gore), Sabit: ORMAN, Sabit: KENTSEL / CQB, Sabit: ACIK ARAZI) | Otomatik (konuma gore) | v8.738 (kullanici: 'ormanlik, cqb, acik alan, lythium loglarina gore profil olustur, bulunduklari konuma gore dinamik degissin, CBA'dan opsiyonel'). OTOMATIK: her askerin cevresi (agac / sert nesne / bina sayisi) taranir; ORMAN, KENTSEL (CQB / Lythium), ACIK (nesnesiz arazi) ya da KARISIK profili secilir (histerezisli); siper yaricapi, sahte siper cezasi, yan yon / rota riski agirligi, ust kat on tarama yaricapi, yatma kademesi, uzak hucum siniri profile gore olceklenir (sizin CBA degeriniz TABAN). Kapali = tamamen statik (eski). Sabit secenekler tek profili zorlar. |

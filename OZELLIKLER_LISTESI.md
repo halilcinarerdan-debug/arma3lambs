@@ -1,4 +1,4 @@
-# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.888)
+# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.889)
 
 > **v8.503 (dal `claude/sade-waypoint`) — SADELESTIRME NOTU:** komutan plani / ELITE Objektif (Saldiri-Savunma) / Harekat / personel nakli (V2) / recon / HQ-US / hendek-mevzi kurulumu / tank duellosu katmani KALDIRILDI. Bu belgede bu konulara ait bolumler TARIHSELDIR (eski dallarda gecerli: `claude/nakil-v2`, `claude/tasarimci-makro`). Gecerli omurga: waypoint + tetik + makro koordinasyon (Kumanda, Karakol, Garnizon, Gozetleme, Gorev Ata) + FPV / IHA + taktik tepkiler + senaryo modu. Ayrinti: DEVIR_LOGU_v7.0.txt v8.503, YOL_HARITASI_v8.4xx.md Asama 10.
 
@@ -329,3 +329,4 @@ Konu özeti (kapatma anahtarı / CBA ayarı ilgili maddede):
 - Mekanize taktikleri (araç ateş desteği, ineceği nokta), moral → davranış katmanı.
 
 - **v8.404 HAREKAT KATMANI** (3DEN 'ELITE Harekat' + Objektif 'Harekat fazi'; Zeus 'ELITE Harekat Kontrol'): fazli harekat (H-saati, faz gecisi, toparlanma, sure siniri); oyuncuya ARMA GOREVI + taslak OPORD + rol gorevi; bot komutasinda oynayis (lideri bot olan oyunculu grup ELITE altinda). ELITE C2 oyuncu komuta menusu kaldirildi (oyuncu tarafi TC2). Ayrinti: DEVIR_LOGU_v7.0.txt v8.404.
+- **40 mm cephane paslama (v8.889)**: RPT 8329f5b4'te 40 mm alicisi 30 kez 'verici yok' (her bombaatar 4-5 mermi tasiyor, verici esigi koda >= 6 sabitti). CBA `cephane40Min` (varsayilan 4) ve `cephane40Kalan` (varsayilan 2); aktarimda alici 3'e tamamlanir (en cok 3 mermi). Oyunda DENENMEDI.

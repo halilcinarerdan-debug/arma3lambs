@@ -7,7 +7,7 @@
  * ALICI (4 sn'de bir, yerel gruplar, piyade, oyuncu degil, bayilmamis, forceMove / taktik kilitli degil):
  *   TUFEK / MG: ana sarjor stogu (envanter, 40mm HARIC) < 2.5 x sarjor kapasitesi   |   40MM (UGL'li): envanterde 40mm < 3
  *   EL BOMBASI: parcali bomba 0 (tufekci / hekim haric herkes)   |   DUMAN: grup lideri / MG tasiyicisinin dumani 0
- * VERICI: ayni grup, tufek / MG icin >= 5 sarjor (kendinde >= 4 kalir) ve ALICININ silahina uyumlu sarjor (compatibleMagazines); bomba icin >= 3 (en az 2 kalir).
+ * VERICI: ayni grup, tufek / MG icin >= 5 sarjor (kendinde >= 4 kalir) ve ALICININ silahina uyumlu sarjor (compatibleMagazines); bomba icin >= 3 (en az 2 kalir); 40 mm icin >= CBA cephane40Min (4), kendinde cephane40Kalan (2) kalir (v8.889).
  *   Sira: ESLE (buddy) -> en cok stoku olan (ammo bearer) -> en yakin.
  * HAREKET: <= 6 m ise hemen (1.5 sn yukleme beklemesi); sakin (temas >= 15 sn yok) ise verici alici yanina yurur (<= 40 m, 25 sn sinir), aktarimdan sonra doFollow; temasta YALNIZ <= 6 m ESLER arasi.
  * Aktarim FIZIKSEL: verici 'PutDown' animasyonuyla mermiyi / bombayi YERE birakir (GroundWeaponHolder, aliciya 1.5 m), alici GIDIP YERDEN ALIR (50 sn; alamazsa 120 sn yerde kalir). 1-2 sarjor (alicinin 0 yedegi varsa 2), en dolu sarjor; 1 bomba. ('PutDown' aksiyon adi dogrulanamadi: gecersizse animasyon oynamaz, aktarim yine yapilir.) Grupta ayni anda 1 aktarim; alici 15 sn bekleme.   Kapatma: lambs_danger_cephanePaylasOff = true.   Log: [CEPHANE] (ilk 100) + [CEPHANE-OZET] 90 sn
@@ -378,7 +378,8 @@ private _calis = {
                             (count _vm) >= ([(((missionNamespace getVariable ["lambs_danger_cephaneVericiMin", 5]) max 3) min 8), 2] select _asistEsi)   // v8.872: verici esigi CBA cephaneVericiMin (varsayilan 5 = eski)
                         };
                         // v8.357: 40 mm alicinin ayni tur (compatible) atesleme mermisini >= 6 tasiyan verici (kendinde >= 5 kalir); eskiden 'false' idi -> alici secilip verici bulunamayan bosuna aday (RPT 31-10: 90 sn'de 13 kez)
-                        case "40MM": { (({(toLower (_x select 0)) in (_aTbl select 10)} count (_x select 11)) >= 6) };
+                        // v8.889 (RPT 8329f5b4: 40MM alicisi 30 kez 'verici yok'; grenadier'lar 4-5 mermi tasiyor, esik koda >= 6 sabitti): CBA cephane40Min (varsayilan 4; eski 6)
+        case "40MM": { (({(toLower (_x select 0)) in (_aTbl select 10)} count (_x select 11)) >= (((missionNamespace getVariable ["lambs_danger_cephane40Min", 4]) max 3) min 12)) };
                         case "PARCALI": { (_x select 5) >= 3 };
                         case "DUMAN": { (_x select 6) >= 3 };
                         default { false };
@@ -431,6 +432,13 @@ private _calis = {
                     private _asistV = ([_v] call _asistFn) isNotEqualTo "" && {_v isEqualTo _buddy || {_a isEqualTo (_v getVariable [QGVAR(buddy), objNull])}};
                     private _kalir = [(((missionNamespace getVariable ["lambs_danger_cephaneVericiKalan", 4]) max 2) min 7), 1] select _asistV;   // v8.872: CBA cephaneVericiKalan (varsayilan 4 = eski)   // verici kendinde en az bu kadar birakir
                     _adet = (((4 - (_aTbl select 2)) max 1) min 3) min ((_vN - _kalir) max 1);
+                };
+                // v8.889: 40MM aktarimi da birden fazla mermi verebilir (alici 3'e tamamlanir, en cok 3); verici kendinde CBA cephane40Kalan (varsayilan 2) birakir
+                if (_tur isEqualTo "40MM") then {
+                    private _gM40 = _aTbl select 10;
+                    private _vN40 = {(toLower (_x select 0)) in _gM40} count (_vTbl select 11);
+                    private _kalir40 = ((missionNamespace getVariable ["lambs_danger_cephane40Kalan", 2]) max 1) min 8;
+                    _adet = (((4 - (_aTbl select 4)) max 1) min 3) min ((_vN40 - _kalir40) max 1);
                 };
                 private _sebep = format ["alici %1 (kalan %2 sarjor / %3 parcali / %4 duman) | verici stok %5 | %6", _tur, _aTbl select 2, _aTbl select 5, _aTbl select 6, _vTbl select 2, ["buddy / en cok stok", "esi"] select (_v isEqualTo _buddy)];
                 _basladi = true;
