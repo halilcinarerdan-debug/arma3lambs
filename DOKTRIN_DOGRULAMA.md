@@ -58,9 +58,9 @@ Kitaplar **ilke** verir, **sayı** neredeyse vermez. Aşağıdaki profil sayıla
 5. ~~Yakın (≤ 50 m) pusuya tepki~~ KISMEN YAPILDI (v8.879, `siperYakinM` 25 → 50: ≤ 50 m'de görünür düşmana uzak siper için koşmaz, dövüşür; > 50 m ayrımı mevcut mantıkla).
 6. TC 7-100.3 ve ATP 3-21.8'in şekil sayfaları (3-28 … 3-35; metinde yok) görsel kontrol.
 
-## Doktrin preset dosyaları (v8.889; hepsi BUGUN_TAM_DOSYA'nın kopyası, yalnız 3 doktrin satırı farklı, `doktrinIkili = true`)
+## Doktrin preset dosyaları (v8.890; hepsi BUGUN_TAM_DOSYA'nın kopyası, yalnız 3 doktrin satırı farklı, `doktrinIkili = true`)
 | Dosya | BLUFOR | OPFOR | INDEPENDENT |
 |---|---|---|---|
-| `CBA_LAMBS_Danger_DOKTRIN_ABD_v8.889.txt` | ABD | ABD | ABD (eşit) |
-| `CBA_LAMBS_Danger_DOKTRIN_DUZENSIZ_v8.889.txt` | DÜZENSİZ | DÜZENSİZ | DÜZENSİZ |
-| `CBA_LAMBS_Danger_DOKTRIN_KARMA_BLUFOR_ABD_OPFOR_DUZENSIZ_v8.889.txt` | ABD | DÜZENSİZ | ABD |
+| `CBA_LAMBS_Danger_DOKTRIN_ABD_v8.890.txt` | ABD | ABD | ABD (eşit) |
+| `CBA_LAMBS_Danger_DOKTRIN_DUZENSIZ_v8.890.txt` | DÜZENSİZ | DÜZENSİZ | DÜZENSİZ |
+| `CBA_LAMBS_Danger_DOKTRIN_KARMA_BLUFOR_ABD_OPFOR_DUZENSIZ_v8.890.txt` | ABD | DÜZENSİZ | ABD |
