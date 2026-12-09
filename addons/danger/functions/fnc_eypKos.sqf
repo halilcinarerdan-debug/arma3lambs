@@ -147,7 +147,8 @@ private _gucEfektif = round (((if (_gucOv >= 0) then {_gucOv} else {missionNames
 private _tetikT = _tetik + (if (_arac) then {3 + ([0, 5, 12] select _gucEfektif)} else {0});
 private _logT = 0;
 private _sonPoz = getPosATL _v;
-while {alive _b && {!_bitti} && {time < (_t0 + _sure)}} do {
+// v8.891 (RPT 39a431f7: piyade bombaci 82 m'de ACE ile BAYGIN oldu, 'alive' kaldigi icin dongu 32 sn bos bekleyip 'zaman asimi' ile bitti, patlamadi): baygin (INCAPACITATED / UNCONSCIOUS / ACE) bombaci = vuruldu (cihaz olunce patlama sansi canliBombaOlumSans)
+while {alive _b && {!_bitti} && {time < (_t0 + _sure)} && {!((lifeState _b) in ["INCAPACITATED", "UNCONSCIOUS"])} && {!(_b getVariable ["ACE_isUnconscious", false])}} do {
     private _dt = 0.4;
     if (!isNull _v) then { _sonPoz = getPosATL _v; };
     _b setVariable [QGVAR(taktikKilit), time + 8];
@@ -366,7 +367,7 @@ if (alive _b && {!_arac}) then { _b doWatch objNull; };
 if (isNull _b) then {
     _sonuc = "silindi";
 } else {
-    if (!alive _b && {_sonuc isNotEqualTo "PATLADI"}) then { _sonuc = "vuruldu / oldu"; };
+    if ((!alive _b || {(lifeState _b) in ["INCAPACITATED", "UNCONSCIOUS"]} || {_b getVariable ["ACE_isUnconscious", false]}) && {_sonuc isNotEqualTo "PATLADI"}) then { _sonuc = "vuruldu / oldu"; };
 };
 if (_sonuc isEqualTo "PATLADI" || {isNull _v} || {!alive _v}) then { deleteVehicle (_v getVariable [QGVAR(eypVaril), objNull]); };
 
