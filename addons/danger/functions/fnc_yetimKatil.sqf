@@ -4,8 +4,8 @@
  * TEK KALANLAR DIGER SQUAD'A KATILIR (v8.67) — grupta <= 2 canli asker kalirsa en yakin dost squad'a katilir (joinSilent).
  *
  * Kural (kullanici istegi: "telsizleri varsa veya yakin mesafede ise"):
- *   - <= 150 m icinde uygun dost grup: dogrudan katilir
- *   - telsiz (ItemRadio / ACRE / TFAR "radio|prc|anprc") varsa ve hedef liderde de telsiz varsa <= 1500 m: hedefe dogru ilerler ([ZEKA-YETIM] YOLDA), <= 150 m ye gelince katilir; 120 sn icinde varamazsa vazgecer
+ *   - <= yetimYakinM (CBA, 150 m) icinde uygun dost grup: dogrudan katilir
+ *   - telsiz (ItemRadio / ACRE / TFAR "radio|prc|anprc"): CBA yetimRadyoSart (2 iki lider [eski], 1 biri yeter [v8.892 varsayilan], 0 gerekmez), <= yetimRadyoM (1500 m): hedefe dogru ilerler ([ZEKA-YETIM] YOLDA), <= 150 m ye gelince katilir; 120 sn icinde varamazsa vazgecer
  *   - hedef: ayni taraf, oyuncu icermeyen, >= 3 canli, katilimdan sonra <= 14 kisi, retreat / yer-degistirme disinda
  * AI hilesi yok: tum bilgi dost birimlerin gercek konumu / ekipmanidir (telsiz yoksa yalniz gorus mesafesi). Kapatma: lambs_danger_yetimOff = true.   Log: [ZEKA-YETIM]
  *
@@ -22,6 +22,8 @@ diag_log "[ZEKA-YETIM] tek kalan katilim watchdog'u baslatildi (v8.67)";
 private _calis = {
     missionNamespace setVariable ["lambs_danger_yetimAdim", "basladi"];
     private _logN = 0;
+    // v8.892 (kullanici: 'tek kalan elemanlarin baska squada katildigini hic gormedim'; RPT 39a431f7: 25 dk'da tek [ZEKA-YETIM] 'uygun dost grup YOK (telsiz:true)'): kurallar CBA'ya baglandi
+    //   yetimYakinM (dogrudan katilma / aday mesafesi, 150), yetimRadyoM (telsizle aday mesafesi, 1500), yetimRadyoSart (2 = iki lider de telsizli [eski], 1 = biri yeter, 0 = telsiz gerekmez), yetimMinHedef (hedef grupta en az canli, 3)
     private _telsizMi = {
         params ["_u"];
         private _oge = (assignedItems _u) + (items _u);
@@ -55,7 +57,11 @@ private _calis = {
             // mevcut yoldaki hedef
             private _hedefG = _g getVariable [QGVAR(yetimHedef), grpNull];
             private _hedefL = leader _hedefG;
-            private _gecerli = (!isNull _hedefG) && {!isNull _hedefL} && {alive _hedefL} && {(count ((units _hedefG) select {alive _x})) >= 3};
+            private _yakinM = ((missionNamespace getVariable ["lambs_danger_yetimYakinM", 150]) max 50) min 600;
+            private _radyoM = ((missionNamespace getVariable ["lambs_danger_yetimRadyoM", 1500]) max 150) min 3000;
+            private _radyoSart = ((missionNamespace getVariable ["lambs_danger_yetimRadyoSart", 1]) max 0) min 2;
+            private _minHedef = ((missionNamespace getVariable ["lambs_danger_yetimMinHedef", 3]) max 2) min 6;
+            private _gecerli = (!isNull _hedefG) && {!isNull _hedefL} && {alive _hedefL} && {(count ((units _hedefG) select {alive _x})) >= _minHedef};
 
             if (!_gecerli) then {
                 _hedefG = grpNull;
@@ -66,11 +72,12 @@ private _calis = {
                     private _al = leader _ag;
                     if (isNull _al || {!alive _al} || {isPlayer _al}) then { continue };
                     private _ac = (units _ag) select {alive _x};
-                    if ((count _ac) < 3 || {(count _ac) + _n > 14} || {(_ac findIf {isPlayer _x}) > -1}) then { continue };
+                    if ((count _ac) < _minHedef || {(count _ac) + _n > 14} || {(_ac findIf {isPlayer _x}) > -1}) then { continue };
                     if (_ag getVariable [QGVAR(isRetreating), false] || {_ag getVariable [QGVAR(isSonDirenis), false]}) then { continue };
                     private _d = _poz distance2D (getPosATL _al);
-                    private _yakin = _d <= 150;
-                    private _radyo = _telsizim && {[_al] call _telsizMi} && {_d <= 1500};
+                    private _yakin = _d <= _yakinM;
+                    private _radyoOk = switch (_radyoSart) do { case 0: {true}; case 1: {_telsizim || {[_al] call _telsizMi}}; default {_telsizim && {[_al] call _telsizMi}} };
+                    private _radyo = _radyoOk && {_d <= _radyoM};
                     if (_yakin || _radyo) then { _adaylar pushBack [_d, _ag, _yakin]; };
                 } forEach (allGroups select {side _x isEqualTo _taraf});
                 if (_adaylar isEqualTo []) then {
@@ -95,7 +102,7 @@ private _calis = {
 
             private _hl = leader _hedefG;
             private _dm = _poz distance2D (getPosATL _hl);
-            if (_dm <= 150) then {
+            if (_dm <= _yakinM) then {
                 { [_x] joinSilent _hedefG; } forEach _canli;
                 if (_logN < 120) then {
                     _logN = _logN + 1;

@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.891 · Preset: `CBA_LAMBS_Danger_v8.891.txt` · 730 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.892 · Preset: `CBA_LAMBS_Danger_v8.892.txt` · 734 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.891.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.892.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (426 ayar)
+### ELITE siper (430 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -586,6 +586,10 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `yereAtesMermi` | Hostile act: yere ates mermi sayisi | 5–60 | 30 | v8.789. Hep modunda govdeye bosaltilan mermi (doktrine gore modunda doktrinin yereAtesMermi degeri). Varsayilan 30. |
 | `yereAtesOlu` | Hostile act: OLU dusman govdesine magdump | açık/kapalı | açık | v8.790. Acik: taze (<= 120 sn) olu dusman govdesine yere ates edilir. Kapali: oluye atilmaz. Varsayilan ACIK. |
 | `yereAtesOyuncu` | Hostile act: baygin / olu OYUNCUYA da | açık/kapalı | açık | v8.789. Acik: yere ates baygin (revive / ACE) oyuncuyu da hedef sayar (captive olsa da; teslim / kelepceli haric). Kapali: yalniz AI govdeleri. Varsayilan ACIK. |
+| `yetimMinHedef` | Tek kalan: hedef grupta en az canli asker | 2–6 | 3 | v8.892. Katilinacak dost grupta en az bu kadar canli asker olmali (katilimdan sonra toplam <= 14). Varsayilan 3 (eski sabit); 2 = 2 kisilik gruba da katilabilir. |
+| `yetimRadyoM` | Tek kalan: telsizle aday mesafesi (m) | 150–3000 | 1500 | v8.892. Telsiz sarti saglaniyorsa tek kalan bu mesafedeki dost gruba dogru ilerler ve yetimYakinM'e gelince katilir (120 sn'de varamazsa vazgecer). Varsayilan 1500 (eski sabit). |
+| `yetimRadyoSart` | Tek kalan: telsiz sarti (2 iki lider, 1 biri, 0 yok) | 0–2 | 1 | v8.892 (RPT 39a431f7: askerde telsiz var ama hedef grup liderinde yoktu -> 'uygun dost grup YOK'). 2 = tek kalanin lideri VE hedef lider telsizli (eski), 1 = ikisinden biri telsizli yeter (varsayilan), 0 = telsiz gerekmez (yetimRadyoM icindeki en yakin dost gruba gider; hile sayilabilir). |
+| `yetimYakinM` | Tek kalan: dogrudan katilma mesafesi (m) | 50–600 | 150 | v8.892 (RPT 39a431f7: 25 dk'da tek kalan hic katilmadi). Grupta <= 2 canli asker kalirsa bu mesafedeki (>= yetimMinHedef canli) dost gruba katilir. Varsayilan 150 (eski sabit). |
 | `yigilmaAktif` | Yigilma nedeni + cozucu | açık/kapalı | açık | v8.367 (fnc_yigilmaCoz). Ayni yerde (< yaricap) en az 3 AYAKTA asker temasta 6 sn / sakinde 12 sn yigili kalirsa her uyenin NEDENI RPT'ye yazilir ([YIGILMA-NEDEN]: HEKIM / BOMBA / ISTASYON / BOUND-VARIS / EMIR-FM / BINA / ACIK-SIPER-ORTAK / SIPER-YAPIS / BOUND-KAPSAMA / TEMAS-DURAN / FORMASYON-SIKISIK); muaf olmayan (hekim, bomba, istasyon, forceMove, binadaki degil; lider degil) en fazla 2 uye 4-8 m yana bos noktaya tasinir. Bounding kapsama ekibi dahil (fnc_dispersion'in atladigi bosluk). Kapaliyken yalniz mevcut sistemler calisir. |
 | `yigilmaAralik` | Siper noktalari arasi asgari aralik (m) | 2–10 | 6 | fnc_acikSiper: acikta kalan askerin nesne arkasi siper noktasi, daha once ayni gruptaki askere ayrilmis (30 sn) ya da o anda bir dostun durdugu (3 m) noktaya bu mesafeden daha yakin olamaz. Eskiden 1.5 m idi (ayni direge 3-4 asker gidiyordu). v8.390: 4 -> 6 (3-5 m gunduz dagilmasinin ustunde, es isleyen siperler arasi). TASARIM: 6. |
 | `yigilmaYaricap` | Yigilma yaricapi (m) | 1.5–8 | 4 | Bu mesafeden yakin duran 3+ ayakta asker 'yigilma' sayilir. v8.390: 2.5 -> 4 (doktrin: gunduz 3-5 m aralik; granat / RPG alan etkisi tek askerle sinirli kalsin). [DOKTRIN] yigilma olcusu (2.5 m) tani amacli aynen kalir. |
