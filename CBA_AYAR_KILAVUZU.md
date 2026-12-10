@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.895 · Preset: `CBA_LAMBS_Danger_v8.895.txt` · 742 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.896 · Preset: `CBA_LAMBS_Danger_v8.896.txt` · 744 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.895.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.896.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (438 ayar)
+### ELITE siper (440 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -317,6 +317,8 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `gorunurYer` | Gorunur yer degistirme (yatsa bile gorunen asker yeni siper arar) | açık/kapalı | kapalı | v8.860 (kullanici: 'siperi gercekten kusursuz kullanmiyorlar'; RPT 8434b299: hareketsiz askerin %32'si kendi duruşunda gorunur, 162 / 188'i yatsa bile gizli degil). Temasta duran, bilinen dusman 25 m - gorunurYerMaxM arasindaki asker hem goz hem yatik (0.4 m) yukseklikten gorunuyorsa ve gorunurYerS sn surerse acikSiper ile yeni yer aranir (arazi kivrimi, cok acili, cok tehdit testleri dahil; tekrar araligi / kendi siperinde kal kurallari gecerli). Yer degistirdikten sonra 20 sn (x sakinlik) yeniden denenmez. Varsayilan KAPALI. |
 | `gorunurYerMaxM` | Gorunur yer degistirme: en uzak dusman (m) | 60–600 | 400 | v8.860. Bu mesafeden uzaktaki dusman icin yer degistirme yapilmaz (60-600). |
 | `gorunurYerS` | Gorunur yer degistirme: gorunme suresi (sn) | 2–30 | 5 | v8.860. Asker yatsa bile dusmana bu kadar sn BOYUNCA gorunurse yeni yer aranir (2-30). Kisa = hizli yer degistirir ama hiperaktiflesir (sakinlik ile birlikte kullan). |
+| `grupIciKanat` | HQ kanat: grup ici kanat (buyuk grubu ikiye bol) | açık/kapalı | kapalı | v8.896 (kullanici: '4-9 kisilik yapilar manevra yapabilir mi'). Acik: kanat isteyen (sabitleyen) grup icin baska musait manevra grubu YOKSA ve grupta >= grupIciKanatMin saglikli asker varsa, lider / MG / nisanci / saglikci haric en yakin 3-4 tufekli ayri bir gruba bolunur ve kanat emri (KANAT -> SALDIRI) alir; bitince ebeveyne geri katilir. Kapali: eski (yalniz iki ayri grup arasi kanat). Varsayilan KAPALI (oyunda denenmedi). |
+| `grupIciKanatMin` | Grup ici kanat: bolunecek grupta en az saglikli asker | 4–12 | 6 | v8.896. Grup bu kadar saglikli askere sahipse bolunebilir (manevra timi ~%40, 3-4 kisi; geride en az 3 kalir). Varsayilan 6. 4-12. |
 | `hakimNokta` | MG / nisanci / AT: planli hakim nokta (elevation) | açık/kapalı | açık | v8.669 (yol haritasi madde 12 + 7). Bounding ates ussu kurulurken MG / nisanci / AT (FSE) icin 3 halka x 12 yonde yukseklik avantaji, atis alani kapsami (tehdit merkezi +-18 / +-12 m, yatik goz), menzil bandi (MG 120-500, nisanci 200-700, AT 80-350 m), sert siper ve ufuk cizgisi (-22) puanlanir; mevcut konumdan en az 8 puan iyiyse oraya gider (yenilemede 14, 45 sn'de bir). Dusmana lambs_danger_hakimYaklasma'dan fazla yaklasmaz. Kapali = eski araziAnaliz hakim noktasi / findCover. Log: [MG-HAKIM]. |
 | `hakimYaklasma` | Hakim nokta: dusmana en cok yaklasma (m) | 0–60 | 15 | v8.669. Hakim nokta mevcut konumdan dusmana bu kadardan fazla yaklasamaz (varsayilan 15 m; 0 = hic yaklasmaz). MG one kosmasin diye. |
 | `hakimYaricap` | Hakim nokta: arama yaricapi (m) | 20–80 | 45 | v8.669. MG / nisanci / AT icin hakim nokta aramasinin ust siniri (varsayilan 45 m; uzak nokta = gec kurulum, ates ussu kurulum tavani mesafeye gore 16 sn'ye kadar uzar). |

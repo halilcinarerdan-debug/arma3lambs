@@ -76,7 +76,12 @@ private _kaldir = [];
         if ((time - _t0) > 120) then { _kaldir pushBack _k; };
     };
 } forEach lambs_danger_hqKanatlar;
-{ lambs_danger_hqKanatlar deleteAt _x; } forEach _kaldir;
+{
+    // v8.896: grup ici kanat timi (alt tim) ebeveyne geri katilir
+    private _kyG = (lambs_danger_hqKanatlar getOrDefault [_x, []]) param [0, grpNull];
+    if (!isNull _kyG && {!isNull (_kyG getVariable ["lambs_danger_altTimEbeveyn", grpNull])}) then { [_kyG] call FUNC(grupIciKanatBirles); };
+    lambs_danger_hqKanatlar deleteAt _x;
+} forEach _kaldir;
 
 // 2) yeni manevra
 private _calisan = {!isNull (_x select 0) && {(side (leader (_x select 0))) isEqualTo _taraf}} count (values lambs_danger_hqKanatlar);   // v8.887: taraf basina en cok 2 (eskiden iki taraf toplami)
@@ -99,7 +104,7 @@ private _musaitlar = _tahta select {
     && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
     && {(time - (_mg getVariable ["lambs_danger_hqGorevT", -999])) > 5}   // v8.887: ayni HQ turunda baska emir (destek / takviye) almis grup (tahta bayat) alinmaz
 };
-if (_musaitlar isEqualTo []) exitWith {false};
+if (_musaitlar isEqualTo [] && {!(missionNamespace getVariable ["lambs_danger_grupIciKanat", false])}) exitWith {false};   // v8.896: grup ici kanat aciksa musait grup olmasa da istek sahibine bakilir
 
 private _istekler = _tahta select {
     private _g = _x get "g";
@@ -132,6 +137,13 @@ private _menzil = [_iG, "hqKanatM", 900] call FUNC(dk);
 private _adaylar = _musaitlar select {
     private _d = (_x get "poz") distance2D _iPoz;
     (_x get "g") isNotEqualTo _iG && {_d >= 80} && {_d <= _menzil}
+};
+// v8.896 GRUP ICI KANAT (kullanici: 'alt gruba bol, yap'): baska musait manevra grubu yoksa sabitleyen grup kendi icinden bir tim ayirir (fnc_grupIciKanat), kayit silinince geri katilir
+if (_adaylar isEqualTo [] && {missionNamespace getVariable ["lambs_danger_grupIciKanat", false]}) then {
+    private _ng = [_iG] call FUNC(grupIciKanat);
+    if (!isNull _ng && {!isNull (leader _ng)}) then {
+        _adaylar = [createHashMapFromArray [["g", _ng], ["poz", getPosATL (leader _ng)], ["n", count ((units _ng) select {alive _x})]]];
+    };
 };
 if (_adaylar isEqualTo []) exitWith {false};
 private _sirali = [_adaylar, [], { -((_x get "poz") distance2D _iPoz) + (10 * (_x get "n")) }, "DESCEND"] call BIS_fnc_sortBy;

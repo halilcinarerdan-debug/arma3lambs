@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.895"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.896"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -765,6 +765,13 @@ def kabul(path):
         ekle("HQ KANAT (emir / saldiri / iptal)", "KONTROL" if (uzak_ or cak_) else "BILGI", "EMIR %d | SALDIRI %d (kanat noktasina mesafe: %s; > 150 m olan %d, 0 olmali) | IPTAL %d (%s) | CAKISAN EMIR (ayni grup ayni saniyede KANAT + FEINT) %d (0 olmali) | KONTROL: IPTAL cok, SALDIRI az ise manevra unsurlari kanat noktasina varamiyor (hiz / arazi / cekilme)" % (hk_e, len(hk_s), hk_s or "-", len(uzak_), len(hk_i), dict(ned_) or "-", cak_))
     else:
         ekle("HQ KANAT (emir / saldiri / iptal)", "VERI YOK", "[HQ-KANAT] yok (kanat emri verilmedi; musait + >= 4 kisilik grup ve sabit temasli istek sahibi gerekir)")
+    # v8.896 GRUP ICI KANAT: [GRUP-IC-KANAT] BOLUNDU / BIRLESTI (CBA grupIciKanat)
+    gb_ = [l_ for l_ in L if "[GRUP-IC-KANAT] BOLUNDU" in l_]
+    gr_ = [l_ for l_ in L if "[GRUP-IC-KANAT] BIRLESTI" in l_]
+    if gb_ or gr_:
+        ekle("GRUP ICI KANAT (bolunme / birlesme)", "KONTROL" if len(gb_) > len(gr_) + 1 else "BILGI", "BOLUNDU %d | BIRLESTI %d | KONTROL: bolunen > birlesen ise tim ebeveyne donmedi (sonra YETIM / BUDDY / grup sayisi telemetrisine bak); [HQ-KANAT] SALDIRI / IPTAL ile birlikte oku" % (len(gb_), len(gr_)))
+    else:
+        ekle("GRUP ICI KANAT (bolunme / birlesme)", "VERI YOK", "[GRUP-IC-KANAT] yok (CBA grupIciKanat kapali ya da kanat istegi / >= grupIciKanatMin saglikli asker yok)")
     # v8.886 KOORD-ASINMA: asinan grubun yakin dost gruplari o sirada ne yapiyordu
     ka_l = [l for l in L if "[KOORD-ASINMA] " in l]
     if ka_l:
