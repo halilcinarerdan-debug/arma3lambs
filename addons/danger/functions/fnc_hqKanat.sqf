@@ -7,9 +7,9 @@
  * iki kanattan gelinirse cift kusatma. Sabitleyen grup dusmani basindirir, manevra unsuru dusmanin ates hattinin DIKINDEN yaklasir.
  * Takviye modulunden farki: takviye grup ZOR DURUMDAYKEN yardim gonderir; kanat manevrasi grup SABIT temastayken (zayif degil) ikinci grubu dusmanin yanina yollar.
  *
- * ISTEK SAHIBI (sabitleyen): temasta >= 20 sn, commanderAssess durumu taze, guc orani <= 1.15, kayip < %40, >= 3 kisi, en yakin dusman 60-450 m,
- *   retreat / kacis / son direnis YOK, son 150 sn'de kanat emri almamis, taraf basina en cok 2 es zamanli manevra.
- * MANEVRA UNSURU: tahta 'musait' grup, >= 4 kisi, 80 - hqKanatM (900) m. Skor = -mesafe + 10 * kisi.  >= 3 musait ve dusman >= 4 kisi ise IKI grup (karsit kanatlar: cift kusatma).
+ * ISTEK SAHIBI (sabitleyen): temasta >= hqKanatTemasS (CBA, 20 sn), commanderAssess durumu taze, guc orani <= hqKanatGucOran (1.15), kayip < hqKanatKayipMax (%40), >= hqKanatIstekMin (3) kisi, en yakin dusman 60-450 m,
+ *   retreat / kacis / son direnis YOK, son hqKanatAralikS (150) sn'de kanat emri almamis, taraf basina en cok 2 es zamanli manevra.
+ * MANEVRA UNSURU: tahta 'musait' grup, >= hqKanatManevraMin (4) kisi, 80 - hqKanatM (900) m. Skor = -mesafe + 10 * kisi.  >= 3 musait ve dusman >= 4 kisi ise IKI grup (karsit kanatlar: cift kusatma).
  * KANAT NOKTASI: dusmandan 140 m, sabitleyen -> dusman ekseninin +-85 derecesi (musait grubun yakin oldugu kanat; su ise +-70); sabitleyenin ates hattina DIK.
  * VARIS: kanat noktasina < 60 m ya da 150 sn -> SALDIRI emri (tacticsAssault, hedef: sabitleyenin bildigi dusman noktasi).
  * Log: [HQ-KANAT] EMIR / SALDIRI (ilk 150 satir). Kapatma: lambs_danger_hqKanatV1 = false; doktrin anahtari hqKanat (varsayilan true), hqKanatM (900).
@@ -82,11 +82,19 @@ private _kaldir = [];
 private _calisan = {!isNull (_x select 0) && {(side (leader (_x select 0))) isEqualTo _taraf}} count (values lambs_danger_hqKanatlar);   // v8.887: taraf basina en cok 2 (eskiden iki taraf toplami)
 if (_calisan >= 2) exitWith {false};
 
+// v8.895 (kullanici: 'manevra grubu 4 kisi, guc orani / kayip, temas suresi, emir bekleme cok tutucu; 1 3 ve 4 yapalim, CBA'ya bagla'): esikler CBA (varsayilanlar eski sabitlerle ayni)
+private _manevraMin = ((missionNamespace getVariable ["lambs_danger_hqKanatManevraMin", 4]) max 2) min 8;
+private _istekMin = ((missionNamespace getVariable ["lambs_danger_hqKanatIstekMin", 3]) max 2) min 8;
+private _gucOran = ((missionNamespace getVariable ["lambs_danger_hqKanatGucOran", 1.15]) max 0.8) min 3;
+private _kayipMax = ((missionNamespace getVariable ["lambs_danger_hqKanatKayipMax", 0.4]) max 0.2) min 0.9;
+private _temasS = ((missionNamespace getVariable ["lambs_danger_hqKanatTemasS", 20]) max 0) min 60;
+private _aralikS = ((missionNamespace getVariable ["lambs_danger_hqKanatAralikS", 150]) max 30) min 300;
+
 // v8.887 (RPT 933c3371): 'musait' taktik bayragi yoksa true; komutan karari WITHDRAW / PEEL / DELAY olan (son 150 sn) ya da kacis kilidindeki grup manevra unsuru OLAMAZ (hucum ailesi yasak, emir bosa gidiyordu)
 private _musaitlar = _tahta select {
     private _mg = _x get "g";
     private _mKr = _mg getVariable ["lambs_danger_cmdSonKarar", ""];
-    (_x get "musait") && {(_x get "n") >= 4}
+    (_x get "musait") && {(_x get "n") >= _manevraMin}
     && {!((_mKr in ["WITHDRAW", "PEEL", "DELAY"]) && {(time - (_mg getVariable ["lambs_danger_cmdSonKararZaman", -999])) < 150})}
     && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
     && {(time - (_mg getVariable ["lambs_danger_hqGorevT", -999])) > 5}   // v8.887: ayni HQ turunda baska emir (destek / takviye) almis grup (tahta bayat) alinmaz
@@ -97,15 +105,15 @@ private _istekler = _tahta select {
     private _g = _x get "g";
     private _sit = _x get "sit";
     (_x get "temasta")
-    && {(time - (_g getVariable ["lambs_danger_hqTemasBas", time])) >= 20}
-    && {(_x get "n") >= 3}
-    && {(_x get "kayip") < 0.4}
-    && {(time - (_g getVariable ["lambs_danger_hqKanatT", -999])) > 150}
+    && {(time - (_g getVariable ["lambs_danger_hqTemasBas", time])) >= _temasS}
+    && {(_x get "n") >= _istekMin}
+    && {(_x get "kayip") < _kayipMax}
+    && {(time - (_g getVariable ["lambs_danger_hqKanatT", -999])) > _aralikS}
     && {[_g, "hqKanat", true] call FUNC(dk)}
     && {!(_g getVariable ["lambs_danger_isRetreating", false])} && {!(_g getVariable ["lambs_danger_isBreakingContact", false])} && {!(_g getVariable ["lambs_danger_isSonDirenis", false])}
     && {
         (_sit isEqualType []) && {(count _sit) >= 8} && {(time - (_sit select 0)) < 30}
-        && {(_sit select 5) <= 1.15} && {(_sit select 1) >= 60} && {(_sit select 1) <= 450} && {(_sit select 2) >= 1}
+        && {(_sit select 5) <= _gucOran} && {(_sit select 1) >= 60} && {(_sit select 1) <= 450} && {(_sit select 2) >= 1}
         && {(_sit select 7) isEqualType []} && {(_sit select 7) isNotEqualTo [0, 0, 0]}
     }
 };
