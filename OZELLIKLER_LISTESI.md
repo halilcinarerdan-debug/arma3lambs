@@ -1,4 +1,4 @@
-# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.901)
+# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.902)
 
 > **v8.503 (dal `claude/sade-waypoint`) — SADELESTIRME NOTU:** komutan plani / ELITE Objektif (Saldiri-Savunma) / Harekat / personel nakli (V2) / recon / HQ-US / hendek-mevzi kurulumu / tank duellosu katmani KALDIRILDI. Bu belgede bu konulara ait bolumler TARIHSELDIR (eski dallarda gecerli: `claude/nakil-v2`, `claude/tasarimci-makro`). Gecerli omurga: waypoint + tetik + makro koordinasyon (Kumanda, Karakol, Garnizon, Gozetleme, Gorev Ata) + FPV / IHA + taktik tepkiler + senaryo modu. Ayrinti: DEVIR_LOGU_v7.0.txt v8.503, YOL_HARITASI_v8.4xx.md Asama 10.
 
@@ -343,3 +343,4 @@ Konu özeti (kapatma anahtarı / CBA ayarı ilgili maddede):
 - **coverHug boş siper hedefi hatası düzeltildi (v8.899)**: `acikSiperHedef` siper hedefi temizlenince `[[], 0]` kalıyor; ağaç/nesne arkasına yapışma bloğu boş konumla `distance2D` çağırıp 'Type Any, expected Number' hatası veriyordu (RPT 436cdb7f). Boş konum artık atlanır. Oyunda DENENMEDI.
 - **HQ kanat: gevşek manevra adayı (v8.900)**: CBA `hqKanatGevsek` (varsayılan KAPALI; HARDCORE açık). Açıkken 'müsait' (temassız) olmayan grup, geri çekilme / kaçış / son direniş / pusu / keşif / plan DIŞINDA, kayıp < `hqKanatGevsekKayip` (0.45), en yakın düşman ≥ `hqKanatGevsekDusmanM` (60 m) ve ağır baskıda (seviye ≥3) en çok 1 askeri varsa kanat manevra unsuru olabilir. RPT 31b59160: 3 grup da temasta + meşgul, müsait 0, kanat hiç çıkmadı. Oyunda DENENMEDI.
 - **HQ kanat: varma süresi + manevra uzaklığı CBA (v8.901)**: `hqKanatZamanS` (150) ve `hqKanatManevraMaksM` (900) CBA oldu; HARDCORE 270 / 350. RPT 537f3c63: gevşek aday sonrası 6 kanat emri, 0 SALDIRI (zaman aşımı 233–274 m kala, bir grup WITHDRAW). Oyunda DENENMEDI.
+- **HQ kanat: komutan taktiği kanatı ezmesin (v8.902)**: RPT 46cdd764'te kanat emri verilen grup 23 sn sonra kendi komutan kararıyla BOUNDING başlatıp kanat hareketini eziyordu (4 emir, 0 saldırı). KANAT emri süresince grup `isExecutingTactic` sayılır; kayıt silinince ya da `hqKanatZamanS` + 20 sn sonra bırakılır. CBA `hqKanatKilit` (varsayılan açık). Oyunda DENENMEDI.

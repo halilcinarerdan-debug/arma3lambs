@@ -79,6 +79,7 @@ private _kaldir = [];
 {
     // v8.896: grup ici kanat timi (alt tim) ebeveyne geri katilir
     private _kyG = (lambs_danger_hqKanatlar getOrDefault [_x, []]) param [0, grpNull];
+    if (!isNull _kyG && {_kyG getVariable ["lambs_danger_hqKanatET", false]}) then { _kyG setVariable ["lambs_danger_isExecutingTactic", nil]; _kyG setVariable ["lambs_danger_hqKanatET", nil]; };   // v8.902: kanat kaydi silindi (iptal / bitti) -> komutan kilidi birakilir
     if (!isNull _kyG && {!isNull (_kyG getVariable ["lambs_danger_altTimEbeveyn", grpNull])}) then { [_kyG] call FUNC(grupIciKanatBirles); };
     lambs_danger_hqKanatlar deleteAt _x;
 } forEach _kaldir;

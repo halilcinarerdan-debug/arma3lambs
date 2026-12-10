@@ -42,6 +42,13 @@ if (_ad in ["TAKVIYE", "KANAT", "FEINT"]) then {
             diag_log format ["[HQ-EMIR] %1 | bounding iptal edildi (%2 icin)", groupId _g, _ad];
         };
         [leader _g, _hedef, [], 120] call FUNC(tacticsReinforce);
+        // v8.902 (RPT 46cdd764: HQ KANAT emri verilen grup 23 sn sonra KENDI komutan karariyla BOUNDING baslatti ([BND-BASLA] 14:00:57) ve kanat hareketini ezdi; 4 emir 0 saldiri): KANAT suresince grup 'taktik yurutuyor' sayilir (komutan yeni taktik baslatmaz);
+        //   CBA hqKanatKilit (acik); sure hqKanatZamanS + 20 sn sonra (ya da fnc_hqKanat kayit silinince) birakilir
+        if (_ad isEqualTo "KANAT" && {missionNamespace getVariable ["lambs_danger_hqKanatKilit", true]}) then {
+            _g setVariable ["lambs_danger_isExecutingTactic", true];
+            _g setVariable ["lambs_danger_hqKanatET", true];
+            [{ params ["_grp"]; if (!isNull _grp && {_grp getVariable ["lambs_danger_hqKanatET", false]}) then { _grp setVariable ["lambs_danger_isExecutingTactic", nil]; _grp setVariable ["lambs_danger_hqKanatET", nil]; }; }, _g, ((missionNamespace getVariable ["lambs_danger_hqKanatZamanS", 150]) max 60) + 20] call CBA_fnc_waitAndExecute;
+        };
         _g setVariable ["lambs_danger_enableGroupReinforce", _eskiF, true];
         _g setVariable ["lambs_danger_enableGroupReinforceTime", _eskiT, true];
         [{ params ["_grp"]; if (!isNull _grp) then { _grp enableAttack true; }; }, _g, 70] call CBA_fnc_waitAndExecute;
