@@ -1,4 +1,4 @@
-# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.892)
+# LAMBS Danger FSM — ELITE fork: Özellik Listesi (v8.893)
 
 > **v8.503 (dal `claude/sade-waypoint`) — SADELESTIRME NOTU:** komutan plani / ELITE Objektif (Saldiri-Savunma) / Harekat / personel nakli (V2) / recon / HQ-US / hendek-mevzi kurulumu / tank duellosu katmani KALDIRILDI. Bu belgede bu konulara ait bolumler TARIHSELDIR (eski dallarda gecerli: `claude/nakil-v2`, `claude/tasarimci-makro`). Gecerli omurga: waypoint + tetik + makro koordinasyon (Kumanda, Karakol, Garnizon, Gozetleme, Gorev Ata) + FPV / IHA + taktik tepkiler + senaryo modu. Ayrinti: DEVIR_LOGU_v7.0.txt v8.503, YOL_HARITASI_v8.4xx.md Asama 10.
 
@@ -333,3 +333,4 @@ Konu özeti (kapatma anahtarı / CBA ayarı ilgili maddede):
 - **Tek kalan kaçışı daraltıldı (v8.890)**: iki dost varken 'tek kalan' sayılmak için dostların hiçbiri `kacisTekM` x 2 içinde olmamalı (RPT 8329f5b4: 5 kaçış, dost 0-2, mermi bol, düşman 128-204 m; 'düşmana arkalarını dönüyorlar'). Oyunda DENENMEDI.
 - **Bombacı bayılınca koşu biter (v8.891)**: piyade canlı bombacı ACE ile bayılınca (`alive` kalır) koşu döngüsü 60 sn zaman aşımına kadar bekliyordu (RPT 39a431f7: 82 m'de bayıldı, 32 sn boş bekledi). Artık bayılma = vuruldu: cihaz `canliBombaOlumSans` olasılığıyla patlar, bombacı normale döner. Oyunda DENENMEDI.
 - **Tek kalan katılımı CBA'ya bağlandı (v8.892)**: `fnc_yetimKatil` (grupta ≤2 canlı kalırsa dost squada katılır) kuralları CBA oldu: `yetimYakinM` (150), `yetimRadyoM` (1500), `yetimRadyoSart` (2 iki lider telsizli [eski] / 1 biri yeter [yeni varsayılan] / 0 gerekmez), `yetimMinHedef` (3). RPT 39a431f7'de 25 dk'da tek `[ZEKA-YETIM]` 'uygun dost grup YOK (telsiz:true)': hedef lider telsizsizdi, eski kural ikisini de istiyordu. Oyunda DENENMEDI.
+- **RPG AP roketi envanter doluyken doğrudan silaha yüklenir (v8.893)**: RPT fa5f5ccf'te 6 RPG-7'li asker 'AT -> AP yer değişimi 0, yer yok 3' (sırt çantası dolu, `addMagazine` sessizce başarısız, silah boş kalıyordu; yüklü PG-7V piyadeye emir alamıyor, `izin yok` 1164, emir 0). Yüklü değişim yolunda AP/AT artık `addSecondaryWeaponItem` ile doğrudan silaha yüklenir. Oyunda DENENMEDI.
