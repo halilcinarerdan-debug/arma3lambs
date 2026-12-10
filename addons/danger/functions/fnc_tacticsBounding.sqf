@@ -1190,8 +1190,9 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
                     // Baski >= 0.9: kosucu ezildi. v8.388 (kullanici: 'dur kalk yogun ates altinda cok oluyor'): eskiden 0.85'te HEMEN yerinde yatiyordu (hop'un 2-3 m'sinde, her cevrimde tekrar).
                     //   Simdi: hedefe <= 15 m kaldiysa KOSMAYA DEVAM (forceMove kalir); uzaksa en yakin siper (18 m, SURVIVE) YENI hedef olur ve oraya kosar (atilim kisalir, durmaz);
                     //   siper yoksa eskisi gibi yatar. Her kosucu icin hop basina en cok 1 yonlendirme.
-                    if (alive _b && {!(_b in _inen)} && {([_b] call FUNC(baskiSeviye)) >= 4}) then {
-                        if ((_b distance2D _p) <= 15) then {
+                    // v8.898 ESNEK KARAR (kullanici: 'asker sirf sicramaya uyacagim diye sipere oncelik veremeyebiliyor'): kosucunun ezilme seviyesi CBA bndBaskiYonSeviye (4 = eski; 3 = agir baskida da yakin siper), kosmaya devam mesafesi bndBaskiYonYakinM (15)
+                    if (alive _b && {!(_b in _inen)} && {([_b] call FUNC(baskiSeviye)) >= (((missionNamespace getVariable ["lambs_danger_bndBaskiYonSeviye", 4]) max 2) min 4)}) then {
+                        if ((_b distance2D _p) <= (((missionNamespace getVariable ["lambs_danger_bndBaskiYonYakinM", 15]) max 5) min 40)) then {
                             // kosmaya devam: yalniz bir kez bildir, ezilme sayilmaz
                             if !(_b getVariable [QGVAR(bndBaskiDevam), false]) then { _b setVariable [QGVAR(bndBaskiDevam), true]; };
                         } else {

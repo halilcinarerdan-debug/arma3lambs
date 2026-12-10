@@ -45,6 +45,10 @@ diag_log "[ATIS-USTUNLUK] atis ustunlugu (surekli bastirma) watchdog baslatildi 
         private _ex = _exH min 1;
         private _butce = 6 + round (6 * _exH);
         private _supFn = missionNamespace getVariable ["lambs_main_fnc_shouldSuppressPosition", {true}];
+        // v8.898 TACIZ KALIBRASYONU (kullanici: 'olumcul isabette bile supresyon sik gorulsun, kafamizi cikaramayalim ama bilinmezlik tedirgin ediyor'): CBA atisUstunlukHedefS (hedef son goruldu sn; 0 = eski 25 + 20 x ex), atisUstunlukSapmaM (hedef nokta sapmasi m, 3), atisUstunlukRastgele (0-1: atis ritmi duzensizligi)
+        private _hedefS = ((missionNamespace getVariable ["lambs_danger_atisUstunlukHedefS", 0]) max 0) min 180;
+        private _sapmaM = ((missionNamespace getVariable ["lambs_danger_atisUstunlukSapmaM", 3]) max 0) min 15;
+        private _rast = ((missionNamespace getVariable ["lambs_danger_atisUstunlukRastgele", 0]) max 0) min 1;
 
         {
             private _g = _x;
@@ -66,7 +70,7 @@ diag_log "[ATIS-USTUNLUK] atis ustunlugu (surekli bastirma) watchdog baslatildi 
                     private _o = _x select 4;
                     !isNull _o && {alive _o} && {!([_o] call FUNC(teslimMi))} && {(_taraf getFriend (side (group _o))) < 0.6} && {(side (group _o)) isNotEqualTo civilian}
                     && {(_o isKindOf "CAManBase") || {_o isKindOf "StaticWeapon"}} && {(_l knowsAbout _o) >= (["SEZILDI"] call FUNC(bilgiEsik))}
-                    && {((_l targetKnowledge _o) select 2) > (time - (25 + (20 * _ex)))} && {(_l distance2D _o) >= (30 - (10 * _ex))}
+                    && {((_l targetKnowledge _o) select 2) > (time - (if (_hedefS > 0) then {_hedefS} else {25 + (20 * _ex)}))} && {(_l distance2D _o) >= (30 - (10 * _ex))}
                 };
                 private _poz = [];
                 if (_adaylar isNotEqualTo []) then {
@@ -110,13 +114,14 @@ diag_log "[ATIS-USTUNLUK] atis ustunlugu (surekli bastirma) watchdog baslatildi 
                 if (_rol in ["AT", "MARKSMAN"]) then { continue };
                 // sira: MG her zaman; tufekliler patlamada hepsi, sonra yarisi 8 sn dilimlerinde
                 if (_rol isNotEqualTo "MG" && {!_patlama} && {_yog < 0.7} && {((_forEachIndex mod 2) isNotEqualTo _dilim)}) then { continue };
+                if (_rast > 0 && {(random 1) < (_rast * 0.35)}) then { continue };   // v8.898: duzensiz ritim (bazi tickler atlanir)
                 // mermi
                 private _w = primaryWeapon _u;
                 private _uyum = (compatibleMagazines _w) apply {toLower _x};
                 private _yedek = {(toLower _x) in _uyum} count (magazines _u);
                 if (_yedek < ([[3, 2] select (_rol isEqualTo "MG"), [2, 1] select (_rol isEqualTo "MG")] select (_ex > 0)) || {(_u ammo _w) < ([8, 5] select (_ex > 0))}) then { continue };
 
-                private _aim = _hedef getPos [random 3, random 360];
+                private _aim = _hedef getPos [random _sapmaM, random 360];
                 private _aASL = (ATLToASL _aim) vectorAdd [0, 0, 1];
                 // hatta dost / hedefte dost
                 private _mesafe = _u distance2D _aim;
@@ -141,7 +146,7 @@ diag_log "[ATIS-USTUNLUK] atis ustunlugu (surekli bastirma) watchdog baslatildi 
                 };
 
                 if ([_u, _aim] call FUNC(dostHatti)) then { continue };   // v8.825: hatta / hedefte dost varsa bastirma yok
-                _u setVariable [QGVAR(atisT), time];
+                _u setVariable [QGVAR(atisT), time + (random (_rast * 5))];   // v8.898: sonraki atis icin rastgele ek bekleme (0-5 sn x rastgele)
                 _u doSuppressiveFire _aim;
                 _butce = _butce - 1;
                 _sayac set ["emir", (_sayac get "emir") + 1];
