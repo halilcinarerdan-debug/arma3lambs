@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.896 · Preset: `CBA_LAMBS_Danger_v8.896.txt` · 744 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.897 · Preset: `CBA_LAMBS_Danger_v8.897.txt` · 745 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.896.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.897.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (440 ayar)
+### ELITE siper (441 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -412,6 +412,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `paletAlgi` | Renk paleti farkindaligi (uniforma + vest) | açık/kapalı | açık | v8.532. Askerin uniforma (+ vest) texture'unun GERCEK ortalama rengi (getTextureInfo) zemin texture'unun ortalama rengiyle karsilastirilir (Dynamic Camo System mantigi): zemine karisan renk camouflageCoef'i dusurur (gormesi zor), belirgin renk artirir; ufuk / kamuflaj yer secimi karisan zemini tercih eder. Dynamic Camo System modu yukluyse coef'i o mod uygular (cift sayim yok), yer secimi bu ayari kullanir. |
 | `paletTermalMuaf` | Renk kamuflaji: termal araclara karsi aktif degil | açık/kapalı | açık | v8.536. Cevrede (<= 1500 m) dusman, murettebatli, TERMAL gorus modlu (config visionMode Ti) bir arac varsa renk paleti kamuflaji (zemine karisan renk bonusu ve uyumsuzluk cezasi) uygulanmaz: termal goruntude renk anlamsiz. Kapali = renk etkisi her zaman acik. |
 | `paletUyumsuzluk` | Renk uyumsuzlugu siddeti | 0–2 | 1 | v8.534. Uniforma + vest rengi bastigi zeminle UYUSMUYORSA (ornek beyaz / acik renk koyu ormanda): camouflageCoef bu carpanla artar (varsayilan 1: uyum 0 iken +0.35, ust sinir 1.5) ve <= 350 m'de gorus hattindaki gozlemci hedefi daha cabuk spotlar (bilgi 0.2-0.7). 0 = kapali, 2 = cok siddetli. Uyumda gorunmezlik (-0.15) bu ayardan etkilenmez. |
+| `panikSans` | Panik / felc ihtimali carpani (donma, kor ates, kacis) | 0–1.5 | 0.5 | v8.897 (kullanici: 'yanlarina mermi gelince beyinleri durmasin, dusunsunler ama korksunlar'). fnc_panikFelc: yuksek baski / gerilimde asker olasilikla DONAR (3-7 sn yere yatar, emir almaz), KOR ATES eder ya da KACAR. Bu carpan o olasilikla carpilir (varsayilan 0.5 = eski sabit; 0 = panik bolumu hic olmaz: korku, siper alma, nisan bozulmasi (baskiEtki) AYNI kalir, yalniz donma / kor ates / kacis yok). LAMBS'in kendi 'Panic' gorevi etkilenmez. 0-1.5. |
 | `parlamaGunduzM` | Namlu alevi gorulme menzili, gunduz (m) | 60–400 | 200 | v8.527. Aksesuarsiz silahin alevi gunduz bu mesafeye kadar gorulur (varsayilan 200; eskiden 120). Gece 700 m sabit. Susturucu / alev gizleyici bu menzili azaltir. |
 | `parlamaIkiliOran` | Alev gorulme orani: susturucu + alev gizleyici | 0–1 | 0.2 | v8.527. Hem susturucusu hem alev gizleyicisi olan (modlanmis) silahta alevin gorulme olasiligi (varsayilan 0.2). Susturucu = audibleFire < 0.5, alev gizleyici = visibleFire < 0.8 (modun AmmoCoef degerleri). |
 | `parlamaTekOran` | Alev gorulme orani: susturucu VEYA alev gizleyici | 0–1 | 0.5 | v8.527. Silahta yalniz susturucu ya da yalniz alev gizleyici varsa, gorus hattindaki dusman her atista alevi bu olasilikla gorur (varsayilan 0.5). Aksesuarsiz = 1.0. |
