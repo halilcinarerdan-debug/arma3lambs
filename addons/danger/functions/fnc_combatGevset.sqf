@@ -43,7 +43,12 @@ diag_log "[COMBAT-GEVSE] temassiz uzun COMBAT -> AWARE izleyicisi baslatildi (v8
             };
             if ((behaviour (leader _g)) isNotEqualTo "COMBAT") then { continue };
             if (time < (_g getVariable [QGVAR(gevsetT), 0])) then { continue };
-            if ((([_g] call FUNC(temasSeviye)) <= 2) || {(selectMax ([-999] + ((units _g) apply {_x getVariable [QGVAR(sonAtisT), -999]}))) > (time - 60)}) then { continue };
+            // v8.894 (RPT fa5f5ccf: [ANOMALI] TEMAS-YOK-COMBAT Alpha 1-3, 'temas 370 / 431 / 491 sn once bitti ama lider COMBAT'; kullanici: 'combatta kalma bence silah sesiyle ilgili'): LAMBS contact() bilinen / duyulan dusmanda temas damgasini time + 600 yazar (targets [true] sesle ogrenilen dusmani da icerir) -> temasSeviye
+            //   ancak ~12 dk sonra SOGUK olurdu. Damga gelecekteyse (LAMBS) ve grup _erkenS sn'dir (CBA combatErkenS, 90; 0 = kapali) ates etmediyse + ses duymadiysa (sesSonZaman, _erkenS / 2) erken gevsetme degerlendirilir; 300 m'de bilinen dusman yoksa AWARE + temas damgasi gecmise cekilir.
+            private _sonAtis = selectMax ([-999] + ((units _g) apply {_x getVariable [QGVAR(sonAtisT), -999]}));
+            private _erkenS = ((missionNamespace getVariable ["lambs_danger_combatErkenS", 90]) max 0) min 300;
+            private _erken = _erkenS > 0 && {(_g getVariable [QGVAR(contact), 0]) > time} && {_sonAtis < (time - _erkenS)} && {(time - (_g getVariable [QGVAR(sesSonZaman), -999])) > (_erkenS / 2)};
+            if ((!_erken && {([_g] call FUNC(temasSeviye)) <= 2}) || {_sonAtis > (time - 60)}) then { continue };
             if ((_g getVariable [QGVAR(isBounding), false]) || {_g getVariable [QGVAR(isRetreating), false]} || {_g getVariable [QGVAR(isEvading), false]} || {_g getVariable [QGVAR(isBreakingContact), false]}
                 || {_g getVariable [QGVAR(isAmbushing), false]} || {_g getVariable [QGVAR(isExecutingTactic), false]} || {_g getVariable [QGVAR(isATEngage), false]}) then { continue };
             if ([_g, "combatGevset", true] call FUNC(senaryoKapi)) then { continue };
@@ -58,6 +63,7 @@ diag_log "[COMBAT-GEVSE] temassiz uzun COMBAT -> AWARE izleyicisi baslatildi (v8
             }) >= 0) then { continue };
             _g setVariable [QGVAR(gevsetT), time + 60];
             _g setBehaviour "AWARE";
+            if (_erken) then { _g setVariable [QGVAR(contact), time - 125]; };   // v8.894: erken gevsemede temas damgasi SOGUK (seviye 3) yapilir, diger tuketiciler de temassiz sayar
             _say = _say + 1;
             if (_logN < 20) then {
                 _logN = _logN + 1;

@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.893 · Preset: `CBA_LAMBS_Danger_v8.893.txt` · 734 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.894 · Preset: `CBA_LAMBS_Danger_v8.894.txt` · 736 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.893.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.894.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (430 ayar)
+### ELITE siper (432 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -245,6 +245,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `cevreProfilGuc` | Cevre profili: guc (0 = statik, 1 = tam profil) | 0–1 | 1 | v8.738. Profil degerinin tabana (kendi CBA ayariniza) ne kadar uygulanacagi: deger = taban + (profil - taban) x guc. Varsayilan 1; 0.5 = yarim yariya. |
 | `cikmazKir` | Cikmaz kirici: uzun sure cikmayan dusmana karsi hareket et | açık/kapalı | açık | v8.732 (kullanici: 'eger uzun sure cikmadiysak hareket etsin'). Acik: komutanin 'savunma tercihi' HOLD kararinda (dusman <= 100 m, mevzide kal) baski yok ve kimse ates etmiyorken cikmazKirS sn gecerse grup BOUNDING (kisa sicramalarla ates-manevra) yapar; sonraki 60 sn bu HOLD kurali atlanir. Kapali = eski. |
 | `cikmazKirS` | Cikmaz kirici: bekleme suresi (sn) | 20–300 | 60 | v8.732. Sessiz (baski yok, ates yok) HOLD bu kadar sn surerse hareket (varsayilan 60). |
+| `combatErkenS` | COMBAT'tan gevseme: erken (ses / uzak temas) esigi (sn) | 0–300 | 90 | v8.894 (RPT fa5f5ccf: temas 370-491 sn once bitti, lider COMBAT; LAMBS contact() temas damgasini time + 600 yaziyor, duyulan dusmani da sayiyor). Grup bu kadar sn'dir ates etmediyse ve (bunun yarisi kadar) ses duymadiysa, 300 m'de bilinen dusman yoksa COMBAT -> AWARE ve temas damgasi gecmise cekilir. 0 = kapali (yalniz eski kural: temas > 120 sn once). Varsayilan 90. |
 | `combatGevset` | Temassiz uzun COMBAT'tan gevseme | açık/kapalı | açık | v8.552. Lider COMBAT'ta, temas 120 sn'den eski, son atis 60 sn'den eski, bilinen dusman 300 m'de yok ve grupta taktik bayragi yoksa davranis AWARE'e gevser (siperde sikisip yavaslama yok). LAMBS gorevi / kal-bekle waypoint'li gruplara dokunmaz. |
 | `coverHugMesafe` | Siper yuzeyine mesafe (m) | 0.03–0.7 | 0.06 | Asker siper yuzeyinin kac metre ARKASINDA durur (0.45 eski, 0.35 v8.2x, 0.30 v8.312; v8.588 0.17; v8.637 varsayilan 0.06 (3 kat yakin): mesafe artik askere BAKAN yuzden olculur, kalin engelde de dogru). Kucuk deger = tam yapisik; cok kucukse karakter duvara girer (alt sinir 0.03). |
 | `coverOlcum` | Cover olcum katmani ([COVER-OLCUM] RPT) | açık/kapalı | açık | v8.661. Temasli AI'in gizli / acikta orani, kumelenme, duruş dagilimi ve rol bazli kosan sayisi 60 sn ozet olarak RPT'ye yazilir (insan referansi karsilastirmasi icin). Davranisi degistirmez. |
@@ -421,6 +422,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `retKosuAnim` | Geri cekilme: script kosu (animasyonla yurutme) | açık/kapalı | kapalı | v8.855 (kullanici: 'o kosu cok sikinti, olduruyor'). KAPALI (varsayilan): takilan geri cekilme askeri script (hiz suren, ayakta tam hiz 20-45 m) kosuyla surulmez; yalniz motor MOVE + hareket kurtarma merdiveni. ACIK: v8.825 davranisi (retreat-takili / idle / ezme script kosusu). Bombaci kosusu ayri (etkilenmez). |
 | `retKosuFsm` | Geri cekilme: kosucunun motor FSM'ini kosu suresince kapat | açık/kapalı | açık | v8.811 (kullanici: 'retreat coz'; RPT'lerde kosucularin %60-67'si MOVE komutu + hiz 0 ile duruyor; ayni ortamda FSM'i kapali bombaci kesintisiz kosuyor). Acik (varsayilan): geri cekilme sicramasinda kosucu askerin (lider haric) FSM'i en cok 14 sn kapanir, sicrama sonunda / varista / retreat bitince geri acilir; COMBAT + tufek yukarda kalir. Kapali = eski. |
 | `retKosuFsmLider` | Geri cekilme: koşu FSM kapamasi LIDERI de kapsasin | açık/kapalı | açık | v8.816 (RPT 7ba225b8: kosucu ilk hareket gecikmesi lider 12-17 sn, FSM'i kapali lider olmayan 0-5 sn). Acik (varsayilan): retKosuFsm acikken lider de kosu suresince (en cok 14 sn) FSM'siz kosar; kapali = lider haric (eski). |
+| `rolAdTara` | Rol: sinif adi / rol aciklamasi taramasi | açık/kapalı | açık | v8.894 (kullanici: 'bazi factionlarda hepsi Rifleman ama AT / MG ekipmani var; isme de baksin'). Acik: silahtan rolu RIFLE cikan askerin sinif adi (typeOf) ve roleDescription'indaki tam sozcuklere (ar / lmg / mmg / autorifleman / machinegunner = MG, marksman / sniper / dmr = MARKSMAN, medic / corpsman / cls = MEDIC) bakilir. AT icin ad yetmez, gercek launcher + mermi gerekir. Kapali: yalniz ekipman / silah. |
 | `rolDisiplini` | Rol disiplini: MG / saglikci / nisanci manevrada KOSMAZ | açık/kapalı | açık | v8.661. Hucum, kanat ve bounding kosucusu secilirken MG (taban ates / bastirma), saglikci, nisanci ve (son tercih) AT manevraya katilmaz; RIFLE / UGL oncelikli. Baska kimse kalmazsa en az 1-2 kisi sirayla eklenir. |
 | `rotaRiskAgirlik` | Rota riski: ceza agirligi (m) | 0–8 | 2 | v8.735. Hattin her acik ornegi (dusmanin gozunden) siper puanina bu kadar m-esdeger ceza ekler (varsayilan 2; 0 = kapali). |
 | `rotaRiski` | Rota riski: siper / bounding bacagina giden hatti dusman gozunden test et | açık/kapalı | açık | v8.735 (kullanici: '1 2 3 yap'). Acik: acikSiper siper adayina KOSARKEN (hat 3 ornek) ve bndPlan bounding bacaklari (findCover'in 4 adayi arasindan) dusmanin gozunden / olasi siper noktalarindan en GIZLI hat secilir; risk x rotaRiskAgirlik siper puanina eklenir. Kapali = eski. |

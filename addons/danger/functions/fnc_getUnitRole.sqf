@@ -63,6 +63,28 @@ if ((_onbellek select 0) isEqualTo _primary) then {
 };
 
 // ---------------------------------------------------------------------------
+// v8.894 AD / ROL ACIKLAMASI TARAMASI (kullanici: 'bazi factionlarda hepsi Rifleman ama AT / MG gibi ekipman var; isme de baksin akilli taransin'): silah rolu RIFLE ise
+//   sinif adi (typeOf) ve roleDescription belirteclerine (_ ya da bosluk / @ ile ayrilmis TAM sozcuk) bakilir: MG (ar, lmg, mmg, autorifleman, machinegunner, saw), MARKSMAN (marksman, sniper, dmr, sharpshooter),
+//   MEDIC (medic, corpsman, cls, paramedic, doctor). Sonuc birim basina onbellekte (sinif + aciklama degismedikce yeniden taranmaz). AT icin sinif adi YETMEZ (gercek launcher + mermi sarti sürer).
+//   CBA rolAdTara (varsayilan acik).
+// ---------------------------------------------------------------------------
+private _adRol = "";
+if (missionNamespace getVariable ["lambs_danger_rolAdTara", true]) then {
+    private _tip = typeOf _unit;
+    private _ac = _unit getVariable [QGVAR(roleAdCache), ["", ""]];
+    if ((_ac select 0) isEqualTo _tip) then { _adRol = _ac select 1; } else {
+        private _belirtec = ((toLower _tip) splitString "_") + ((toLower (roleDescription _unit)) splitString " @_-");
+        _adRol = if (_belirtec findIf {_x in ["ar", "lmg", "mmg", "autorifleman", "machinegunner", "saw", "mg"]} >= 0) then {"MG"} else {
+            if (_belirtec findIf {_x in ["marksman", "sniper", "dmr", "sharpshooter"]} >= 0) then {"MARKSMAN"} else {
+                if (_belirtec findIf {_x in ["medic", "corpsman", "cls", "paramedic", "doctor"]} >= 0) then {"MEDIC"} else {""}
+            }
+        };
+        _unit setVariable [QGVAR(roleAdCache), [_tip, _adRol]];
+    };
+};
+if (_silahRol isEqualTo "RIFLE" && {_adRol in ["MG", "MARKSMAN"]}) then { _silahRol = _adRol; };
+
+// ---------------------------------------------------------------------------
 // Dinamik katman: AT (mermisi VAR mi?) / MEDIC
 // ---------------------------------------------------------------------------
 private _rol = _silahRol;
@@ -72,7 +94,7 @@ if (_silahRol isNotEqualTo "MG") then {
     if (_launcher isNotEqualTo "" && {[_unit] call _atFn}) then {
         _rol = "AT";
     } else {
-        if (_silahRol isEqualTo "RIFLE" && {_unit getUnitTrait "medic"}) then {
+        if (_silahRol isEqualTo "RIFLE" && {(_unit getUnitTrait "medic") || {_adRol isEqualTo "MEDIC"}}) then {
             _rol = "MEDIC";
         };
     };
