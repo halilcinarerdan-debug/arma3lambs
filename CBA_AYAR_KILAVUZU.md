@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.899 · Preset: `CBA_LAMBS_Danger_v8.899.txt` · 750 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.900 · Preset: `CBA_LAMBS_Danger_v8.900.txt` · 753 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.899.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.900.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (446 ayar)
+### ELITE siper (449 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -344,6 +344,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hqDestekTemasli` | Destek atesi: temasli ama bosta grup da destek unsuru olabilsin | açık/kapalı | açık | v8.711 (mangalar arasi koordinasyon). Acik (varsayilan): yogun carpismada tum mangalar ayni anda temasta oldugu icin 'musait destek grubu yok' diyip destek atesi hic kurulmuyordu (3 RPT'de 0 emir). Artik temasta ama taktik bayragi / karari olmayan, dusmana >= 120 m, kayip < %30, baski altinda olmayan, LAMBS gorevi olmayan grup, saldiran mangaya yan tepeden destek atesi verebilir (bosta olan once). Kapali: yalniz tam bosta (musait) gruplar. Kanat / takviye tanimi degismedi. |
 | `hqIstihbaratM` | Istihbarat: telsiz menzili (m) | 300–3000 | 1500 | v8.710 (CBA; eskiden yalniz degisken). Dusman raporunu alabilecek komsu mangalarin lider telsizi menzili. Varsayilan 1500. Menzil sinirinda guvenilirlik duser (hqSisSiddet'e bagli). |
 | `hqKanatAralikS` | HQ kanat: ayni gruba emir arasi bekleme (sn) | 30–300 | 150 | v8.895. Ayni sabitleyen gruba iki kanat emri arasi en az bu kadar sn (varsayilan 150 = eski sabit). 30-300. |
+| `hqKanatGevsek` | HQ kanat: temastaki grup da manevra unsuru olabilsin (gevsek) | açık/kapalı | kapalı | v8.900 (RPT 31b59160: 3 grup da temasta + mesgul, musait 0, kanat hic cikmadi). Acik: 'musait' (temassiz) olmayan grup, geri cekilme / kacis / son direnis / pusu / kesif / plan DISINDA, kayip < hqKanatGevsekKayip, en yakin dusman >= hqKanatGevsekDusmanM ve agir baskida (seviye >= 3) en cok 1 askeri varsa manevra unsuru olabilir (bir manga sabitlerken digeri catismadayken de manevra eder). Kapali: eski (yalniz musait grup). Varsayilan KAPALI. |
+| `hqKanatGevsekDusmanM` | HQ kanat (gevsek): manevra grubuna en yakin dusman (m) | 20–300 | 60 | v8.900. Gevsek kural: manevra unsuru olacak grubun en yakin dusmani en az bu kadar uzakta olmali (varsayilan 60; yakin dovusteki grup cekilmez). 20-300. |
+| `hqKanatGevsekKayip` | HQ kanat (gevsek): manevra grubunda en cok kayip orani | 0.2–0.8 | 0.45 | v8.900. Gevsek kural: manevra unsuru grubun kayip orani bu degerin altinda olmali (varsayilan 0.45). 0.2-0.8. |
 | `hqKanatGucOran` | HQ kanat: en yuksek dusman / dost guc orani | 0.8–3 | 1.15 | v8.895. Kanat istegi yalniz dusman / dost guc orani bu degerin altindaysa (varsayilan 1.15 = eski; 'rahat' durum). Kanat dengeli / zor durumda da secilebilir: 1.5 onerilir. 0.8-3. |
 | `hqKanatIstekMin` | HQ kanat: sabitleyen grup en az asker | 2–8 | 3 | v8.895. Kanat isteyen (dusmani sabitleyen) grupta en az bu kadar asker olmali. Varsayilan 3 (eski sabit). 2-8. |
 | `hqKanatKayipMax` | HQ kanat: sabitleyen grupta en cok kayip orani | 0.2–0.9 | 0.4 | v8.895. Sabitleyen grup bu kayip oranindan az kaybetmis olmali (varsayilan 0.4 = %40, eski sabit). 0.2-0.9. |

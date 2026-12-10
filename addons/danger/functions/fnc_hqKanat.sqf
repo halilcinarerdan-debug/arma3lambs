@@ -95,11 +95,29 @@ private _kayipMax = ((missionNamespace getVariable ["lambs_danger_hqKanatKayipMa
 private _temasS = ((missionNamespace getVariable ["lambs_danger_hqKanatTemasS", 20]) max 0) min 60;
 private _aralikS = ((missionNamespace getVariable ["lambs_danger_hqKanatAralikS", 150]) max 30) min 300;
 
+// v8.900 GEVSEK MANEVRA ADAYI (kullanici: 'baya gevset'; RPT 31b59160: 3 grup de temasta + mesgul, musait 0 -> kanat hic cikmadi): CBA hqKanatGevsek acikken 'musait' olmayan ama geri cekilme / kacis / son direnis / pusu / kesif / plan DISINDA,
+//   kayip < hqKanatGevsekKayip, en yakin dusman >= hqKanatGevsekDusmanM ve agir baskida (seviye >= 3) <= 1 askeri olan TEMASTAKI / bounding'deki grup da manevra unsuru olabilir (doktrin: bir manga sabitlerken digeri catismadayken de manevra eder).
+private _gevsek = missionNamespace getVariable ["lambs_danger_hqKanatGevsek", false];
+private _gevsekKayip = ((missionNamespace getVariable ["lambs_danger_hqKanatGevsekKayip", 0.45]) max 0.2) min 0.8;
+private _gevsekDusman = ((missionNamespace getVariable ["lambs_danger_hqKanatGevsekDusmanM", 60]) max 20) min 300;
+private _gevsekFn = {
+    params ["_e", "_kayipMax", "_dusmanM"];
+    private _g = _e get "g";
+    private _l = leader _g;
+    private _sit = _e get "sit";
+    private _enY = if (_sit isEqualType [] && {(count _sit) > 1} && {(_sit select 1) isEqualType 0}) then {_sit select 1} else {-1};
+    (["lambs_danger_isRetreating", "lambs_danger_isEvading", "lambs_danger_isBreakingContact", "lambs_danger_isSonDirenis", "lambs_danger_isAmbushing", "lambs_danger_sniperTeam", "lambs_danger_disableGroupAI", "lambs_danger_planAktif"] findIf {_g getVariable [_x, false]}) < 0
+    && {!isNull _l} && {isNull objectParent _l} && {(_e get "kayip") < _kayipMax} && {_enY < 0 || {_enY >= _dusmanM}}
+    && {(({([_x] call FUNC(baskiSeviye)) >= 3} count (units _g)) < 2)}
+    && {_g getVariable ["lambs_danger_hqTakviyeKatilim", true]}
+    && {!(([_g] call FUNC(wpSahip)) in ["LAMBS", "TUTAN"])}
+};
+
 // v8.887 (RPT 933c3371): 'musait' taktik bayragi yoksa true; komutan karari WITHDRAW / PEEL / DELAY olan (son 150 sn) ya da kacis kilidindeki grup manevra unsuru OLAMAZ (hucum ailesi yasak, emir bosa gidiyordu)
 private _musaitlar = _tahta select {
     private _mg = _x get "g";
     private _mKr = _mg getVariable ["lambs_danger_cmdSonKarar", ""];
-    (_x get "musait") && {(_x get "n") >= _manevraMin}
+    ((_x get "musait") || {_gevsek && {[_x, _gevsekKayip, _gevsekDusman] call _gevsekFn}}) && {(_x get "n") >= _manevraMin}
     && {!((_mKr in ["WITHDRAW", "PEEL", "DELAY"]) && {(time - (_mg getVariable ["lambs_danger_cmdSonKararZaman", -999])) < 150})}
     && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
     && {(time - (_mg getVariable ["lambs_danger_hqGorevT", -999])) > 5}   // v8.887: ayni HQ turunda baska emir (destek / takviye) almis grup (tahta bayat) alinmaz
