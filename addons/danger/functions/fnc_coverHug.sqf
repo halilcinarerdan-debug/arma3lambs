@@ -202,7 +202,7 @@ diag_log "[SIPER-YAPIS] sipere yapisma (hull-down / yuzeyin 45 cm arkasi) watchd
                     // v8.634 AGAC / NESNE ARKASINA YAPIS (kullanici: 'abi botlar gercekten sipere yakinlassin'; RPT a3b57501: [SIPER-YAPIS-OZET] ayarlandi:0 / acikta 60-81 dk, [SIPER-YAPIS-TANI] 'yuzey: YOK (govde genisliginde kapali yuzey yok)': ince govdeli agac govde genisligi testini gecemedigi icin yapisma HIC calismiyor,
                     //   asker acikSiper'in hedef noktasina doMove ile ~1-2 m toleransla yaklasip duruyordu): fnc_acikSiper'in SON hedef noktasi (acikSiperHedef, <= 40 sn) 3.5 m icindeyse ve asker durmusa (< 1.5 m/sn) nokta (govdenin 0.45 m arkasi) 8 adimda yumusak kayarak (setPosATL, <= 0.5 sn) hedefe oturtulur
                     private _ah = _u getVariable [QGVAR(acikSiperHedef), []];
-                    if (_ah isNotEqualTo [] && {(time - (_ah select 1)) < 40} && {(speed _u) < 1.5} && {time > (_u getVariable [QGVAR(agacYapT), 0])}) then {
+                    if (_ah isNotEqualTo [] && {(_ah param [0, []]) isNotEqualTo []} && {(time - (_ah select 1)) < 40} && {(speed _u) < 1.5} && {time > (_u getVariable [QGVAR(agacYapT), 0])}) then {   // v8.899 (RPT 436cdb7f: 'Error Type Any, expected Number' fnc_coverHug 208): siper hedefi temizlenince acikSiperHedef [[], 0] kalir; bos konumla distance2D hatasi
                         private _apt = +(_ah select 0);
                         _apt set [2, (getPosATL _u) select 2];
                         private _add = (getPosATL _u) distance2D _apt;
