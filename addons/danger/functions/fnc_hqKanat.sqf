@@ -11,7 +11,7 @@
  *   retreat / kacis / son direnis YOK, son hqKanatAralikS (150) sn'de kanat emri almamis, taraf basina en cok 2 es zamanli manevra.
  * MANEVRA UNSURU: tahta 'musait' grup, >= hqKanatManevraMin (4) kisi, 80 - hqKanatM (900) m. Skor = -mesafe + 10 * kisi.  >= 3 musait ve dusman >= 4 kisi ise IKI grup (karsit kanatlar: cift kusatma).
  * KANAT NOKTASI: dusmandan 140 m, sabitleyen -> dusman ekseninin +-85 derecesi (musait grubun yakin oldugu kanat; su ise +-70); sabitleyenin ates hattina DIK.
- * VARIS: kanat noktasina < 60 m ya da 150 sn -> SALDIRI emri (tacticsAssault, hedef: sabitleyenin bildigi dusman noktasi).
+ * VARIS: kanat noktasina < 60 m ya da hqKanatZamanS (CBA, 150) sn -> SALDIRI emri (tacticsAssault, hedef: sabitleyenin bildigi dusman noktasi).
  * Log: [HQ-KANAT] EMIR / SALDIRI (ilk 150 satir). Kapatma: lambs_danger_hqKanatV1 = false; doktrin anahtari hqKanat (varsayilan true), hqKanatM (900).
  *
  * Arguments:
@@ -53,7 +53,7 @@ private _kaldir = [];
             diag_log format ["[HQ-KANAT] %1 | IPTAL %2 (grup cekiliyor: karar %3; kanat noktasina %4 m)", _taraf, groupId _yG, _yKr, round ((leader _yG) distance2D _hedef)];
             continue
         };
-        if (((leader _yG) distance2D _hedef) < 60 || {(time - _t0) > 150}) then {
+        if (((leader _yG) distance2D _hedef) < 60 || {(time - _t0) > (((missionNamespace getVariable ["lambs_danger_hqKanatZamanS", 150]) max 60) min 600)}) then {   // v8.901: CBA hqKanatZamanS (150; RPT 537f3c63: 233-390 m kala zaman asimi, 0 SALDIRI)
             // v8.887 (RPT 933c3371: zaman asiminda kanat noktasina 318 m kala SALDIRI emri verildi): zaman asimi + kanat noktasina > 150 m = kanat yurutulemedi -> SALDIRI degil IPTAL
             if (((leader _yG) distance2D _hedef) > 150) then {
                 _kaldir pushBack _k;
@@ -150,7 +150,7 @@ private _iPoz = _istek get "poz";
 private _sit = _istek get "sit";
 private _enP = +(_sit select 7);
 private _enN = _sit select 2;
-private _menzil = [_iG, "hqKanatM", 900] call FUNC(dk);
+private _menzil = ([_iG, "hqKanatM", 900] call FUNC(dk)) min (((missionNamespace getVariable ["lambs_danger_hqKanatManevraMaksM", 900]) max 150) min 900);   // v8.901: CBA hqKanatManevraMaksM (900; RPT 537f3c63: 208-425 m uzak manevra gruplari kanat noktasina 150 sn'de varamadi)
 
 private _adaylar = _musaitlar select {
     private _d = (_x get "poz") distance2D _iPoz;

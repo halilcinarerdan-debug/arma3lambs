@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.900 · Preset: `CBA_LAMBS_Danger_v8.900.txt` · 753 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.901 · Preset: `CBA_LAMBS_Danger_v8.901.txt` · 755 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.900.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.901.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (449 ayar)
+### ELITE siper (451 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -350,8 +350,10 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hqKanatGucOran` | HQ kanat: en yuksek dusman / dost guc orani | 0.8–3 | 1.15 | v8.895. Kanat istegi yalniz dusman / dost guc orani bu degerin altindaysa (varsayilan 1.15 = eski; 'rahat' durum). Kanat dengeli / zor durumda da secilebilir: 1.5 onerilir. 0.8-3. |
 | `hqKanatIstekMin` | HQ kanat: sabitleyen grup en az asker | 2–8 | 3 | v8.895. Kanat isteyen (dusmani sabitleyen) grupta en az bu kadar asker olmali. Varsayilan 3 (eski sabit). 2-8. |
 | `hqKanatKayipMax` | HQ kanat: sabitleyen grupta en cok kayip orani | 0.2–0.9 | 0.4 | v8.895. Sabitleyen grup bu kayip oranindan az kaybetmis olmali (varsayilan 0.4 = %40, eski sabit). 0.2-0.9. |
+| `hqKanatManevraMaksM` | HQ kanat: manevra grubunun en uzak mesafesi (m) | 150–900 | 900 | v8.901. Sabitleyen gruba en cok bu kadar uzaktaki grup manevra unsuru secilir (doktrin hqKanatM'nin altinda kalir; varsayilan 900 = eski). Uzak grup kanat noktasina varamayip zaman asimina duser: 300-400 onerilir. 150-900. |
 | `hqKanatManevraMin` | HQ kanat: manevra grubu en az asker | 2–8 | 4 | v8.895 (doktrin: 3-4 kisilik tim de manevra edebilir; kullanici: 'manevra grubu 4 kisi cok tutucu'). Kanat manevrasina gonderilecek MUSAIT grupta en az bu kadar asker olmali. Varsayilan 4 (eski sabit); 3 onerilir. 2-8. |
 | `hqKanatTemasS` | HQ kanat: en az temas suresi (sn) | 0–60 | 20 | v8.895. Sabitleyen grup bu kadar sn'dir temasta olmali (varsayilan 20 = eski sabit; kisa catismalarda firsat kacmasin: 10). 0-60. |
+| `hqKanatZamanS` | HQ kanat: kanat noktasina varma suresi (sn) | 60–600 | 150 | v8.901 (RPT 537f3c63: 6 kanat emri, 0 saldiri; zaman asiminda kanat noktasina 233-274 m kaldi). Manevra grubu bu kadar sn icinde kanat noktasina varamazsa (150 m'den uzaksa) kanat IPTAL, varirsa SALDIRI emri verilir. Varsayilan 150 (eski sabit). 60-600. |
 | `hqSisSiddet` | Istihbarat: sis siddeti (rapor gecikmesi / kaybi) | 0–1 | 0.4 | v8.710 (CBA; eskiden yalniz degisken). Mangalar arasi dusman raporlarinin ne kadar gec / eksik / belirsiz geldigi. 0 = mukemmel paylasim (rapor 2-6 sn, kayip yok), 1 = tam sis (gecikme ~20-45 sn, menzil sinirinda %35 guvenilirlik). Varsayilan 0.4 (ornek gecikme ~10 sn). Dusurmek botlari koordineli ve olumcul yapar; hile degil, rapor yine gecikmeli ve hatali gelir. Telsiz sarti (muhbir + alici lider) aynen kalir. |
 | `hugBilinenM` | Siper katmanlari: bilinen dusman yakinsa temasli say (m) | 0–800 | 0 | v8.864 (kullanici: 'opfor full acikta savasiyor'; RPT a8d44c3a: OPFOR gruplari dusman 355-468 m'de ilerlerken temas damgasi 485-595 sn eskiydi, temas penceresine bagli katmanlar uykudaydi). 0 = kapali (eski). > 0: grup liderinin en yakin BILINEN (SUPHE+) dusmani bu mesafe icindeyse coverHug (siper yapisma / acikSiper), durusDisiplin (ayakta kalmaz) ve gorunurYer grubu 'temasli' sayar. 450-600 onerilir. |
 | `hugMaxM` | Siper yapisma: en uzak dusman (m) | 200–800 | 400 | v8.862. fnc_coverHug bu mesafeden uzaktaki en yakin dusman icin siper aramaz / yapismaz (eskiden sabit 400 m; dusman 400-600 m'de bilinirken asker acikta kaliyordu). 200-800. |
