@@ -5369,3 +5369,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.906 EK 3 (kullanici: 'yani hilesiz olsun'): HARDCORE'da mermi yonu duzeltmesinin TAMAMI kapatildi: isabetYardim 0, isabetYakinYardim 0.56 -> 0, isabetCqbYardim 1 -> 0 (isabetSeviye zaten 0). Isabet yalniz bot becerisinden (skillIsabetCarpan 1.30, tavan 1.0, titreme 0.74-0.97, dogrulukArtis) gelir. Not: v8.833'te CQB yardimi, beceri tek basina yakin mesafede 0 / 131 nisanli atis verdigi icin eklenmisti; yeni beceri degerleriyle yakin isabet bir RPT'de olculecek. Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.906 EK 4 (kullanici: 'yakinda beceri dusecek onlem al' + 'goz ile gorulecek'): mermi yonu duzeltmesi kapali oldugu icin yakin isabeti beceri tabanli korumak: HARDCORE skillIsabetMin 0.42->0.60, skillIsabetMax 0.78->0.90, skillTitremeMin 0.74->0.88, dogrulukMaks 0.42->0.55, baskiEtki 0.7->0.35 (baski altinda nisan bozulmasi azaldi). skillIsabetCarpan 1.30 ve tavan 1.0 ile ortalama beceri motor siniri 1.0'a yakin. Fazla olursa once skillIsabetMax / carpan dusurulur. Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
