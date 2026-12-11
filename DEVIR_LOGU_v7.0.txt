@@ -5360,3 +5360,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.906 (kullanici: 'agaclar sorun gibi' + 'goremiyorlar', RPT 2cb17a45 vkn_halsoy ormani): [HIZLI-FARK] 30 dk'da 6 tetik, hepsi gorunurluk 1.00 (esik 0.3 ormanda neredeyse hic gecilmiyor); [ATES-HATI] 6 kez agac govdesi 0.0-1.0 m = bastirma hatti KAPALI, ATIS-USTUNLUK-OZET 'duvar / hat kapali' 5-6. Duzeltme: hizliFark vis esigi 0.3 -> 0.12; atesHatiAcik 2.5 m icindeki bitki (t_ / d_ / b_) hatti kapatmaz. DUSUNME HIZI KALDI (hizliFark x2.47, 2 pencere; ortalama x1.12 saglikli) not edildi. Kapi taramasi: KOSU-PATLAMA kurtar 11 (once 25), savas kapisi 300 m'den uzak dusmanda calismaz (dusman 140 m ama knowsAbout esik alti olabilir).
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.906 EK (kullanici: 'orta ve uzak mesafede isabetlerini arttir, yakina yaklastir, cok az'): HARDCORE isabetYardim 0 -> 0.10 (<= 600 m genel mermi yonu duzeltmesi; yakin / CQB yardimi 'buyuk olan gecerli' oldugu icin yakin degismez), isabetUzakSapma 0.145 -> 0.11. Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
