@@ -19,7 +19,7 @@
 */
 
 params [["_s", 1, [0]], ["_onemli", false, [false]], ["_cqb", false, [false]], ["_ad", "", [""]]];
-private _h = ((missionNamespace getVariable [if (_cqb) then {"lambs_danger_dusunHiziCqb"} else {["lambs_danger_dusunHizi", "lambs_danger_dusunHiziOnemli"] select _onemli}, if (_cqb) then {1.1} else {[1.25, 1.3] select _onemli}]) max 0.5) min 3;   // v8.718: ust sinir 2 -> 3 (kullanici: 'dusunme hizlarini oyuncu seviyesine cikarabilmek icin limiti 2 yerine 3')
+private _h = ((missionNamespace getVariable [if (_cqb) then {"lambs_danger_dusunHiziCqb"} else {["lambs_danger_dusunHizi", "lambs_danger_dusunHiziOnemli"] select _onemli}, if (_cqb) then {1.1} else {[1.25, 1.3] select _onemli}]) max 0.5) min 6;   // v8.903: ust sinir 3 -> 6 (kullanici: 'dusunme hizini maksimum yap, az botla oynuyorum'); v8.718: ust sinir 2 -> 3 (kullanici: 'dusunme hizlarini oyuncu seviyesine cikarabilmek icin limiti 2 yerine 3')
 private _sonuc = _s;
 if (_h isNotEqualTo 1) then {
     if (time > (missionNamespace getVariable ["lambs_danger_sicakT", -1])) then {
@@ -27,7 +27,7 @@ if (_h isNotEqualTo 1) then {
         missionNamespace setVariable ["lambs_danger_sicakTemas", (allGroups findIf { local _x && {(_x getVariable [QGVAR(contact), 0]) > time} && {((units _x) findIf {isPlayer _x}) < 0} }) >= 0];
     };
     // v8.735 REAKSIYON ARTISI (kullanici: 'reaksiyon sureleri 3x dusunme hizinin hakkini versin, %30 arttir'): sicak temasta bekleme / (dusunHizi x (1 + reaksiyonArtis)); dusunHizi 3 sinirinin USTUNE cikar (CBA reaksiyonArtis, 0.3)
-    if (missionNamespace getVariable ["lambs_danger_sicakTemas", false]) then { _sonuc = _s / (_h * (1 + (((missionNamespace getVariable ["lambs_danger_reaksiyonArtis", 0.3]) max 0) min 1))); };
+    if (missionNamespace getVariable ["lambs_danger_sicakTemas", false]) then { _sonuc = _s / (_h * (1 + (((missionNamespace getVariable ["lambs_danger_reaksiyonArtis", 0.3]) max 0) min 2))) max 0.01; };   // v8.903: reaksiyonArtis tavani 1 -> 2; bekleme tabani 0.01 sn (1 karenin altinda anlamsiz)
 };
 
 // v8.681 DUSUNME HIZI OLCUMU (kullanici: '6 dusunme hizini etkiler mi'; YALNIZ OLCUM, bekleme suresi DEGISMEZ): izleyici adi (4. parametre) verilen her cagri icin ardisik iki cagri arasi GERCEKLESEN sure (bekleme + govde + zamanlayici gecikmesi)

@@ -1,6 +1,6 @@
 # ELITE (LAMBS Danger FSM 2.6.2 fork) — Mod Tanıtımı
 
-**Sürüm:** v8.902 · **Dal:** `claude/tutarli-karar` · **Platform:** Arma 3 (CBA zorunlu; ACE ve RHS / CUP ile uyumlu denendi, bkz. `MOD_UYUMLULUK.md`)
+**Sürüm:** v8.903 · **Dal:** `claude/tutarli-karar` · **Platform:** Arma 3 (CBA zorunlu; ACE ve RHS / CUP ile uyumlu denendi, bkz. `MOD_UYUMLULUK.md`)
 
 ## 1. Ne bu?
 LAMBS Danger'ın üzerine kurulu, **piyade yapay zekâsını doktrine ve gerçekçiliğe yaklaştırmayı** hedefleyen bir fork. Hedef: botlar hile yapmadan (görmedikleri şeyi bilmeden), korkabilen, siper kullanan, birbirini kollayan, kayıp verince çekilen insana benzer askerler gibi davransın. Zorluk düğmesi değil, **doktrin + ölçüm** yaklaşımıdır.
@@ -53,9 +53,9 @@ LAMBS Danger'ın üzerine kurulu, **piyade yapay zekâsını doktrine ve gerçek
 8. **Çalışmayan / kısmen çalışan:** mermi paslama (aktarım tamamlanması düşük), roket paslama (görevde yedek füze taşıyan yok), araçlı medevac.
 
 ## 7. Nasıl denenir / raporlanır
-1. Paketin yüklendiğini doğrula: oyun içi RPT'de `[ELITE-BOOT] ... v8.902-SADE`.
-2. Preset: `CBA_LAMBS_Danger_BUGUN_TAM_DOSYA_v8.902.txt` (tam) veya `..._BIRLESIK_...` (yalnız son satırlar); doktrin dosyaları `CBA_LAMBS_Danger_DOKTRIN_*`.
-   Sert / ölümcül oyun için: `CBA_LAMBS_Danger_HARDCORE_v8.902.txt` (BUGUN_TAM_DOSYA tabanı; isabet, algı, istihbarat, taktik sertleştirilmiş, iki taraf aynı; sunucu FPS ≥ 45 şart).
+1. Paketin yüklendiğini doğrula: oyun içi RPT'de `[ELITE-BOOT] ... v8.903-SADE`.
+2. Preset: `CBA_LAMBS_Danger_BUGUN_TAM_DOSYA_v8.903.txt` (tam) veya `..._BIRLESIK_...` (yalnız son satırlar); doktrin dosyaları `CBA_LAMBS_Danger_DOKTRIN_*`.
+   Sert / ölümcül oyun için: `CBA_LAMBS_Danger_HARDCORE_v8.903.txt` (BUGUN_TAM_DOSYA tabanı; isabet, algı, istihbarat, taktik sertleştirilmiş, iki taraf aynı; sunucu FPS ≥ 45 şart).
 3. ~15 dk oyna, RPT'yi yükle, `python3 tools/rpt_ozet.py --kabul <rpt>` ile karneyi çıkar. Test senaryoları: `TEST_SENARYOLARI.md`, `TEST_PROTOKOLU.md`.
 4. Yakın dövüş verisi için 20–50 m'lik köy / sokak senaryosu önerilir (şu an en büyük bilgi boşluğu).
 
