@@ -5363,3 +5363,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.906 EK (kullanici: 'orta ve uzak mesafede isabetlerini arttir, yakina yaklastir, cok az'): HARDCORE isabetYardim 0 -> 0.10 (<= 600 m genel mermi yonu duzeltmesi; yakin / CQB yardimi 'buyuk olan gecerli' oldugu icin yakin degismez), isabetUzakSapma 0.145 -> 0.11. Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.906 EK 2 (kullanici: 'bu silent aim degil degil mi' -> 'o zaman isabetlerini arttir, mesafeye gore degil mi'): isabetYardim 0.10 -> 0 (<= 600 m genel mermi yonu duzeltmesi geri alindi; yakin / CQB yardimi aynen, zaten vardi). Orta / uzak icin yerine: skillIsabetCarpan 1.24->1.30, skillTavanIsabet 0.98->1.0, skillTitremeMin 0.68->0.74, isabetUzakSapma 0.11->0.06 (yapay sapma azaltma). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
