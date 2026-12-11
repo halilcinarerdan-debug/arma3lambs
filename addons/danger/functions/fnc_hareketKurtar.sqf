@@ -55,8 +55,12 @@ private _hd = getAttackTarget _u;
 private _at = assignedTarget _u;
 private _care = false;
 
+// v8.905 SAVAS KAPISI (kullanici: 'oyunun vanillasi kesinlikle boyle degil, bizim kapilarla ilgili'; RPT d2a916fe: 'kurtar' kosu patlamasi 25 kez (hiz 0, 4 sn TARGET + AUTOTARGET kapali, art arda), saldiri hedefi unutma + 8 sn bakis kilidi; ates alan asker 100-300 m'de dusmani bilirken ates edemedi):
+//   VARIS (siper) kurtarmasi sirasinda 300 m icinde BILINEN dusman varsa asker savasir: hedefi unutma, hedef alma kapatma ve bakis kilidi UYGULANMAZ (yol bulma adimlari 3-4 ve doMove aynen calisir). Retreat kaynaklari eskisi gibi (kosucu hedef almaz).
+private _enK = _u findNearestEnemy _u;
+private _savas = !isNull _enK && {alive _enK} && {(_u distance2D _enK) < 300} && {(_u knowsAbout _enK) >= (["SUPHE"] call FUNC(bilgiEsik))} && {!((_kaynak select [0, 7]) isEqualTo "retreat")};
 // 1) hedef birakma + hareket bayraklari + emir
-{ if (!isNull _x) then { _u forgetTarget _x; }; } forEach [_hd, _at];
+if (!_savas) then { { if (!isNull _x) then { _u forgetTarget _x; }; } forEach [_hd, _at]; };
 _u enableAI "PATH";
 _u enableAI "MOVE";
 _u enableAI "ANIM";
@@ -67,11 +71,13 @@ if (_n >= 2) then {
     [_u] call FUNC(doFollowGuvenli);   // korumali (retreat / temas kesme / kacis grubunda atlanir; o taktik emri zaten surekli yeniden verir)
     _u setUnitPosWeak "UP";
     [{ params ["_uu"]; if (alive _uu && {!((group _uu) getVariable [QGVAR(isRetreating), false])}) then { _uu setUnitPosWeak "AUTO"; }; }, [_u], 4] call CBA_fnc_waitAndExecute;   // v8.825: ayakta kalma (RPT 62e4a6ff: "ayakta bekliyorlar") - 4 sn sonra otomatik durus
-    [_u, 4, "kurtar"] call FUNC(kosuPatlamasi);   // v8.847: 8 -> 4 sn (hedef alma kapali kalirken asker savunmasiz; kosu 2-4 sn)
+    if (!_savas) then { [_u, 4, "kurtar"] call FUNC(kosuPatlamasi); };   // v8.847: 8 -> 4 sn (hedef alma kapali kalirken asker savunmasiz; kosu 2-4 sn)
     // v8.820 (kullanici: 'vanilla'da eleman mermi yiyince / hedef bilince kipirdayamiyor'; RPT a049faa1: duran askerlerde cok sayida _turnl / _turnr donus animasyonu, getAttackTarget dolu, dusman 230-285 m, baski 0): bakis gidilecek noktaya cevrilir (hedefe donme dongusu kirilsin);
     //   8 sn sonra serbest birakilir (doWatch objNull; retreat zaten sicrama sonunda birakir)
+    if (!_savas) then {
     _u doWatch (AGLToASL [_hedef select 0, _hedef select 1, 1.5]);
     [{ params ["_uu"]; if (alive _uu && {!((group _uu) getVariable [QGVAR(isRetreating), false])} && {!(_uu getVariable [QGVAR(forceMove), false])}) then { _uu doWatch objNull; }; }, [_u], 8] call CBA_fnc_waitAndExecute;
+    };
     // v8.822 CARELESS GUVENLIGI (kullanici: 'elemanlar catismada careless kaliyor?'; RPT a049faa1: telemetride CARELESS 22 / 62 (dusman 200-400 m, temas yok), f4bf5df2: 5 / 64, bunlardan 2'si dusmana 122 m ve 39 m kala ASSAULT sirasinda):
     //   KOK NEDEN (T): setBehaviour tek askere verilse de grubu etkiliyor olabilir; her askerin cagrisi 8 sn'lik pencereyi uzatiyordu (zincirleme), onceki davranis askerin KENDI degiskeninde tutuldugundan baska askerin CARELESS'i 'onceki' sanilip AWARE'e donuluyordu.
     //   CARELESS ayrica algiyi dusurur (gizliAlgi isitme x0.5, hqIstihbarat CARELESS lideri alici saymaz). DUZELTME: (1) yalniz bilinen en yakin dusman >= 150 m VE baski < 0.3 iken; (2) 4 sn (eskiden 8); (3) onceki davranis GRUP duzeyinde saklanir, grup basina zincir yok
