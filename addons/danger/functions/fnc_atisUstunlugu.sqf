@@ -78,6 +78,11 @@ diag_log "[ATIS-USTUNLUK] atis ustunlugu (surekli bastirma) watchdog baslatildi 
                     _poz = getPosATL ((_adaylar select 0) select 4);
                     _hObj = (_adaylar select 0) select 4;
                 };
+                // v8.907 (kullanici: 'ates etsinler baskilasinlar, kusursuzluk ariyor gibiler'; RPT d7371eb9: 34 dk'da 3 bastirma emri): lider hedefi GORMESE bile (susturuculu / agac arkasi atici) gruba son 20 sn'de ates gelmisse (yakin gecis / isabet; korku atisYonuKaydet sesSonPos = tahmini atici konumu) o tahmini konuma bastirilir (>= 30 m)
+                if (_poz isEqualTo [] && {(time - (_g getVariable [QGVAR(sesSonZaman), -999])) < 20}) then {
+                    private _sp = _g getVariable [QGVAR(sesSonPos), []];
+                    if (_sp isEqualType [] && {(count _sp) >= 2} && {(_l distance2D _sp) >= 30}) then { _poz = _sp; };
+                };
                 _hd = [time, _poz, _hObj];
                 _g setVariable [QGVAR(atisHedef), _hd];
             };
