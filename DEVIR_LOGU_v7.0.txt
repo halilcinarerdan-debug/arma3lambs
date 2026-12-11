@@ -5354,3 +5354,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.905 (kullanici: 'oyunun vanillasi kesinlikle boyle degil, bizim kapilarla ilgili' + 'yakinda feciler ama 100-200 m de goremiyorlar'): RPT d2a916fe kapi taramasi: [KOSU-PATLAMA] kurtar 25 kez (Ryan Davis 11 sn'de 4 kez, hiz 0, 4 sn TARGET+AUTOTARGET kapali), kaynak fnc_hareketKurtar adim 2 (KORKU DOWN -> siper varis gozcusu 'YURUMEDI' = sadece donus animasyonu). Ladder'in kendi yorumu: 'FSM / TARGET / AUTOTARGET kapatmak cozmedi' (v8.807 / v8.811) -> kapatmanin faydasi kanitsiz. Duzeltme: varis kaynaginda 300 m icinde bilinen dusman varsa forgetTarget + kosuPatlamasi + doWatch kilidi atlanir (_savas). Retreat degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.905 EK (kullanici: RPT 2e40296d 'sanirim ise yaradi' + 'isabet %10 arttir, animasyon 15 arttir'): RPT: v8.905, script hatasi 0, DUSUNME x1.02, KOSU-PATLAMA kurtar 4 (once 25; kisa oturum, 3 atis). HARDCORE: skillIsabetCarpan 1.13->1.24, skillTavanIsabet 0.95->0.98, dogrulukMaks 0.38->0.42, isabetUzakSapma 0.16->0.145, isabetYakinYardim 0.51->0.56; animHiz (tum taraflar) 15->30 (yurume / kosu / durus gecisi, kod sinirI 60). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
