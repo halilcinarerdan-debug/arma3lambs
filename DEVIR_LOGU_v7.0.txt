@@ -5366,3 +5366,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.906 EK 2 (kullanici: 'bu silent aim degil degil mi' -> 'o zaman isabetlerini arttir, mesafeye gore degil mi'): isabetYardim 0.10 -> 0 (<= 600 m genel mermi yonu duzeltmesi geri alindi; yakin / CQB yardimi aynen, zaten vardi). Orta / uzak icin yerine: skillIsabetCarpan 1.24->1.30, skillTavanIsabet 0.98->1.0, skillTitremeMin 0.68->0.74, isabetUzakSapma 0.11->0.06 (yapay sapma azaltma). Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.906 EK 3 (kullanici: 'yani hilesiz olsun'): HARDCORE'da mermi yonu duzeltmesinin TAMAMI kapatildi: isabetYardim 0, isabetYakinYardim 0.56 -> 0, isabetCqbYardim 1 -> 0 (isabetSeviye zaten 0). Isabet yalniz bot becerisinden (skillIsabetCarpan 1.30, tavan 1.0, titreme 0.74-0.97, dogrulukArtis) gelir. Not: v8.833'te CQB yardimi, beceri tek basina yakin mesafede 0 / 131 nisanli atis verdigi icin eklenmisti; yeni beceri degerleriyle yakin isabet bir RPT'de olculecek. Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
