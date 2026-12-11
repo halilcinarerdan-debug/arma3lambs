@@ -58,7 +58,7 @@ private _care = false;
 // v8.905 SAVAS KAPISI (kullanici: 'oyunun vanillasi kesinlikle boyle degil, bizim kapilarla ilgili'; RPT d2a916fe: 'kurtar' kosu patlamasi 25 kez (hiz 0, 4 sn TARGET + AUTOTARGET kapali, art arda), saldiri hedefi unutma + 8 sn bakis kilidi; ates alan asker 100-300 m'de dusmani bilirken ates edemedi):
 //   VARIS (siper) kurtarmasi sirasinda 300 m icinde BILINEN dusman varsa asker savasir: hedefi unutma, hedef alma kapatma ve bakis kilidi UYGULANMAZ (yol bulma adimlari 3-4 ve doMove aynen calisir). Retreat kaynaklari eskisi gibi (kosucu hedef almaz).
 private _enK = _u findNearestEnemy _u;
-private _savas = !isNull _enK && {alive _enK} && {(_u distance2D _enK) < 300} && {(_u knowsAbout _enK) >= (["SUPHE"] call FUNC(bilgiEsik))} && {!((_kaynak select [0, 7]) isEqualTo "retreat")};
+private _savas = !isNull _enK && {alive _enK} && {(_u distance2D _enK) < 450} && {(_u knowsAbout _enK) >= (["SEZILDI"] call FUNC(bilgiEsik))} && {!((_kaynak select [0, 7]) isEqualTo "retreat")};   // v8.908 (kullanici: 'sanki bir sey engelliyor'; RPT d7371eb9: kurtar 5 olay, dusman 355 m = eski 300 m siniri disi): 300 -> 450 m, esik SUPHE -> SEZILDI
 // 1) hedef birakma + hareket bayraklari + emir
 if (!_savas) then { { if (!isNull _x) then { _u forgetTarget _x; }; } forEach [_hd, _at]; };
 _u enableAI "PATH";

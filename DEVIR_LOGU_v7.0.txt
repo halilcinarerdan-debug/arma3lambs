@@ -5378,3 +5378,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.907 (kullanici: 'isabet beceriyi arttir, elemanlar ates etsinler baskilasinlar, kusursuzluk ariyor gibiler', RPT d7371eb9: FPS 19 platosu %30 -> veri guvenilmez; 34 dk'da 3 bastirma emri, hedef = liderin SON GORDUGU (targetKnowledge[2]) dusman): fnc_atisUstunlugu fallback: son 20 sn'de gruba ates geldiyse sesSonPos'a bastirma (>= 30 m). HARDCORE: skillIsabetMin 0.60->0.66, Max 0.90->0.94, carpan 1.30->1.35, titremeMin 0.88->0.92, dogrulukMaks 0.55->0.60, baskiEtki 0.35->0.25, atisUstunlukRastgele 0.35->0.15, atisUstunlukHedefS 60->90. Mermi yonu duzeltmesi KAPALI kalir (hilesiz).
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.908 (kullanici: 'bastirma disinda elemanlar bazen hala ates etmiyor, biraz daha sik, kivaminda' + 'sanki bir sey engelliyor'): hedef alma kapatan mod kapilari tarandi (disableAI TARGET / AUTOTARGET: kosuPatlamasi, siperZorla [varsayilan KAPALI], panik [0], kacis, retreat / temas kes / zirh kacis [bilerek], korku sabitlenme [egitimsizlik]); RPT d7371eb9'da kalan tek aktif kapi 'kurtar' (5 olay, dusman 355 m). Duzeltme: _savas yaricapi 300 -> 450 m, esik SUPHE -> SEZILDI. Preset degismedi. Retreat / kacis / temas kes kapilari bilerek dokunulmadi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
