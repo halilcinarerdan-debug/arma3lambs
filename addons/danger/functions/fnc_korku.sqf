@@ -41,7 +41,7 @@ lambs_danger_atisYonuKaydet = {
     if (time < (_g getVariable [QGVAR(atisYonuT), 0])) exitWith {};
     _g setVariable [QGVAR(atisYonuT), time + (3 * (1 + (2 * ([] call FUNC(sakinlik)))))];   // v8.860: sakinlik freni (bakis yonu degisimi x1-x3)
     private _d = _u distance2D _f;
-    private _est = (getPosATL _f) getPos [random ((_d * _hataOran) max 6), random 360];
+    private _est = (getPosATL _f) getPos [random ((_d * _hataOran) max 4), random 360];
     _est set [2, 0];
     _g setVariable [QGVAR(sesSonZaman), time];
     _g setVariable [QGVAR(sesSonPos), _est];
@@ -71,7 +71,7 @@ lambs_danger_atisYonuKaydet = {
         _s set ["refleks_siper", (_s getOrDefault ["refleks_siper", 0]) + 1];
     };
     if (["atisYonu", 20, 30] call FUNC(logIzin)) then {
-        diag_log format ["[ATIS-YONU] %1 | %2 | kaynak %3 | atici %4 %5 m | tahmin hatasi ~%6 m | yone dondu %7 asker", groupId _g, name _u, _kaynak, typeOf _f, round _d, round ((_d * _hataOran) max 6), _n];
+        diag_log format ["[ATIS-YONU] %1 | %2 | kaynak %3 | atici %4 %5 m | tahmin hatasi ~%6 m | yone dondu %7 asker", groupId _g, name _u, _kaynak, typeOf _f, round _d, round ((_d * _hataOran) max 4), _n];
     };
 };
 lambs_danger_korkuIsle = {
@@ -84,7 +84,7 @@ lambs_danger_korkuIsle = {
     private _s = lambs_danger_korkuSay;
     _s set [_kaynak, (_s getOrDefault [_kaynak, 0]) + 1];
     _s set ["olay", (_s getOrDefault ["olay", 0]) + 1];
-    [_u, _f, 0.15, _kaynak] call lambs_danger_atisYonuKaydet;
+    [_u, _f, 0.08, _kaynak] call lambs_danger_atisYonuKaydet;   // v8.904 (kullanici: 'konumlarim uymuyor'): gecis / yakin atista atici konum tahmin hatasi 0.15 -> 0.08 (118 m: ~18 -> ~9 m)
     private _v = (([_u] call FUNC(korkuDeger)) + (_agirlik * (((missionNamespace getVariable ["lambs_danger_korkuCarpan", 1]) max 0.5) min 4))) min 1;   // v8.856 (kullanici: 'supresyon cok hafif'): olay agirligi CBA korkuCarpan (varsayilan 1)
     _u setVariable [QGVAR(korkuD), [_v, time]];
     if (_v < 0.25) exitWith {};

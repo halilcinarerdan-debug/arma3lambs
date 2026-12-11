@@ -18,7 +18,7 @@
  *   [YAPRAK-TEST]   lambs_danger_yaprakTest = true iken HER degerlendirme (ilk 400): ornek sayisi, isabet, esik, karar
  *   [YAPRAK-OZET]   60 sn'de bir: kontrol / gizli / unuttu / bekleme / atlanan (ates, baski, yakin) / tick ort-max ms / cap
  *   [YAPRAK-PERF]   tick ortalamasi > 10 ms ise cap azalir (ve < 3 ms ise artar); satir olarak yazilir
- * Kapatma: lambs_danger_yaprakV1 = false. Esik ayari: lambs_danger_yaprakEsikAyakta (2), lambs_danger_yaprakEsikYatik (1).
+ * Kapatma: lambs_danger_yaprakV1 = false. Esik ayari: lambs_danger_yaprakEsikAyakta (2), lambs_danger_yaprakEsikYatik (2; v8.904: 1 -> 2).
  *
  * Arguments: None
  * Return Value: Baslatildi mi <BOOL>
@@ -61,7 +61,7 @@ diag_log "[YAPRAK] yaprak arkasi gorus kirici baslatildi (BUSH / SMALL TREE / uz
         if (!(missionNamespace getVariable ["lambs_danger_yaprakV1", true])) then { continue };
         private _test = missionNamespace getVariable ["lambs_danger_yaprakTest", false];
         private _esikA = missionNamespace getVariable ["lambs_danger_yaprakEsikAyakta", 2];
-        private _esikY = missionNamespace getVariable ["lambs_danger_yaprakEsikYatik", 1];
+        private _esikY = missionNamespace getVariable ["lambs_danger_yaprakEsikYatik", 2];
         private _t0 = diag_tickTime;
 
         private _gozlemciler = [];

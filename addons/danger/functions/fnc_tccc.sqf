@@ -75,6 +75,7 @@ if (isNil "lambs_danger_tcccAceDinleyici" && {!isNil "CBA_fnc_addEventHandler"})
         private _sonAtis = -999;
         private _supMax = 0;
         { _sonAtis = _sonAtis max (_x getVariable [QGVAR(sonAtisT), -999]); _supMax = _supMax max (getSuppression _x); } forEach ((units _g) select {alive _x});
+        _sonAtis = _sonAtis max (_g getVariable [QGVAR(sesSonZaman), -999]);   // v8.904 (kullanici: 'elemanlar ates etmiyor'; RPT d2a916fe: susturuculu atici duyulmadi, grup kendi atmadigi icin 'tam guvenli' -> 2 hekim yaraliya kosup ates etmedi): gruba atilan / yanindan gecen mermi de 'son ates'
         private _kes = time - _sonAtis;
         _c setVariable [QGVAR(tcccKes), _kes];
         private _d = 2;
