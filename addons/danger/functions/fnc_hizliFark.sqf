@@ -10,7 +10,7 @@
  *   Yalniz INSAN oyunculara karsi. captive / sivil / baygin / teslim olanlar atlanir.
  * OLCUM: [HIZLI-FARK] (ilk 25 olay: bot, mesafe, birikim sn, ilk gorunurden beri sn, onceki knowsAbout, yeni seviye) + 60 sn [HIZLI-FARK-OZET] (tetiklenen, ort. gorunur->fark suresi, MOTOR kendi fark etme sayisi ve ort. suresi = referans). Karne: HIZLI FARK.
  * CBA: lambs_danger_hizliFark (varsayilan ACIK), hizliFarkM, hizliFarkS, hizliFarkAci, hizliFarkSeviye, hizliFarkGrup.
- * SINIR: oyuncu kamuflaji / dumanla gorunurluk < 0.3 ise tetiklenmez; seviye 1.5 'yaklasik konum' (4 = tam konum DEGIL); bota bina duvari arkasindan fark ettirmez (VIEW LOD hatti kapali).
+ * SINIR: oyuncu kamuflaji / dumanla gorunurluk < 0.12 ise tetiklenmez (v8.906: 0.3 -> 0.12); seviye 1.5 'yaklasik konum' (4 = tam konum DEGIL); bota bina duvari arkasindan fark ettirmez (VIEW LOD hatti kapali).
  *
  * Arguments: None
  * Return Value: Baslatildi mi <BOOL>
@@ -81,7 +81,7 @@ diag_log "[HIZLI-FARK] gorunur insan oyuncuyu hizli fark etme (reveal) katmani b
                 private _acA = acos ((((_bakis vectorDotProduct _vp) / (_vd max 0.1)) min 1) max -1);
                 private _vis = 0;
                 if (_acA <= _aciB && {!(_gece && {_d > 25})}) then { _vis = [_b, "VIEW", _p] checkVisibility [eyePos _b, _pEye]; };
-                if (_vis >= 0.3) then {
+                if (_vis >= 0.12) then {   // v8.906 (kullanici: 'agaclar sorun, goremiyorlar'; RPT 2cb17a45 vkn_halsoy ormani: 30 dk'da 6 tetik, hepsi gorunurluk 1.00): yaprak / agac arasindan kismi gorus (>= 0.12) de sayilir (eskiden 0.3)
                     if (_ilk < 0) then { _ilk = time; };
                     _acc = _acc + _dt;
                     private _T = _Sb * (0.5 + (_d / _R)) / (_vis max 0.3) / (1 + (((missionNamespace getVariable ["lambs_danger_reaksiyonArtis", 0.3]) max 0) min 1));   // v8.735: reaksiyonArtis

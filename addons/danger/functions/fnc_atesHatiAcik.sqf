@@ -27,6 +27,8 @@ private _kapali = false;
 {
     _x params ["_pos", "_n", "_obj"];
     if (isNull _obj || {_obj isKindOf "CAManBase"} || {(_pos distance _hASL) < 1.5}) then { continue };
+    // v8.906 (kullanici: 'agaclar sorun'; RPT 2cb17a45: 6 [ATES-HATI] hepsi agac govdesi 0.0-1.0 m): asker agaca yaslaniyorsa (< 2.5 m, t_ / d_ / b_ bitki modeli) hat kapali SAYILMAZ (govdenin yanindan egilip atar); duvar / bina / kaya aynen kapatir
+    if ((_pos distance _eye) < 2.5 && {((toLower ((getModelInfo _obj) select 0)) select [0, 2]) in ["t_", "d_", "b_"]}) then { continue };
     // v8.403 DUVARIN ARKASINDAN BASTIRMA (kullanici: 'combata gectiler sonra duvar arkasi ates ediyorlar, supress de sorun var'; v8.372 / v8.386 duzeltmesi yetmedi):
     //   eski kural atici 2.5 m icindeki HER vurusu 'kendi siperi' sayip yok sayiyordu -> ACIK-SIPER'in duvarin 0.55 m arkasina gizledigi asker icin hat 'acik' cikiyor, bastirma atesi 0.5 m onundeki duvara gidiyordu.
     //   Yeni: yakin (< 2.5 m) vurus YALNIZ goz hizindan 0.45 m'den daha ASAGIDAysa (alcak kendi siperi / zemin pürüzü) yok sayilir; goz hizinda (duvarin tepesi / govdesi) vurus = duvarin arkasindayiz -> hat KAPALI.
