@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.911"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.912"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -772,6 +772,36 @@ def kabul(path):
         ekle("GRUP ICI KANAT (bolunme / birlesme)", "KONTROL" if len(gb_) > len(gr_) + 1 else "BILGI", "BOLUNDU %d | BIRLESTI %d | KONTROL: bolunen > birlesen ise tim ebeveyne donmedi (sonra YETIM / BUDDY / grup sayisi telemetrisine bak); [HQ-KANAT] SALDIRI / IPTAL ile birlikte oku" % (len(gb_), len(gr_)))
     else:
         ekle("GRUP ICI KANAT (bolunme / birlesme)", "VERI YOK", "[GRUP-IC-KANAT] yok (CBA grupIciKanat kapali ya da kanat istegi / >= grupIciKanatMin saglikli asker yok)")
+    # v8.912 ATES ETMEYEN ASKER: [ATESSIZ-OZET] 60 sn: uygun N | atessiz M (P %) | nedenler [k=v, ...]
+    at_l = [l_ for l_ in L if "[ATESSIZ-OZET] " in l_]
+    if at_l:
+        uy_ = at_ = 0
+        nd_ = {}
+        for l_ in at_l:
+            m_ = re.search(r'uygun (\d+) \| atessiz (\d+)', l_)
+            if m_:
+                uy_ += int(m_.group(1)); at_ += int(m_.group(2))
+            m_ = re.search(r'nedenler \[(.*)\]', l_)
+            if m_:
+                for kv_ in m_.group(1).replace('"', '').split(","):
+                    if "=" in kv_:
+                        k2_, v2_ = kv_.rsplit("=", 1)
+                        if v2_.strip().isdigit():
+                            nd_[k2_.strip()] = nd_.get(k2_.strip(), 0) + int(v2_.strip())
+        mod_keys_ = ("tedavi", "geri cekilme", "kosucu", "ates yasagi", "hedef alma kapali", "taktik kilidi")
+        mod_ = sum(v_ for k_, v_ in nd_.items() if k_.startswith(mod_keys_))
+        gor_ = nd_.get("GORUNUR-AMA-ATMIYOR", 0)
+        oran_ = (100.0 * at_ / uy_) if uy_ else 0.0
+        mod_oran_ = (100.0 * mod_ / at_) if at_ else 0.0
+        if uy_ < 30:
+            durum_ = "VERI YOK"
+        elif mod_oran_ > 25 or (100.0 * gor_ / max(at_, 1)) > 25:
+            durum_ = "KONTROL"
+        else:
+            durum_ = "GECTI"
+        ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", durum_, "uygun ornek %d | ates etmeyen %d (%%%.0f) | MOD KAPISI nedenleri %d (%%%.0f; tedavi / geri cekilme / kosucu / ates yasagi / hedef alma kapali / taktik kilidi) | GORUNUR-AMA-ATMIYOR %d | neden dagilimi: %s | hedef: mod kapisi <= %%25 ve gorunur-ama-atmiyor <= %%25 (kalan = gorus yok / reload = motor)" % (uy_, at_, oran_, mod_, mod_oran_, gor_, ", ".join("%s=%d" % (k_, v_) for k_, v_ in sorted(nd_.items(), key=lambda x: -x[1]))))
+    else:
+        ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", "VERI YOK", "[ATESSIZ-OZET] yok (CBA atessizTani kapali ya da temasli + bilinen dusman <= 250 m asker yok)")
     # v8.886 KOORD-ASINMA: asinan grubun yakin dost gruplari o sirada ne yapiyordu
     ka_l = [l for l in L if "[KOORD-ASINMA] " in l]
     if ka_l:

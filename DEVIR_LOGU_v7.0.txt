@@ -5408,3 +5408,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.911 EK 3 (kullanici: 'bakis farki ac ve komutan karari onbellegi acmak fayda eder mi dusun'): bakisFarkAktif false -> true (oyuncu crosshair'i 5 derece icinde 0.6 sn bir bota dikilirse bot siper mikro duzeltme / yan adim; bot basina 8 sn'de bir; <= 350 m; bakisFarkBekle 0.8 -> 0.6). komutanKararOnbellek KAPALI birakildi: yalniz CPU tasarrufu (karar <= 1 sn gec guncellenir), kullanici 'yavas tepki' sikayeti var ve CPU yeterli (PERF-DUSUN x1.1-1.2). Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.912 (kullanici: 'ates etmeyen asker sayaci ekle ama bence motordan o artik'): olcum katmani fnc_atessizTani + CBA atessizTani + karne satiri. Kriter: mod kapisi nedenleri <= %25 ve GORUNUR-AMA-ATMIYOR <= %25 ise GECTI; kalan = gorus yok / reload (motor). Davranis degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL

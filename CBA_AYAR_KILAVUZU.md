@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.911 · Preset: `CBA_LAMBS_Danger_v8.911.txt` · 759 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.912 · Preset: `CBA_LAMBS_Danger_v8.912.txt` · 760 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.911.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.912.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (455 ayar)
+### ELITE siper (456 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -182,6 +182,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `atesHareketAktif` | Ates ve hareket (taban ates / rush / takas) | açık/kapalı | açık | Temasta, dusmana ACIK askerler: grubun yarisi siperden bastirma atesi (taban ates), diger yari siperli noktalara <= 5 sn'lik rush ile ilerler ve KOSARKEN ATES ETMEZ; roller takas olur (TC 3-21.76). v8.317. |
 | `atesHareketMaxM` | Ates-hareket: azami dusman mesafesi (m) | 100–500 | 300 | v8.500x. Ates ve hareket (taban ates / rush / hareket halinde ates) bilinen dusman piyade bu mesafeden yakinsa (ve >= 30 m) tetiklenir. Eskiden sabit 220; varsayilan 300. |
 | `atesHareketOran` | Hareket halinde ates orani ('b' sikki) | 0–1 | 0.25 | Rush sirasinda ates etme (bastirma) olasiligi; ZOR DURUMDA (baski > 0.5 ya da grup kaybi >= %40) her zaman ates eder. 0 = yalniz zor durumda. TASARIM: 0.25 (v8.500x; eskiden 0.10). |
+| `atessizTani` | Ates etmeyen asker tanisi (olcum) | açık/kapalı | açık | v8.912 (kullanici: 'ates etmeyen asker sayaci ekle'). Acik: 5 sn'de bir temasli, bilinen dusmani <= 250 m olan askerlerin son 20 sn ates edip etmedigi olculur; ates etmeyenin NEDENI (tedavi, geri cekilme, kosucu, ates yasagi, hedef alma kapali, taktik kilidi, reload, gorus yok, GORUNUR-AMA-ATMIYOR) [ATESSIZ-OZET] ile RPT'ye yazilir. Davranisi degistirmez, hafiftir. Kapali: hic calismaz. |
 | `atisUstunlugu` | Atis ustunlugu (surekli bastirma) | açık/kapalı | açık | v8.355. Temasta bilinen (son 25 sn icinde gorulmus, 30-400 m) dusman konumuna, hareket etmeyen askerler HEMEN ve surekli bastirma atesi acar: ilk temasin ilk 12 sn'sinde hepsi, sonra MG surekli + tufekliler 8 sn'lik dilimlerle yarisi (mermi ekonomisi). Hatta dost / duvar varsa atmaz; mermi azsa (< 3 sarjor) atmaz. Bounding kapisi uzak makinedeki (oyuncu) hedefte 5 yerine 3 sn. |
 | `atisUstunlukHedefS` | Taciz: hedefin son goruldugu en eski an (sn) | 0–180 | 0 | v8.898 (kullanici: 'kafamizi cikaramayalim'). Atis ustunlugu (surekli bastirma) hedefi bu kadar sn once gorulmus / bilinen son konuma da bastirma atar: hedef (oyuncu) siperine girse de bir sure atis surer. 0 = eski formul (25 + 20 x bastirma ex = en cok 45 sn). 15-180. |
 | `atisUstunlukRastgele` | Taciz: atis ritmi duzensizligi (0-1) | 0–1 | 0 | v8.898. Bastirma ateslerinde bazi tickler rastgele atlanir ve her atistan sonra 0-(5 x deger) sn ek bekleme eklenir: ates surekli degil duzensiz gelir (bilinmezlik). 0 = eski (duzenli). 0.4-0.6 onerilir. |
