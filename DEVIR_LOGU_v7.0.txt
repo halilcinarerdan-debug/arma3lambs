@@ -5417,3 +5417,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.914 (kullanici: 'o unutturuyor ya acaba ondan mi yaprak agac cali arkasi, gevsetebilirsin'): yaprak kirici esikleri CBA'ya baglandi; HARDCORE yaprakEsikAyakta 3, yaprakEsikYatik 3 (yaprakV1 acik). Not: orman haritasi vkn_halsoy 150 m'de BUSH 0 / SMALL TREE 0 / TREE 5; kirici yalniz BUSH + SMALL TREE sayar, bu haritada UNUTTU 0-2 (orman sorununun kaynagi bu degil); SefrouRamal zakkum (b_nerium / b_ficusc) 17 UNUTTU kalinlik 2-3 -> yeni esik 3 ile yari yariya azalir.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.914 EK (kullanici: 'hareket hizlarini cok hafif kisar misin'): HARDCORE animHiz (tum taraflar) 45 -> 40 (x1.45 -> x1.40; yurume / kosu / durus gecisi). Donus hizi 1.8 ve diger ayarlar ayni. Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
