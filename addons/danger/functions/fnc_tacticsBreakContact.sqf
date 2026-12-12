@@ -40,6 +40,7 @@ params [
 ];
 
 if (_group isEqualType objNull) then {_group = group _group;};
+if (missionNamespace getVariable ["lambs_danger_olenKadarSavas", false]) exitWith {false};   // v8.909 OLEN KADAR SAVAS ana anahtari: temas kesme / son direnis / tek kalan saklanma yok
 if (isNull _group) exitWith {false};
 // v8.825 BOMBACI HARIC (kullanici: 'bomba retreat atmasin'; RPT 62e4a6ff: canli bomba (Alpha 1-4, tek kisilik izole grup) bayrak [BRK] = temas kesme + EYP-KOS DURAKLAMA): bombaci / bomba kosusundaki grup geri cekilme / temas kesme / son direnis akislarina GIRMEZ
 if (_group getVariable [QGVAR(disableGroupAI), false] || {(_group getVariable [QGVAR(gorev), ""]) isEqualTo "HARIC"} || {((units _group) findIf { (_x getVariable [QGVAR(bombaKosuyor), false]) isEqualTo true || {!isNil {_x getVariable QGVAR(eypBomba)}} }) >= 0}) exitWith {false};
@@ -88,6 +89,26 @@ private _kac =
     (_alive isEqualTo 1)   // TEK KALAN ASKER her zaman kacar (cmdInitialCount sonradan 1 olarak yazilmis olabiliyordu)
     || {_kayip >= 0.5}
     || {_baski >= 0.7};
+// v8.909 USTUNLUK ISTISNASI (kullanici: '1v1 de zorlayan adam 4v1 de zorlamiyor, grup bazinda kapilari incele'; RPT 2ea985e6: tek susturuculu oyuncuya karsi 4 kisilik grup 1 -> 2 kayipta (%50) TEMAS KES (duman + geri cekilme) moduna girdi; tetik yalniz kayip orani / baski idi, dusman SAYISI hic bakilmiyordu):
+//   kayip < %75, ortalama baski < 0.7 ve bilinen dusman sayisinin EN AZ 2 KATI canli asker varsa (ornek 2 canli / 1 dusman) temas kesilmez (siper + savas surer). Tek kalan, kayip >= %75 ya da agir baski eskisi gibi. CBA temasKesUstunluk (varsayilan acik; 0 = eski).
+if (_kac && {_alive > 1} && {_kayip < 0.75} && {_baski < 0.7} && {missionNamespace getVariable ["lambs_danger_temasKesUstunluk", true]}) then {
+    private _ld = leader _group;
+    private _bilinenDusman = if (isNull _ld) then { 99 } else {
+        count ((_ld nearTargets 400) select {
+            private _o = _x select 4;
+            !isNull _o && {alive _o} && {_o isKindOf "CAManBase"} && {((side _group) getFriend (side (group _o))) < 0.6} && {(side (group _o)) isNotEqualTo civilian}
+            && {(_ld knowsAbout _o) >= (["SEZILDI"] call FUNC(bilgiEsik))}
+        })
+    };
+    if (_alive >= (2 * (_bilinenDusman max 1))) then {
+        private _ln = missionNamespace getVariable ["lambs_danger_temasKesUstLogN", 0];
+        if (_ln < 12) then {
+            missionNamespace setVariable ["lambs_danger_temasKesUstLogN", _ln + 1];
+            diag_log format ["[TEMAS-KES-USTUN] %1 | canli %2 / bilinen dusman %3 | kayip %4 | baski %5 -> temas kesilmedi (savas surer)", groupId _group, _alive, _bilinenDusman, _kayip toFixed 2, _baski toFixed 2];
+        };
+        _kac = false;
+    };
+};
 if (!_kac) exitWith {false};
 
 // Dusman mesafesi: en yakin birim <-> tehdit

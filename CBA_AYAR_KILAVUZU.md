@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.908 · Preset: `CBA_LAMBS_Danger_v8.908.txt` · 756 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.909 · Preset: `CBA_LAMBS_Danger_v8.909.txt` · 758 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.908.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.909.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (452 ayar)
+### ELITE siper (454 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -416,6 +416,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `nefesM` | Oyuncu nefesi: duyulma menzili (m) | 0–20 | 0 | v8.857. Durgun oyuncunun (< 1.5 km/s) nefesi bu mesafeye kadar duyulur (0 = kapali). Durus (ayakta 1 / comelmis 0.8 / yatik 0.6) ve yorgunlukla (getFatigue) olceklenir, en cok 25 m; dusuk bilgi seviyesi (0.35-0.65) + yaklasik yon. Kosu / yurume ayak sesi ayri. |
 | `noktaMaxM` | Nokta elemani: lidere azami uzaklik (m) | 60–300 | 95 | v8.689. Nokta elemani lidere bu mesafeden fazla uzaklasirsa lidere geri cekilir (varsayilan 95; en az noktaOnM + 40 uygulanir). |
 | `noktaOnM` | Nokta elemani (ileri gozcu): ana govdenin onunde (m) | 25–200 | 55 | v8.689. Hareket halindeki grupta nokta elemani ana govdenin bu kadar onunde gider (varsayilan 55; yerlesim yerinde en cok 25 m). Buyuk deger = daha uzak on gozetleme (daha erken temas, ama ana govdeden kopar). |
+| `olenKadarSavas` | OLENE KADAR SAVAS (ana anahtar) | açık/kapalı | kapalı | v8.909 (kullanici: 'geri cekilme gibi pasif birakan her seyi kapatan bir cba ayari, olene kadar oynasin, temas kesme istemiyorum'). Acik: geri cekilme (WITHDRAW / PEEL / zirhtan kacis komutan kararlari -> BOUNDING), temas kesme (duman + geri cekilme + son direnis + tek kalan saklanma) ve bireysel kacis (tek kalan / mermisi az kosar) KAPALI; gruplar siper alip savasir. Teslim / erken cekilme / kacis kilidi ayri CBA anahtarlaridir (preset onlari da kapatir). Kapali: eski davranis. |
 | `orphanAktif` | Yetim asker toplama | açık/kapalı | açık | v8.365 (orphan watchdog canlandirildi). Gorevi / mevzisi / hekim-forceMove bayragi olmayan ve liderden >= 40 m kopuk asker, ilk tespitten ~16 sn sonra hala ayni durumdaysa gruba doFollow ile geri cagrilir. Gorev atanmis, planli, mevzideki, temasta, COMBAT davranisindaki gruplara ve yarali / hekim / esir / tasiyici askere DOKUNULMAZ. Tarama basina en fazla 6 asker, 30 sn tekrar yok. |
 | `oyuncuGrubuBot` | Oyuncu grubundaki botlar da dusman kadar guclu / hizli olsun (esitlik) | açık/kapalı | kapalı | v8.721 + v8.745. Kapali: oyuncunun KENDI grubundaki botlar isabet yardimi, isabet seviyesi (isabetSeviye > 1), sabit hedefe dogruluk artisi, GENEL ANIMASYON HIZI (animHiz) + ev ici ek hiz ve ortam beceri dususu katmanlarindan MUAF (yalniz temel beceri / hiz; dusman botlar bu katmanlari alir, oyuncu grubu daha zayif / yavas kalir). Acik (onerilen): hepsi oyuncu grubundaki botlara da uygulanir = dusmanla ayni beceri ve hiz ([SKILL-ESIT] logu 60 sn'de bir yan yana gosterir). Oyuncunun kendisi hicbir zaman etkilenmez. v8.851: ACIKKEN oyuncu komutasindaki botlar BASKI -> NISAN CEZASINA (ozguven) da girer (eskiden hep muaf). Oyuncu grubunun ELITE komutan / taktik katmanlarinin disinda kalmasi (oyu… |
 | `ozguven` | Ozguven (0 = misyon courage'i, 1 = en yuksek) | 0–1 | 0.5 | courage = taban + (1 - taban) x ozguven x 0.6 (yalniz artar). 0.5 varsayilan: courage 0.50 -> 0.65. 1.0: 0.50 -> 0.80. |
@@ -563,6 +564,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `tehlikeAcikDolasOran` | Tehlikeli alan: dolasma en cok yol orani | 1.1–2.5 | 1.5 | v8.822. Dolasma yolunun (yana kayma + ileri + hedefe) duz yola orani bu degeri asarsa dolasilmaz, eski gecis calisir. Varsayilan 1.5 (TASARIM). |
 | `tehlikeAcikMenzil` | Acik alan gecisi: en uzak karsi kenar (m) | 100–400 | 250 | v8.390. Karsi kenar bu mesafeden uzaksa (cok genis alan) gozetleme / oncu akisi baslamaz (uzun mesafede bounding overwatch devralir). Doktrin: gozlenebilir, <= 250 m. |
 | `temasCombat` | Temasta AWARE kalmasin (COMBAT'a al) | açık/kapalı | açık | v8.767 (kullanici: 'botlar awarede kaldi'). ACIK: bilinen dusman (<= 800 m) varken ve temas taze (son 8 sn) YA DA dusman su an gorunuyorsa grup lideri AWARE ise grup COMBAT'a alinir (geri cekilme / kacis / temas kes / pusu / sniper / gafil gruplari haric). Kapali: eski (davranisi LAMBS / taktikler belirler). |
+| `temasKesUstunluk` | Temas kesme: sayisal ustunluk istisnasi | açık/kapalı | açık | v8.909 (kullanici: '1v1 de zorlayan adam 4v1 de zorlamiyor'). Acik: kayip < %75 ve ortalama baski < 0.7 iken canli asker sayisi bilinen dusman sayisinin en az 2 kati ise (ornek 2 canli / 1 dusman) grup temas kesmez (duman + geri cekilme yok), siper + savas surer. Tek kalan, kayip >= %75 ve agir baski eskisi gibi. Kapali: eski davranis (kayip >= %50 ya da baski >= 0.7 = temas kes). |
 | `temasSonrasiAware` | Temas sonrasi: sessizlikte COMBAT -> AWARE | açık/kapalı | açık | v8.670. Lider COMBAT iken grubun hicbir sagliklı askeri 500 m icinde bilinen dusmani tanimiyor, ates etmiyor ve baski altinda degilse sessizlik sayaci calisir; lambs_danger_temasSonrasiAwareS sn dolunca grup AWARE olur (LAMBS temas bayragi 10 dk ilerye yazildigi icin bayraga bakilmaz). Retreat / bounding / taktik / pusu / LAMBS gorevi / 'TUTAN' waypoint / waypoint davranisi COMBAT olan gruplara dokunmaz. Log: [TEMAS-SONRASI]. |
 | `temasSonrasiAwareS` | Temas sonrasi: AWARE'e inmeden onceki sessizlik (sn) | 30–300 | 75 | v8.670. Bilinen dusman / ates / baski yokken COMBAT'ta bu kadar sn kalan grup AWARE'e iner (varsayilan 75; 30-300). |
 | `teslimBomba` | EYP: teslim olan, uzerinde patlayici varsa son anda kossun | açık/kapalı | kapalı | v8.776 (kullanici: teslim olan askerler son anda uzerimize kossunlar, eger ied varsa uzerlerinde). ACIK: teslim olmus DUSMAN askerin envanterinde patlayici esya (TimeBombCore sinifli sarjor) varsa (ya da teslimBombaSans sansiyla gizli cihaz) dusman 6-12 m'ye yaklasinca teslimden cikar, tam hizla kosar ve canliBombaTetikM'de patlar; 8 sn'de varamazsa tekrar teslim olur. Varsayilan KAPALI. |
