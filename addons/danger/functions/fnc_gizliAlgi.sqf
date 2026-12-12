@@ -76,7 +76,7 @@ private _calis = {
                     private _yk = 1;
                     { if ((_yuzey find (_x select 0)) >= 0) exitWith { _yk = _x select 1; }; } forEach _hizTablo;
                     // v8.857 (kullanici: 'bizi nefesimizden duysunlar, gercek combatta gormezsin duyarsin'): ayak sesi menzil carpani CBA adimSesCarpan (varsayilan 1; tavan 45 m x carpan)
-                    private _asc = ((missionNamespace getVariable ["lambs_danger_adimSesCarpan", 1]) max 0.5) min 4;
+                    private _asc = ((missionNamespace getVariable ["lambs_danger_adimSesCarpan", 1]) max 0.5) min 5;   // v8.910: tavan 4 -> 5
                     _r = ((1.6 * _spd * _durus * _yk * _asc) min (45 * _asc));
                 } else {
                     // v8.857 NEFES: durgun (< 1.5 km/s) oyuncu, CBA nefesM (m; 0 = kapali) x durus (ayakta 1.0 / comelmis 0.8 / yatik 0.6) x yorgunluk (1 + 0.8 x getFatigue); en cok 25 m; dusuk bilgi seviyesi (asagida)
