@@ -5420,3 +5420,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.914 EK (kullanici: 'hareket hizlarini cok hafif kisar misin'): HARDCORE animHiz (tum taraflar) 45 -> 40 (x1.45 -> x1.40; yurume / kosu / durus gecisi). Donus hizi 1.8 ve diger ayarlar ayni. Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.914 EK 2 (kullanici: 'simdi eger bu nisan yardimi silent aim degilse aimbotsa yuzde 17 yapistir, kivaminda cba ver'): HARDCORE isabetYardim 0 -> 0.17 (<= 600 m bilinen dusman piyadeye mermi yonu hatasinin %17'si hedefe cekilir, hata <= 4 derece; setVelocity ile, nisan gorseli degismez = 'magic bullet' benzeri; kod yorumu: hile benzeri aimbot yardimi). isabetYakinYardim / isabetCqbYardim 0 (kapali) KALDI. Geri alma: isabetYardim = 0. Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
