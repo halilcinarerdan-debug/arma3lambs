@@ -5390,3 +5390,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.910 (kullanici: RPT f68f6447 'neden 3 uc de yakin mesafede oldu ve ayak sesi duyma tetiklenmedi' + 'kivaminda arttir' + 'askerler cok yavas tepki verdi'): olum mesafeleri 112 / 26 / 25 m; ilk temas 29 m'de susturuculu atis (ses), 2 asker 1 sn'de bayildi (ACE); Ryan Davis son 40 sn'de 14 nisanli atis <50 m 0 isabet (hilesiz: mermi yonu duzeltmesi kapali), 6 siper tasinmasi (dusman gorunur: hayir -> siperYakinM uygulanmaz), [HIZLI-FARK] son dovuste 0 tetik (gorunurluk < 0.12), tek [ADIM-SES] olayi yok (adimSesCarpan 4 tavanda; oyuncu comelik / yatik / durgun: menzil 3-15 m, nefesM 8 -> 5-8 m); PERF-DUSUN x1.18 saglikli (dongu hizi degil, durus / siper hareketi yavasligi). Duzeltme: atisUstunlugu fallback alt mesafe 30 -> 12 m; adimSesCarpan tavan 5; HARDCORE nefesM 12, korkuSiperEsik 0.35, korkuSiperBekleS 3, korkuSure 6.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.910 EK (kullanici: 'isabetlerini 1 yapip at, skilleri kokle, hile yapmadan'): HARDCORE tum bot becerileri motor tavaninda: skillIsabetMin/Max 1.0, carpan 1.0, tavan 1.0, titreme 1.0, nisan hizi 1.0, farkindalik 1.0, acemi orani 0. Mermi yonu duzeltmesi KAPALI (hilesiz). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
