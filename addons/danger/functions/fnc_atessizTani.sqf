@@ -29,7 +29,7 @@ diag_log "[ATESSIZ] ates etmeyen asker tanisi baslatildi (v8.912; olcum, davrani
     private _ozetT = time + 60;
     private _logN = 0;
     while {true} do {
-        sleep ([5, true, false, "atessizTani"] call FUNC(dusunSure));
+        sleep 5;   // v8.913: sabit 5 sn (dusunSure x18 ile ~0.3 sn'ye dusuyor, olcum katmani izleyici hizina baglanmaz)
         if !(missionNamespace getVariable ["lambs_danger_atessizTani", true]) then { continue };
         private _esik = ["SEZILDI"] call FUNC(bilgiEsik);
         private _adaylar = allUnits select {
@@ -57,12 +57,12 @@ diag_log "[ATESSIZ] ates etmeyen asker tanisi baslatildi (v8.912; olcum, davrani
             if ((_u getVariable [QGVAR(forceMove), false]) isEqualTo true) then { _kn = "kosucu (forceMove)"; } else {
             if ((combatMode _g) in ["GREEN", "BLUE", "WHITE"]) then { _kn = "ates yasagi (combatMode)"; } else {
             if (!(_u checkAIFeature "TARGET") || {!(_u checkAIFeature "AUTOTARGET")}) then { _kn = "hedef alma kapali (disableAI)"; } else {
-            if ((_u getVariable [QGVAR(taktikKilit), 0]) > time) then { _kn = "taktik kilidi"; } else {
             if (((_u getVariable [QGVAR(reloadState), []]) isNotEqualTo []) || {(_u ammo (primaryWeapon _u)) <= 0}) then { _kn = "yeniden doldurma / sarjor yok"; } else {
-            if (_vis < 0.1) then { _kn = "gorus yok (motor)"; } else { _kn = "GORUNUR-AMA-ATMIYOR"; };
+            if (_vis < 0.1) then { _kn = "gorus yok (motor)"; } else {
+            _kn = ["GORUNUR-AMA-ATMIYOR (serbest)", "GORUNUR + taktik kilidi"] select ((_u getVariable [QGVAR(taktikKilit), 0]) > time);
             }; }; }; }; }; }; };
             _neden set [_kn, (_neden getOrDefault [_kn, 0]) + 1];
-            if (_kn isEqualTo "GORUNUR-AMA-ATMIYOR" && {_logN < 25}) then {
+            if ((_kn select [0, 7]) isEqualTo "GORUNUR" && {_logN < 25}) then {
                 _logN = _logN + 1;
                 diag_log format ["[ATESSIZ] %1 | %2 | %3 | dusman %4 m | gorunurluk %5 | knows %6 | davranis %7 combatMode %8 | durus %9 hiz %10 km/sa | komut %11 | son ates %12 sn once",
                     groupId _g, name _u, _kn, round _d, _vis toFixed 2, (_u knowsAbout _e) toFixed 2, behaviour _u, combatMode _g, stance _u, round (speed _u), currentCommand _u, round (time - (_u getVariable [QGVAR(sonAtisT), -999]))];

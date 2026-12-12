@@ -5411,3 +5411,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.912 (kullanici: 'ates etmeyen asker sayaci ekle ama bence motordan o artik'): olcum katmani fnc_atessizTani + CBA atessizTani + karne satiri. Kriter: mod kapisi nedenleri <= %25 ve GORUNUR-AMA-ATMIYOR <= %25 ise GECTI; kalan = gorus yok / reload (motor). Davranis degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.913 (RPT e44672c0, SefrouRamal, 12 + 8 asker, v8.912): ATES ETMEYEN ASKER sayaci ilk gercek veri: uygun 3506 / atessiz 2092 (%60): taktik kilidi 1094, kosucu forceMove 687, tedavi 165, gorus yok 125, disableAI 20, GORUNUR-AMA-ATMIYOR 0. 'taktik kilidi' siniflamasi gorunurlukten ONCE bakiyordu ve kilit ateşi engellemez -> belirsiz; sayac yeniden siniflandi (gorunurluk once; GORUNUR + kilit / GORUNUR serbest). Sayac sleep: dusunSure x18 -> sabit 5 sn. Bot isabeti (cheat-free skill 1.0): 228 atis / 31 isabet = 7 mermi/isabet (50-120 m %12.3, 120-250 m %14.3). Yaprak UNUTTU 17 (SefrouRamal oleander b_nerium / b_ficusc kalinlik 2-3: kural calisiyor).
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
