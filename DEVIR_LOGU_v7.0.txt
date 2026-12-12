@@ -5405,3 +5405,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.911 EK 2 (kullanici: 'kosarken ates acik mi, bunun gibi onemli detaylari ayarla'): kosarken ates ZATEN acikti (atesHareketAktif true, atesHareketOran 1 = rush'ta her zaman, atesHareketMaxM 500). HARDCORE: cqbHareketAtesOran 0.9 -> 1, cqbCevikMenzil 40 -> 45 (tavan), yakinAtesM 12 -> 15 (tavan), mgOnde false -> true (MG tehdit yonunde ilerler). Diger kapali anahtarlar gozden gecirildi: bakisFarkAktif (oyuncu bakinca mikro siper; kapali birakildi), siperZorla / siperKosuAnim / retKosuAnim (kullanici istegi: kapali), komutanKararOnbellek (kapali = her olayda tam analiz). Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.911 EK 3 (kullanici: 'bakis farki ac ve komutan karari onbellegi acmak fayda eder mi dusun'): bakisFarkAktif false -> true (oyuncu crosshair'i 5 derece icinde 0.6 sn bir bota dikilirse bot siper mikro duzeltme / yan adim; bot basina 8 sn'de bir; <= 350 m; bakisFarkBekle 0.8 -> 0.6). komutanKararOnbellek KAPALI birakildi: yalniz CPU tasarrufu (karar <= 1 sn gec guncellenir), kullanici 'yavas tepki' sikayeti var ve CPU yeterli (PERF-DUSUN x1.1-1.2). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
