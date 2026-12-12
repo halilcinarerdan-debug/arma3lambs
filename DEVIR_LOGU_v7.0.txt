@@ -5402,3 +5402,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.911 EK (kullanici: 'piyadeye roket atisini ac, canli bombayi kapat cbadan, onun disinda tum hardcore ayarlari ayarla'): HARDCORE canliBomba false (ana anahtar) + canliBombaEast false; rpgZorlaAtis false -> true (roket emrinden 1.5 sn sonra atmazsa fireAtTarget). rpgKarar / rpgTekHedef / rpgMuhimmat / rpgSistem zaten acik. Diger HARDCORE ayarlari ayni. Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.911 EK 2 (kullanici: 'kosarken ates acik mi, bunun gibi onemli detaylari ayarla'): kosarken ates ZATEN acikti (atesHareketAktif true, atesHareketOran 1 = rush'ta her zaman, atesHareketMaxM 500). HARDCORE: cqbHareketAtesOran 0.9 -> 1, cqbCevikMenzil 40 -> 45 (tavan), yakinAtesM 12 -> 15 (tavan), mgOnde false -> true (MG tehdit yonunde ilerler). Diger kapali anahtarlar gozden gecirildi: bakisFarkAktif (oyuncu bakinca mikro siper; kapali birakildi), siperZorla / siperKosuAnim / retKosuAnim (kullanici istegi: kapali), komutanKararOnbellek (kapali = her olayda tam analiz). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
