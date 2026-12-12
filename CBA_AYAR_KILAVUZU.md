@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.910 · Preset: `CBA_LAMBS_Danger_v8.910.txt` · 758 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.911 · Preset: `CBA_LAMBS_Danger_v8.911.txt` · 759 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.910.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.911.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (454 ayar)
+### ELITE siper (455 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -418,6 +418,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `noktaOnM` | Nokta elemani (ileri gozcu): ana govdenin onunde (m) | 25–200 | 55 | v8.689. Hareket halindeki grupta nokta elemani ana govdenin bu kadar onunde gider (varsayilan 55; yerlesim yerinde en cok 25 m). Buyuk deger = daha uzak on gozetleme (daha erken temas, ama ana govdeden kopar). |
 | `olenKadarSavas` | OLENE KADAR SAVAS (ana anahtar) | açık/kapalı | kapalı | v8.909 (kullanici: 'geri cekilme gibi pasif birakan her seyi kapatan bir cba ayari, olene kadar oynasin, temas kesme istemiyorum'). Acik: geri cekilme (WITHDRAW / PEEL / zirhtan kacis komutan kararlari -> BOUNDING), temas kesme (duman + geri cekilme + son direnis + tek kalan saklanma) ve bireysel kacis (tek kalan / mermisi az kosar) KAPALI; gruplar siper alip savasir. Teslim / erken cekilme / kacis kilidi ayri CBA anahtarlaridir (preset onlari da kapatir). Kapali: eski davranis. |
 | `orphanAktif` | Yetim asker toplama | açık/kapalı | açık | v8.365 (orphan watchdog canlandirildi). Gorevi / mevzisi / hekim-forceMove bayragi olmayan ve liderden >= 40 m kopuk asker, ilk tespitten ~16 sn sonra hala ayni durumdaysa gruba doFollow ile geri cagrilir. Gorev atanmis, planli, mevzideki, temasta, COMBAT davranisindaki gruplara ve yarali / hekim / esir / tasiyici askere DOKUNULMAZ. Tarama basina en fazla 6 asker, 30 sn tekrar yok. |
+| `ortamSkillOlcek` | Ortam beceri dususu olcegi (gece / sis / yagmur) | 0–1 | 1 | v8.911 (kullanici: 'botlarin spotunu arttir, ilk onlar gorsun'). Isik (gece), sis ve yagmurun botlarin spotDistance / spotTime / nisan becerisini dusurme cezasinin olcegi. 1 = tam ceza (varsayilan, eski), 0.5 = yari ceza, 0 = ceza yok (hava / isik botlarin gorusunu etkilemez). NVG / termal gozluk takanlar zaten daha az cezali. |
 | `oyuncuGrubuBot` | Oyuncu grubundaki botlar da dusman kadar guclu / hizli olsun (esitlik) | açık/kapalı | kapalı | v8.721 + v8.745. Kapali: oyuncunun KENDI grubundaki botlar isabet yardimi, isabet seviyesi (isabetSeviye > 1), sabit hedefe dogruluk artisi, GENEL ANIMASYON HIZI (animHiz) + ev ici ek hiz ve ortam beceri dususu katmanlarindan MUAF (yalniz temel beceri / hiz; dusman botlar bu katmanlari alir, oyuncu grubu daha zayif / yavas kalir). Acik (onerilen): hepsi oyuncu grubundaki botlara da uygulanir = dusmanla ayni beceri ve hiz ([SKILL-ESIT] logu 60 sn'de bir yan yana gosterir). Oyuncunun kendisi hicbir zaman etkilenmez. v8.851: ACIKKEN oyuncu komutasindaki botlar BASKI -> NISAN CEZASINA (ozguven) da girer (eskiden hep muaf). Oyuncu grubunun ELITE komutan / taktik katmanlarinin disinda kalmasi (oyu… |
 | `ozguven` | Ozguven (0 = misyon courage'i, 1 = en yuksek) | 0–1 | 0.5 | courage = taban + (1 - taban) x ozguven x 0.6 (yalniz artar). 0.5 varsayilan: courage 0.50 -> 0.65. 1.0: 0.50 -> 0.80. |
 | `ozguvenAktif` | Ozguven + baski->nisan bozulmasi | açık/kapalı | açık | v8.368 (fnc_ozguven). Opsiyonel 'daha elit bot': courage becerisi ozguven oraninda yukselir (panik / felc ihtimali azalir, siper alma kararina DOKUNULMAZ); baski altinda nisan bozulmasi (aimingShake / aimingSpeed) courage ile ters orantili uygulanir (oyuncudaki suppression sway esdegeri). |

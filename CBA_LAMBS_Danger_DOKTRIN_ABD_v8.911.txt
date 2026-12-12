@@ -776,6 +776,7 @@ force lambs_danger_bndBaskiYonSeviye = 4;
 force lambs_danger_bndBaskiYonYakinM = 15;
 force lambs_danger_hqKanatTemasS = 20;
 force lambs_danger_combatErkenS = 90;
+force lambs_danger_ortamSkillOlcek = 1;
 force lambs_danger_yetimMinHedef = 3;
 force lambs_danger_yetimRadyoM = 1500;
 force lambs_danger_yetimRadyoSart = 1;

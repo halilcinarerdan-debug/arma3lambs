@@ -59,7 +59,7 @@ diag_log format ["[ORTAM-SKILL] ortam beceri dususu baslatildi | CF_BAI algiland
         if (!(missionNamespace getVariable ["lambs_danger_ortamSkillV1", true])) then { continue };
         if (_cfbai && {!(missionNamespace getVariable ["lambs_danger_ortamSkillZorla", false])}) then { continue };
 
-        private _S = missionNamespace getVariable ["lambs_danger_ortamSkillOlcek", 1];
+        private _S = ((missionNamespace getVariable ["lambs_danger_ortamSkillOlcek", 1]) max 0) min 1;   // v8.911: CBA ortamSkillOlcek (0-1)
         private _sis = (fog min 1) max 0;
         private _yagmur = (rain min 1) max 0;
 

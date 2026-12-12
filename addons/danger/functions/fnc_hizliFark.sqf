@@ -85,7 +85,7 @@ diag_log "[HIZLI-FARK] gorunur insan oyuncuyu hizli fark etme (reveal) katmani b
                     if (_ilk < 0) then { _ilk = time; };
                     _acc = _acc + _dt;
                     private _T = _Sb * (0.5 + (_d / _R)) / (_vis max 0.3) / (1 + (((missionNamespace getVariable ["lambs_danger_reaksiyonArtis", 0.3]) max 0) min 1));   // v8.735: reaksiyonArtis
-                    if (_pYatik) then { _T = _T * 2; };
+                    if (_pYatik) then { _T = _T * 1.4; };   // v8.911 (kullanici: 'ilk onlar gorsun'): yatik hareketsiz oyuncu cezasi x2 -> x1.4
                     if (_acc >= _T) then {
                         _b reveal [_p, _sevB];
                         if (_grup) then { { if (_x isNotEqualTo _b && {alive _x} && {(_x distance2D _b) <= 60}) then { _x reveal [_p, _sevB * 0.7]; }; } forEach (units group _b); };
