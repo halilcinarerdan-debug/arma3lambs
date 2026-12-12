@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.913 · Preset: `CBA_LAMBS_Danger_v8.913.txt` · 760 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.914 · Preset: `CBA_LAMBS_Danger_v8.914.txt` · 763 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.913.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.914.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (456 ayar)
+### ELITE siper (459 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -598,6 +598,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `yakinBounding` | Yakin arazi bounding (orman / sehir, <= 130 m) | açık/kapalı | açık | v8.539. Kapali arazide (orman / sehir) dusman 30-130 m'deyken komutan karari dogrudan hucum / bastirma-hucum / kanat yerine KISA sicramali ates-manevra (BOUNDING) olur; sicrama Yakin arazi sicramasi ile, ates ustunlugu kapisi >= 2-3.5 sn, ortak ates bekleme >= 4.5 sn ile sinirlanir (gercekci sureler). Acik arazide eski davranis. Guc orani siniri CBA Yakin arazi bounding: guc orani siniri (varsayilan 1.1); dusman 1.4 ve ustunse DELAY, binadaysa SUPPRESS_ASSAULT korunur. |
 | `yakinHareket` | Yakin mesafe hareketlilik (statik hedef olma) | açık/kapalı | açık | v8.522. Bilinen dusman yakindayken (insan oyuncu <= 40 m, AI <= 22 m) yerinde duran asker 2.5-6 sn'de bir kisa yan adim (peek-strafe) yapar: tercihen siper kenarina, ates acik kalir. Oyuncuya karsi daha sik. |
 | `yakinHareketM` | Yakin hareketlilik menzili AI icin (m) | 8–50 | 22 | v8.522. AI dusmana karsi yan adim menzili (insan oyuncuya karsi x1.8). Varsayilan 22. |
+| `yaprakEsikAyakta` | Yaprak: AYAKTA hedef icin gizleme esigi (nesne) | 1–6 | 2 | v8.914 (kullanici: 'yaprak / agac / cali arkasi unutturuyor, gevsetebilirsin'). Ayakta duran hedef icin aradaki cali / kucuk agac nesne sayisi bu esigi gecerse bot hedefi unutur. Varsayilan 2; 3-4 = daha gevsek (daha cok nesne gerekir), 6 = fiilen kapali. |
+| `yaprakEsikYatik` | Yaprak: COMELMIS / YATIK hedef icin gizleme esigi (nesne) | 1–6 | 2 | v8.914. Comelmis veya yatik hedef icin gizleme esigi (uzun cimen yatik hedefe +1 nesne sayilir). Varsayilan 2; 3-4 = daha gevsek, 6 = fiilen kapali. |
+| `yaprakV1` | Yaprak arkasi gorus kirici (cali / kucuk agac / uzun cimen) | açık/kapalı | açık | Acik: bilinen dusman, aralarinda yeterli cali / kucuk agac (BUSH / SMALL TREE; TREE sayilmaz) ya da (yatik hedef) uzun cimen varsa bot hedefi UNUTUR (forgetTarget). Kapali: bu kirici hic calismaz. Orman haritalarinda (yalniz TREE) zaten etkisizdir. |
 | `yedekSiper` | Yedek siper: iki sicramali bireysel on plan | açık/kapalı | açık | v8.735 (kullanici: '1 2 3 yap'). Acik: asker siper A'ya giderken A'nin 4-12 m cevresinde dusmandan gizli yedek siper B onceden secilir (60 sn); asker tekrar siper ararsa B hala gizli / bos / yakinsa dogrudan oraya gider (yeniden secim azalir). |
 | `yemBekle` | Yem: grup basina bekleme (sn) | 60–900 | 240 | v8.693. Ayni gruptan iki yem arasi en az sure (varsayilan 240). |
 | `yemGonder` | Yem + taciz: oyuncu grubuna yem gonder | açık/kapalı | kapalı | v8.693. Acik: oyuncuyu bilen AI grubunda en basit duz tufekli (ileri gozcu / nokta elemani / MG / hekim / AT / UGL / nisanci haric) farkli bir bolgeye kosar ve oyuncu konumuna taciz atesi acar (oyuncunun dikkatini dagitir, yerini aciga cikarir). Yalniz insan oyunculara karsi. Varsayilan kapali. |

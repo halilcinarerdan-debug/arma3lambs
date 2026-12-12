@@ -5414,3 +5414,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.913 (RPT e44672c0, SefrouRamal, 12 + 8 asker, v8.912): ATES ETMEYEN ASKER sayaci ilk gercek veri: uygun 3506 / atessiz 2092 (%60): taktik kilidi 1094, kosucu forceMove 687, tedavi 165, gorus yok 125, disableAI 20, GORUNUR-AMA-ATMIYOR 0. 'taktik kilidi' siniflamasi gorunurlukten ONCE bakiyordu ve kilit ateşi engellemez -> belirsiz; sayac yeniden siniflandi (gorunurluk once; GORUNUR + kilit / GORUNUR serbest). Sayac sleep: dusunSure x18 -> sabit 5 sn. Bot isabeti (cheat-free skill 1.0): 228 atis / 31 isabet = 7 mermi/isabet (50-120 m %12.3, 120-250 m %14.3). Yaprak UNUTTU 17 (SefrouRamal oleander b_nerium / b_ficusc kalinlik 2-3: kural calisiyor).
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.914 (kullanici: 'o unutturuyor ya acaba ondan mi yaprak agac cali arkasi, gevsetebilirsin'): yaprak kirici esikleri CBA'ya baglandi; HARDCORE yaprakEsikAyakta 3, yaprakEsikYatik 3 (yaprakV1 acik). Not: orman haritasi vkn_halsoy 150 m'de BUSH 0 / SMALL TREE 0 / TREE 5; kirici yalniz BUSH + SMALL TREE sayar, bu haritada UNUTTU 0-2 (orman sorununun kaynagi bu degil); SefrouRamal zakkum (b_nerium / b_ficusc) 17 UNUTTU kalinlik 2-3 -> yeni esik 3 ile yari yariya azalir.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
