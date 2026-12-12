@@ -5399,3 +5399,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.911 (kullanici: 'botlarin spotunu arttir ve hemen aware gecmesinler, combatta dursunlar birazdaha' + 'ilk onlar gorsun'): spot CBA'lari zaten tavanda (hizliFarkM 300 / Aci 90 / S 0.2 / Seviye 4, ufukSpot 1800 x6, skillFark 1.0). Kod: hizliFark yatik ceza x2 -> x1.4; ortamSkill olcegi CBA (ortamSkillOlcek). HARDCORE: ortamSkillOlcek 0.5, temasSonrasiAwareS 150, combatErkenS 180.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.911 EK (kullanici: 'piyadeye roket atisini ac, canli bombayi kapat cbadan, onun disinda tum hardcore ayarlari ayarla'): HARDCORE canliBomba false (ana anahtar) + canliBombaEast false; rpgZorlaAtis false -> true (roket emrinden 1.5 sn sonra atmazsa fireAtTarget). rpgKarar / rpgTekHedef / rpgMuhimmat / rpgSistem zaten acik. Diger HARDCORE ayarlari ayni. Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
