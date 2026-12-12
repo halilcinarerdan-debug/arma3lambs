@@ -5393,3 +5393,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.910 EK (kullanici: 'isabetlerini 1 yapip at, skilleri kokle, hile yapmadan'): HARDCORE tum bot becerileri motor tavaninda: skillIsabetMin/Max 1.0, carpan 1.0, tavan 1.0, titreme 1.0, nisan hizi 1.0, farkindalik 1.0, acemi orani 0. Mermi yonu duzeltmesi KAPALI (hilesiz). Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.910 EK 2 (kullanici: 'donus hizlarini arttirabilirsin biraz'): HARDCORE donusHizi (tum taraflar) 1.5 -> 1.8 (donus animasyon katsayisi; nisan hizi etkilenmez; 2.75'te keskin donuste ani hizlanma gorulmustu, 1.8 ara deger). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
