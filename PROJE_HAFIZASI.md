@@ -35,6 +35,9 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 ## 6. Tuzaklar
 `//` yorum aynı satırdaki `;` / `}`'yi yutar (HEMTT SPE2) · aynı özelliği tekrar yazma (mag dump, sayaç) · sınıflamada sıra önemli (görünürlük kilitten önce) · "taktik kilidi" ateşi engellemez · açılış taramaları tek birime bakar (harita geneli değil).
 
-## 7. Açık işler
-İlk-görme→ilk-ateş süresi sayacı · anomali anında "kara kutu" (son 10 sn karar dökümü) · v8.916 aktarım düzeltmesi ve yaprak eşiği 3'ün oyunda doğrulanması · uzak isabet (`isabetUzakSapma`) dengesi.
-EYP imha (ertelendi, büyük iş): `fnc_iedFarkindalik` yalnız EOD (`explosiveSpecialist` ya da `ACE_isEOD`) + imha kiti (`ACE_DefusalKit` / ToolKit) olan askerle ve temas yokken imha eder; yoksa yalnız kaçınır (`[IED-FARK-KARAR] EOD sayisi:0 kitli:0`, `imha:yok(EOD yok)`). Uzaktan tetikli / mod IED'lerinde imha hiç denenmez. Çözüm: görevde gruba EOD + kit ver; otomatik EOD atama = yeni özellik.
+## 7. Yapılacaklar (açık işler)
+- [ ] **Botlar EYP'yi defuse etsin** (kullanıcı isteği, büyük iş, ertelendi). Şu an `fnc_iedFarkindalik` yalnız EOD (`explosiveSpecialist` ya da `ACE_isEOD`) + imha kiti (`ACE_DefusalKit` / ToolKit) olan askerle ve temas yokken imha eder; yoksa yalnız kaçınır (RPT: `[IED-FARK-KARAR] EOD sayisi:0 kitli:0`, `imha:yok(EOD yok)`). Uzaktan tetikli / mod IED'lerinde (örn. `DemoCharge_Remote_Ammo`) imha hiç denenmez. Seçenekler: (a) görevde gruba EOD + kit ver (kodsuz), (b) kitsiz / EOD'suz asker de defuse etsin (CBA), (c) otomatik EOD atama. Karar + test protokolü gerekir.
+- [ ] İlk-görme→ilk-ateş süresi sayacı.
+- [ ] Anomali anında "kara kutu" (son 10 sn karar dökümü).
+- [ ] v8.916 aktarım düzeltmesi ve yaprak eşiği 3'ün oyunda doğrulanması.
+- [ ] Uzak isabet (`isabetUzakSapma`) dengesi.
