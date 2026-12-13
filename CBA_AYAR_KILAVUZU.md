@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.914 · Preset: `CBA_LAMBS_Danger_v8.914.txt` · 763 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.915 · Preset: `CBA_LAMBS_Danger_v8.915.txt` · 764 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.914.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.915.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (459 ayar)
+### ELITE siper (460 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -615,6 +615,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `yereAtesMermi` | Hostile act: yere ates mermi sayisi | 5–60 | 30 | v8.789. Hep modunda govdeye bosaltilan mermi (doktrine gore modunda doktrinin yereAtesMermi degeri). Varsayilan 30. |
 | `yereAtesOlu` | Hostile act: OLU dusman govdesine magdump | açık/kapalı | açık | v8.790. Acik: taze (<= 120 sn) olu dusman govdesine yere ates edilir. Kapali: oluye atilmaz. Varsayilan ACIK. |
 | `yereAtesOyuncu` | Hostile act: baygin / olu OYUNCUYA da | açık/kapalı | açık | v8.789. Acik: yere ates baygin (revive / ACE) oyuncuyu da hedef sayar (captive olsa da; teslim / kelepceli haric). Kapali: yalniz AI govdeleri. Varsayilan ACIK. |
+| `yereAtesTehditM` | Hostile act: canli tehdit engel mesafesi (m) | 10–150 | 100 | v8.915 (kullanici: 'baygin askere mag dump atsinlar'; RPT d747cb89: oyuncu 56-70 m'de iken 'TEHDIT ENGELI' ile dump yapilmadi). Grup liderinin bu mesafe icinde son 30 sn'de bildigi SAVASABILIR (bilincli) dusman varsa olu / baygin govdeye yere ates edilmez (once savas). Varsayilan 100; kucuk deger = canli dusman uzaktayken de dump atilir (HARDCORE 40). |
 | `yetimMinHedef` | Tek kalan: hedef grupta en az canli asker | 2–6 | 3 | v8.892. Katilinacak dost grupta en az bu kadar canli asker olmali (katilimdan sonra toplam <= 14). Varsayilan 3 (eski sabit); 2 = 2 kisilik gruba da katilabilir. |
 | `yetimRadyoM` | Tek kalan: telsizle aday mesafesi (m) | 150–3000 | 1500 | v8.892. Telsiz sarti saglaniyorsa tek kalan bu mesafedeki dost gruba dogru ilerler ve yetimYakinM'e gelince katilir (120 sn'de varamazsa vazgecer). Varsayilan 1500 (eski sabit). |
 | `yetimRadyoSart` | Tek kalan: telsiz sarti (2 iki lider, 1 biri, 0 yok) | 0–2 | 1 | v8.892 (RPT 39a431f7: askerde telsiz var ama hedef grup liderinde yoktu -> 'uygun dost grup YOK'). 2 = tek kalanin lideri VE hedef lider telsizli (eski), 1 = ikisinden biri telsizli yeter (varsayilan), 0 = telsiz gerekmez (yetimRadyoM icindeki en yakin dost gruba gider; hile sayilabilir). |

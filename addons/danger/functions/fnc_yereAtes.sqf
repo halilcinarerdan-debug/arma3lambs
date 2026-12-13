@@ -3,7 +3,7 @@
  * Author: Cinar (ELITE fork)
  * YERE ATES = 'HOSTILE ACT' DOKTRINI: OLU / BAYGIN DUSMANA MAGDUMP (v8.789; kullanici: 'olu askerlere baygin askerlere magdump atsinlar yerde, hostile act doktrinleri olarak pesmerge duzensiz tipi onu da ekle').
  * Doktrin anahtari 'yereAtes' (olasilik 0-1) ve 'yereAtesMermi': GENEL / USMC / ABD / CHN 0; RUS 0.15; PESHMERGA 0.35; DUZENSIZ 0.7 (TASARIM; gercek uygulama degil, oyun davranisi). CBA yereAtes: 0 doktrine gore, 1 her doktrin (olasilik 1), 2 kapali.
- * KURAL: yerel, oyuncusuz AI grubu; lider 100 m icinde CANLI bilinen dusman YOKSA (once savas): grubun 'yereAtesM' (40 m) icindeki TAZE (olum <= 120 sn, EntityKilled kaydi) OLU ya da BAYGIN (INCAPACITATED / UNCONSCIOUS / ACE_isUnconscious)
+ * KURAL: yerel, oyuncusuz AI grubu; lider CBA yereAtesTehditM (varsayilan 100; v8.915) m icinde CANLI bilinen dusman YOKSA (once savas): grubun 'yereAtesM' (40 m) icindeki TAZE (olum <= 120 sn, EntityKilled kaydi) OLU ya da BAYGIN (INCAPACITATED / UNCONSCIOUS / ACE_isUnconscious)
  *   dusman askeri icin (CBA yereAtesOyuncu kapaliysa oyuncu haric; teslim olan / kelepceli / ACE teslim OLANA ATES YOK, sivil yok) olasilik BIR KEZ (govde + taraf basina) cekilir; evet cikarsa gorus hatti acik (VIEW), 3 m icinde dost yok,
  *   >= 5 mermisi olan, baskisiz, geri cekilmeyen en fazla 2 asker govdeye doSuppressiveFire ile yereAtesMermi (30) mermi bosaltir (25 sn bekleme). Baygin oyuncu revive nedeniyle captive olsa bile (teslim degil) hedef sayilir.
  * CBA: yereAtes (0 doktrine gore / 1 hep / 2 kapali), yereAtesOlu (olu govdeler), yereAtesBaygin (baygin / yarali yerde), yereAtesOyuncu, yereAtesM, yereAtesMermi. Teshis sayaclari [YERE-ATES-OZET]: govde_aday / sans_hayir / dost_yakin / atici_yok / secildi / tehdit_var.
@@ -61,7 +61,8 @@ private _calis = {
             private _govdeler = (nearestObjects [getPosATL _l, ["CAManBase"], _menzil + 60]) select {[_x, _gSide, _oyuncuDahil, _oluAcik, _bayginAcik] call _kurbanMi};
             if (_govdeler isEqualTo []) then { continue };
             // once savas: lider 100 m icinde SON 30 SN'de gorulmus / bilinen, savasabilir (saglikli / yarali, captive / baygin DEGIL) dusman varsa yere atilmaz (eskiden yas siniri yoktu: eski bilgi de tehdit sayiliyordu)
-            private _tehdit = (_l targets [true, 100, [], 30]) select {alive _x && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!captive _x} && {!(_x getVariable ["ACE_isUnconscious", false])}};
+            private _tehditM = ((missionNamespace getVariable ["lambs_danger_yereAtesTehditM", 100]) max 10) min 150;   // v8.915 (kullanici: 'baygin askere mag dump atsinlar'; RPT d747cb89: TEHDIT ENGELI, oyuncu 56-70 m < sabit 100 m): CBA yereAtesTehditM
+            private _tehdit = (_l targets [true, _tehditM, [], 30]) select {alive _x && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!captive _x} && {!(_x getVariable ["ACE_isUnconscious", false])}};
             if (_tehdit isNotEqualTo []) then {
                 _say set ["tehdit_var", (_say getOrDefault ["tehdit_var", 0]) + 1];
                 private _tl = missionNamespace getVariable ["lambs_danger_yereTehditLogN", 0];
