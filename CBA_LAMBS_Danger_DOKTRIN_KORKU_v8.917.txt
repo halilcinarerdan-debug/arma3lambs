@@ -694,6 +694,7 @@ force lambs_danger_yereAtesMermi = 30;
 force lambs_danger_yereAtesOlu = true;
 force lambs_danger_yereAtesOyuncu = true;
 force lambs_danger_yereAtesTehditM = 100;
+force lambs_danger_iedImhaHerkes = false;
 force lambs_danger_yigilmaAktif = true;
 force lambs_danger_yigilmaAralik = 4.5;
 force lambs_danger_yigilmaYaricap = 4;

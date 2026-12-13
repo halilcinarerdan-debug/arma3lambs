@@ -120,13 +120,20 @@ private _calis = {
 
                 // EOD secimi: explosiveSpecialist ozelligi veya ACE_isEOD (IED'e en yakin)
                 private _eodlar = _us select {(_x getUnitTrait "explosiveSpecialist") || {_x getVariable ["ACE_isEOD", false]}};
+                // v8.917 (kullanici: 'botlar EYP'yi defuse etsin'; RPT: EOD sayisi:0 kitli:0 -> imha:yok(EOD yok)): CBA iedImhaHerkes acikken grupta EOD yoksa saglikli yaya bir asker (lider / saglikci tercihen disinda) imha operatoru olur, imha kiti sarti aranmaz
+                private _herkes = missionNamespace getVariable ["lambs_danger_iedImhaHerkes", false];
+                if (_herkes && {_eodlar isEqualTo []}) then {
+                    private _ad = _us select {alive _x && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {_x isNotEqualTo (leader _g)}};
+                    if (_ad isEqualTo []) then { _ad = _us select {alive _x && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]}}; };
+                    _eodlar = _ad;
+                };
                 _eodlar = _eodlar apply {[_x distance2D _m, _x]};
                 _eodlar sort true;
                 private _eodU = if (_eodlar isEqualTo []) then {objNull} else {(_eodlar select 0) select 1};
                 // imha icin imha kiti sart: ACE_DefusalKit (ACE) veya ToolKit (vanilla); kitli EOD'lar arasindan en yakini
                 // v8.57: yalniz EOD teknisyeni (explosiveSpecialist / ACE_isEOD) imha edebilir; kit: ACE_DefusalKit veya ToolKit (lambs_danger_iedKitSiki = true -> ACE yuklu iken yalniz ACE_DefusalKit)
                 private _kitSiki = (missionNamespace getVariable ["lambs_danger_iedKitSiki", false]) && {isClass (configFile >> "CfgPatches" >> "ace_explosives")};
-                private _kitli = _eodlar select {private _it = items (_x select 1); ("ACE_DefusalKit" in _it) || {!_kitSiki && {"ToolKit" in _it}}};
+                private _kitli = if (_herkes) then { +_eodlar } else { _eodlar select {private _it = items (_x select 1); ("ACE_DefusalKit" in _it) || {!_kitSiki && {"ToolKit" in _it}}} };
                 private _imhaU = if (_kitli isEqualTo []) then {objNull} else {(_kitli select 0) select 1};
                 private _temas = (_g getVariable [QGVAR(contact), 0]) > time;
                 private _sinif = toLower (typeOf _m);

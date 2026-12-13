@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.916 · Preset: `CBA_LAMBS_Danger_v8.916.txt` · 764 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.917 · Preset: `CBA_LAMBS_Danger_v8.917.txt` · 765 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.916.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.917.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (460 ayar)
+### ELITE siper (461 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -360,6 +360,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hugBilinenM` | Siper katmanlari: bilinen dusman yakinsa temasli say (m) | 0–800 | 0 | v8.864 (kullanici: 'opfor full acikta savasiyor'; RPT a8d44c3a: OPFOR gruplari dusman 355-468 m'de ilerlerken temas damgasi 485-595 sn eskiydi, temas penceresine bagli katmanlar uykudaydi). 0 = kapali (eski). > 0: grup liderinin en yakin BILINEN (SUPHE+) dusmani bu mesafe icindeyse coverHug (siper yapisma / acikSiper), durusDisiplin (ayakta kalmaz) ve gorunurYer grubu 'temasli' sayar. 450-600 onerilir. |
 | `hugMaxM` | Siper yapisma: en uzak dusman (m) | 200–800 | 400 | v8.862. fnc_coverHug bu mesafeden uzaktaki en yakin dusman icin siper aramaz / yapismaz (eskiden sabit 400 m; dusman 400-600 m'de bilinirken asker acikta kaliyordu). 200-800. |
 | `icBakisKose` | Bina ici: namlu ses / dusman yonune degil, koselere | açık/kapalı | açık | v8.605. Bina ICINDEKI asker ses / bilinen dusman yonune duvar boyunca doWatch (namlu kaldirma) yapmaz; bunun yerine (v8.614) dusmanin GELEBILECEGI acik yone (kapi / pencere / koridor) ve KAT GECISINE (merdiven, dusman farkli katta ise) bakar; koseler fnc_koseTemkin ile taranir. Bina disi degismez. Kapali: eski davranis. |
+| `iedImhaHerkes` | EYP: EOD / imha kiti olmayan asker de defuse etsin | açık/kapalı | kapalı | v8.917 (kullanici: 'botlar EYP'yi defuse etsin'). Acik: grupta EOD (explosiveSpecialist / ACE_isEOD) yoksa saglikli yaya bir asker (tercihen lider disi) imha operatoru olur ve imha kiti (ACE_DefusalKit / ToolKit) sarti aranmaz; temas yokken IED'e gidip diz cokup etkisizlestirir (basari zari / kontrollu patlatma kurallari aynen). Kapali (varsayilan): yalniz EOD + kit. |
 | `ikiliSicrama` | Ikili sicrama: 2-3 kisilik ekip buddy bounding | açık/kapalı | açık | v8.822 (yol haritasi Asama 15 / 4). Komutan beyni ve bounding >= 4 kisilik gruplar icin; 2-3 kisilik ates timi / kalan manga temas kesme tetigi (tek kalan / kayip >= %50 / baski >= 0.7) yoksa LAMBS'in duz akisina dusuyordu. Acik: biri gozetler, digeri 8-35 m ileri siperden siperye sicrar (dusmana >= 45 m, yol taramasi erisilebilir), her sicramada baska asker; bilinen dusman 60-350 m ve gorulen dusman <= kendi sayimiz, baski < 0.5, retreat / evade / temas kes / taktik yok. Aday siper yoksa eski akis. Ilke: ATP 3-21.8 / MCWP 3-11.2 (ates timi ikili sicrama); sayilar TASARIM. Log: [IKILI-SICRAMA]. |
 | `isabetCqbM` | Bot isabet: CQB mesafesi (m) | 5–50 | 25 | v8.833. isabetCqbYardim'in TAM uygulandigi azami mesafe (varsayilan 25 m); ardindan 60 m'ye dogru isabetYakinYardim'a iner. |
 | `isabetCqbYardim` | Bot isabet: CQB (cok yakin) mermi yonu duzeltme | 0–1 | 0.45 | v8.833 (kullanici: 'cqbde neden kolay'; RPT 5057c18e: bot atislari 1535 / isabet 2; < 50 m 131 nisanli atis 0 isabet; aimingAccuracy 0.25-0.45). <= isabetCqbM mesafedeki bot mermilerinde mermi yonu hedefe bu oranda cekilir (0 = kapali); isabetCqbM'den 60 m'ye dogrusal azalip isabetYakinYardim'a iner. Varsayilan 0.45 (TAHMIN; < 50 m isabeti %0-8 -> ~%15-25 beklenir; karne bant isabetiyle ayarlayin). Yalniz botlar. |

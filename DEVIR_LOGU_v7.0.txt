@@ -5438,3 +5438,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.916 EK 3 (kullanici: 'onu ekle yapilacaklara, defuse etmeyi'): PROJE_HAFIZASI.md bolum 7 'Yapilacaklar' onay kutulu listeye cevrildi; ilk kalem 'botlar EYP'yi defuse etsin' (ertelendi, buyuk is). Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.917 (kullanici: 'yap' -> EYP defuse yapilacaklar kalemi): fnc_iedFarkindalik: CBA iedImhaHerkes -> EOD yoksa saglikli yaya asker (lider disi tercih) operator, kit sarti yok; diger kurallar (temas yok, zar, ikincil cihaz, PATLAT modu) aynen. HARDCORE acik. OYUNDA DENENMEDI; [IED-FARK-KARAR] 'EOD sayisi' artik >= 1 olmali, [IED-FARK-IMHA] BASLADI / 'IED'e vardi'.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
