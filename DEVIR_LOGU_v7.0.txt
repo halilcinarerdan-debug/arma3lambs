@@ -5429,3 +5429,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.916 (kullanici: RPT b6684a2c 'yerde roket basligi var mermi paslamami? yere atmasinlar basit bir animasyonla direk envanterlerine gecsin'): RPT'de aktarim olayi yok (CEPHANE 2 satir baslangic, RPG-MERMI-DEGIS 0); yerde mermi birakabilen uc kod yolu: (1) fnc_cephanePaylas verici yere birakir alici alir (alinamazsa 120 sn yerde), (2) fnc_rpgMuhimmat AT->AP degisiminde sigmayan mermi GroundWeaponHolder (yuklu AT PG-7V basligi dahil), (3) fnc_cephaneOyuncuAl oyuncu envanteri doluysa ayagina. Duzeltme: dogrudan envanter aktarimi + gestureGo; sigmayan verene geri / grup uyesine; kimse alamazsa silinir. atPaylas zaten addMagazineGlobal ile dogrudan.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.916 EK (kullanici: 'yeni sohbette bilgi dagarcigi azalir mi' -> 'kisa hafiza dosyasi, gecmise yonelik nerede ne arayacagimi bulabileyim'): PROJE_HAFIZASI.md eklendi (nerede ne aranir, RPT etiket sozlugu, kullanici tercihleri, dogrulanmis bulgular, surum proseduru, tuzaklar, acik isler); preset uretici scratchpad'den tools/hardcore_uret.py'ye alindi (surum rpt_ozet.py BEKLENEN_SURUM'dan okunur, cikti ayni). Kod degismedi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL

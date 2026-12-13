@@ -1,0 +1,39 @@
+# PROJE HAFIZASI (kısa; yeni sohbette İLK bunu oku)
+
+LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. Dil: Türkçe. Güncel sürüm: `tools/rpt_ozet.py` → `BEKLENEN_SURUM`.
+
+## 1. Nerede ne aranır
+| Soru | Yer |
+|---|---|
+| Bu sürümde NE değişti, NEDEN, hangi RPT'ye dayanıyor? | `DEVIR_LOGU_v7.0.txt` (sürüm no ile ara: `v8.916`) |
+| Özellik / ayar zaten var mı? (yazmadan ÖNCE ara) | `grep -ril <kelime> addons/danger/functions`, `addons/danger/XEH_PREP.hpp` (PREP + CBA kaydı), `OZELLIKLER_LISTESI.md` |
+| CBA ayarı ne yapar, aralığı, varsayılanı? | `CBA_AYAR_KILAVUZU.md` (üretilir: `python3 tools/cba_kilavuz_uret.py`) |
+| RPT'den teşhis | `python3 tools/rpt_ozet.py --kabul <rpt>` (karne) + `grep` etiket (aşağıda) |
+| HARDCORE preset | `python3 tools/hardcore_uret.py` (`OV` sayısal, `OVX` ad/metin); kaynak `..._BUGUN_TAM_DOSYA_<sürüm>.txt` |
+| Doktrin / kaynak / test / uyum | `DOKTRIN_*.md`, `TEST_PROTOKOLU.md`, `MOD_UYUMLULUK.md`, `DOGRULANMAYANLAR.md` |
+| Denetim | `tools/hemtt_kontrol.sh` ("KONTROL BASARILI"), `tools/tutarlilik_denetimi.py` (0 HATA / 0 UYARI) |
+
+## 2. RPT etiket sözlüğü (grep)
+`[PERF-DUSUN]` izleyici döngü gecikmesi (×1–1.5 sağlıklı, ≥2 yavaş) · `[ATESSIZ-OZET]` temasta ateş etmeyen askerin NEDENİ (görüş yok = motor / koşucu, tedavi = tasarım / hedef alma kapalı = mod kapısı) · `[KOSU-PATLAMA]` + `[HAREKET-KURTAR]` hedef alma kapatan kurtarma · `[YAPRAK]` çalı arkası hedefi unutturma · `[ATES-HATI]` bastırma hattı kapalı (yakın duvar) · `[ATIS-USTUNLUK-OZET]` bastırma emri / engel nedenleri · `[YERE-ATES]` baygın / ölüye mag dump (`TEHDIT ENGELI`) · `[TEMAS-KES-USTUN]` sayısal üstünlükte temas kesmeme · `[ATIS-YONU]` / `[KORKU]` ateş alınca tepki · `[HIZLI-FARK]` / `[ADIM-SES]` / `[BILGI-ARTIS]` algı · `[CEPHANE]` / `[RPG-*]` aktarım ve roket · `[TELEMETRI-SUNUCU]` (fps, asker) / `[TELEMETRI-GRUP]` · `[OLUM-TANI]` kim, kaç m.
+
+## 3. Kullanıcı tercihleri (sormadan bozma)
+- **Hilesiz** nişan (mermi yönü düzeltmesi `isabetYakinYardim`/`isabetCqbYardim` KAPALI; `isabetYardim` 0.17 yalnız kullanıcı onayıyla). Hedef: oyuncuyla **denklik** (oyuncu süper insan), gerçekçilik değil.
+- **"Kıvamında"**, abartma; **bir oturumda tek değişiklik**; yeni özellik yazmadan önce "kodda var mı" ara.
+- Çekilme / temas kesme / teslim / canlı bomba / bireysel kaçış **kapalı** (`olenKadarSavas`). Panik 0. Grup içi kanat kapalı ("grubu bölme"). Mermi / roket **yere bırakılmaz** (doğrudan envanter). CQB'de konuşma yok (`cqbSessiz`). Siper iyi; çıplak / animasyon şüphesi → `PutDown` kullanma.
+- Teslim biçimi: GitHub sorunu var → her sürümde **zip + HARDCORE preset dosyası** (SendUserFile), kısa Türkçe özet; commit sonuna trailer'lar; yalnız `claude/tutarli-karar`'a push, PR yok.
+
+## 4. Doğrulanmış bulgular (deneyle; wiki'de yok)
+- Sunucu FPS: 50–60 → döngü ×1.2; **27–34 → ×12–13** (tepki 0.7 sn, siper 5 sn); 19'a sabit plato = duraklatma / arka plan. Bot başına ~0.15 ms; 48 asker ≈ 70–110 FPS, 200 ≈ 25–35.
+- Ateşsizlerin çoğu **motor görüşü** (görüş yok %50–70); görünür-serbest-atmayan 0'a yakın. Orman haritasında yaprak kırıcı etkisiz (yalnız BUSH / SMALL TREE sayar).
+- Baygın düşman captive → motor hedef almaz; mag dump `fnc_yereAtes` (canlı tehdit ≤ `yereAtesTehditM` ise engel).
+- `dusunHizi`×(1+`reaksiyonArtis`) sleep'i küçültür; ölçüm katmanları sabit `sleep` kullanmalı. Dedicated çökme: `basic.cfg` (MinBandwidth=MaxBandwidth=1 Gbit, MaxMsgSend 2048) + `profiling` dalı şüpheli; hosted oyun 150–245 FPS sorunsuz.
+- Karne `SURUM` / `CBA AYAR KAYDI` KALDI = kullanıcı eski paketle oynuyor (preset'te olup mod'da kayıtsız ayar).
+
+## 5. Sürüm prosedürü (kod değişince)
+`git mv` presetler `vX→vY` · `sed` sürüm: `DOKTRIN_DOGRULAMA.md DOKTRIN_TEST_PRESETI.md DURUM_SOZLESMESI.md MOD_TANITIMI.md USMC_ISIS_PRESETI.md tools/rpt_ozet.py` · `XEH_PREP.hpp` boot satırı (`ELITE build vY-SADE`) · yeni CBA: `XEH_PREP.hpp` kaydı + tam presetlere satır · `OZELLIKLER_LISTESI.md` + `DEVIR_LOGU` ekle · `cba_kilavuz_uret.py` → `hardcore_uret.py` → `hemtt_kontrol.sh` → `tutarlilik_denetimi.py` · commit + push · `git archive` zip.
+
+## 6. Tuzaklar
+`//` yorum aynı satırdaki `;` / `}`'yi yutar (HEMTT SPE2) · aynı özelliği tekrar yazma (mag dump, sayaç) · sınıflamada sıra önemli (görünürlük kilitten önce) · "taktik kilidi" ateşi engellemez · açılış taramaları tek birime bakar (harita geneli değil).
+
+## 7. Açık işler
+İlk-görme→ilk-ateş süresi sayacı · anomali anında "kara kutu" (son 10 sn karar dökümü) · v8.916 aktarım düzeltmesi ve yaprak eşiği 3'ün oyunda doğrulanması · uzak isabet (`isabetUzakSapma`) dengesi.
