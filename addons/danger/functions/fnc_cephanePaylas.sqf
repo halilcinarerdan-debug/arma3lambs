@@ -10,7 +10,7 @@
  * VERICI: ayni grup, tufek / MG icin >= 5 sarjor (kendinde >= 4 kalir) ve ALICININ silahina uyumlu sarjor (compatibleMagazines); bomba icin >= 3 (en az 2 kalir); 40 mm icin >= CBA cephane40Min (4), kendinde cephane40Kalan (2) kalir (v8.889).
  *   Sira: ESLE (buddy) -> en cok stoku olan (ammo bearer) -> en yakin.
  * HAREKET: <= 6 m ise hemen (1.5 sn yukleme beklemesi); sakin (temas >= 15 sn yok) ise verici alici yanina yurur (<= 40 m, 25 sn sinir), aktarimdan sonra doFollow; temasta YALNIZ <= 6 m ESLER arasi.
- * Aktarim FIZIKSEL: verici 'PutDown' animasyonuyla mermiyi / bombayi YERE birakir (GroundWeaponHolder, aliciya 1.5 m), alici GIDIP YERDEN ALIR (50 sn; alamazsa 120 sn yerde kalir). 1-2 sarjor (alicinin 0 yedegi varsa 2), en dolu sarjor; 1 bomba. ('PutDown' aksiyon adi dogrulanamadi: gecersizse animasyon oynamaz, aktarim yine yapilir.) Grupta ayni anda 1 aktarim; alici 15 sn bekleme.   Kapatma: lambs_danger_cephanePaylasOff = true.   Log: [CEPHANE] (ilk 100) + [CEPHANE-OZET] 90 sn
+ * Aktarim (v8.916): verici kisa bir el isareti (gestureGo) yapar, sarjor / bomba / roket DOGRUDAN alicinin envanterine gecer; sigmayan verene geri doner. YERE HICBIR sey birakilmaz (eskiden GroundWeaponHolder + alici alirdi).
  *
  * v8.354 OYUNCUYA PASLAMA (kullanici: 'oyunculara mermi paslama olsun, envantere gelsin, mermimiz bitince; mermi paslamayi check et'): (1) OYUNCULU GRUPLAR artik atlanmaz (eskiden lider oyuncuysa grup tamamen atlaniyor,
  *   oyuncunun manga arkadaslari birbirine de mermi paslamiyordu); (2) OYUNCU ALICI: grubundaki oyuncunun ana silahina uyan yedek sarjoru azaldiysa (envanterdeki uyumlu sarjor, 40 mm haric, < 3; yuklu sarjor dahil)
@@ -27,7 +27,7 @@ lambs_danger_cephanePaylasStarted = true;
 
 diag_log "[CEPHANE] cephane + el bombasi paylasimi watchdog'u baslatildi (v8.92)";
 
-// ---- aktarim yurutucu: VERICI yere BIRAKIR (animasyon + yer esyasi), ALICI gidip YERDEN ALIR ----
+// ---- aktarim yurutucu (v8.916): VERICI el isareti yapar, sarjor / bomba DOGRUDAN alicinin envanterine gecer (yere birakma yok) ----
 private _aktar = {
     params ["_v", "_a", "_tur", "_sinif", "_adet", "_sebep"];
     private _t0 = time;
@@ -77,40 +77,48 @@ private _aktar = {
             };
         };
     };
-    private _yerKonum = (getPosATL _v) getPos [1.5, _v getDir _a];
-    private _tutucu = objNull;
-    if (_liste isNotEqualTo []) then {
-        _tutucu = createVehicle ["GroundWeaponHolder", _yerKonum, [], 0, "CAN_COLLIDE"];
-        _tutucu setPosATL [_yerKonum select 0, _yerKonum select 1, 0];
-        { _tutucu addMagazineAmmoCargo [_sinif, 1, _x select 1]; } forEach _liste;
-    };
-    sleep 0.8;
-    if (alive _v) then { [_v] call FUNC(doFollowGuvenli); _v setVariable [QGVAR(taktikKilit), nil]; };
-    // 3) alici gidip yerden alir
-    if (!isNull _tutucu && {alive _a}) then {
-        _a doMove (getPosATL _tutucu);
-        waitUntil { sleep 0.7; !alive _a || {(_a distance2D _tutucu) <= 2} || {time > (_t0 + 50)} };
-        if (alive _a && {(_a distance2D _tutucu) <= 3}) then {
-            _a doWatch objNull;
-            if (missionNamespace getVariable ["lambs_danger_cephaneAnimAcik", false]) then { _a playActionNow "PutDown"; };   // yerden alma (egilme)
-            sleep 1.2;
-            // v8.154: envanter dolu ise (kullanici: "herkesin envanteri full") ALICI sigdirabildigini alir; sigmayan verene geri doner (kaybolmaz / yere dusmez)
-            private _sigmayan = [];
-            { if (_a canAdd _sinif) then { _a addMagazine [_sinif, _x select 1]; _yapilan = _yapilan + 1; } else { _sigmayan pushBack _x; }; } forEach _liste;
-            if (_sigmayan isNotEqualTo [] && {alive _v}) then { { if (_v canAdd _sinif) then { _v addMagazine [_sinif, _x select 1]; }; } forEach _sigmayan; };
-            if (_sigmayan isNotEqualTo []) then { diag_log format ["[CEPHANE] %1 -> %2 | %3: alici envanteri DOLU, %4 sarjor verene dondu", name _v, name _a, _sinif, count _sigmayan]; };
-            deleteVehicle _tutucu;
+    // v8.916 DOGRUDAN ENVANTER AKTARIMI (kullanici: 'yerde roket basligi var, yere atmasinlar, basit bir animasyonla direk envanterlerine gecsin'): eskiden verici mermiyi / bombayi / roketi YERE (GroundWeaponHolder) birakir, alici gidip alirdi;
+    //   alinamazsa yerde kalirdi. Artik verici kisa bir el isareti (gestureGo) ile aliciya yonelir ve sarjor DOGRUDAN alicinin envanterine gecer; sigmayan verene geri doner. Yere HICBIR sey birakilmaz.
+    private _yapilan = 0;
+    private _liste = [];
+    if (alive _v) then { [_v, "gestureGo", true] call (missionNamespace getVariable ["lambs_main_fnc_doGesture", {}]); };
+    sleep 1.2;
+    if (alive _v) then {
+        if (_tur isEqualTo "SARJOR") then {
+            private _l = (magazinesAmmo _v) select {(toLower (_x select 0)) isEqualTo (toLower _sinif)};
+            if (_l isNotEqualTo []) then {
+                _l = [_l, [], {_x select 1}, "DESCEND"] call BIS_fnc_sortBy;
+                for "_i" from 0 to ((_adet min (count _l)) - 1) do { _liste pushBack (_l select _i); };
+                private _kalan = _l select [count _liste, count _l];
+                _v removeMagazines _sinif;
+                { _v addMagazine [_sinif, _x select 1]; } forEach _kalan;
+            };
         } else {
-            // alinamadi: yerde kalir (120 sn sonra silinir; baska asker alabilir)
-            [{ params ["_t"]; if (!isNull _t) then { deleteVehicle _t; }; }, [_tutucu], 120] call CBA_fnc_waitAndExecute;
+            if (((magazines _v) findIf {(toLower _x) isEqualTo (toLower _sinif)}) >= 0) then {
+                _v removeMagazine _sinif;
+                _liste pushBack [_sinif, 1];
+            };
         };
     };
+    private _sigmayan = [];
+    if (_liste isNotEqualTo []) then {
+        if (alive _a && {(_a distance2D _v) <= 9}) then {
+            // v8.154: envanter dolu ise ALICI sigdirabildigini alir; sigmayan verene geri doner (kaybolmaz / yere dusmez)
+            { if (_a canAdd _sinif) then { _a addMagazine [_sinif, _x select 1]; _yapilan = _yapilan + 1; } else { _sigmayan pushBack _x; }; } forEach _liste;
+        } else {
+            _sigmayan = +_liste;
+        };
+        if (_sigmayan isNotEqualTo [] && {alive _v}) then { { if (_v canAdd _sinif) then { _v addMagazine [_sinif, _x select 1]; }; } forEach _sigmayan; };
+        if (_sigmayan isNotEqualTo []) then { diag_log format ["[CEPHANE] %1 -> %2 | %3: alici envanteri DOLU / uzak, %4 sarjor verene dondu", name _v, name _a, _sinif, count _sigmayan]; };
+    };
+    sleep 0.5;
+    if (alive _v) then { [_v] call FUNC(doFollowGuvenli); _v setVariable [QGVAR(taktikKilit), nil]; };
     _a setVariable [QGVAR(taktikKilit), nil];
     _g setVariable [QGVAR(cephaneAktif), nil];
     _a setVariable [QGVAR(cephaneAliciBusy), nil];
     _a setVariable [QGVAR(cephaneAliciT), time];
     if (alive _a) then { [_a] call FUNC(doFollowGuvenli); };
-    diag_log format ["[CEPHANE] %1 | %2 -> %3 | %4 x%5 (%6) | yere birakti -> aldi: %7 | %8 | %9 sn", groupId _g, name _v, name _a, _sinif, count _liste, _tur, _yapilan > 0, _sebep, round (time - _t0)];
+    diag_log format ["[CEPHANE] %1 | %2 -> %3 | %4 x%5 (%6) | dogrudan envantere gecti: %7 | %8 | %9 sn", groupId _g, name _v, name _a, _sinif, count _liste, _tur, _yapilan > 0, _sebep, round (time - _t0)];
     private _sonra = [uniform _v, vest _v, backpack _v, uniform _a, vest _a, backpack _a];
     if (_sonra isNotEqualTo _once) then {
         diag_log format ["[CEPHANE-ENV] DEGISTI | %1 -> %2 | once [kiyafet, yelek, canta] verici+alici: %3 | sonra: %4", name _v, name _a, _once, _sonra];
@@ -156,7 +164,11 @@ private _oyuncuAktar = {
         if (_l isNotEqualTo []) then {
             _l = [_l, [], {_x select 1}, "DESCEND"] call BIS_fnc_sortBy;
             for "_i" from 0 to ((_adet min (count _l)) - 1) do { _liste pushBack (_l select _i); };
-            private _kalan = _l select [count _liste, count _l];
+            // v8.916 (kullanici: 'yere atmasinlar'): oyuncunun envanteri sigdirabildigi kadar verilir, fazlasi VERENE geri doner (oyuncunun ayagina birakilmaz)
+            private _sigan = 0;
+            for "_nn" from (count _liste) to 1 step -1 do { if (_p canAdd [_sinif, _nn]) exitWith { _sigan = _nn; }; };
+            _liste = _liste select [0, _sigan];
+            private _kalan = (_l select [count _liste, count _l]);
             _v removeMagazines _sinif;
             { _v addMagazine [_sinif, _x select 1]; } forEach _kalan;
         };

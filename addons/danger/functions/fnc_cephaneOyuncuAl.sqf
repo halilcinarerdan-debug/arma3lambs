@@ -2,7 +2,7 @@
 /*
  * Author: Cinar (ELITE fork)
  * OYUNCUYA MERMI VERME — ALICI TARAFI (v8.354; kullanici: 'oyunculara mermi paslama olsun, envantere gelsin, mermimiz bitince'). fnc_cephanePaylas'in oyuncu kolu, AI askerin sarjorlerini kendi envanterinden alip
- * OYUNCUNUN MAKINESINDE (remoteExecCall) bu fonksiyonu cagirir: sarjorler dogrudan OYUNCUNUN ENVANTERINE eklenir (sigdigi kadar); sigmayan yere (GroundWeaponHolder, oyuncunun ayagina) birakilir.
+ * OYUNCUNUN MAKINESINDE (remoteExecCall) bu fonksiyonu cagirir: sarjorler dogrudan OYUNCUNUN ENVANTERINE eklenir (sigdigi kadar; v8.916: fnc_cephanePaylas sigmayani onceden ayirir, fazlasi verene geri doner; bu fonksiyondaki yer birakma yalniz yaris durumu yedegi).
  * Oyuncuya sohbet satiri gelir: '[ASKER] <ad> sana N sarjor verdi (<sarjor adi>)'. Sunucu / AI makinesi oyuncu yerelse dogrudan cagirir.
  * Kapatma: lambs_danger_cephaneOyuncuOff = true (fnc_cephanePaylas oyuncu kolu).
  *

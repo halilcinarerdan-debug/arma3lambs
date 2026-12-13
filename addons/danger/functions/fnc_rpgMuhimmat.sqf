@@ -137,8 +137,12 @@ private _dusen = 0;
 {
     _x params ["_c", "_a"];
     if (_u canAdd _c) then { _u addMagazine [_c, _a]; } else {
-        private _h = createVehicle ["GroundWeaponHolder", getPosATL _u, [], 0, "CAN_COLLIDE"];
-        _h addMagazineAmmoCargo [_c, 1, _a];
+        // v8.916 (kullanici: 'yerde roket basligi var, yere atmasinlar, direk envanterlerine gecsin'): sigmayan mermi YERE BIRAKILMAZ; 30 m icindeki bir grup uyesi (sigdirabilen en yakin) envanterine gecer, kimse alamiyorsa silinir
+        private _al = (units group _u) select {alive _x && {_x isNotEqualTo _u} && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {(_x distance2D _u) <= 30} && {_x canAdd _c}};
+        if (_al isNotEqualTo []) then {
+            _al = [_al, [], {_x distance2D _u}, "ASCEND"] call BIS_fnc_sortBy;
+            (_al select 0) addMagazine [_c, _a];
+        };
         _dusen = _dusen + 1;
     };
 } forEach _hep;
@@ -147,6 +151,6 @@ private _ok = (toLower _yeni) isEqualTo (toLower (_apSec select 0));
 private _n = missionNamespace getVariable ["lambs_danger_rpgDegisLogN", 0];
 if (_n < 30) then {
     missionNamespace setVariable ["lambs_danger_rpgDegisLogN", _n + 1];
-    diag_log format ["[RPG-MERMI-DEGIS] %1 | %2 | %3 | yuklu AT %4 (%5) -> AP %6 | yeni yuklu: %7 | basarili: %8 | yere dusen %9", groupId group _u, name _u, _ls, _yuklu, _yukluAmmo, _apSec select 0, _yeni, _ok, _dusen];
+    diag_log format ["[RPG-MERMI-DEGIS] %1 | %2 | %3 | yuklu AT %4 (%5) -> AP %6 | yeni yuklu: %7 | basarili: %8 | sigmayan (grup uyesine gecti / silindi, yere dusmez) %9", groupId group _u, name _u, _ls, _yuklu, _yukluAmmo, _apSec select 0, _yeni, _ok, _dusen];
 };
 _ok
