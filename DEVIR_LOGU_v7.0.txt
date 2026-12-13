@@ -5441,3 +5441,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.917 (kullanici: 'yap' -> EYP defuse yapilacaklar kalemi): fnc_iedFarkindalik: CBA iedImhaHerkes -> EOD yoksa saglikli yaya asker (lider disi tercih) operator, kit sarti yok; diger kurallar (temas yok, zar, ikincil cihaz, PATLAT modu) aynen. HARDCORE acik. OYUNDA DENENMEDI; [IED-FARK-KARAR] 'EOD sayisi' artik >= 1 olmali, [IED-FARK-IMHA] BASLADI / 'IED'e vardi'.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.918 (kullanici: 'kit lazim olsun o zaman cok op olur'): iedImhaHerkes yalniz kit tasiyan askeri operator yapar; kitsiz defuse yok; _kitli filtresi eski haline. OYUNDA DENENMEDI.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
