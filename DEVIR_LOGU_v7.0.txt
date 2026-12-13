@@ -5432,3 +5432,6 @@ Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
 
 v8.916 EK (kullanici: 'yeni sohbette bilgi dagarcigi azalir mi' -> 'kisa hafiza dosyasi, gecmise yonelik nerede ne arayacagimi bulabileyim'): PROJE_HAFIZASI.md eklendi (nerede ne aranir, RPT etiket sozlugu, kullanici tercihleri, dogrulanmis bulgular, surum proseduru, tuzaklar, acik isler); preset uretici scratchpad'den tools/hardcore_uret.py'ye alindi (surum rpt_ozet.py BEKLENEN_SURUM'dan okunur, cikti ayni). Kod degismedi.
 Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL
+
+v8.916 EK 2 (kullanici: 'eyp tavirlarinda eyp imha olmuyor, yapma sisteme takilirsak sohbet patlar'): kod okundu, degistirilmedi: fnc_iedFarkindalik imha = EOD (explosiveSpecialist / ACE_isEOD) + imha kiti + temas yok; yoksa kacinma. PROJE_HAFIZASI.md acik islere not dusuldu; otomatik EOD atama ertelendi.
+Claude-Session: https://claude.ai/code/session_011SBtSHcv9LLujq9pYgyQaL

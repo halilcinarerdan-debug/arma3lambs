@@ -37,3 +37,4 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 
 ## 7. Açık işler
 İlk-görme→ilk-ateş süresi sayacı · anomali anında "kara kutu" (son 10 sn karar dökümü) · v8.916 aktarım düzeltmesi ve yaprak eşiği 3'ün oyunda doğrulanması · uzak isabet (`isabetUzakSapma`) dengesi.
+EYP imha (ertelendi, büyük iş): `fnc_iedFarkindalik` yalnız EOD (`explosiveSpecialist` ya da `ACE_isEOD`) + imha kiti (`ACE_DefusalKit` / ToolKit) olan askerle ve temas yokken imha eder; yoksa yalnız kaçınır (`[IED-FARK-KARAR] EOD sayisi:0 kitli:0`, `imha:yok(EOD yok)`). Uzaktan tetikli / mod IED'lerinde imha hiç denenmez. Çözüm: görevde gruba EOD + kit ver; otomatik EOD atama = yeni özellik.
