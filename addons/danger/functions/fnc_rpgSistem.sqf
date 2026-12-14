@@ -231,7 +231,8 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
                 };
             };
             _verilen = _verilen + 1;
-            _u setVariable [QGVAR(rpgBekleT), time + _bekle];
+            // v8.929 (RPT bbe767ec: izinsiz M136 ile ayni askere 5 sn arayla 8 emir, 0 atis; her emirde asker ayaga kalkip doStop yapiyor): izinsiz mermi (rpgYamasiz) emrinden sonra bekleme >= 90 sn
+            _u setVariable [QGVAR(rpgBekleT), time + ([_bekle, _bekle max 90] select _yamasiz)];
             _u setVariable [QGVAR(rpgKararT), time];
             _u setVariable [QGVAR(rpgHedef), _en];   // v8.761: isabet duzeltmesi (fnc_rpgKapisi) icin hedef
             _g setVariable [QGVAR(rpgGrupT), time];

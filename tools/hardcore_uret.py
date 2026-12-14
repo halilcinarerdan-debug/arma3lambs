@@ -26,7 +26,7 @@ OV = {
  # ISTIHBARAT / KOORDINASYON
  "hqSisSiddet": 0.0, "bilgiArtis": 0.75, "bilgiTaban": 2.4, "bilgiSure": 160, "bilgiMenzil": 800,
  # TAKTIK / DIRENC
- "bastirmaYogunluk": 6, "kanatMaksM": 350, "kanatBaskiBekleS": 3, "erkenKayipHiz": 6,
+ "bastirmaYogunluk": 6, "kanatMaksM": 150, "kanatBaskiBekleS": 3, "erkenKayipHiz": 6,
  # SUPRESYON FULL: korku olayi x4, azalma 30 sn, korku->baski 1.5, siper esigi 0.25, refleks siper bekleme 1 sn, (bastirma ATESI ayni: yogunluk 4.8, gozlemci 300 m, yakin 100 m)
  "korkuCarpan": 2, "korkuAzalmaS": 10, "korkuBaskiCarpan": 0.8, "korkuM": 60, "korkuSure": 6,
  "korkuSiperEsik": 0.35, "korkuSiperBekleS": 3, "baskiGozlemciM": 600, "baskiYakinM": 300, "baskiEtki": 0.15,
