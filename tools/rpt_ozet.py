@@ -805,6 +805,54 @@ def kabul(path):
         ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", durum_, "uygun ornek %d | ates etmeyen %d (%%%.0f) | TASARIM GEREGI (tedavi / geri cekilme / kosucu) %d | MOTOR (gorus yok / reload) %d | MOD KAPISI (ates yasagi / hedef alma kapali) %d | GORUNUR + TAKTIK KILIDI %d | GORUNUR-AMA-ATMIYOR (serbest) %d | (v8.918 'taktik kilidi' siniflamasi %d) | neden dagilimi: %s | HEDEF: (mod kapisi + gorunur kilitli + gorunur serbest) <= %%25 ates etmeyenin" % (uy_, at_, oran_, tas_, mot_, kap_, kil_, ser_, eski_, ", ".join("%s=%d" % (k_, v_) for k_, v_ in sorted(nd_.items(), key=lambda x: -x[1]))))
     else:
         ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", "VERI YOK", "[ATESSIZ-OZET] yok (CBA atessizTani kapali ya da temasli + bilinen dusman <= 250 m asker yok)")
+    # v8.919 BOUNDING SAGLIGI: [BND-BASLA] / [BND-CIKIS] / [BND-BITTI] eslestirilir (grup basina); kanat: [BND-KANAT-BITTI] acisi, [KANAT-BASKI] ates eden
+    def _bt(x_):
+        h_, m2_, s2_ = x_.split(":")
+        return int(h_) * 3600 + int(m2_) * 60 + int(s2_)
+    bb_ = {}; bc_ = {}; bo_ = []
+    for l_ in L:
+        m_ = re.match(r'\s*(\d+:\d+:\d+) "\[BND-BASLA\] \w+ (Alpha [\d-]+) \| hedef:(\d+)m', l_)
+        if m_:
+            bb_[m_.group(2)] = (_bt(m_.group(1)), int(m_.group(3))); continue
+        m_ = re.match(r'\s*(\d+:\d+:\d+) "\[BND-CIKIS\] (Alpha [\d-]+) \| cycle:\d+ \| komutan karari: (\w+)', l_)
+        if m_:
+            bc_[m_.group(2)] = m_.group(3); continue
+        m_ = re.match(r'\s*(\d+:\d+:\d+) "\[BND-BITTI\] (Alpha [\d-]+) \| cycle:(\d+) \| mesafe:([\de+.]+)m', l_)
+        if m_ and m_.group(2) in bb_:
+            t0_, h0_ = bb_.pop(m_.group(2))
+            sure_ = _bt(m_.group(1)) - t0_
+            if sure_ < 0: sure_ += 86400
+            md_ = float(m_.group(4))
+            bo_.append((int(m_.group(3)), sure_, (h0_ - md_) if md_ < 1e6 else None, bc_.pop(m_.group(2), None)))
+    kb_ = [l_ for l_ in L if "[BND-KANAT-BITTI] " in l_]
+    ka_ = [int(m_.group(1)) for m_ in (re.search(r'kanat acisi (\d+) derece', l_) for l_ in kb_) if m_]
+    kp_ = [l_ for l_ in L if "[KANAT-BASKI] " in l_ and "KURULDU" in l_]
+    kp0_ = [l_ for l_ in kp_ if "son 5 sn'de ates eden 0)" in l_]
+    if len(bo_) >= 1:
+        n_ = len(bo_)
+        cy_ = [r_[0] for r_ in bo_]; su_ = [r_[1] for r_ in bo_]
+        kz_ = [r_[2] for r_ in bo_ if r_[2] is not None]
+        cmd_ = [r_[3] for r_ in bo_ if r_[3]]
+        kes_ = 100.0 * len(cmd_) / n_
+        yak_ = (100.0 * sum(1 for k_ in kz_ if k_ >= 50) / len(kz_)) if kz_ else 0.0
+        yok_ = (100.0 * sum(1 for k_ in kz_ if k_ <= 0) / len(kz_)) if kz_ else 0.0
+        kan0_ = (100.0 * sum(1 for a_ in ka_ if a_ <= 15) / len(ka_)) if ka_ else 0.0
+        ates0_ = (100.0 * len(kp0_) / len(kp_)) if kp_ else 0.0
+        sor_ = []
+        if n_ >= 5:
+            if kes_ > 35: sor_.append("komutan kesmesi > %35")
+            if yok_ > 15: sor_.append("yaklasmayan > %15")
+            if kz_ and yak_ < 60: sor_.append(">= 50 m kazanan < %60")
+            if len(ka_) >= 3 and kan0_ > 20: sor_.append("kanat acisi <= 15 derece > %20")
+            if len(kp_) >= 3 and ates0_ > 50: sor_.append("baski ekibi ateşsiz > %50")
+        durum_ = "VERI YOK" if n_ < 5 else ("KONTROL" if sor_ else "GECTI")
+        ekle("BOUNDING SAGLIGI (ates-manevra)", durum_, "oturum %d | tur medyan %s (1-2 turda biten %%%.0f) | sure medyan %s sn | mesafe kazanci medyan %s m (>= 50 m %%%.0f, yaklasmayan %%%.0f) | komutan kararla kesilen %%%.0f (%s) | kanat bounding: %d (acisi <= 15 derece %%%.0f) | baski ekibi kuruldu %d (ilk 5 sn'de ates eden 0: %%%.0f) | HEDEF: kesilme <= %%35, yaklasmayan <= %%15, >= 50 m kazanan >= %%60, kanat acisi <= 15 derece <= %%20, ateşsiz baski ekibi <= %%50%s" % (
+            n_, statistics.median(cy_), 100.0 * sum(1 for c_ in cy_ if c_ <= 2) / n_, statistics.median(su_),
+            ("%.0f" % statistics.median(kz_)) if kz_ else "-", yak_, yok_, kes_,
+            ", ".join("%s=%d" % (k2_, v2_) for k2_, v2_ in collections.Counter(cmd_).most_common(4)) or "-",
+            len(ka_), kan0_, len(kp_), ates0_, (" | SORUN: " + "; ".join(sor_)) if sor_ else ""))
+    else:
+        ekle("BOUNDING SAGLIGI (ates-manevra)", "VERI YOK", "[BND-BASLA] / [BND-BITTI] eslesen bounding oturumu yok (temasli, >= 4 kisilik grup ve bounding karari gerekir)")
     # v8.886 KOORD-ASINMA: asinan grubun yakin dost gruplari o sirada ne yapiyordu
     ka_l = [l for l in L if "[KOORD-ASINMA] " in l]
     if ka_l:
