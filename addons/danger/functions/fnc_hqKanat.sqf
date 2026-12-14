@@ -66,6 +66,7 @@ private _kaldir = [];
             };
             if (_bGec >= 90 && {(_bD0 - _bDn) < 20} && {_bDn > (missionNamespace getVariable ["lambs_danger_hqKanatIptalM", 150])}) then {
                 _kaldir pushBack _k;
+                _yG setVariable ["lambs_danger_hqKanatBekciT", time];   // v8.927: bekci ile iptal edilen grup 180 sn manevra unsuru secilmez (RPT 00a312e7: ayni 12 kisilik temasli grup 3 emirde de durdu)
                 diag_log format ["[HQ-KANAT-BEKCI] %1 | %2 | t+%3 | yaklasma %4 m < 20 | IPTAL (durdu; kanat noktasina %5 m)", _taraf, groupId _yG, round _bGec, round (_bD0 - _bDn), round _bDn];
                 continue
             };
@@ -139,6 +140,7 @@ private _musaitlar = _tahta select {
     ((_x get "musait") || {_gevsek && {[_x, _gevsekKayip, _gevsekDusman] call _gevsekFn}}) && {(_x get "n") >= _manevraMin}
     && {!((_mKr in ["WITHDRAW", "PEEL", "DELAY"]) && {(time - (_mg getVariable ["lambs_danger_cmdSonKararZaman", -999])) < 150})}
     && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
+    && {(time - (_mg getVariable ["lambs_danger_hqKanatBekciT", -999])) > 180}   // v8.927: durma bekcisinin iptal ettigi grup 180 sn tekrar secilmez
     && {!(_mg getVariable ["lambs_danger_kanatBndAktif", false])}   // v8.921 (RPT 890cf6d3): kendi kanat bounding'ini suren grup HQ kanat manevra unsuru olamaz (HQ emri kanadi kesti)
     && {(time - (_mg getVariable ["lambs_danger_hqGorevT", -999])) > 5}   // v8.887: ayni HQ turunda baska emir (destek / takviye) almis grup (tahta bayat) alinmaz
 };
@@ -228,9 +230,9 @@ private _verilen = 0;
         if (lambs_danger_hqKanatN < 150) then {
             lambs_danger_hqKanatN = lambs_danger_hqKanatN + 1;
             diag_log format [
-                "[HQ-KANAT] %1 | EMIR: sabitleyen %2 (%3 kisi, oran %4, dusman %5 kisi / %6 m) | manevra %7 (%8 kisi, %9 m) -> kanat %10 (eksene %11 derece) | %12",
+                "[HQ-KANAT] %1 | EMIR: sabitleyen %2 (%3 kisi, oran %4, dusman %5 kisi / %6 m) | manevra %7 (%8 kisi, %9 m) -> kanat %10 (eksene %11 derece) | %12 | aday %13",
                 _taraf, groupId _iG, _istek get "n", (_sit select 5) toFixed 2, _enN, round (_sit select 1),
-                groupId _yG, _y get "n", round (_yPoz distance2D _iPoz), mapGridPosition _hedef, ["+85", "-85"] select (_yan < 0), ["tek kanat", "cift kusatma"] select (_kac > 1)
+                groupId _yG, _y get "n", round (_yPoz distance2D _iPoz), mapGridPosition _hedef, ["+85", "-85"] select (_yan < 0), ["tek kanat", "cift kusatma"] select (_kac > 1), ["gevsek (temasli)", "musait"] select (_y get "musait")
             ];
         };
     };
