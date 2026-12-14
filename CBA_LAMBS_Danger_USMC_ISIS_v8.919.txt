@@ -283,6 +283,7 @@ force lambs_danger_yaprakEsikYatik = 2;
 force lambs_danger_kanatBaskiBekleS = 6;
 force lambs_danger_kanatBounding = true;
 force lambs_danger_kanatMaksM = 275;
+force lambs_danger_kanatMinAsker = 6;
 force lambs_danger_kanatZamanli = true;
 force lambs_danger_kentselOncelik = true;
 force lambs_danger_komutanKararOnbellek = true;

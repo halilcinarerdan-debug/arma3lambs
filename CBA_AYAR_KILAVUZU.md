@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.918 · Preset: `CBA_LAMBS_Danger_v8.918.txt` · 765 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.919 · Preset: `CBA_LAMBS_Danger_v8.919.txt` · 766 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.918.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.919.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (461 ayar)
+### ELITE siper (462 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -381,6 +381,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `kanatBaskiBekleS` | Kanat: baski kurulum bekleme tavani (sn) | 3–40 | 14 | v8.669. Manevra ekibi baski kurulana kadar en fazla bu kadar bekler (varsayilan 14 sn; hicbir baskici atis hatti bulamiyorsa 3 sn). |
 | `kanatBounding` | Kanat bounding (ayrik kanat: bastirma + yan manevra) | açık/kapalı | açık | v8.546. Yakin arazi bounding'de (>= 6 askerli grup, dusman 75-130 m) manevra ekibi yan yaydan (+-70 derece, sicrama <= 30 m) dusmanin KANADINA siperden siper doner; kapsama ekibi (MG dahil) yerinde bastirma atesi verir, ileri sicramaz. Manevra ekibi yaklasim eksenine gore >= 50 derece kanada ulasinca ya da 7 cycle sonra normal bounding'e doner. Sag / sol taraf siper yogunlugu + mevzi hafizasi ile secilir. |
 | `kanatMaksM` | Kanat bounding azami mesafe (m) | 75–350 | 220 | v8.554. Kanat bounding'in baslayabildigi azami dusman mesafesi (varsayilan 220 m; alt sinir 75 m). Kapali arazide (30 m'de >= 8 nesne) yakin arazi modu (<= 130 m) olmasa da kanat bu mesafeye kadar kurulur: seyrek ormanda (gorus 200+ m) kanat dusman ates ettigi mesafede baslar. Yan acisi 70 derece, kanat kosucusu sicramasi <= 45 m (yakin modda 30 m). |
+| `kanatMinAsker` | Kanat bounding: en az asker | 3–10 | 6 | v8.919 (kullanici: kanat daha sik olsun). Grup ici kanat bounding (ayrik kanat: bastirma + yan manevra) icin gruptaki en az canli asker sayisi. Varsayilan 6 (eski sabit); 4 = 4-5 kisilik gruplar da kanat yapar (ateş + manevra ekipleri 2 + 2). Alt sinir 3. Diger sartlar aynen (kapali arazi, hedef 75 - kanatMaksM m). |
 | `kanatZamanli` | Kanat: baski ekibi kurulmadan manevra baslamaz | açık/kapalı | açık | v8.669 (yol haritasi madde 3). Baski ekibi (MG / AT / saglikci / nisanci; yoksa manevra ekibinin dusmana en yakin 1/3'u) comelir, hedefi bastirir; >= %50'si ates edince ya da bekleme dolunca manevra (doGroupFlank) baslar, baski manevra boyunca 8 sn'de bir tazelenir. Kapali = eski (2-10 sn sonra dogrudan). Log: [KANAT-BASKI]. |
 | `kentselOncelik` | Meskun mahal: acikta kalan asker once BINAYA (ev ici / pencere) | açık/kapalı | açık | v8.520. Cevrede girilebilir >= 2 bina varsa acikta kalan temastaki asker once binada atis pozisyonu / gizli nokta arar; bina yoksa agac / kaya / duvar arkasi. Kapaliyken eski sira (nesne once). |
 | `komutanKararOnbellek` | Komutan karari onbellegi (1 sn / grup) | açık/kapalı | açık | v8.579. Komutan beyni (fnc_commanderAssess) analizi ayni grup icin 1 sn icinde yeniden hesaplanmaz; onceki karar kullanilir. Davranis farki: karar en cok 1 sn gec guncellenir. Kapali = eski (her olayda tam analiz). |

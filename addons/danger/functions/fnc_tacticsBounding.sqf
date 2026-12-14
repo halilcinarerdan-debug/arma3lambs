@@ -294,7 +294,7 @@ private _kanatOn = false;
 private _kanatYon = 1;
 private _kanatB0 = 0;
 // v8.554: kanat mesafesi 75-130 m'den 75 - CBA kanatMaksM (220 m)'ye (RPT 08:08 GM orman testi: temas 220-320 m, yakin arazi modu / kanat hic tetiklenmedi; GM ormani seyrek, gorus uzun)
-if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding", true]} && {(count (units _group)) >= 6}
+if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding", true]} && {(count (units _group)) >= ((missionNamespace getVariable ["lambs_danger_kanatMinAsker", 6]) max 3)}   // v8.919: >= 6 sabiti CBA kanatMinAsker (varsayilan 6; HARDCORE 4)
     && {((leader _group) distance2D _target) >= 75} && {((leader _group) distance2D _target) <= (missionNamespace getVariable ["lambs_danger_kanatMaksM", 220])}) then {   // v8.547: 45 -> 75 m (RPT 15:25: 108-125 m'de baslayan kanat 40-60 sn'de 20-55 m temasa dondu, 13 m'lik sicramalar kanada yetmedi)
     private _lp = getPosATL (leader _group);
     private _th = (leader _group) getDir _target;
@@ -866,7 +866,9 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
             };
             if (_acisal >= 50 || {_cycleCount > 7} || {_aCanli isEqualTo []}) then {
                 _kanatAktif = false;
-                diag_log format ["[BND-KANAT-BITTI] %1 | cycle:%2 | kanat acisi %3 derece (hedef >= 50) | normal bounding'e donuldu", groupId _group, _cycleCount, round _acisal];
+                // v8.919 (kullanici: 'kanat bitis nedeni loglansin'; RPT: 27 bitisin %26'si aci <= 15): bitis NEDENI + manevra ekibi canli / toplam + hedefe mesafe
+                private _kNeden = if (_aCanli isEqualTo []) then {"manevra ekibi kalmadi (kayip)"} else { if (_acisal >= 50) then {"aci tamam (basari)"} else {"cycle > 7 (zaman asimi)"} };
+                diag_log format ["[BND-KANAT-BITTI] %1 | cycle:%2 | kanat acisi %3 derece (hedef >= 50) | normal bounding'e donuldu | neden: %4 | manevra ekibi %5 / %6 canli | hedefe %7 m", groupId _group, _cycleCount, round _acisal, _kNeden, count _aCanli, count _alphaE, round ((leader _group) distance2D _target)];
             } else {
                 _fseSicrama = false;
             };
