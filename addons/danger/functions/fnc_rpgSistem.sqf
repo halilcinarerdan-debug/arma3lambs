@@ -40,6 +40,38 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
     private _oz = createHashMap;   // v8.752 TESHIS: karar katmani neden emir vermiyor (60 sn ozet)
     private _ozT = time + 60;
     private _ar = { params ["_k"]; _oz set [_k, (_oz getOrDefault [_k, 0]) + 1]; };
+    // v8.925 ATIS USTUNLUGU KAPISI (CBA rpgUstunlukKapisi; kullanici: 'roketi sadece atis ustunlugu az durumuna entegre et, piyadeye roket atilmasi zor durumda'): piyade KUME / TEK hedefi icin roket yalniz grup 'atis ustunlugu dusuk' iken.
+    //   Acik sebepler (biri yeter): baskili uye orani >= rpgKapiBaskiOran (baskiSeviye >= 2, en az 2 kisi) | son 60 sn'de kayip >= rpgKapiKayipSayi | guc orani (dusman / biz, cmdSit) >= rpgKapiGucOran. Acilinca 20 sn acik kalir. MG yuvasi ve BINA kapidan muaf.
+    private _kapiFn = {
+        params ["_gg"];
+        private _c = _gg getVariable ["lambs_danger_rpgKapiC", [-99, false]];
+        if ((time - (_c select 0)) < 2) exitWith { _c select 1 };
+        private _un = (units _gg) select {alive _x && {isNull objectParent _x}};
+        private _n = count _un;
+        private _sebep = [];
+        if (_n > 0) then {
+            private _basili = {([_x] call lambs_danger_fnc_baskiSeviye) >= 2} count _un;
+            private _oranEs = ((missionNamespace getVariable ["lambs_danger_rpgKapiBaskiOran", 0.3]) max 0.1) min 0.8;
+            if (_basili >= 2 && {(_basili / _n) >= _oranEs}) then { _sebep pushBack format ["baskili %1/%2", _basili, _n]; };
+            private _gec = ((_gg getVariable ["lambs_danger_rpgKapiG", []]) select {(time - (_x select 0)) < 60}) + [[time, _n]];
+            _gg setVariable ["lambs_danger_rpgKapiG", _gec];
+            private _k60 = (selectMax (_gec apply { _x select 1 })) - _n;
+            if (_k60 >= (((missionNamespace getVariable ["lambs_danger_rpgKapiKayipSayi", 2]) max 1) min 6)) then { _sebep pushBack format ["kayip60 %1", _k60]; };
+            private _sit = _gg getVariable ["lambs_danger_cmdSit", []];
+            if (_sit isEqualType [] && {(count _sit) >= 7} && {(time - (_sit select 0)) < 60}) then {
+                private _po = _sit select 5;
+                if (_po isEqualType 0 && {_po >= (((missionNamespace getVariable ["lambs_danger_rpgKapiGucOran", 1.0]) max 0.5) min 3)}) then { _sebep pushBack format ["guc %1", _po toFixed 2]; };
+            };
+        };
+        private _eskiAcik = time < (_gg getVariable ["lambs_danger_rpgKapiBit", -1]);
+        private _acik = _sebep isNotEqualTo [];
+        if (_acik) then { _gg setVariable ["lambs_danger_rpgKapiBit", time + 20]; } else { _acik = _eskiAcik; };
+        if (_acik isNotEqualTo _eskiAcik && {["rpgKapi", 30, 60] call lambs_danger_fnc_logIzin}) then {
+            diag_log format ["[RPG-KAPI] %1 | %2 | sebep: %3 | uye %4", groupId _gg, ["KAPANDI", "ACILDI"] select _acik, _sebep joinString " ; ", _n];
+        };
+        _gg setVariable ["lambs_danger_rpgKapiC", [time, _acik]];
+        _acik
+    };
     while {true} do {
         sleep (((missionNamespace getVariable ["lambs_danger_rpgTaramaS", 2]) max 0.3) min 5);   // v8.760: CBA rpgTaramaS (karar dongusu; eski sabit 2 sn)
         if !(missionNamespace getVariable ["lambs_danger_rpgSistem", true]) then { continue };
@@ -162,6 +194,10 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
                     };
                 };
                 if (_tur isEqualTo "") then { continue };
+                if ((missionNamespace getVariable ["lambs_danger_rpgUstunlukKapisi", false]) && {_tur in ["KUME", "TEK"]}) then {
+                    if !([_g] call _kapiFn) then { ["ret_ustunluk"] call _ar; continue };
+                    ["kapi_gecti"] call _ar;
+                };
                 ["sinif_" + _tur] call _ar;
                 if (_oyOnc && {isPlayer _o}) then { _deger = _deger + 5; };   // v8.748 (kullanici: 'ilk oyunculara odaklansin, evde pusan oyunculara'): insan oyuncu hedefi once
                 if (_deger < _enDeger || {_deger isEqualTo _enDeger && {!isNull _en} && {_d >= (_u distance _en)}}) then { continue };

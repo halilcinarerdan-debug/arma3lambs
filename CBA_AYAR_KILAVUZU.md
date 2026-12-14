@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.924 · Preset: `CBA_LAMBS_Danger_v8.924.txt` · 771 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.925 · Preset: `CBA_LAMBS_Danger_v8.925.txt` · 775 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.924.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.925.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (467 ayar)
+### ELITE siper (471 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -461,6 +461,9 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `rpgDurAt` | RPG sistemi: hareket ederken durup ates et | açık/kapalı | açık | v8.762 (kullanici: 'eleman kosmasin, gordugu gibi caksin'). ACIK: hedef emri verilen roketatarli hareket halindeyse (komutan degil, kosucu degil) durdurulur, ates eder, 5 sn sonra gruba doner. Kapali: kosarken atmaya calisir (motor yavaslatir / atmaz). |
 | `rpgGrupBekleS` | RPG sistemi: ayni grupta iki emir arasi (sn) | 0–30 | 8 | v8.760. Ayni gruptan iki roketatarliya hedef emri arasi en az bu sure; 0 = grup icinde sinir yok (hepsi ayni anda atabilir). Eski sabit 8. Varsayilan 8. |
 | `rpgIsabetDuzeltme` | RPG sistemi: isabet duzeltmesi (0-1) | 0–1 | 0.85 | v8.761 (kullanici: 'eleman tutturamiyor, acil duzelt'). Gudumsuz roketin cikis yonu, hedefin ongorulen konumuna (hiz x ucus suresi + yercekimi payi) bu oran x TIRADORUN aimingAccuracy BECERISI kadar cevrilir (hilesiz: dusuk beceri = az duzeltme + rastgele sapma konisi; beceri CBA 'ELITE bot becerisi' isabet ayarlarindan). 0 = kapali (motor nisani). Varsayilan 0.85. |
+| `rpgKapiBaskiOran` | RPG kapisi: baskili uye orani | 0.1–0.8 | 0.3 | v8.925. Grup uyelerinin bu orani (en az 2 kisi) baskiSeviye >= 2 (ORTA) ise kapi acilir. 0.1-0.8. |
+| `rpgKapiGucOran` | RPG kapisi: guc orani | 0.5–3 | 1.0 | v8.925. Komutan guc orani (dusman / biz) bu degere esit ya da ustundeyse kapi acilir. 0.5-3. |
+| `rpgKapiKayipSayi` | RPG kapisi: 60 sn kayip sayisi | 1–6 | 2 | v8.925. Son 60 sn icinde bu kadar ya da daha fazla kayip kapiyi acar. 1-6. |
 | `rpgKarar` | RPG sistemi: hedef secimi (MG yuvasi / bina ici dusman / piyade kumesi) | açık/kapalı | açık | v8.746. ACIK: roketatarli AI, uygun hedefi (sabit silah, binadaki dusman, acikta >= 3 kisilik kume) secip roketatara gecer + hedef alir + ates emri verir (atisi motor / LAMBS RPG yapar; ELITE roketi script ile firlatmaz). Zirh: AT taarruzu, hava: havaAA ayri. Kapali: yalniz atis kapisi / olcum. |
 | `rpgMaxM` | RPG sistemi: en uzak hedef secim mesafesi (m) | 100–600 | 250 | v8.746. Karar katmani bu mesafeden uzak hedefe roketatar emri vermez (gudumsuz roketin isabeti uzakta duser). Varsayilan 250. |
 | `rpgMinM` | RPG sistemi: en kisa atis mesafesi (m) | 10–80 | 25 | v8.746. Dusus noktasi aticiya bu mesafeden yakinsa atis iptal / karar verilmez (kendi patlamasi). Varsayilan 25. |
@@ -475,6 +478,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `rpgSistem` | RPG sistemi: atis kapisi + olcum | açık/kapalı | açık | v8.746 (kullanici: 'lambs rpg arastir / rpg sistemi yapalim'). ACIK: AI omuz roketatari (gudumsuz) atisi izlenir ([RPG-ATIS] / [RPG-OZET]); kendine / dostuna zarar verecek atis (cok yakin dusus, bina ici, dusus noktasinda dost, arkada duvar / dost = arka alev) ve zirh icin saklanan son roketin piyadeye harcanmasi IPTAL edilir (mermi 12 sn sonra iade). Gudumlu fuzeye dokunulmaz. KAPALI = hicbir sey yapmaz. |
 | `rpgTaramaS` | RPG sistemi: karar tarama araligi (sn) | 0.3–5 | 2 | v8.760 (kullanici: 'kullanim hizi ve reaksiyon hizli olsun'). Roketatarli birimlerin hedef arama / karar dongusu bu kadar sn'de bir calisir; dusuk = daha hizli tepki (CPU biraz artar). Eski sabit 2. Varsayilan 2. |
 | `rpgTekHedef` | RPG sistemi: tek piyade hedefi de | açık/kapalı | açık | v8.752 (kullanici: 'roket kullanimi yok'). ACIK: kume / bina / MG yuvasi yoksa acikta gorunen TEK dusman piyadeye (>= 60 m) de piyadeye uygun (AP) roketle emir verilir; birim basina AP roket 1 adet oldugu icin kullanim sinirli. Kapali: yalniz kume / bina / MG yuvasi. |
+| `rpgUstunlukKapisi` | RPG sistemi: roket yalniz atis ustunlugu dusukken (piyade) | açık/kapalı | kapalı | v8.925 (kullanici: piyadeye roket atilmasi saçma, yalniz zor durumda). Acik: piyade KUME / TEK hedefi icin roket emri yalniz grup atis ustunlugu dusukken verilir: baskili uye orani (baskiSeviye >= 2) >= rpgKapiBaskiOran VEYA son 60 sn kayip >= rpgKapiKayipSayi VEYA guc orani (dusman / biz) >= rpgKapiGucOran. Acilinca 20 sn acik kalir. MG yuvasi ve bina ici hedef kapidan muaf. Log: [RPG-KAPI]. Varsayilan KAPALI. |
 | `rpgYamasiz` | RPG sistemi: piyadeye izinsiz (AT-only) mermiyle de at | açık/kapalı | kapalı | v8.922 (RPT a942c231: CUP M136 / RPG-26 tek kullanimlik roketatarlar, mermi allowAgainstInfantry 0 ve mermi degisimi yok; 2106 karar izin yok, 0 emir). Acik: yuklu mermi piyadeye izinli degil ve envanterde AP de yoksa BILE piyade KUME / BINA / MG yuvasi (rpgTekHedef aciksa tek hedef) icin roket emri verilir; atis rpgZorlaAtis (fireAtTarget) ile zorlanir. Zirh rezervi (rpgYedek) muafiyeti VERILMEZ. Uyari: AT mermisi piyadede zayif (patlama yaricapi ~2 m), tek kullanimlik roket piyadeye harcanir. Varsayilan KAPALI. |
 | `rpgYedek` | RPG sistemi: yedekte tutulan roket sayisi (piyadeye harcanmaz) | 0–4 | 2 | v8.746 / v8.747 (kullanici: 'hepsini piyadeye harcamasinlar yedekte tutsunlar'). Atici (yuklu + sarjor) kalan roketi bu sayiya inince piyadeye / binaya / kumeye atilmaz (motor / LAMBS RPG atisi dahil iptal); zirh, arac, heli ve sabit silah hedefi muaf. Zirh o an bilinmese de saklanir. 0 = rezerv yok. Varsayilan 2 (3 roketlik atici piyadeye en cok 1 atar). |
 | `rpgZorlaAtis` | RPG sistemi: atmazsa zorla ates | açık/kapalı | açık | v8.758. ACIK: ates emrinden 1.5 sn sonra roketatarli hala atmadiysa fireAtTarget ile ates ettirilir (motor nisan almasini beklemez). Kapali: yalniz doFire. |
