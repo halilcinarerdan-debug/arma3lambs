@@ -121,6 +121,7 @@ private _musaitlar = _tahta select {
     ((_x get "musait") || {_gevsek && {[_x, _gevsekKayip, _gevsekDusman] call _gevsekFn}}) && {(_x get "n") >= _manevraMin}
     && {!((_mKr in ["WITHDRAW", "PEEL", "DELAY"]) && {(time - (_mg getVariable ["lambs_danger_cmdSonKararZaman", -999])) < 150})}
     && {(_mg getVariable ["lambs_danger_kacisKilitBit", 0]) < time}
+    && {!(_mg getVariable ["lambs_danger_kanatBndAktif", false])}   // v8.921 (RPT 890cf6d3): kendi kanat bounding'ini suren grup HQ kanat manevra unsuru olamaz (HQ emri kanadi kesti)
     && {(time - (_mg getVariable ["lambs_danger_hqGorevT", -999])) > 5}   // v8.887: ayni HQ turunda baska emir (destek / takviye) almis grup (tahta bayat) alinmaz
 };
 if (_musaitlar isEqualTo [] && {!(missionNamespace getVariable ["lambs_danger_grupIciKanat", false])}) exitWith {false};   // v8.896: grup ici kanat aciksa musait grup olmasa da istek sahibine bakilir
@@ -191,6 +192,18 @@ private _verilen = 0;
     if ([_yG, "KANAT", [_hedef, groupId _iG]] call FUNC(hqEmir)) then {
         lambs_danger_hqKanatlar set [str _yG, [_yG, _iG, _hedef, _enP, time, "YOLDA"]];   // v8.887: anahtar str grup (groupId 'Alpha 1-1' iki tarafta ayni; kayit ezilebiliyordu)
         _verilen = _verilen + 1;
+        // v8.921 TIKANIKLIK IZI (RPT 890cf6d3: 7 emir 0 saldiri, grup 270 sn sonra kanat noktasina daha uzakti): emirden 30 ve 90 sn sonra grubun durumunu yaz
+        {
+            [{
+                params ["_izG", "_izHedef", "_izTaraf", "_izSn", "_izM0"];
+                if (isNull _izG || {!alive (leader _izG)}) exitWith {};
+                if (isNil "lambs_danger_hqKanatIzN") then { lambs_danger_hqKanatIzN = 0; };
+                if (lambs_danger_hqKanatIzN >= 80) exitWith {};
+                lambs_danger_hqKanatIzN = lambs_danger_hqKanatIzN + 1;
+                private _izL = leader _izG;
+                diag_log format ["[HQ-KANAT-IZ] %1 | %2 | t+%3 | lider hiz %4 km/sa | kanat noktasina %5 m (emirde %6) | karar %7 | ET %8 | hqET %9 | taktikKilit %10 | bounding %11 | canli %12", _izTaraf, groupId _izG, _izSn, (speed _izL) toFixed 1, round (_izL distance2D _izHedef), _izM0, _izG getVariable ["lambs_danger_cmdSonKarar", ""], _izG getVariable ["lambs_danger_isExecutingTactic", false], _izG getVariable ["lambs_danger_hqKanatET", false], time < (_izL getVariable ["lambs_danger_taktikKilit", 0]), _izG getVariable ["lambs_danger_isBounding", false], {alive _x} count (units _izG)];
+            }, [_yG, _hedef, _taraf, _x, round ((leader _yG) distance2D _hedef)], _x] call CBA_fnc_waitAndExecute;
+        } forEach [30, 90];
         if (isNil "lambs_danger_hqKanatN") then { lambs_danger_hqKanatN = 0; };
         if (lambs_danger_hqKanatN < 150) then {
             lambs_danger_hqKanatN = lambs_danger_hqKanatN + 1;

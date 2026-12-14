@@ -43,3 +43,5 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 - [ ] v8.916 aktarım düzeltmesi ve yaprak eşiği 3'ün oyunda doğrulanması.
 - [ ] Uzak isabet (`isabetUzakSapma`) dengesi.
 - [ ] Kanat kilidi (v8.920, CBA `kanatKilit`, varsayilan kapali): oyunda test et; `[BND-KANAT-KILIT]` ve `[BND-KANAT-BITTI] neden:` dagilimina bak. HQ-kanat ile grup bounding cakismasi acik.
+- [ ] HQ kanat tikanikligi (v8.921): `[HQ-KANAT-IZ]` t+30/t+90 satirlarini oku; duran grup nedeni (taktik kilidi / komut / karar) belirlenirse duzelt. Elle doMove (secenek 3) kullanici istemedi.
+

@@ -306,6 +306,7 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
     _kanatYon = [1, -1] select ((_puanTaraf select 1) > (_puanTaraf select 0));
     _kanatB0 = _target getDir _lp;
     _kanatOn = true;
+    _group setVariable [QGVAR(kanatBndAktif), true];   // v8.921: HQ kanat bu grubu manevra unsuru secmesin (kendi kanadini suruyor)
     diag_log format ["[BND-KANAT] %1 %2 | kanat bounding: %3 kanat | cover puani sag %4 sol %5 | lider xy %6 -> hedef xy %7", str (side _group), groupId _group, ["SAG", "SOL"] select (_kanatYon < 0), (_puanTaraf select 0) toFixed 1, (_puanTaraf select 1) toFixed 1,
         _lp select [0, 2] apply { round _x }, _target select [0, 2] apply { round _x }];
 };
@@ -348,6 +349,7 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
         _g setVariable [QGVAR(bndToken), nil];
         { _x setVariable [QGVAR(taktikKilit), nil]; } forEach (units _g);   // HAREKET KILIDI (arbitraj) birak
         _g setVariable [QGVAR(isBounding), nil];
+        _g setVariable [QGVAR(kanatBndAktif), nil];
         _g setVariable [QGVAR(isExecutingTactic), nil];
         _g setVariable [QEGVAR(main,currentTactic), nil];
         _g enableAttack (_g getVariable [QGVAR(bndOrigAtk), true]);
