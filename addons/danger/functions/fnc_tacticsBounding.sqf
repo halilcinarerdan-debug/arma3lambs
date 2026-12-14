@@ -350,7 +350,7 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
         { _x setVariable [QGVAR(taktikKilit), nil]; } forEach (units _g);   // HAREKET KILIDI (arbitraj) birak
         _g setVariable [QGVAR(isBounding), nil];
         _g setVariable [QGVAR(kanatBndAktif), nil];
-        _g setVariable [QGVAR(isExecutingTactic), nil];
+        if !(_g getVariable ["lambs_danger_hqKanatET", false]) then { _g setVariable [QGVAR(isExecutingTactic), nil]; };   // v8.923 (RPT a942c231: HQ KANAT emri bounding'i iptal edince bounding dongusu temizlerken hqKanatET kilidini siliyordu; 90 sn'de ET false)
         _g setVariable [QEGVAR(main,currentTactic), nil];
         _g enableAttack (_g getVariable [QGVAR(bndOrigAtk), true]);
         _g setSpeedMode (_g getVariable [QGVAR(bndOrigSpeed), "NORMAL"]);

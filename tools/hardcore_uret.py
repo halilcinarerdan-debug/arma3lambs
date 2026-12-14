@@ -49,8 +49,8 @@ OV = {
  # ALGI / KARSILIK / AGRESIFLIK (RPT 19f7db82): sakinlik freni 0.7 -> 0.25, bounding agresif (2)
  "sakinlik": 0.25, "bndAgresif": 2,
  "atisUstunlukHedefS": 90, "atisUstunlukSapmaM": 5, "atisUstunlukRastgele": 0.15, "bndBaskiYonSeviye": 3, "bndBaskiYonYakinM": 15,
- "hqKanatZamanS": 270, "hqKanatManevraMaksM": 350, "hqKanatGevsekKayip": 0.45, "hqKanatGevsekDusmanM": 60,
- "hqKanatManevraMin": 3, "hqKanatIstekMin": 3, "hqKanatGucOran": 1.6, "hqKanatKayipMax": 0.55, "hqKanatTemasS": 10, "hqKanatAralikS": 90,
+ "hqKanatZamanS": 270, "hqKanatManevraMaksM": 250, "hqKanatGevsekKayip": 0.45, "hqKanatGevsekDusmanM": 60,
+ "hqKanatManevraMin": 4, "hqKanatIstekMin": 3, "hqKanatGucOran": 1.6, "hqKanatKayipMax": 0.55, "hqKanatTemasS": 10, "hqKanatAralikS": 90,
  "konusmaM": 350, "botAdimCarpan": 5, "adimSesCarpan": 5,
  # KARARSIZLIK: yoldayken yeni siper secme kilidi 12 -> 4 sn (vurulma / baski >= 0.9 zaten kilidi kirar)
  "siperYeniKilitS": 4,
@@ -62,7 +62,7 @@ OV = {
  "atesHareketMaxM": 500, "atesHareketOran": 1.0,
 }
 # YALNIZ OPFOR (tam ad): roket / UGL / EYP / canli bomba
-OVX = {"komutanKisilikWest": '"SALDIRGAN"', "komutanKisilikEast": '"SALDIRGAN"', "komutanKisilikInd": '"SALDIRGAN"', "grupIciKanat": "false", "hqKanatGevsek": "true", "baskiKapisi": "false", "rpgMaxMEast": 550, "uglMaxMEast": 500, "uglMinMEast": 12, "uglCooldownEast": 1, "eypKurEast": "true", "canliBombaEast": "false", "canliBomba": "false", "rpgZorlaAtis": "true", "rpgYamasiz": "true", "mgOnde": "true", "kanatMinAsker": 4, "iedImhaHerkes": "true", "yereAtesTehditM": 40, "yaprakEsikAyakta": 3, "yaprakEsikYatik": 3, "bakisFarkAktif": "true", "bakisFarkBekle": 0.6, "cqbHareketAtesOran": 1, "cqbCevikMenzil": 45, "yakinAtesM": 15, "kacisKayip": 0.6, "kacisKilitS": 40, "kacisBireysel": "false", "siperliDisiplin": "false", "susturucuAlt": 0.5, "olenKadarSavas": "true", "ortamSkillOlcek": 0.5, "temasSonrasiAwareS": 150, "combatErkenS": 180, "nefesM": 12, "kacisAktif": "false", "kacisBireysel": "false", "erkenCekilme": "false", "teslimV1": "false", "zirhKacis": "false", "agirKesinti": "false"}
+OVX = {"komutanKisilikWest": '"SALDIRGAN"', "komutanKisilikEast": '"SALDIRGAN"', "komutanKisilikInd": '"SALDIRGAN"', "grupIciKanat": "false", "hqKanatGevsek": "true", "baskiKapisi": "false", "rpgMaxMEast": 550, "uglMaxMEast": 500, "uglMinMEast": 12, "uglCooldownEast": 1, "eypKurEast": "true", "canliBombaEast": "false", "canliBomba": "false", "rpgZorlaAtis": "true", "rpgYamasiz": "true", "hqKanatKomutanKilit": "true", "hqKanatBekci": "true", "mgOnde": "true", "kanatMinAsker": 4, "iedImhaHerkes": "true", "yereAtesTehditM": 40, "yaprakEsikAyakta": 3, "yaprakEsikYatik": 3, "bakisFarkAktif": "true", "bakisFarkBekle": 0.6, "cqbHareketAtesOran": 1, "cqbCevikMenzil": 45, "yakinAtesM": 15, "kacisKayip": 0.6, "kacisKilitS": 40, "kacisBireysel": "false", "siperliDisiplin": "false", "susturucuAlt": 0.5, "olenKadarSavas": "true", "ortamSkillOlcek": 0.5, "temasSonrasiAwareS": 150, "combatErkenS": 180, "nefesM": 12, "kacisAktif": "false", "kacisBireysel": "false", "erkenCekilme": "false", "teslimV1": "false", "zirhKacis": "false", "agirKesinti": "false"}
 # aralik dogrulama (kilavuz)
 rng = {}
 for ln in open(GUIDE, encoding="utf-8"):

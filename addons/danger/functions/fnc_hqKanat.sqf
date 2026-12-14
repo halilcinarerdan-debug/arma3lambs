@@ -48,10 +48,27 @@ private _kaldir = [];
         // v8.887 (RPT 933c3371: manevra unsuru olarak secilen 4 kisilik grup WITHDRAW kararindaydi, karari hic degismedi): manevra sirasinda grup cekilmeye / temas kesmeye / son direnise gectiyse ya da komutan kayittan sonra WITHDRAW / PEEL verdiyse manevra IPTAL
         private _yKr = _yG getVariable ["lambs_danger_cmdSonKarar", ""];
         if ((_yG getVariable ["lambs_danger_isRetreating", false]) || {_yG getVariable ["lambs_danger_isBreakingContact", false]} || {_yG getVariable ["lambs_danger_isSonDirenis", false]}
-            || {(_yKr in ["WITHDRAW", "PEEL"]) && {(_yG getVariable ["lambs_danger_cmdSonKararZaman", -999]) > _t0}}) then {
+            || {(_yKr in ["WITHDRAW", "PEEL"]) && {(_yG getVariable ["lambs_danger_cmdSonKararZaman", -999]) > _t0} && {!((missionNamespace getVariable ["lambs_danger_hqKanatKomutanKilit", false]) && {missionNamespace getVariable ["lambs_danger_olenKadarSavas", false]})}}) then {   // v8.923: komutan kilidi + olen kadar savas = WITHDRAW / PEEL karari kanat emrini iptal ETMEZ (karar uygulanmiyor, olenKadarSavas BOUNDING'e cevirir)
             _kaldir pushBack _k;
             diag_log format ["[HQ-KANAT] %1 | IPTAL %2 (grup cekiliyor: karar %3; kanat noktasina %4 m)", _taraf, groupId _yG, _yKr, round ((leader _yG) distance2D _hedef)];
             continue
+        };
+        // v8.923 DURMA BEKCISI (CBA hqKanatBekci, varsayilan KAPALI; RPT a942c231 [HQ-KANAT-IZ]: 8 ornegin 5'inde lider duruyor, 2'si noktadan uzaklasiyor): emirden 30 sn sonra net yaklasma < 20 m ise ayni emir BIR KEZ yenilenir; 90 sn'de hala < 20 m ise 270 sn beklenmeden IPTAL (HQ baska grubu secebilir)
+        if (missionNamespace getVariable ["lambs_danger_hqKanatBekci", false]) then {
+            private _bGec = time - _t0;
+            private _bD0 = _yG getVariable ["lambs_danger_hqKanatD0", -1];
+            private _bDn = (leader _yG) distance2D _hedef;
+            if (_bD0 < 0) then { _yG setVariable ["lambs_danger_hqKanatD0", _bDn]; _bD0 = _bDn; };
+            if (_bGec >= 30 && {(_bD0 - _bDn) < 20} && {(_yG getVariable ["lambs_danger_hqKanatYenile", 0]) < 1} && {_bDn > 150}) then {
+                _yG setVariable ["lambs_danger_hqKanatYenile", 1];
+                [_yG, "KANAT", [_hedef, groupId _iG]] call FUNC(hqEmir);
+                diag_log format ["[HQ-KANAT-BEKCI] %1 | %2 | t+%3 | yaklasma %4 m < 20 | emir YENILENDI | kanat noktasina %5 m | hiz %6 km/sa", _taraf, groupId _yG, round _bGec, round (_bD0 - _bDn), round _bDn, (speed (leader _yG)) toFixed 1];
+            };
+            if (_bGec >= 90 && {(_bD0 - _bDn) < 20} && {_bDn > 150}) then {
+                _kaldir pushBack _k;
+                diag_log format ["[HQ-KANAT-BEKCI] %1 | %2 | t+%3 | yaklasma %4 m < 20 | IPTAL (durdu; kanat noktasina %5 m)", _taraf, groupId _yG, round _bGec, round (_bD0 - _bDn), round _bDn];
+                continue
+            };
         };
         if (((leader _yG) distance2D _hedef) < 60 || {(time - _t0) > (((missionNamespace getVariable ["lambs_danger_hqKanatZamanS", 150]) max 60) min 600)}) then {   // v8.901: CBA hqKanatZamanS (150; RPT 537f3c63: 233-390 m kala zaman asimi, 0 SALDIRI)
             // v8.887 (RPT 933c3371: zaman asiminda kanat noktasina 318 m kala SALDIRI emri verildi): zaman asimi + kanat noktasina > 150 m = kanat yurutulemedi -> SALDIRI degil IPTAL
@@ -190,6 +207,8 @@ private _verilen = 0;
     _kullanilanYan pushBack _yan;
 
     if ([_yG, "KANAT", [_hedef, groupId _iG]] call FUNC(hqEmir)) then {
+        _yG setVariable ["lambs_danger_hqKanatD0", (leader _yG) distance2D _hedef];   // v8.923 bekci: baslangic mesafesi
+        _yG setVariable ["lambs_danger_hqKanatYenile", 0];
         lambs_danger_hqKanatlar set [str _yG, [_yG, _iG, _hedef, _enP, time, "YOLDA"]];   // v8.887: anahtar str grup (groupId 'Alpha 1-1' iki tarafta ayni; kayit ezilebiliyordu)
         _verilen = _verilen + 1;
         // v8.921 TIKANIKLIK IZI (RPT 890cf6d3: 7 emir 0 saldiri, grup 270 sn sonra kanat noktasina daha uzakti): emirden 30 ve 90 sn sonra grubun durumunu yaz

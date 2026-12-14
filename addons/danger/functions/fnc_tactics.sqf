@@ -163,7 +163,9 @@ if (
     private _ilkK = _group getVariable [QGVAR(cmdInitialCount), -1];
     if !(_ilkK isEqualType 0) then { _ilkK = -1; };
     private _oranK = if (_ilkK > 0) then { (_ilkK - _canK) / _ilkK } else { 0 };
-    if (_k60K >= 2 || {_oranK >= 0.25}) then {
+    // v8.923 HQ KANAT KOMUTAN KILIDI (CBA hqKanatKomutanKilit, varsayilan KAPALI): HQ kanat emri suresince (hqKanatET) agir kesinti kilidi kirmaz; istisna: grup kaybi >= %50
+    private _hqKilitK = (_group getVariable ["lambs_danger_hqKanatET", false]) && {missionNamespace getVariable ["lambs_danger_hqKanatKomutanKilit", false]} && {_oranK < 0.5};
+    if ((_k60K >= 2 || {_oranK >= 0.25}) && {!_hqKilitK}) then {
         _group setVariable [QGVAR(agirKesT), time + 8];
         private _kK = [_group, _target] call FUNC(commanderAssess);
         if (_kK in ["WITHDRAW", "PEEL", "DELAY"]) then {
