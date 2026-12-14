@@ -695,6 +695,8 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
     //   normal cycle : maneuver BUDDY RUSH (ciftlerde kosan), FSE + reserve + destekler ates eder
     //   her 3. cycle : FSE (+reserve) ILERI sicrar, maneuver ortu atesi verir  (takim leapfrog)
     // =======================================================================
+    // v8.920 KANAT KILIDI: baslangic canli sayisi (kayip orani icin)
+    private _kilitN0 = ({alive _x} count (units _group)) max 1;
     while {
         (call _hala)
         && {time < _bndEnd}
@@ -714,7 +716,18 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
 
         // KAYIP KONTROLU — komutan her cycle'da yeniden degerlendirir.
         private _komutanKarar = [_group, _target] call FUNC(commanderAssess);
-        if (_komutanKarar in ["WITHDRAW", "PEEL", "EVADE_ARMOR", "AT_ENGAGE", "HOLD", "DELAY"]) exitWith {
+        // v8.920 KANAT KILIDI (CBA lambs_danger_kanatKilit, varsayilan KAPALI): kanat bounding suruyorken komutanin WITHDRAW / PEEL / HOLD / DELAY
+        // karari kanadi yarida kesmesin. Istisnalar: kayip >= %50, manevra ekibi kalmadi, zaman asimi (cycle > 7). Zirh karari (EVADE_ARMOR / AT_ENGAGE) kilitlenmez.
+        private _kanatKilit = false;
+        if (_kanatAktif && {missionNamespace getVariable ["lambs_danger_kanatKilit", false]} && {_komutanKarar in ["WITHDRAW", "PEEL", "HOLD", "DELAY"]}) then {
+            private _kilitCanli = {alive _x} count (units _group);
+            private _kilitManevra = ((_maneuver + _reserve) select {alive _x});
+            if (_kilitCanli / _kilitN0 > 0.5 && {_kilitManevra isNotEqualTo []} && {_cycleCount <= 7}) then {
+                _kanatKilit = true;
+                diag_log format ["[BND-KANAT-KILIT] %1 | cycle:%2 | komutan karari %3 kanadi kesemedi | canli %4/%5 | manevra ekibi %6", groupId _group, _cycleCount, _komutanKarar, _kilitCanli, _kilitN0, count _kilitManevra];
+            };
+        };
+        if (!_kanatKilit && {_komutanKarar in ["WITHDRAW", "PEEL", "EVADE_ARMOR", "AT_ENGAGE", "HOLD", "DELAY"]}) exitWith {
             // tani: bounding neden yarida kesildi? (RPT: cycle 2'de, sebebi logda yoktu)
             diag_log format ["[BND-CIKIS] %1 | cycle:%2 | komutan karari: %3 | durum(zaman,yakin,dusman,MG,zirh,oran,kayip): %4", groupId _group, _cycleCount, _komutanKarar, _group getVariable [QGVAR(cmdSit), []]];
             [_group] call _bndTemizle;
