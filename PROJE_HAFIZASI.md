@@ -50,4 +50,5 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 - [ ] RPG atis ustunlugu kapisi (v8.925, CBA `rpgUstunlukKapisi`): oyunda test et; `[RPG-KAPI]` ACILDI sebepleri, `ret_ustunluk` sayisi, emir sayisi. Esikler CBA (rpgKapi*).
 - [ ] v8.926: BOUNDING SAGLIGI karnesinde komutan kesmesi / medyan sure duzeldi mi (olenKadarSavas'ta WITHDRAW artik bounding'i kesmez), HQ KANAT IZI'nde t+90 'bounding true' kalmali 0, HQ kanat SALDIRI sayisi.
 - [ ] v8.927: HQ KANAT IZI satirinda 'manevra aday: musait / gevsek' payi; durup bekciyle iptal edilen gruplar gevsek (temasli) mi? Oyleyse hqKanatGevsek kapat denenebilir. Kanat bounding acisi 0 kaliyor mu (tek ornek)?
+- [ ] v8.928 kanat baski ekibi konum degisimi (CBA `kanatBaskiYerDegistir`): oyunda test et; 'ilk 5 sn ates eden 0' orani %75-100'den dustu mu, YER DEGISTI vs YER BULUNAMADI orani, ekip kaybi.
 

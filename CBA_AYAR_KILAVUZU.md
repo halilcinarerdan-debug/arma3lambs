@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.927 · Preset: `CBA_LAMBS_Danger_v8.927.txt` · 775 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.928 · Preset: `CBA_LAMBS_Danger_v8.928.txt` · 777 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.927.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.928.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (471 ayar)
+### ELITE siper (473 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -382,6 +382,8 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `kacisTekM` | Tek kalan mesafesi (m) | 15–100 | 40 | v8.544. Askerin 'tek kaldi' sayilmasi icin cevresinde saglikli dost bulunmamasi gereken mesafe (varsayilan 40). |
 | `kacisYakinM` | Kacis yasagi: dusman bu mesafeden yakinsa arkasini donup KACMAZ (m) | 10–250 | 60 | v8.723 (1v1 RPT 25647f54: tek kalan bot dusman 11-24 m'deyken ayakta, atessiz kacmaya basladi; 6 duellonun 4'u kacisin ilk 40 sn'sinde oldu, 5 kez MOVE emriyle 15 sn yerinde durdu). Bilinen dusman bu mesafeden YAKINSA tek kalan / agir kayipli / baskili grup temas kesme kacisi (tacticsBreakContact) ve bireysel kacis (kacis katmani) baslamaz: asker mevcut siperde / kose arkasinda dovusur. 10 = eski davranis (tek kalan 10 m'ye kadar kacardi, grup 25 m), 60 = varsayilan, 250 = neredeyse hic kacmaz. |
 | `kanatBaskiBekleS` | Kanat: baski kurulum bekleme tavani (sn) | 3–40 | 14 | v8.669. Manevra ekibi baski kurulana kadar en fazla bu kadar bekler (varsayilan 14 sn; hicbir baskici atis hatti bulamiyorsa 3 sn). |
+| `kanatBaskiYerDegistir` | Kanat: baski ekibi ates hatti arar | açık/kapalı | kapalı | v8.928 (kullanici: bastirma ekibi geride ve sabit, goremedikleri icin atmiyor; RPT ilk 5 sn de ates eden 0 = %75-100). Acik: hicbir bastirici hedefe acik ates hatti bulamadiysa ekipten en cok 2 kisi (MG / nisanci once) 15-35 m cevrede hedefe acik hatli, hedefe >= 40 m olan en yakin noktaya gecer, sonra bastirir; manevra bu sirada bekler (en cok kanatBaskiYerSureS sn). Nokta bulunamazsa eski davranis. Log: [KANAT-BASKI] YER DEGISTI / YER BULUNAMADI. Varsayilan KAPALI. |
+| `kanatBaskiYerSureS` | Kanat: baski ekibi konum degisimi en cok sure (sn) | 5–30 | 15 | v8.928. kanatBaskiYerDegistir icin ekibin yeni noktaya gitmesi ve bastirmaya baslamasi icin manevranin bekleyecegi en uzun sure. 5-30. |
 | `kanatBounding` | Kanat bounding (ayrik kanat: bastirma + yan manevra) | açık/kapalı | açık | v8.546. Yakin arazi bounding'de (>= 6 askerli grup, dusman 75-130 m) manevra ekibi yan yaydan (+-70 derece, sicrama <= 30 m) dusmanin KANADINA siperden siper doner; kapsama ekibi (MG dahil) yerinde bastirma atesi verir, ileri sicramaz. Manevra ekibi yaklasim eksenine gore >= 50 derece kanada ulasinca ya da 7 cycle sonra normal bounding'e doner. Sag / sol taraf siper yogunlugu + mevzi hafizasi ile secilir. |
 | `kanatKilit` | Kanat kilidi (komutan karari kanadi bolmesin) | açık/kapalı | kapalı | v8.920 (kullanici: kanat 30-75 sn de komutan kararlariyla kesiliyordu). Kanat bounding suruyorken komutanin WITHDRAW / PEEL / HOLD / DELAY karari kanadi yarida kesmez. Istisnalar: grup kaybi >= %50, manevra ekibi kalmadi, zaman asimi (cycle > 7). Zirh kararlari (EVADE_ARMOR / AT_ENGAGE) kilitlenmez. Varsayilan KAPALI (opsiyonel). Log: [BND-KANAT-KILIT]. |
 | `kanatMaksM` | Kanat bounding azami mesafe (m) | 75–350 | 220 | v8.554. Kanat bounding'in baslayabildigi azami dusman mesafesi (varsayilan 220 m; alt sinir 75 m). Kapali arazide (30 m'de >= 8 nesne) yakin arazi modu (<= 130 m) olmasa da kanat bu mesafeye kadar kurulur: seyrek ormanda (gorus 200+ m) kanat dusman ates ettigi mesafede baslar. Yan acisi 70 derece, kanat kosucusu sicramasi <= 45 m (yakin modda 30 m). |

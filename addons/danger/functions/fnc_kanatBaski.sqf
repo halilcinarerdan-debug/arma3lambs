@@ -63,6 +63,60 @@ if (isNull _group || {(count _target) < 2} || {_destek isEqualTo []} || {(count 
         };
     } forEach _destek;
     private _emir = call _bastir;
+    // v8.928 BASKI EKIBI ATES HATTI ARAR (CBA kanatBaskiYerDegistir; kullanici: 'bastirma ekibi geride ve sabit, gorebilecegi bir noktaya cek, goremedikleri icin atmiyor'; RPT 7 oturumda ilk 5 sn'de ates eden 0 = %75-100): hicbir bastirici ates hatti bulamadiysa
+    //   ekipten en cok 2 kisi (MG / nisanci once, sonra hedefe yakin) 15-35 m cevrede hedefe ACIK hatli, hedefe >= 40 m ve su olmayan en yakin noktaya gecer; en cok kanatBaskiYerSureS sn; sonra tekrar bastirma. Bulunamazsa / sure dolarsa eski davranis (3 sn).
+    if (_emir <= 0 && {missionNamespace getVariable ["lambs_danger_kanatBaskiYerDegistir", false]}) then {
+        private _rolFnK = missionNamespace getVariable ["lambs_danger_fnc_getUnitRole", {"RIFLE"}];
+        private _yerSure = ((missionNamespace getVariable ["lambs_danger_kanatBaskiYerSureS", 15]) max 5) min 30;
+        private _ekip = (_destek select {alive _x && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!captive _x} && {(currentWeapon _x) isNotEqualTo ""} && {(needReload _x) < 0.7}});
+        _ekip = [_ekip, [], {
+            private _oncelik = 1;
+            if (([_x] call _rolFnK) in ["MG", "MARKSMAN", "SNIPER"]) then { _oncelik = 0; };
+            (_oncelik * 1000) + (_x distance2D _target)
+        }, "ASCEND"] call BIS_fnc_sortBy;
+        private _gec = [];
+        {
+            private _u = _x;
+            private _up = getPosATL _u;
+            private _dT = _up distance2D _target;
+            private _yonT = _up getDir _target;
+            private _en = [];
+            private _enD = 1e9;
+            {
+                private _r = _x;
+                {
+                    private _p = _up getPos [_r, _yonT + _x];
+                    if (!surfaceIsWater _p && {(_p distance2D _target) >= 40} && {(_p distance2D _target) <= (_dT + 8)}) then {
+                        private _eye = (AGLToASL _p) vectorAdd [0, 0, 1.1];
+                        if (!(terrainIntersectASL [_eye, _tASL]) && {!(lineIntersects [_eye, _tASL, _u, objNull])} && {_r < _enD}) then { _en = _p; _enD = _r; };
+                    };
+                } forEach [0, 35, -35, 70, -70, 100, -100];
+            } forEach [15, 25, 35];
+            if (_en isNotEqualTo []) then {
+                _u setVariable [QGVAR(taktikKilit), time + _yerSure + 10];
+                _u doMove _en;
+                _gec pushBack [_u, _en];
+            };
+            if ((count _gec) >= 2) exitWith {};
+        } forEach _ekip;
+        if (_gec isNotEqualTo []) then {
+            private _yT0 = time;
+            waitUntil {
+                sleep 0.5;
+                (time > (_yT0 + _yerSure)) || {isNull _group} || {!(_group getVariable [QGVAR(isExecutingTactic), false])}
+                || {(_gec findIf { alive (_x select 0) && {((_x select 0) distance2D (_x select 1)) > 3} }) < 0}
+            };
+            if (!isNull _group && {_group getVariable [QGVAR(isExecutingTactic), false]}) then {
+                { if (alive (_x select 0)) then { (_x select 0) setUnitPosWeak "MIDDLE"; }; } forEach _gec;
+                _emir = call _bastir;
+            };
+            private _kalanMax = 0;
+            { if (alive (_x select 0)) then { _kalanMax = _kalanMax max ((_x select 0) distance2D (_x select 1)); }; } forEach _gec;
+            diag_log format ["[KANAT-BASKI] %1 | YER DEGISTI: %2 kisi, hedef noktaya kalan en fazla %3 m, atis hatti acik baskici %4 | sure %5 sn", groupId _group, count _gec, round _kalanMax, _emir, round (time - _yT0)];
+        } else {
+            diag_log format ["[KANAT-BASKI] %1 | YER BULUNAMADI: ekip %2 kisi, 15-35 m cevrede hedefe acik hatli nokta yok (eski davranis)", groupId _group, count _ekip];
+        };
+    };
     private _bekle = [3, _bekleMax] select (_emir > 0);
     waitUntil {
         sleep 0.5;
