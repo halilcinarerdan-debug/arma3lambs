@@ -46,4 +46,5 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 - [ ] HQ kanat tikanikligi (v8.921): `[HQ-KANAT-IZ]` t+30/t+90 satirlarini oku; duran grup nedeni (taktik kilidi / komut / karar) belirlenirse duzelt. Elle doMove (secenek 3) kullanici istemedi.
 - [ ] RPG yamasiz piyade (v8.922, CBA `rpgYamasiz`): oyunda test et; `emir_yamasiz`, `[RPG-ZORLA]` atildi / atilmadi. M136 (atis modu bos) calismazsa senaryoda RPG-7 / SMAW / RShG-2 kullan.
 - [ ] HQ kanat v8.923 (komutan kilidi + bekci + C): oyunda test et; karne `HQ KANAT IZI` duran / yaklasmayan sayisi ve `HQ KANAT` SALDIRI > 0 mi.
+- [ ] HQ kanat v8.924: hqKanatIptalM 200 + hqKanatZamanS 360; oyunda dogrula (SALDIRI > IPTAL). Roket: kullanici 'sadece atis ustunlugu dusukken' kapisini ISTEYEBILIR (henuz istenmedi, M136 zorlama yapilmayacak).
 

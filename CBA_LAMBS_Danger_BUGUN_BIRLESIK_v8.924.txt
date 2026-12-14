@@ -466,6 +466,7 @@ force lambs_danger_hqKanatIstekMin = 3;
 force lambs_danger_hqKanatKilit = true;
 force lambs_danger_hqKanatKomutanKilit = false;
 force lambs_danger_hqKanatBekci = false;
+force lambs_danger_hqKanatIptalM = 150;
 force lambs_danger_hqKanatKayipMax = 0.4;
 force lambs_danger_hqKanatManevraMin = 4;
 force lambs_danger_grupIciKanat = false;

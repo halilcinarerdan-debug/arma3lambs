@@ -59,12 +59,12 @@ private _kaldir = [];
             private _bD0 = _yG getVariable ["lambs_danger_hqKanatD0", -1];
             private _bDn = (leader _yG) distance2D _hedef;
             if (_bD0 < 0) then { _yG setVariable ["lambs_danger_hqKanatD0", _bDn]; _bD0 = _bDn; };
-            if (_bGec >= 30 && {(_bD0 - _bDn) < 20} && {(_yG getVariable ["lambs_danger_hqKanatYenile", 0]) < 1} && {_bDn > 150}) then {
+            if (_bGec >= 30 && {(_bD0 - _bDn) < 20} && {(_yG getVariable ["lambs_danger_hqKanatYenile", 0]) < 1} && {_bDn > (missionNamespace getVariable ["lambs_danger_hqKanatIptalM", 150])}) then {
                 _yG setVariable ["lambs_danger_hqKanatYenile", 1];
                 [_yG, "KANAT", [_hedef, groupId _iG]] call FUNC(hqEmir);
                 diag_log format ["[HQ-KANAT-BEKCI] %1 | %2 | t+%3 | yaklasma %4 m < 20 | emir YENILENDI | kanat noktasina %5 m | hiz %6 km/sa", _taraf, groupId _yG, round _bGec, round (_bD0 - _bDn), round _bDn, (speed (leader _yG)) toFixed 1];
             };
-            if (_bGec >= 90 && {(_bD0 - _bDn) < 20} && {_bDn > 150}) then {
+            if (_bGec >= 90 && {(_bD0 - _bDn) < 20} && {_bDn > (missionNamespace getVariable ["lambs_danger_hqKanatIptalM", 150])}) then {
                 _kaldir pushBack _k;
                 diag_log format ["[HQ-KANAT-BEKCI] %1 | %2 | t+%3 | yaklasma %4 m < 20 | IPTAL (durdu; kanat noktasina %5 m)", _taraf, groupId _yG, round _bGec, round (_bD0 - _bDn), round _bDn];
                 continue
@@ -72,9 +72,10 @@ private _kaldir = [];
         };
         if (((leader _yG) distance2D _hedef) < 60 || {(time - _t0) > (((missionNamespace getVariable ["lambs_danger_hqKanatZamanS", 150]) max 60) min 600)}) then {   // v8.901: CBA hqKanatZamanS (150; RPT 537f3c63: 233-390 m kala zaman asimi, 0 SALDIRI)
             // v8.887 (RPT 933c3371: zaman asiminda kanat noktasina 318 m kala SALDIRI emri verildi): zaman asimi + kanat noktasina > 150 m = kanat yurutulemedi -> SALDIRI degil IPTAL
-            if (((leader _yG) distance2D _hedef) > 150) then {
+            // v8.924 (RPT a907e339: Alpha 1-1 kanat noktasina 151 m kala 270 sn'de iptal oldu, kural 150 m): esik CBA hqKanatIptalM (150; HARDCORE 200)
+            if (((leader _yG) distance2D _hedef) > (missionNamespace getVariable ["lambs_danger_hqKanatIptalM", 150])) then {
                 _kaldir pushBack _k;
-                diag_log format ["[HQ-KANAT] %1 | IPTAL %2 (zaman asimi: kanat noktasina %3 m, > 150 m; uzaktan saldiri verilmedi)", _taraf, groupId _yG, round ((leader _yG) distance2D _hedef)];
+                diag_log format ["[HQ-KANAT] %1 | IPTAL %2 (zaman asimi: kanat noktasina %3 m, > %4 m; uzaktan saldiri verilmedi)", _taraf, groupId _yG, round ((leader _yG) distance2D _hedef), missionNamespace getVariable ["lambs_danger_hqKanatIptalM", 150]];
                 continue
             };
             // sabitleyenin guncel dusman noktasi

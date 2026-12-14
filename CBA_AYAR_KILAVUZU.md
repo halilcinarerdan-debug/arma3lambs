@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.923 · Preset: `CBA_LAMBS_Danger_v8.923.txt` · 770 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.924 · Preset: `CBA_LAMBS_Danger_v8.924.txt` · 771 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.923.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.924.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (466 ayar)
+### ELITE siper (467 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -350,6 +350,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hqKanatGevsekDusmanM` | HQ kanat (gevsek): manevra grubuna en yakin dusman (m) | 20–300 | 60 | v8.900. Gevsek kural: manevra unsuru olacak grubun en yakin dusmani en az bu kadar uzakta olmali (varsayilan 60; yakin dovusteki grup cekilmez). 20-300. |
 | `hqKanatGevsekKayip` | HQ kanat (gevsek): manevra grubunda en cok kayip orani | 0.2–0.8 | 0.45 | v8.900. Gevsek kural: manevra unsuru grubun kayip orani bu degerin altinda olmali (varsayilan 0.45). 0.2-0.8. |
 | `hqKanatGucOran` | HQ kanat: en yuksek dusman / dost guc orani | 0.8–3 | 1.15 | v8.895. Kanat istegi yalniz dusman / dost guc orani bu degerin altindaysa (varsayilan 1.15 = eski; 'rahat' durum). Kanat dengeli / zor durumda da secilebilir: 1.5 onerilir. 0.8-3. |
+| `hqKanatIptalM` | HQ kanat: zaman asiminda iptal mesafesi (m) | 100–400 | 150 | v8.924 (RPT a907e339: kanat noktasina 151 m kala 270 sn zaman asimi, kural 150 m, grup neredeyse varmisti). Manevra grubu hqKanatZamanS icinde kanat noktasina bu mesafeden yakina geldiyse SALDIRI emri verilir, daha uzaktaysa kanat IPTAL edilir (durma bekcisi de ayni esigi kullanir). Varsayilan 150 (eski sabit). 100-400. |
 | `hqKanatIstekMin` | HQ kanat: sabitleyen grup en az asker | 2–8 | 3 | v8.895. Kanat isteyen (dusmani sabitleyen) grupta en az bu kadar asker olmali. Varsayilan 3 (eski sabit). 2-8. |
 | `hqKanatKayipMax` | HQ kanat: sabitleyen grupta en cok kayip orani | 0.2–0.9 | 0.4 | v8.895. Sabitleyen grup bu kayip oranindan az kaybetmis olmali (varsayilan 0.4 = %40, eski sabit). 0.2-0.9. |
 | `hqKanatKilit` | HQ kanat: kanat suresince grubun kendi komutan karari taktigi ezmesin | açık/kapalı | açık | v8.902 (RPT 46cdd764: kanat emri verilen grup 23 sn sonra kendi komutan karariyla BOUNDING baslatip kanat hareketini ezdi; 4 emir, 0 saldiri). Acik: KANAT emri suresince grup 'taktik yurutuyor' sayilir (isExecutingTactic), komutan yeni taktik baslatmaz; kayit silinince / hqKanatZamanS + 20 sn sonra birakilir. Kapali: eski. Varsayilan ACIK. |
