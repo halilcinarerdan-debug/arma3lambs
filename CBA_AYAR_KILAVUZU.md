@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.925 · Preset: `CBA_LAMBS_Danger_v8.925.txt` · 775 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.926 · Preset: `CBA_LAMBS_Danger_v8.926.txt` · 775 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.925.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.926.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -354,7 +354,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hqKanatIstekMin` | HQ kanat: sabitleyen grup en az asker | 2–8 | 3 | v8.895. Kanat isteyen (dusmani sabitleyen) grupta en az bu kadar asker olmali. Varsayilan 3 (eski sabit). 2-8. |
 | `hqKanatKayipMax` | HQ kanat: sabitleyen grupta en cok kayip orani | 0.2–0.9 | 0.4 | v8.895. Sabitleyen grup bu kayip oranindan az kaybetmis olmali (varsayilan 0.4 = %40, eski sabit). 0.2-0.9. |
 | `hqKanatKilit` | HQ kanat: kanat suresince grubun kendi komutan karari taktigi ezmesin | açık/kapalı | açık | v8.902 (RPT 46cdd764: kanat emri verilen grup 23 sn sonra kendi komutan karariyla BOUNDING baslatip kanat hareketini ezdi; 4 emir, 0 saldiri). Acik: KANAT emri suresince grup 'taktik yurutuyor' sayilir (isExecutingTactic), komutan yeni taktik baslatmaz; kayit silinince / hqKanatZamanS + 20 sn sonra birakilir. Kapali: eski. Varsayilan ACIK. |
-| `hqKanatKomutanKilit` | HQ kanat: komutan kilidi (agir kesinti ve WITHDRAW karari kanat emrini bozmasin) | açık/kapalı | kapalı | v8.923 (RPT a942c231: HQ kanat emri alan gruplar DELAY / BOUNDING / FLANK kararlarina dondu, 5 emir 0 saldiri). Acik: HQ kanat emri suresince (hqKanatET) agir kesinti (fnc_tactics) kilidi kirmaz; olenKadarSavas aciksa komutanin WITHDRAW / PEEL karari kanat emrini iptal etmez. Istisna: grup kaybi >= %50. Varsayilan KAPALI. |
+| `hqKanatKomutanKilit` | HQ kanat: komutan kilidi (agir kesinti ve WITHDRAW karari kanat emrini bozmasin) | açık/kapalı | kapalı | v8.923 (RPT a942c231: HQ kanat emri alan gruplar DELAY / BOUNDING / FLANK kararlarina dondu, 5 emir 0 saldiri). Acik: HQ kanat emri suresince (hqKanatET) agir kesinti (fnc_tactics) kilidi kirmaz; komutan yeni taktik (BOUNDING dahil) baslatmaz (v8.926); olenKadarSavas aciksa komutanin WITHDRAW / PEEL karari kanat emrini iptal etmez. Istisna: grup kaybi >= %50. Varsayilan KAPALI. |
 | `hqKanatManevraMaksM` | HQ kanat: manevra grubunun en uzak mesafesi (m) | 150–900 | 900 | v8.901. Sabitleyen gruba en cok bu kadar uzaktaki grup manevra unsuru secilir (doktrin hqKanatM'nin altinda kalir; varsayilan 900 = eski). Uzak grup kanat noktasina varamayip zaman asimina duser: 300-400 onerilir. 150-900. |
 | `hqKanatManevraMin` | HQ kanat: manevra grubu en az asker | 2–8 | 4 | v8.895 (doktrin: 3-4 kisilik tim de manevra edebilir; kullanici: 'manevra grubu 4 kisi cok tutucu'). Kanat manevrasina gonderilecek MUSAIT grupta en az bu kadar asker olmali. Varsayilan 4 (eski sabit); 3 onerilir. 2-8. |
 | `hqKanatTemasS` | HQ kanat: en az temas suresi (sn) | 0–60 | 20 | v8.895. Sabitleyen grup bu kadar sn'dir temasta olmali (varsayilan 20 = eski sabit; kisa catismalarda firsat kacmasin: 10). 0-60. |

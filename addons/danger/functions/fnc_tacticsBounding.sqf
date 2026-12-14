@@ -718,6 +718,8 @@ if (_kapaliArazi && {missionNamespace getVariable ["lambs_danger_kanatBounding",
 
         // KAYIP KONTROLU — komutan her cycle'da yeniden degerlendirir.
         private _komutanKarar = [_group, _target] call FUNC(commanderAssess);
+        // v8.926 OLEN KADAR SAVAS (RPT cc85d36b: 23 bounding oturumu medyan 5 sn, 14 komutan kesmesinin 10'u WITHDRAW; cycle 1'de WITHDRAW -> tacticsRetreat olenKadarSavas'ta hemen cikiyor -> dispatch bounding'i yeniden kuruyor = kisir dongu, mesafe kazanci 0): cekilme kararlari bounding'i kesmez
+        if (_komutanKarar in ["WITHDRAW", "PEEL", "EVADE_ARMOR"] && {missionNamespace getVariable ["lambs_danger_olenKadarSavas", false]}) then { _komutanKarar = "BOUNDING"; };
         // v8.920 KANAT KILIDI (CBA lambs_danger_kanatKilit, varsayilan KAPALI): kanat bounding suruyorken komutanin WITHDRAW / PEEL / HOLD / DELAY
         // karari kanadi yarida kesmesin. Istisnalar: kayip >= %50, manevra ekibi kalmadi, zaman asimi (cycle > 7). Zirh karari (EVADE_ARMOR / AT_ENGAGE) kilitlenmez.
         private _kanatKilit = false;

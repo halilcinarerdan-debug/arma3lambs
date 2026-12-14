@@ -180,11 +180,15 @@ if (
         };
     };
 };
+// v8.926 HQ KANAT KOMUTAN KILIDI (CBA hqKanatKomutanKilit; RPT cc85d36b: HQ kanat emri alan gruplar t+90 sn'de 'bounding true', karar BOUNDING = kendi taktigi kanat yuruyusunu ezdi, 6 ornegin 6'si): HQ kanat emri suresince (hqKanatET) komutan yeni taktik baslatmaz; istisna: grup >= %50 eridiyse
+private _hqKilitT = (_group getVariable ["lambs_danger_hqKanatET", false]) && {missionNamespace getVariable ["lambs_danger_hqKanatKomutanKilit", false]}
+    && {({alive _x} count (units _group)) >= (0.5 * ((_group getVariable [QGVAR(cmdInitialCount), 0]) max 1))};
 if (
     _tehditGecerli
     && {count (units _group) >= 4}
     && {!(_group getVariable [QGVAR(isBounding), false])}
     && {!(_group getVariable [QGVAR(isExecutingTactic), false])}
+    && {!_hqKilitT}
 ) exitWith {
     // Onceki taktik kilitlerini temizle
     _group setVariable [QGVAR(isExecutingTactic), nil];

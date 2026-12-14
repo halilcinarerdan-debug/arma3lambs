@@ -48,4 +48,5 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 - [ ] HQ kanat v8.923 (komutan kilidi + bekci + C): oyunda test et; karne `HQ KANAT IZI` duran / yaklasmayan sayisi ve `HQ KANAT` SALDIRI > 0 mi.
 - [ ] HQ kanat v8.924: hqKanatIptalM 200 + hqKanatZamanS 360; oyunda dogrula (SALDIRI > IPTAL). Roket: kullanici 'sadece atis ustunlugu dusukken' kapisini ISTEYEBILIR (henuz istenmedi, M136 zorlama yapilmayacak).
 - [ ] RPG atis ustunlugu kapisi (v8.925, CBA `rpgUstunlukKapisi`): oyunda test et; `[RPG-KAPI]` ACILDI sebepleri, `ret_ustunluk` sayisi, emir sayisi. Esikler CBA (rpgKapi*).
+- [ ] v8.926: BOUNDING SAGLIGI karnesinde komutan kesmesi / medyan sure duzeldi mi (olenKadarSavas'ta WITHDRAW artik bounding'i kesmez), HQ KANAT IZI'nde t+90 'bounding true' kalmali 0, HQ kanat SALDIRI sayisi.
 
