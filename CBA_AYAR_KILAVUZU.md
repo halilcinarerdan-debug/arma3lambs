@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.921 · Preset: `CBA_LAMBS_Danger_v8.921.txt` · 767 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.922 · Preset: `CBA_LAMBS_Danger_v8.922.txt` · 768 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.921.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.922.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (463 ayar)
+### ELITE siper (464 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -472,6 +472,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `rpgSistem` | RPG sistemi: atis kapisi + olcum | açık/kapalı | açık | v8.746 (kullanici: 'lambs rpg arastir / rpg sistemi yapalim'). ACIK: AI omuz roketatari (gudumsuz) atisi izlenir ([RPG-ATIS] / [RPG-OZET]); kendine / dostuna zarar verecek atis (cok yakin dusus, bina ici, dusus noktasinda dost, arkada duvar / dost = arka alev) ve zirh icin saklanan son roketin piyadeye harcanmasi IPTAL edilir (mermi 12 sn sonra iade). Gudumlu fuzeye dokunulmaz. KAPALI = hicbir sey yapmaz. |
 | `rpgTaramaS` | RPG sistemi: karar tarama araligi (sn) | 0.3–5 | 2 | v8.760 (kullanici: 'kullanim hizi ve reaksiyon hizli olsun'). Roketatarli birimlerin hedef arama / karar dongusu bu kadar sn'de bir calisir; dusuk = daha hizli tepki (CPU biraz artar). Eski sabit 2. Varsayilan 2. |
 | `rpgTekHedef` | RPG sistemi: tek piyade hedefi de | açık/kapalı | açık | v8.752 (kullanici: 'roket kullanimi yok'). ACIK: kume / bina / MG yuvasi yoksa acikta gorunen TEK dusman piyadeye (>= 60 m) de piyadeye uygun (AP) roketle emir verilir; birim basina AP roket 1 adet oldugu icin kullanim sinirli. Kapali: yalniz kume / bina / MG yuvasi. |
+| `rpgYamasiz` | RPG sistemi: piyadeye izinsiz (AT-only) mermiyle de at | açık/kapalı | kapalı | v8.922 (RPT a942c231: CUP M136 / RPG-26 tek kullanimlik roketatarlar, mermi allowAgainstInfantry 0 ve mermi degisimi yok; 2106 karar izin yok, 0 emir). Acik: yuklu mermi piyadeye izinli degil ve envanterde AP de yoksa BILE piyade KUME / BINA / MG yuvasi (rpgTekHedef aciksa tek hedef) icin roket emri verilir; atis rpgZorlaAtis (fireAtTarget) ile zorlanir. Zirh rezervi (rpgYedek) muafiyeti VERILMEZ. Uyari: AT mermisi piyadede zayif (patlama yaricapi ~2 m), tek kullanimlik roket piyadeye harcanir. Varsayilan KAPALI. |
 | `rpgYedek` | RPG sistemi: yedekte tutulan roket sayisi (piyadeye harcanmaz) | 0–4 | 2 | v8.746 / v8.747 (kullanici: 'hepsini piyadeye harcamasinlar yedekte tutsunlar'). Atici (yuklu + sarjor) kalan roketi bu sayiya inince piyadeye / binaya / kumeye atilmaz (motor / LAMBS RPG atisi dahil iptal); zirh, arac, heli ve sabit silah hedefi muaf. Zirh o an bilinmese de saklanir. 0 = rezerv yok. Varsayilan 2 (3 roketlik atici piyadeye en cok 1 atar). |
 | `rpgZorlaAtis` | RPG sistemi: atmazsa zorla ates | açık/kapalı | açık | v8.758. ACIK: ates emrinden 1.5 sn sonra roketatarli hala atmadiysa fireAtTarget ile ates ettirilir (motor nisan almasini beklemez). Kapali: yalniz doFire. |
 | `sahteBekle` | Sahte cekilme: grup basina bekleme (sn) | 60–900 | 300 | v8.693. Varsayilan 300. |

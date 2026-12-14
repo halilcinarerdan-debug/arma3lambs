@@ -118,7 +118,10 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
             private _pizin = ((getNumber (_ac >> "allowAgainstInfantry")) > 0) || {((floor (_bayrak / 64)) mod 2) isEqualTo 1};   // v8.747: piyade izni = allowAgainstInfantry > 0 YA DA aiAmmoUsageFlags'te 64 (piyade) biti (BI forum: 64 = piyade, 128 = arac, 512 = zirh)
             private _apVar = false;
             if (!_pizin && {missionNamespace getVariable ["lambs_danger_rpgMuhimmat", true]}) then { _apVar = ([_u, "var"] call FUNC(rpgMuhimmat)) isNotEqualTo ""; };
-            private _pEl = _pizin || {_apVar};   // v8.748: piyade emri uygun = yuklu mermi AP YA DA envanterde AP var (degistirme / LAMBS munisyon degisimi)
+            private _pEl0 = _pizin || {_apVar};
+            // v8.922 YAMASIZ PIYADE (kullanici: 'ekle'; RPT a942c231: CUP M136 / RPG-26 tek kullanimlik, mermi allowAgainstInfantry 0 + AP degisimi yok, 2106 'izin yok', 0 emir): CBA rpgYamasiz acikken izinsiz AT mermisiyle de piyade / bina / kume emri verilir; atis rpgZorlaAtis (fireAtTarget) ile zorlanir. Rezerv muafiyeti VERILMEZ (zirh icin saklanir)
+            private _yamasiz = !_pEl0 && {missionNamespace getVariable ["lambs_danger_rpgYamasiz", false]};
+            private _pEl = _pEl0 || _yamasiz;   // v8.748: piyade emri uygun = yuklu mermi AP YA DA envanterde AP var (degistirme / LAMBS munisyon degisimi)
             if (!(_ammo in _mermiTani) && {(count _mermiTani) < 20}) then {
                 _mermiTani pushBack _ammo;
                 diag_log format ["[RPG-MERMI-TANI] %1 | sarjor %2 | mermi %3 | allowAgainstInfantry %4 | aiAmmoUsageFlags %5 | airLock %6 | hit %7 | indirectHit %8 (yaricap %9 m) | piyadeye emir: %10", _ls, _mag, _ammo, getNumber (_ac >> "allowAgainstInfantry"), _bayrak, getNumber (_ac >> "airLock"), getNumber (_ac >> "hit"), getNumber (_ac >> "indirectHit"), getNumber (_ac >> "indirectHitRange"), ["HAYIR (yamasiz: motor reddeder)", "evet"] select _pizin];
@@ -172,7 +175,7 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
                     _hatOk = !(terrainIntersectASL [_eye, _aim]) && {!(lineIntersects [_eye, _aim, _u, _o])} && {([_u, "VIEW", _o] checkVisibility [_eye, eyePos _o]) >= 0.3};
                 };
                 if (!_hatOk) then { ["hat_ret_" + _tur] call _ar; continue };
-                private _guv = [_u, _ls, _u getDir _o, _aim, (_tur isEqualTo "MG_YUVASI") || _pEl, false] call FUNC(rpgGuvenli);   // AP (piyadeye uygun) roket rezervden muaf
+                private _guv = [_u, _ls, _u getDir _o, _aim, (_tur isEqualTo "MG_YUVASI") || _pEl0, false] call FUNC(rpgGuvenli);   // AP (piyadeye uygun) roket rezervden muaf
                 if (_guv isNotEqualTo "") then {
                     private _k = format ["karar_ret_%1", _guv];
                     _say set [_k, (_say getOrDefault [_k, 0]) + 1];
@@ -182,6 +185,7 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
             } forEach _gor;
             if (isNull _en) then { ["emir_yok"] call _ar; continue };
             ["emir"] call _ar;
+            if (_yamasiz) then { ["emir_yamasiz"] call _ar; };
 
             // v8.748 yuklu AT mermisi AP degilse ve piyade / bina / kume hedefi + AP tasiyorsa yuklu mermiyi AP ile degistir (CBA rpgMuhimmatDegis)
             if (!_pizin && {_apVar} && {_enTur in ["BINA", "KUME", "TEK"]} && {missionNamespace getVariable ["lambs_danger_rpgMuhimmatDegis", true]}) then {
