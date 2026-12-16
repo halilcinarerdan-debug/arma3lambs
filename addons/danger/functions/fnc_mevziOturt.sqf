@@ -14,6 +14,7 @@
  *   - lider waypoint noktasina <= 35 m; grup su an temasta degil (temas bayragi); hendek alaninda degil (hendek sistemi kendi isini yapar); aracta / yaralida / TCCC'de olmayan asker.
  *   - MEVZI KAYNAKLARI (onceliksiz birlestirilir, en yakin once): (1) elle konan 'elite_post*' isaretleri (yon = isaretin yonu; yon 0 ise grup yonu), (2) BASIT nesneler: yuksekligi 0.7-1.8 m, en uzun kenari 0.8-10 m,
  *     ev / arac / insan / statik silah DEGIL (cuval duvar, H-bariyer, beton blok, alcak duvar...). Mevzi noktasi nesnenin DUSMAN YONUNUN TERSINDEKI yuzunden 0.9 m geride; uzun duvarda 2.5 m arayla en cok 3 nokta.
+ *   - BUNKER (v8.938): sinif adinda 'bunker' olan (kule haric), en uzun kenari <= 14 m, 1-10 ic pozisyonlu kucuk / orta bunkerin ic pozisyonlari (buildingPos; Z korunur) mevzi olur (ornek Land_BagBunker_01_large_green_F). Buyuk / HQ bunker ve normal bina ALINMAZ.
  *   - YURUYUSU ENGELLEMEYEN SECIM: noktanin 0.9 m cevresinde baska nesne varsa (dar aralik / kalabalik kompozisyon / bunker ici) nokta ELENIR; kapali bina / bunker (ev sinifi) hic alinmaz; mevzi noktalari 1.6 m'den yakin olmaz.
  *   - Dusman yonu: lider en yakin bilinen dusmani (< 600 m) goruyorsa ona, yoksa liderin baktigi yone. Mevzi yetmezse (< 2 nokta) hicbir sey yapilmaz, 90 sn sonra tekrar bakilir.
  *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme + dusman yonune doWatch; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
@@ -131,6 +132,27 @@ private _calis = {
             };
         } forEach _nes;
 
+        // 2b) BUNKER (v8.938; kullanici: 'bunkerlarda neden calismiyor' + Land_BagBunker_01_large_green_F): bunker 'House' sinifidir -> ic pozisyonlari (buildingPos) mevzi olur.
+        //     Yalniz kucuk / orta bunker: sinif adinda 'bunker' (kule haric), en uzun kenar <= 14 m, 1-10 ic pozisyon. Pozisyon Z'si korunur (catida / katta durmak icin).
+        {
+            if (count _out >= 40) exitWith {};
+            private _b = _x;
+            private _tn = toLowerANSI (typeOf _b);
+            if ((_tn find "bunker") < 0 || {(_tn find "tower") >= 0} || {isObjectHidden _b}) then { continue };
+            private _bbB = boundingBoxReal _b;
+            private _mnB = _bbB select 0;
+            private _mxB = _bbB select 1;
+            if ((((_mxB select 0) - (_mnB select 0)) max ((_mxB select 1) - (_mnB select 1))) > 14) then { continue };
+            private _bp = _b buildingPos -1;
+            if (_bp isEqualTo [] || {(count _bp) > 10}) then { continue };
+            {
+                private _pp = _x;
+                if ((_pp distance2D _c) > (_R * 1.2)) then { continue };
+                if ((_out findIf {((_x select 0) distance _pp) < 1.0}) >= 0) then { continue };
+                _out pushBack [_pp, _yon, 2];
+            } forEach _bp;
+        } forEach (nearestObjects [_c, ["House"], _R + 8]);
+
         // en yakin once (isaretler 1000 m onceliklidir)
         _out = [_out, _c, {((_x select 0) distance2D _this) - ([0, 1000] select ((_x select 2) isEqualTo 0))}, "ASCEND"] call BIS_fnc_sortBy;
         _out
@@ -205,7 +227,7 @@ private _calis = {
                     // KURTARMA SISTEMLERI (TCCC / hekim / medevac / yetim toplama) oncelikli: mesgul asker mevziye CAGRILMAZ, isi bitince noktasina doner
                     if (time < (_u getVariable [QGVAR(tcccBusy), 0]) || {_u getVariable [QGVAR(forceMove), false]} || {_u getVariable [QGVAR(mevziStatikGorev), false]}) then { continue };
                     _u setVariable [QGVAR(taktikKilit), time + 12];
-                    if ((_u distance2D _np) <= 2.5) then {
+                    if ((_u distance2D _np) <= 2.5 && {(abs (((getPosATL _u) select 2) - (_np select 2))) <= 1.5}) then {
                         if (!(_u getVariable [QGVAR(mevziOturtDur), false])) then {
                             _u setVariable [QGVAR(mevziOturtDur), true];
                             doStop _u;
@@ -277,11 +299,12 @@ private _calis = {
                 _u doMove (_post select 0);
             } forEach _atama;
             private _nIsaret = {(_x select 1 select 2) isEqualTo 0} count _atama;
+            private _nBunker = {(_x select 1 select 2) isEqualTo 2} count _atama;
             _say set ["yerlestirildi (grup)", (_say getOrDefault ["yerlestirildi (grup)", 0]) + 1];
             if (_logN < 40) then {
                 _logN = _logN + 1;
-                diag_log format ["[MEVZI-OTURT] %1 | waypoint %2 | %3 asker -> %4 mevzi (isaret %5, nesne %6) | adaylar %7 | yaricap %8 m | yon %9 | lider waypoint'e %10 m",
-                    groupId _g, _tip, count _atama, count _atama, _nIsaret, (count _atama) - _nIsaret, count _postlar, round _R, round _yon, round (_ld distance2D _wpPos)];
+                diag_log format ["[MEVZI-OTURT] %1 | waypoint %2 | %3 asker -> %4 mevzi (isaret %5, nesne %6, bunker %11) | adaylar %7 | yaricap %8 m | yon %9 | lider waypoint'e %10 m",
+                    groupId _g, _tip, count _atama, count _atama, _nIsaret, (count _atama) - _nIsaret - _nBunker, count _postlar, round _R, round _yon, round (_ld distance2D _wpPos), _nBunker];
             };
         } forEach (call FUNC(aktifGruplar));
 
