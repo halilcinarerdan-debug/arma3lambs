@@ -87,6 +87,7 @@ UPSTREAM = {"brain", "brainAdjust", "brainAssess", "brainEngage", "brainForced",
             "moduleConfigureGroupAI", "moduleDisableAI", "moduleSetRadio", "setDisableAI", "setDisableGroupAI", "setHasRadio", "setReinforcement", "showHasRadio", "showReinforcement",
             "showSetDisableAI", "showSetDisableGroupAI", "tacticsAssess", "tacticsCQB", "tacticsProfiles", "tacticsReinforce"}
 for n in sorted(set(dosya) - prepd): HATA.append("[PREP] dosya var, PREP yok: %s" % n)
+for n in sorted(UPSTREAM - prepd): HATA.append("[PREP] upstream LAMBS fonksiyonunun PREP satiri YOK (repoda dosyasi olmasa da silinmez: FSM / ana mod cagirir; v8.932 hatasi: 3394 script hatasi): %s" % n)
 for n in sorted(prepd - set(dosya) - UPSTREAM): HATA.append("[PREP] PREP var, dosya yok (upstream listesinde de degil): %s" % n)
 ref = collections.defaultdict(set)
 for p, t in list(SQF.items()) + list(HPP.items()):

@@ -5,6 +5,7 @@ Olcu: 354 fonksiyon dosyasi, 47.063 satir SQF, 776 CBA kaydi (587 taraf varyants
 
 ## UYGULAMA DURUMU (v8.930, dal claude/sadelestirme-v9)
 
+**DUZELTME (v8.933): A1 (14 'stale' PREP satiri) YANLIS ALARMDI ve v8.930'da silinmesi 3394 script hatasina yol acti; satirlar GERI KONDU. Bu depoda dosyasi olmayan PREP satirlari upstream LAMBS fonksiyonlaridir.**
 ONAYLANAN ve UYGULANAN: B1 (UAV / dron gonderme + topcu LG + Zeus / Eden 'IHA Gorevi' modulleri), C1 (HQ takviye / medevac / feint / istihbarat), D1 (`topcu*` 13 fonksiyon + Zeus 'Topcu TEST'), A1 (14 stale PREP satiri), A6'nin `perfBisect` + `modUyum` kismi, yetim kalan `foHakim`. C0: HQ cekirdek + `hqEmir` + `hqKanat` + `hqDestek` KALDI (gruplar arasi sicrama). Grup ici kanat KALDI. ihaTip KALDI (dron tavri / FPV hasar B2 icin gerekli).
 Toplam: 39 dosya silindi, 32 CBA kaydi (+ 298 preset satiri) kalkti, 5 cagiran duzeltildi (dronTepki, pusuTepki, komutanPlanKapi, tccc, hq) + Zeus / Eden Kumanda secenekleri.
 G (cache uyumu) v8.931'de UYGULANDI (aktifBirimler / aktifGruplar, CBA cacheUyum; grupSunucuDevir kaldirilmadi, cache edilmis grubu devretmez). TOPCU artiklari (Gorev Ata secenekleri vb.) v8.931'de kaldirildi.
