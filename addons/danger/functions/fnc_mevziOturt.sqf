@@ -14,11 +14,12 @@
  *   - lider waypoint noktasina <= 35 m; grup su an temasta degil (temas bayragi); hendek alaninda degil (hendek sistemi kendi isini yapar); aracta / yaralida / TCCC'de olmayan asker.
  *   - MEVZI KAYNAKLARI (onceliksiz birlestirilir, en yakin once): (1) elle konan 'elite_post*' isaretleri (yon = isaretin yonu; yon 0 ise grup yonu), (2) BASIT nesneler: yuksekligi 0.7-1.8 m, en uzun kenari 0.8-10 m,
  *     ev / arac / insan / statik silah DEGIL (cuval duvar, H-bariyer, beton blok, alcak duvar...). Mevzi noktasi nesnenin DUSMAN YONUNUN TERSINDEKI yuzunden 0.9 m geride; uzun duvarda 2.5 m arayla en cok 3 nokta.
+ *   - 360 DERECE (v8.940): dusman yonu mevzi SECMEZ ve asker belirli bir yone BAKMAYA zorlanmaz (doWatch yok). Nesne mevzisinde iki yuz de denenir; noktadan 8 yone 3 m'lik isinla kac yonun nesneyle engelli oldugu (0-8) olculur, en korunakli nokta secilir.
  *   - ONCELIK (v8.939): isaret > BUNKER ic pozisyonu (herkes once bunkerin icine) > korunakli nesne (yakininda baska nesne olan = arkali onlu). Ic ice nesneler elenmez; yalniz noktanin tam ustundeki (<= 0.35 m) nesne elenir. Alcak nesne alt siniri 0.5 m.
  *   - BUNKER (v8.938): sinif adinda 'bunker' olan (kule haric), en uzun kenari <= 14 m, 1-10 ic pozisyonlu kucuk / orta bunkerin ic pozisyonlari (buildingPos; Z korunur) mevzi olur (ornek Land_BagBunker_01_large_green_F). Buyuk / HQ bunker ve normal bina ALINMAZ.
  *   - Normal bina (ev sinifi, bunker haric) hic alinmaz; mevzi noktalari birbirinden >= 1.2 m uzakta olur.
  *   - Dusman yonu: lider en yakin bilinen dusmani (< 600 m) goruyorsa ona, yoksa liderin baktigi yone. Mevzi yetmezse (< 2 nokta) hicbir sey yapilmaz, 90 sn sonra tekrar bakilir.
- *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme + dusman yonune doWatch; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
+ *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
  * STATIK BOTLAR (v8.937; kullanici: 'hareketi kapatilmis statik botlar icin de uyumlu olsun'): disableAI "PATH" / "MOVE" olan asker (checkAIFeature) mevzi almaz, mevzi noktasi harcanmaz, AI ozelligi ACILMAZ,
  *   doStop / durus / doWatch verilmez; kilitlendikten sonra hareketi kapatilirsa kilit sessizce birakilir. KURTARMA sistemleri (TCCC, hekim, medevac, yetim toplama) DEGISMEDI: mesgul asker mevziye cagrilmaz (tcccBusy / forceMove / statik gorev).
  * Kapatma: CBA lambs_danger_mevziOturt = false (varsayilan kapali; HARDCORE preset acik). Yaricap: lambs_danger_mevziOturtM (10-60 m, varsayilan 30). Log: [MEVZI-OTURT] (ilk 40) + [MEVZI-OTURT-OZET] 60 sn.
@@ -66,6 +67,19 @@ private _calis = {
         _g setVariable [QGVAR(mevziOturtB), []];
         _g setVariable [QGVAR(mevziOturtCd), time + 20];
         _say set ["birakildi: " + _neden, (_say getOrDefault ["birakildi: " + _neden, 0]) + 1];
+    };
+
+    // --- 360 DERECE KORUNAKLILIK (v8.940; kullanici: 'nereye baktiklari onemli degil, 360 derece en guvenli konumu secsinler'):
+    //     noktadan 8 yone (45 derece arayla) 3 m'lik gogus yuksekligi isini (FIRE LOD); kac yon nesneyle ENGELLI = puan 0-8 (arkali onlu / koselik / ic ice kompozisyon yuksek puan alir)
+    private _kor360 = {
+        params ["_pp"];
+        private _n = 0;
+        private _a0 = AGLToASL [_pp select 0, _pp select 1, 1.0];
+        for "_a" from 0 to 315 step 45 do {
+            private _b = AGLToASL [(_pp select 0) + (3 * (sin _a)), (_pp select 1) + (3 * (cos _a)), 1.0];
+            if ((count (lineIntersectsSurfaces [_a0, _b, objNull, objNull, true, 1, "FIRE", "VIEW"])) > 0) then { _n = _n + 1; };
+        };
+        _n
     };
 
     // --- mevzi noktalari: [[konum, yon, kaynak(0 isaret / 1 nesne)], ...] en yakin once
@@ -121,17 +135,23 @@ private _calis = {
                 };
                 private _p1 = _o modelToWorld _l1;
                 private _p2 = _o modelToWorld _l2;
-                private _p = [_p2, _p1] select ((_p1 distance2D _tehdit) >= (_p2 distance2D _tehdit));   // dusmandan UZAK yuz = nesnenin arkasi
-                _p = [_p select 0, _p select 1, 0];
-                if ((_p distance2D _c) > _R || {surfaceIsWater _p}) then { continue };
-                // v8.939 (kullanici: 'objeler ic ice girmisse oraya da alsinlar, arkali onlu korunakli olursa iyi'): ic ice kompozisyon ELENMEZ; yalniz noktanin TAM USTUNDEKI (<= 0.35 m) nesne elenir.
-                //   Yakindaki (<= 2.5 m) diger nesne sayisi = KORUNAKLILIK (arkali onlu) bonusu: siralamada one gecer.
-                private _yan = (_p nearObjects 2.5) select {
-                    _x isNotEqualTo _o && {!(_x isKindOf "Man")} && {!(_x isKindOf "Logic")} && {((getModelInfo _x) select 0) isNotEqualTo ""}
-                };
-                if ((_yan findIf {(_x distance2D _p) <= 0.35}) >= 0) then { continue };
-                if ((_out findIf {((_x select 0) distance2D _p) < 1.2}) >= 0) then { continue };
-                _out pushBack [_p, _yon, 1, count _yan];
+                // v8.939: ic ice kompozisyon ELENMEZ (yalniz noktanin TAM USTUNDEKI <= 0.35 m nesne elenir). v8.940: dusman yonu SECMEZ; nesnenin iki yuzu da denenir, 360 derece korunaklilik
+                //   puani (8 yonden kaci nesneyle engelli) yuksek olan secilir; esitlikte dusmandan uzak olan.
+                private _bestP = [];
+                private _bestS = -1;
+                {
+                    private _pc = [_x select 0, _x select 1, 0];
+                    if ((_pc distance2D _c) > _R || {surfaceIsWater _pc}) then { continue };
+                    private _yan = (_pc nearObjects 1.5) select {
+                        _x isNotEqualTo _o && {!(_x isKindOf "Man")} && {!(_x isKindOf "Logic")} && {((getModelInfo _x) select 0) isNotEqualTo ""}
+                    };
+                    if ((_yan findIf {(_x distance2D _pc) <= 0.35}) >= 0) then { continue };
+                    if ((_out findIf {((_x select 0) distance2D _pc) < 1.2}) >= 0) then { continue };
+                    private _sc = [_pc] call _kor360;
+                    if (_sc > _bestS || {_sc isEqualTo _bestS && {(_pc distance2D _tehdit) > (_bestP distance2D _tehdit)}}) then { _bestS = _sc; _bestP = _pc; };
+                } forEach [_p1, _p2];
+                if (_bestP isEqualTo []) then { continue };
+                _out pushBack [_bestP, _yon, 1, _bestS];
             };
         } forEach _nes;
 
@@ -156,7 +176,7 @@ private _calis = {
             } forEach _bp;
         } forEach (nearestObjects [_c, ["House"], _R + 8]);
 
-        // ONCELIK (kucuk sayi once): isaret -1000, BUNKER ic pozisyonu -500, nesne: waypoint'e mesafe - 4 x korunaklilik (yakin diger nesne sayisi, en cok 2)
+        // ONCELIK (kucuk sayi once): isaret -1000, BUNKER ic pozisyonu -500, nesne: waypoint'e mesafe - 3 x 360 derece korunaklilik puani (0-8)
         // v8.939: BIS_fnc_sortBy kaldirildi (v8.938 RPT 186b41dc: '_this' dizi geldi -> 'Type Array, expected Number', mevzi bulunamadi); anahtar + indeks ile sort
         private _keyed = [];
         {
@@ -168,7 +188,7 @@ private _calis = {
                 if (_kay isEqualTo 2) then {
                     _k = _k - 500;
                 } else {
-                    _k = _k - (4 * ((_x select 3) min 2));
+                    _k = _k - (3 * ((_x select 3) min 8));
                 };
             };
             _keyed pushBack [_k, _forEachIndex];
@@ -253,7 +273,6 @@ private _calis = {
                             _u setVariable [QGVAR(mevziOturtDur), true];
                             doStop _u;
                             _u setUnitPos "MIDDLE";
-                            _u doWatch (_np getPos [80, _st select 1]);
                             _say set ["oturdu", (_say getOrDefault ["oturdu", 0]) + 1];
                         };
                     } else {
