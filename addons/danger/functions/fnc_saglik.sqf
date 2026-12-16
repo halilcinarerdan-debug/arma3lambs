@@ -203,7 +203,7 @@ diag_log "[SAGLIK] saglik / anomali izleyicisi baslatildi";
                     };
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         if ((time - _sonOzet) >= 60) then {
             _sonOzet = time;

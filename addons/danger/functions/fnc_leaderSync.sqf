@@ -143,7 +143,7 @@ diag_log "[KOMUTAN-BEKLE] komutan senkron watchdog baslatildi";
                     diag_log format ["[KOMUTAN-BEKLE] %1 | YAVASLA | geride:%2/%3 enGeri:%4m", groupId _g, _gerideSayi, count _takim, round _enGeri];
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

@@ -284,7 +284,7 @@ diag_log "[CQB-KOSE] kose / aralik temkini (acilari dilimleme) watchdog baslatil
                 }, [_u, _kimlik], 12] call CBA_fnc_waitAndExecute;
                 [_u, _g, _kose, _rol, _kimlik, _sayac, _olcek] spawn _sekans;
             } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

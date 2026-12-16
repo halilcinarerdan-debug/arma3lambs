@@ -48,7 +48,7 @@ private _calis = {
         // NABIZ: dongu yasiyor mu, haritada kac IED / mayin var, son turun suresi (60 sn'de bir)
         if (time > _nabizT) then {
             _nabizT = time + 60;
-            diag_log format ["[IED-FARK-NABIZ] tur:%1 | allMines:%2 | yerel AI grup:%3 | son tur:%4 ms | adim:%5", _tur, count allMines, count (allGroups select {local _x && {!isNull leader _x} && {!isPlayer leader _x}}), round _turMs, missionNamespace getVariable ["lambs_danger_iedAdim", "?"]];
+            diag_log format ["[IED-FARK-NABIZ] tur:%1 | allMines:%2 | yerel AI grup:%3 | son tur:%4 ms | adim:%5", _tur, count allMines, count ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!isPlayer leader _x}}), round _turMs, missionNamespace getVariable ["lambs_danger_iedAdim", "?"]];
         };
         {
             private _g = _x;
@@ -432,7 +432,7 @@ private _calis = {
                     if (!isNull _eodU) then { diag_log format ["[IED-FARK] %1 | EOD:%2 (explosiveSpecialist:%3 ACE_isEOD:%4)", groupId _g, name _eodU, _eodU getUnitTrait "explosiveSpecialist", _eodU getVariable ["ACE_isEOD", false]]; };
                 };
             } forEach _adaylar;
-        } forEach (allGroups select {local _x && {!isNull leader _x} && {!(_x getVariable ["lambs_danger_tarafKapali", false]) || {_x getVariable ["lambs_danger_oyuncuKomutaAktif", false]}}});
+        } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!(_x getVariable ["lambs_danger_tarafKapali", false]) || {_x getVariable ["lambs_danger_oyuncuKomutaAktif", false]}}});
         _turMs = (diag_tickTime - _t0) * 1000;
         missionNamespace setVariable ["lambs_danger_iedAdim", format ["tur %1 bitti (%2 ms)", _tur, round _turMs]];
     };

@@ -147,7 +147,7 @@ diag_log "[EYP-SISTEM] eyp tuzaklama + canli bomba (oyun davranisi; CBA eypKur /
                         };
                     };
                 };
-            } forEach allGroups;
+            } forEach (call FUNC(aktifGruplar));
         };
         if (time > _ozetT) then {
             _ozetT = time + 60;
@@ -220,7 +220,7 @@ diag_log "[EYP-SISTEM] eyp tuzaklama + canli bomba (oyun davranisi; CBA eypKur /
                 };
                 diag_log format ["[TESLIM-BOMBA] SONUC | %1 | %2 | %3 sn", name _b, _sonuc, (time - _t0) toFixed 1];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
     };
 };
 true

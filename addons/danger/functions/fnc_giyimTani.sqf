@@ -107,7 +107,7 @@ private _calis = {
                     _gor set [_k, _snap];
                 };
             } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

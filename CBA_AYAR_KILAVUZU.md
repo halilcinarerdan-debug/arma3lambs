@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.930 · Preset: `CBA_LAMBS_Danger_v8.930.txt` · 748 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.931 · Preset: `CBA_LAMBS_Danger_v8.931.txt` · 749 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.930.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.931.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (471 ayar)
+### ELITE siper (472 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -227,6 +227,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `bndSiperSnapM` | Siper: varis noktasi siper arama yaricapi (m) | 4–25 | 12 | v8.756. Bacak / WP noktasinin cevresinde sert nesne arama yaricapi. Buyurse siper daha sik bulunur ama bacak noktasindan uzaklasir. Varsayilan 12. |
 | `botAdim` | Bot ayak sesi farkindaligi | açık/kapalı | açık | v8.535. Oyuncu olmayan askerlerin (botlar) ayak sesi de DUSMAN botlar tarafindan duyulur (menzil 1.6 x hiz x durus x yuzey, en cok 45 m; yagmur / ruzgar / dinleyici davranisi ile degisir): bilgi + yaklasik yon. DOST birimler etkilenmez. Oyuncunun ayak sesi ayri (gizliAlgi). |
 | `botAdimCarpan` | Bot ayak sesi menzil carpani | 0.5–6 | 1.5 | v8.566. Bot ayak sesi farkindaligi (botAdim) menzili ve 45 m tavani bu carpanla olceklenir (1 = eski, 1.5 = varsayilan, 3 = cok genis). Hiz x durus x yuzey formulu ayni. |
+| `cacheUyum` | Cache uyumu: simulasyonu kapali / gizli birimleri atla | açık/kapalı | açık | v8.931 (kullanici: botlari cacheleyen sistemler ile uyum). Acik: izleyiciler (allUnits / allGroups taramalari) simulasyonu kapali (enableSimulation / dinamik simulasyon) ya da gizli (hideObject) birimleri ve gruplari ATLAR; cache modlari (ALiVE profil, ZBE vb.) uzaktaki AI'yi boyle birakir. Ayni karede onbellek, kareler arasi bayat liste yok. Kapali: eski davranis (tum birimler). Log: [CACHE-UYUM]. Varsayilan ACIK. |
 | `cag` | Cag / donem (CDLC: S.O.G., GM, CSLA, WWII) | liste (Modern (varsayilan), Soguk Savas / Vietnam (S.O.G., GM, CSLA), Ikinci Dunya Savasi) | Modern (varsayilan) | v8.526. Davranislari oynadigin donemin taktigine uydurur; otomatik algilama YOK, sen secersin. Modern = mevcut tam davranis. Soguk Savas / Vietnam (S.O.G. Prairie Fire, Global Mobilization, CSLA): bounding agresifligi en cok Dengeli, sicrama uzunlugu x0.85, hucum / bounding bitis mesafesi daha uzak, yakin mesafe yan adim (peek-strafe) menzil x0.6 ve daha seyrek. Ikinci Dunya Savasi: bounding Temkinli, sicrama x0.7, yan adim KAPALI, reload sonrasi ayaga kalkip nisan (peek) yok, CQB yakin-siper refleksi kapali, UGL (tufek bombasi) 3 kat seyrek, CQB cevik (yanal atilim) kapali, bireysel kacis (tek kalan / mermisi az) kapali, erken geri cekilme esikleri daha yuksek (kayip hizi +1, oran x1.4); WW… |
 | `canliBomba` | EYP: canli bomba (oyun davranisi) | açık/kapalı | kapalı | v8.775. ACIK: agir kayip veren (<= 2 canli ya da kayip >= %60) DUSMAN grubun son askeri hedef alma / siper AI'sini kapatip tam hizla en yakin dusmana kosar, canliBombaTetikM kala senaryo patlayici nesnesiyle patlar; 40 sn'de varamazsa AI geri acilir. Varsayilan KAPALI. |
 | `canliBombaAracAtilmaM` | EYP: arac bombasi son an tam gaz mesafesi (m) | 30–300 | 120 | v8.777 (referans: ramDist). Arac bombasi bu mesafeye kadar 60 km/s ile yaklasir, sonra tam gaz (hasar > %10 ise hemen). Varsayilan 120. |

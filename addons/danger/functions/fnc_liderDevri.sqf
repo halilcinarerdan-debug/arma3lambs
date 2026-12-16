@@ -160,7 +160,7 @@ private _calis = {
                     };
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         if (time > _ozetT) then {
             _ozetT = time + 120;
             if (count _say > 0) then { diag_log format ["[LIDER-DEVRI-OZET] son 120 sn: %1", (keys _say) apply {format ["%1:%2", _x, _say get _x]}]; };

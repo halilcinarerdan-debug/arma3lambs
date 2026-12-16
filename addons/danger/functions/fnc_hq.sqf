@@ -114,7 +114,7 @@ private _tahtaKur = {
             ["sit", _g getVariable ["lambs_danger_cmdSit", []]],
             ["mesgul", _mesgul], ["musait", _musait], ["destekUygun", _destekUygun]
         ]);
-    } forEach allGroups;
+    } forEach (call FUNC(aktifGruplar));
     _tahta
 };
 

@@ -83,7 +83,7 @@ lambs_danger_hendekBLogN = 0;
             if (lambs_danger_hendekBLogN <= 40) then {
                 diag_log format ["[HENDEK-BILINC] %1 | %2 asker hendege (alan %3, lidere %4 m) | neden: %7 | baski %5 / dusman %6 m", groupId _g, count _us, _h select 1, round (_h select 2), _bastir toFixed 2, round _enD, ["temas", "TOPCU / HAVAN altinda"] select _topUyari];
             };
-        } forEach (allGroups select {!isNull leader _x});
+        } forEach ((call FUNC(aktifGruplar)) select {!isNull leader _x});
     };
 };
 

@@ -32,7 +32,7 @@ diag_log "[YAKIN-HAREKET] yakin mesafe hareketlilik (peek-strafe) baslatildi (v8
         private _cag = ["cag"] call FUNC(cag);
         if (_cag >= 2) then { continue };
         private _menzilAI = (missionNamespace getVariable ["lambs_danger_yakinHareketM", 22]) * ([1, 0.6] select (_cag >= 1));
-        private _adaylar = allUnits select {
+        private _adaylar = (call FUNC(aktifBirimler)) select {
             local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side group _x) in [west, east, resistance]}
             && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!captive _x} && {!(_x getVariable [QGVAR(teslim), false])}
             && {(speed _x) < 1} && {time >= (_x getVariable [QGVAR(ykHrkT), 0])} && {(primaryWeapon _x) isNotEqualTo ""}

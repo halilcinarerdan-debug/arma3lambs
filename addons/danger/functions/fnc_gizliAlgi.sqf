@@ -146,7 +146,7 @@ private _calis = {
                     _logN = _logN + 1;
                     diag_log format ["[%1] %2 | bot %3 (%4) | %5 m | seviye %6 | durum: hiz %7 km/s durus %8 | karanlik:%9", ["ADIM-SES", "ISIK-ALGI"] select (_tag isEqualTo "ISIK"), _tur, name _b, groupId (group _b), round _d, _seviye toFixed 2, round (speed _p), stance _p, _karanlik];
                 };
-            } forEach (allUnits select {(_x distance2D _p) <= _tara && {(side _x) isNotEqualTo _pSide}});
+            } forEach ((call FUNC(aktifBirimler)) select {(_x distance2D _p) <= _tara && {(side _x) isNotEqualTo _pSide}});
         } forEach _oyuncular;
 
         if (time > _ozetT) then {

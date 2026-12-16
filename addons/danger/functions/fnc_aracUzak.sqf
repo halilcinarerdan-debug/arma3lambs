@@ -77,7 +77,7 @@ private _calis = {
                     diag_log format ["[ARAC-UZAK] %1 | %2 | %3 (%4) %5 m -> %6 m uzaga | %7", groupId _g, name _u, getText (configOf _kaynak >> "displayName"), ["etkisiz / yanan / enkaz", "dost arac (temas)"] select (_gerek < 40), round (_u distance2D _kaynak), round (_tp distance2D _ks), mapGridPosition _tp];
                 };
             } forEach ((units _g) select {alive _x});
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

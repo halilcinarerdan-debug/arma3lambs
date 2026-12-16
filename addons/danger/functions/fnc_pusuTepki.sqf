@@ -84,7 +84,7 @@ diag_log "[PUSU-TEPKI] pusuya hizli tepki + konum tahmini + cagri atesi izleyici
                         { if (!(missionNamespace getVariable ["lambs_danger_icBakisKose", true]) || {(insideBuilding _x) <= 0.5}) then { _x doWatch _est; [{ params ["_c"]; if (alive _c) then { _c doWatch objNull; }; }, [_x], 7] call CBA_fnc_waitAndExecute; }; } forEach (((units _g2) select {alive _x && {isNull objectParent _x}}) select [0, 2]);
                         _komsuN = _komsuN + 1;
                     };
-                } forEach allGroups;
+                } forEach (call FUNC(aktifGruplar));
             };
 
             // ---- C) KANAT ----
@@ -102,7 +102,7 @@ diag_log "[PUSU-TEPKI] pusuya hizli tepki + konum tahmini + cagri atesi izleyici
                 _logN = _logN + 1;
                 diag_log format ["[PUSU-TEPKI] %1 | alarm: %2 | kayip +%3 (oran %4) baski max %5 ort %6 | tahmin: %7 | komsu uyari %8 | kanat %9 asker", groupId _g, ["baski", "YENI KAYIP"] select _yeniKayip, _kay - _kayEski, _kayipOran toFixed 2, _bMax toFixed 2, _bOrt toFixed 2, if (_est isEqualTo []) then {"yok (taze ses yok -> 360 derece)"} else {format ["%1 m / %2 derece", round (_l distance2D _est), round (_l getDir _est)]}, _komsuN, _kanat];
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

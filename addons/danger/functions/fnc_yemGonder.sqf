@@ -144,7 +144,7 @@ diag_log "[YEM] yem + taciz atesi (oyuncu grubuna: en basit asker farkli bolgede
                 };
                 _say set ["bitti", (_say getOrDefault ["bitti", 0]) + 1];
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

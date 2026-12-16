@@ -143,12 +143,12 @@ if (hasInterface) then {
                         diag_log format ["[KONUSMA] %1 -> %2 | %3 m (etkin %4) | konusma duyuldu | bilgi %5 | konusan %6", name _s, groupId _g, round _d, round _dEtkin, _lvl toFixed 2, ["bot", "OYUNCU"] select (isPlayer _s)];
                     };
                 } forEach (_sPos nearEntities ["CAManBase", _konMs * 1.8]);
-            } forEach (allUnits select {(_x getVariable ["lambs_danger_konusmaBit", 0]) > serverTime});
+            } forEach ((call FUNC(aktifBirimler)) select {(_x getVariable ["lambs_danger_konusmaBit", 0]) > serverTime});
         };
 
         // ---------- 1) BOT AYAK SESI ----------
         if (_adimAcik) then {
-            private _kaynaklar = allUnits select {
+            private _kaynaklar = (call FUNC(aktifBirimler)) select {
                 alive _x && {!isPlayer _x} && {isNull objectParent _x} && {(speed _x) >= 1.5} && {(side group _x) isNotEqualTo civilian} && {!captive _x}
                 && {(lifeState _x) in ["HEALTHY", "INJURED"]}
             };

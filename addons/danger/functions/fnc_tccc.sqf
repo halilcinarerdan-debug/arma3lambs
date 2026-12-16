@@ -654,7 +654,7 @@ if (isNil "lambs_danger_tcccAceDinleyici" && {!isNil "CBA_fnc_addEventHandler"})
                     [_g, _m, _c, _baygin, _birak, _tx, _kanKaybi] spawn _tedavi;
                 };
             } forEach _yaralilar;
-        } forEach (allGroups select {local _x && {!isNull leader _x} && {!(_x getVariable [QGVAR(teslimOldu), false])} && {!(_x getVariable ["lambs_danger_tarafKapali", false]) || {_x getVariable ["lambs_danger_oyuncuKomutaAktif", false]}}});
+        } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!(_x getVariable [QGVAR(teslimOldu), false])} && {!(_x getVariable ["lambs_danger_tarafKapali", false]) || {_x getVariable ["lambs_danger_oyuncuKomutaAktif", false]}}});
     };
 };
 

@@ -89,7 +89,7 @@ diag_log "[MEDIC-TASMA] saglikci tasmasi baslatildi (temasta lidere gore arkada 
                     };
                 };
             } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         if ((time - _sonOzet) >= 60) then {
             if (_say > 0) then { diag_log format ["[MEDIC-TASMA-OZET] son 60 sn: %1 geri cagirma", _say]; };

@@ -84,7 +84,7 @@ private _p = createHashMapFromArray [
     ["cekilGuvenM", 450], ["cekilEkSicrama", 9], ["cekilMaxS", 300], ["cekilGozlemM", 280], ["baskiKirmaEsik", 0.5], ["baskiKirmaMaxS", 14],
     ["pusu", true], ["pusuAtesM", 70], ["pusuMaxS", 150], ["pusuMinKisi", 4],
     ["kamuflaj", true], ["kamuflajMin", 0.6],
-    ["tasimaInisM", 500], ["tasimaOrpEk", true], ["aracDestekKal", false], ["ifvDestek", true], ["kesifCarpan", 1], ["topcuMermiCarpan", 1], ["kesifAtesHizli", false],
+    ["tasimaInisM", 500], ["tasimaOrpEk", true], ["aracDestekKal", false], ["ifvDestek", true], ["kesifCarpan", 1], ["kesifAtesHizli", false],
     ["yorgunlukEtki", 1], ["teslim", true], ["teslimEsik", 0.15], ["cekilTopluM", 350], ["sonDirenis", true], ["konsolidasyonS", 90], ["toparlan", true],
     ["mekInisM", 300], ["yereAtes", 0], ["yereAtesMermi", 30]
 ];
@@ -102,11 +102,10 @@ private _tanim = [
     //   - tasimaInisM 300 / tasimaOrpEk false: motorlu piyade "marstan taarruz" ile hedefe son ortulu mevziye (dismount line) kadar ARACLA yaklasir (kitapta mesafe sayisi YOK; NATO'da >= 500 m) [kitap satir 5486-5496]
     //   - aracDestekKal: inis sonrasi arac "bronegruppa" gibi yerinde piyadeyi ates destegiyle izler, RP'ye donmez [4863-4868, 5993-6003]
     //   - kesifCarpan 0.6: tempo / hiz vurgusu, kisa durak (sayi yok; "hiz kritik" 5621, 6438)
-    //   - topcuMermiCarpan 2: ana yonde ek topcu, ates agirlikli plan (kitap: 2-4 ek topcu taburu 5458-5460; oran tasarim)
     //   - kesifAtesHizli: kesif-ates kompleksi: kesif raporu gelince hedef hemen vurulur (sensor-atici < 4 dk, 5056)
     //   - ast inisiyatifi kitapta VURGULANIR (5554-5557): merkezilestirilmis degil, o yuzden inisiyatif kisilmadi
     ["RUS", "GENEL", [["assaultM", 50], ["bndBitisM", 45], ["bantlar", [[200, 60, 15], [100, 35, 12], [0, 20, 8]]], ["cekilKayip", 0.5], ["retreatAdim", [20, 30, 45]], ["arkaGuvenlik", false],
-        ["tasimaInisM", 300], ["tasimaOrpEk", false], ["aracDestekKal", true], ["kesifCarpan", 0.6], ["topcuMermiCarpan", 2], ["kesifAtesHizli", true], ["mekInisM", 200], ["yereAtes", 0.15]]],
+        ["tasimaInisM", 300], ["tasimaOrpEk", false], ["aracDestekKal", true], ["kesifCarpan", 0.6], ["kesifAtesHizli", true], ["mekInisM", 200], ["yereAtes", 0.15]]],
     // Cin (PLA): merkezi, siki duzen, uclu hucum hucreleri; kisa kontrollu atilimlar
     ["CHN", "GENEL", [["assaultM", 50], ["bndBitisM", 45], ["bantlar", [[200, 55, 15], [100, 32, 12], [0, 20, 8]]], ["cekilKayip", 0.5], ["retreatAdim", [20, 28, 45]], ["arkaGuvenlik", false], ["mekInisM", 220]]],
     // Peshmerge: hafif / yari duzensiz, mevzi savunmasi + atik yerel hucum; gevsek bound, daha yakindan hucum

@@ -162,7 +162,7 @@ diag_log "[SNIPER] keskin nisanci takimi watchdog baslatildi";
                 "[SNIPER] %1 | nisanci:%2 (%3) | gozlemci:%4 | ana tim:%5 kisi",
                 groupId _g, name _s, primaryWeapon _s, if (isNull _sp) then {"yok"} else {name _sp}, count (units _g)
             ];
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         // =================================================================
         // 2) DAVRANIS
@@ -380,7 +380,7 @@ diag_log "[SNIPER] keskin nisanci takimi watchdog baslatildi";
                     _s doWatch _tp;
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

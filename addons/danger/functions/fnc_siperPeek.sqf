@@ -65,7 +65,7 @@ diag_log "[SIPER-PEEK] siperden kalk-nisan-alcal (peek) katmani baslatildi (v8.6
             _say set ["peek", (_say get "peek") + 1];
             if (_logN < 15) then { _logN = _logN + 1; diag_log format ["[SIPER-PEEK] %1 | %2 | dusman %3 m | %4 -> %5 (1.4-2.0 sn), sonra %6", groupId (group _u), name _u, round (_u distance _e), _st, _yeni, _eski]; };
             [{ params ["_a", "_ds"]; if (alive _a && {(lifeState _a) in ["HEALTHY", "INJURED"]}) then { _a setUnitPosWeak _ds; }; }, [_u, _eski], 1.4 + (random 0.6)] call CBA_fnc_waitAndExecute;
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say get "kontrol") > 0) then {

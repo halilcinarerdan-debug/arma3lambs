@@ -99,7 +99,7 @@ if (isNil "lambs_danger_aceVurulEH") then {
                     diag_log format ["[VURULDU-TEPKI] %1 | %2 | korunakliyken hasar aldi (+%3) -> siper yeniden degerlendirildi (dusman %4 m)", groupId group _u, name _u, (_d1 - _d0) toFixed 2, round (_u distance2D _en)];
                 };
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             private _vt2 = lambs_danger_vurulTani;

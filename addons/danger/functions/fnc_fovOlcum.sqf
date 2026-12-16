@@ -90,7 +90,7 @@ diag_log "[FOV-OLCUM] FOV / algi kaynagi olcumu (aci x mesafe kovalari, arka yar
                 private _kk = _kaynak select _mi;
                 _kk set [_src, (_kk select _src) + 1];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             private _top = 0;

@@ -203,7 +203,7 @@ diag_log "[GAFIL] gafil avlama (oyuncu farkinda degilse sis yok, botlar hazirda 
             };
             // guvenlik agi: surec ne olursa olsun bayrak temizlenir
             [{ params ["_gg"]; if (!isNull _gg && {(_gg getVariable [QGVAR(gafilAktif), false]) isEqualTo true}) then { _gg setVariable [QGVAR(gafilAktif), nil]; _gg setVariable [QGVAR(isExecutingTactic), false]; }; }, [_g], _sure + 60] call CBA_fnc_waitAndExecute;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

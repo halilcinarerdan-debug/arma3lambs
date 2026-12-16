@@ -24,7 +24,7 @@ private _sonuc = _s;
 if (_h isNotEqualTo 1) then {
     if (time > (missionNamespace getVariable ["lambs_danger_sicakT", -1])) then {
         missionNamespace setVariable ["lambs_danger_sicakT", time + 1];
-        missionNamespace setVariable ["lambs_danger_sicakTemas", (allGroups findIf { local _x && {(_x getVariable [QGVAR(contact), 0]) > time} && {((units _x) findIf {isPlayer _x}) < 0} }) >= 0];
+        missionNamespace setVariable ["lambs_danger_sicakTemas", ((call FUNC(aktifGruplar)) findIf { local _x && {(_x getVariable [QGVAR(contact), 0]) > time} && {((units _x) findIf {isPlayer _x}) < 0} }) >= 0];
     };
     // v8.735 REAKSIYON ARTISI (kullanici: 'reaksiyon sureleri 3x dusunme hizinin hakkini versin, %30 arttir'): sicak temasta bekleme / (dusunHizi x (1 + reaksiyonArtis)); dusunHizi 3 sinirinin USTUNE cikar (CBA reaksiyonArtis, 0.3)
     if (missionNamespace getVariable ["lambs_danger_sicakTemas", false]) then { _sonuc = _s / (_h * (1 + (((missionNamespace getVariable ["lambs_danger_reaksiyonArtis", 0.3]) max 0) min 2))) max 0.01; };   // v8.903: reaksiyonArtis tavani 1 -> 2; bekleme tabani 0.01 sn (1 karenin altinda anlamsiz)

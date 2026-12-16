@@ -173,7 +173,7 @@ diag_log "[ATES-DESTEK] UGL doktrini + stratejik sis + silahsiz dusman ates watc
                     diag_log format ["[ATES-DESTEK] %1 | %2 | mermi bitti: %3 sarjor olu askerden alindi", groupId _g, name _u, count (_mags select [0, 3])];
                 };
             } forEach _uyeler;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

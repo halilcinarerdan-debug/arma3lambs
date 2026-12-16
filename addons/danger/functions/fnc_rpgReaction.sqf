@@ -110,6 +110,6 @@ private _sayi = 0;
     };
 
     diag_log format ["[RPG-TEPKI] %1 | atici %2 (%3 m) | %4 asker: oncelikli ates + dagilma (formasyon korunuyor)", groupId _g, name _atici, round (_merkez distance2D _tehdit), count _uyeler];
-} forEach allGroups;
+} forEach (call FUNC(aktifGruplar));
 
 _sayi

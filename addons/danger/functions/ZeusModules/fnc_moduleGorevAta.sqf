@@ -20,8 +20,8 @@ if (_activated && local _logic) then {
     [
         "ELITE Gorev Ata",
         [
-            ["Gorev", "LIST", "Birimin / grubun gorevi. Otomatik: atama silinir. HARIC: ELITE hareket / taktik katmani bu gruba dokunmaz (waypoint'ini izler). MEDEVAC: yarali tasima gorevi. TOPCU: yalniz atananlar ates eder. TOPCU_YOK: bu arac ates etmez. OYUNCU: oyuncu komutasi. ELITE TAM: oyunculu grupta da ELITE acik. LISTELE: atamalari goster.",
-                ["Otomatik (atamayi sil)", "HARIC (ELITE dokunmasin)", "MEDEVAC ekibi / araci", "TOPCU ates destegi", "Topcu DEGIL (ates etmesin)", "OYUNCU KOMUTASI (ELITE taktik kapali; tedavi / cephane / IED acik)", "ELITE TAM ACIK (oyunculu grupta da)", "LISTELE (atamalari goster)"], 0]
+            ["Gorev", "LIST", "Birimin / grubun gorevi. Otomatik: atama silinir. HARIC: ELITE hareket / taktik katmani bu gruba dokunmaz (waypoint'ini izler). MEDEVAC: yarali tasima gorevi. OYUNCU: oyuncu komutasi. ELITE TAM: oyunculu grupta da ELITE acik. LISTELE: atamalari goster.",
+                ["Otomatik (atamayi sil)", "HARIC (ELITE dokunmasin)", "MEDEVAC ekibi / araci", "OYUNCU KOMUTASI (ELITE taktik kapali; tedavi / cephane / IED acik)", "ELITE TAM ACIK (oyunculu grupta da)", "LISTELE (atamalari goster)"], 0]
 ],
         {
             params ["_data", "_args"];
@@ -32,7 +32,7 @@ if (_activated && local _logic) then {
                 private _y = nearestObjects [_poz, ["CAManBase", "LandVehicle", "Air", "Ship"], 25];
                 _hedef = if (_y isEqualTo []) then {objNull} else {_y select 0};
             };
-            if (_kod isEqualTo 7) exitWith {
+            if (_kod isEqualTo 5) exitWith {
                 private _l = [];
                 {
                     private _g = _x;
@@ -46,9 +46,9 @@ if (_activated && local _logic) then {
                 if (_l isEqualTo []) then { systemChat "[ELITE] Atama yok (hepsi Otomatik)"; } else { { systemChat format ["[ELITE] %1", _x]; } forEach _l; };
             };
             if (isNull _hedef) exitWith { systemChat "[ELITE] Gorev Ata: yakinda asker / arac yok (modulu bir birimin ustune birak)"; };
-            private _kodlar = ["", "HARIC", "MEDEVAC", "TOPCU", "TOPCU_YOK", "OYUNCU", "ELITE_TAM"];
-            ["lambs_danger_gorevAta", [_hedef, _kodlar select (_kod max 0 min 6)]] call CBA_fnc_serverEvent;
-            systemChat format ["[ELITE] Gorev Ata istegi gonderildi: %1 -> %2", getText (configOf _hedef >> "displayName"), _kodlar select (_kod max 0 min 6)];
+            private _kodlar = ["", "HARIC", "MEDEVAC", "OYUNCU", "ELITE_TAM"];
+            ["lambs_danger_gorevAta", [_hedef, _kodlar select (_kod max 0 min 4)]] call CBA_fnc_serverEvent;
+            systemChat format ["[ELITE] Gorev Ata istegi gonderildi: %1 -> %2", getText (configOf _hedef >> "displayName"), _kodlar select (_kod max 0 min 4)];
         }, {}, {}, [_poz, _bagli]
     ] call EFUNC(main,showDialog);
 };

@@ -120,7 +120,7 @@ diag_log "[COVER-OLCUM] cover / manevra olcum katmani baslatildi (v8.661)";
             private _en = if (_dm isEqualTo []) then {12} else {selectMin _dm};
             _sayac set ["dostMes", (_sayac get "dostMes") + _en];
             if ((count (_dm select {_x < 4})) >= 2) then { _sayac set ["kume", (_sayac get "kume") + 1]; };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             private _n = _sayac get "n";

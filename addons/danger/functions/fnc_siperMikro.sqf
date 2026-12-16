@@ -98,7 +98,7 @@ diag_log "[SIPER-MIKRO] siperde mikro duzeltme (gorus acisi yoksa yanal kayma / 
                 _u setVariable [QGVAR(mikroT), time + (_bekleS * 1.5)];
                 _say set ["bulunamadi", (_say get "bulunamadi") + 1];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say get "kontrol") > 0) then {

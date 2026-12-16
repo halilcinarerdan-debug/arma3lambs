@@ -32,7 +32,7 @@ diag_log "[ATESSIZ] ates etmeyen asker tanisi baslatildi (v8.912; olcum, davrani
         sleep 5;   // v8.913: sabit 5 sn (dusunSure x18 ile ~0.3 sn'ye dusuyor, olcum katmani izleyici hizina baglanmaz)
         if !(missionNamespace getVariable ["lambs_danger_atessizTani", true]) then { continue };
         private _esik = ["SEZILDI"] call FUNC(bilgiEsik);
-        private _adaylar = allUnits select {
+        private _adaylar = (call FUNC(aktifBirimler)) select {
             local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!captive _x}
             && {(side group _x) in [west, east, resistance]} && {(primaryWeapon _x) isNotEqualTo ""}
         };

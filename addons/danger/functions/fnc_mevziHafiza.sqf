@@ -127,7 +127,7 @@ if (isServer) then {
                         };
                     };
                 };
-            } forEach allUnits;
+            } forEach (call FUNC(aktifBirimler));
         };
         if (isServer && {time > _ozetT}) then {
             _ozetT = time + 120;

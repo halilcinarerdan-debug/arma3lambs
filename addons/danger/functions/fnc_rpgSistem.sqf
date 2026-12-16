@@ -93,13 +93,13 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
                 if (_yk >= 6) exitWith {};
                 _yk = _yk + 1;
                 [_x, "yukle"] call FUNC(rpgMuhimmat);
-            } forEach (allUnits select {
+            } forEach ((call FUNC(aktifBirimler)) select {
                 local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {_x isKindOf "CAManBase"} && {(secondaryWeapon _x) isNotEqualTo ""} && {!(_x getVariable [QGVAR(rpgMuhOk), false])}
                 && {(side group _x) in [west, east, resistance]} && {(!([_x] call FUNC(oyuncuKomutaMi))) || {_oyEsit}}
                 && {[group _x, "rpgMuhimmat", true] call FUNC(rpgTarafDeger)}   // v8.802: taraf bazli AP roket tasima
             });
         };
-        private _adaylar = allUnits select {
+        private _adaylar = (call FUNC(aktifBirimler)) select {
             local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {(secondaryWeapon _x) isNotEqualTo ""}
             && {([(group _x)] call FUNC(temasSeviye)) <= 1} && {_x isKindOf "CAManBase"}
             && {(side group _x) in [west, east, resistance]} && {(!([_x] call FUNC(oyuncuKomutaMi))) || {_oyEsit}}

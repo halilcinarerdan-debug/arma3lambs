@@ -71,7 +71,7 @@ diag_log "[BINA-SALDIRI] koordineli bina girisi (temasta, binadaki dusman) watch
             // v8.772 (kullanici: 'kodla duzelt, disarida bekliyorlar'): siperde bekleme (siperTut doStop + taktik kilidi) giris baslarken SERBEST birakilir; yoksa kapida doStop'ta kalirlar
             { _x setVariable [QGVAR(siperTutBit), 0]; _x setVariable [QGVAR(taktikKilit), 0]; } forEach _uyeler;
             [_g, true, _b] spawn (missionNamespace getVariable ["lambs_danger_fnc_buildingClearRun", {false}]);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         if (time > _ozT) then {
             _ozT = time + 60;
             if (_oz isNotEqualTo createHashMap) then { diag_log format ["[BINA-SALDIRI-OZET] 60 sn: %1", (([keys _oz, [], {_x}, "ASCEND"] call BIS_fnc_sortBy) apply { format ["%1=%2", _x, _oz get _x] }) joinString " "]; };

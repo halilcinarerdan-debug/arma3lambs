@@ -76,7 +76,7 @@ diag_log "[BILGI-ARTIS] genel bilgi artisi (bilinen dusmanin bilgisi / konum net
                 };
             } forEach (_l targets [true, _r, [], 40]);
             if (_bu) then { _grupSay = _grupSay + 1; };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

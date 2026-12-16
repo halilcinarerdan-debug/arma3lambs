@@ -61,7 +61,7 @@ private _calis = {
             if (!isNull _eg && {(time - (_eg getVariable [QGVAR(contact), -999])) < 30}) then { continue };
             private _adaylar = [];
             if (!isNull _eg) then { _adaylar append ((units _eg) select {alive _x && {isNull objectParent _x} && {!isPlayer _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]}}); };
-            { if (!(_x in _adaylar)) then { _adaylar pushBack _x; }; } forEach (allUnits select {alive _x && {isNull objectParent _x} && {!isPlayer _x} && {((group _x) getVariable ["lambs_danger_gorev", ""]) isEqualTo _gv} && {(_x distance2D _v) < 120}});
+            { if (!(_x in _adaylar)) then { _adaylar pushBack _x; }; } forEach ((call FUNC(aktifBirimler)) select {alive _x && {isNull objectParent _x} && {!isPlayer _x} && {((group _x) getVariable ["lambs_danger_gorev", ""]) isEqualTo _gv} && {(_x distance2D _v) < 120}});
             if (_adaylar isEqualTo []) then { continue };
             _v setVariable [QGVAR(murT), time];
             private _sr = _adaylar select 0;

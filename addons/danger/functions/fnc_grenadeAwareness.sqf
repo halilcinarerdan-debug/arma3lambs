@@ -277,7 +277,7 @@ diag_log "[EL-BOMBASI] el bombasi farkindaligi (yere at -> yaricaptan uzaklas) w
             {
                 private _gl = leader _x;
                 if (!isNull _gl && {local _gl} && {!isPlayer _gl} && {alive _gl}) then { _grAday append ((getPosATL _gl) nearObjects ["Default", 150]); };
-            } forEach allGroups;
+            } forEach (call FUNC(aktifGruplar));
             _grAday = _grAday arrayIntersect _grAday;
             lambs_danger_grTum = _grAday select {
                 private _t = typeOf _x;
@@ -358,7 +358,7 @@ diag_log "[EL-BOMBASI] el bombasi farkindaligi (yere at -> yaricaptan uzaklas) w
                     } forEach _birimler;
                 };
             } forEach _bombalar;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

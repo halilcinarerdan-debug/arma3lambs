@@ -162,7 +162,7 @@ diag_log "[ATIS-USTUNLUK] atis ustunlugu (surekli bastirma) watchdog baslatildi 
                     diag_log format ["[ATIS-USTUNLUK] %1 | %2 (%3) -> bastirma | hedef %4 m | %5 | yedek sarjor %6", groupId _g, name _u, _rol, round _mesafe, ["surdurme (MG + tuflek dilimi)", "ILK TEMAS PATLAMASI"] select _patlama, _yedek];
                 };
             } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

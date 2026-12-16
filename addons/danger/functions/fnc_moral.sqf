@@ -173,7 +173,7 @@ diag_log "[MORAL] moral + teslimiyet izleyicisi baslatildi";
                     [_g, "Teslim", count _us] call _gonder;
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         if ((time - _sonOzet) >= 60) then {
             _sonOzet = time;

@@ -45,7 +45,7 @@ private _calis = {
             //   ya da atanmis (assignedVehicle) CANLI araci olan grup piyade squad'ina katilmaz; araca doner. Kapatma: lambs_danger_yetimMurettebatKatilsin = true.
             if (!(missionNamespace getVariable ["lambs_danger_yetimMurettebatKatilsin", false])) then {
                 private _gvY = _g getVariable ["lambs_danger_gorev", ""];
-                if (_gvY in ["TASIMA", "RECON_ARAC", "MEDEVAC", "TOPCU", "TOPCU_YOK", "KARAKOL_ARAC"] || {(_canli findIf { private _av = assignedVehicle _x; !isNull _av && {alive _av} }) > -1}) then { continue };
+                if (_gvY in ["TASIMA", "RECON_ARAC", "MEDEVAC", "KARAKOL_ARAC"] || {(_canli findIf { private _av = assignedVehicle _x; !isNull _av && {alive _av} }) > -1}) then { continue };
             };
             if (time < (_g getVariable [QGVAR(yetimBekle), 0])) then { continue };
             missionNamespace setVariable ["lambs_danger_yetimAdim", format ["grup %1", groupId _g]];
@@ -79,7 +79,7 @@ private _calis = {
                     private _radyoOk = switch (_radyoSart) do { case 0: {true}; case 1: {_telsizim || {[_al] call _telsizMi}}; default {_telsizim && {[_al] call _telsizMi}} };
                     private _radyo = _radyoOk && {_d <= _radyoM};
                     if (_yakin || _radyo) then { _adaylar pushBack [_d, _ag, _yakin]; };
-                } forEach (allGroups select {side _x isEqualTo _taraf});
+                } forEach ((call FUNC(aktifGruplar)) select {side _x isEqualTo _taraf});
                 if (_adaylar isEqualTo []) then {
                     _g setVariable [QGVAR(yetimBekle), time + 20];
                     if ((_g getVariable [QGVAR(yetimLogT), 0]) + 90 < time && {_logN < 80}) then {
@@ -126,7 +126,7 @@ private _calis = {
                     };
                 };
             };
-        } forEach (allGroups select {local _x && {!isNull leader _x} && {!(_x getVariable ["lambs_danger_tarafKapali", false])} && {!([_x, "yetimKatil"] call FUNC(senaryoKapi))}});   // v8.502 senaryo modu
+        } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!(_x getVariable ["lambs_danger_tarafKapali", false])} && {!([_x, "yetimKatil"] call FUNC(senaryoKapi))}});   // v8.502 senaryo modu
         missionNamespace setVariable ["lambs_danger_yetimAdim", "tur bitti"];
     };
 };

@@ -85,7 +85,7 @@ diag_log "[BINA-TEMIZLE] cevre emniyeti + bina temizleme watchdog baslatildi";
             _g setVariable [QGVAR(sweepFight), false];
             diag_log format ["[BINA-TEMIZLE] %1 | catisma bitti (%2 sn sakin) -> cevre emniyeti + bina temizleme basliyor", groupId _g, round _sure];
             [_g] spawn (missionNamespace getVariable ["lambs_danger_fnc_buildingClearRun", {false}]);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

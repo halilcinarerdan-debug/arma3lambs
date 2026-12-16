@@ -42,7 +42,7 @@ diag_log "[HIZ-TANI] ev ici hiz tanisi (bina supurmesinde hiz / durus / animasyo
                     currentCommand _x0, moveToCompleted _x0, (insideBuilding _x0) toFixed 1, _x0 getVariable [QGVAR(forceMove), false],
                     ((_x0 getVariable [QGVAR(taktikKilit), 0]) > time), _kapali];
             } forEach _u;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

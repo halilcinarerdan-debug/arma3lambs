@@ -48,7 +48,7 @@ diag_log "[KAMUFLAJ] kamuflaj bilinci baslatildi (ufuk / hareket / isik katsayis
             if (isNull _g || {!local _g} || {(side _g) isEqualTo civilian}) then { continue };
             if ((units _g) findIf {isPlayer _x} > -1) then { continue };
             { if (alive _x && {isNull objectParent _x} && {local _x}) then { _askerler pushBack _x; }; } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         private _n = count _askerler;
         if (_n isEqualTo 0) then { continue };

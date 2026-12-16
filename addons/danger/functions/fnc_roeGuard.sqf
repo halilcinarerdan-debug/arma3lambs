@@ -66,7 +66,7 @@ diag_log "[ROE] sivil / dost / esir koruma izleyicisi baslatildi (getAttackTarge
                     };
                 };
             } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         private _n = count _askerler;
         if (_n > 0) then {
             private _kesit = 30 min _n;

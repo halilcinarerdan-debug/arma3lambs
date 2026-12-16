@@ -69,7 +69,7 @@ diag_log "[COMBAT-GEVSE] temassiz uzun COMBAT -> AWARE izleyicisi baslatildi (v8
                 _logN = _logN + 1;
                 diag_log format ["[COMBAT-GEVSE] %1 %2 | temas %3 sn once bitti, bilinen dusman 300 m'de yok -> COMBAT -> AWARE", str (side _g), groupId _g, round (time - (_g getVariable [QGVAR(contact), 0]))];
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if (_say > 0) then { diag_log format ["[COMBAT-GEVSE-OZET] 60 sn: %1 grup COMBAT -> AWARE", _say]; };

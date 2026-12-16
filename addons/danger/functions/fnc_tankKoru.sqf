@@ -59,7 +59,7 @@ private _askN = 0;
     [{ params ["_us"]; { if (alive _x) then { _x doWatch objNull; }; } forEach _us; }, [_uy], 8] call CBA_fnc_waitAndExecute;
     _grN = _grN + 1;
     _askN = _askN + (count _uy);
-} forEach allGroups;
+} forEach (call FUNC(aktifGruplar));
 
 if (_grN > 0 && {lambs_danger_tankKoruLogN < 60}) then {
     lambs_danger_tankKoruLogN = lambs_danger_tankKoruLogN + 1;

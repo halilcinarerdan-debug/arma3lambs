@@ -150,7 +150,7 @@ diag_log "[ARKA-GUVENLIK] arka guvenlik watchdog baslatildi (CQB / yogun urban, 
                     if (_byA > -900) then { _u doWatch (_lPos getPos [30, _byA]); } else { _u doWatch objNull; };
                 };
             };
-        } forEach (allGroups select {!isNull leader _x});   // v8.502: senaryo modunda SERBEST (liderin arkasinda 9 m, rota degistirmez)
+        } forEach ((call FUNC(aktifGruplar)) select {!isNull leader _x});   // v8.502: senaryo modunda SERBEST (liderin arkasinda 9 m, rota degistirmez)
     };
 };
 

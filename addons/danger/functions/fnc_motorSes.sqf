@@ -47,7 +47,7 @@ private _calis = {
             alive _x && {isEngineOn _x} && {!(_x isKindOf "StaticWeapon")} && {!(_x isKindOf "Ship")} && {(crew _x) findIf {alive _x} >= 0}
         };
         if (_kaynaklar isEqualTo []) then { continue };
-        private _dinleyiciler = allGroups select {
+        private _dinleyiciler = (call FUNC(aktifGruplar)) select {
             local _x && {!isNull (leader _x)} && {alive (leader _x)} && {!isPlayer (leader _x)}
             && {isNull objectParent (leader _x) || {(objectParent (leader _x)) isKindOf "Tank"} || {(objectParent (leader _x)) isKindOf "Tracked_APC_F"} || {(objectParent (leader _x)) isKindOf "Wheeled_APC_F"}}
             && {(side _x) isNotEqualTo civilian} && {(units _x) findIf {isPlayer _x} < 0}

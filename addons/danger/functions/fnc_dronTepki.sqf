@@ -62,7 +62,7 @@ if ((count _iz) >= 3 && {(time - ((_iz select 0) select 0)) >= 6}) then {
                 if ((behaviour (leader _x)) in ["SAFE", "CARELESS"]) then { _x setBehaviour "AWARE"; };
                 _n = _n + 1;
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         _g setVariable [QGVAR(dronYonT), time];
         // v8.308 ISTIKSAF (kullanici: 'dronun geldigi yonu inceleme'): grup temasta degilse 2 asker operator yonune (geri-yon, <= 300 m ilerleyip durur) kesfe cikar; grup basina 240 sn'de bir. CBA: lambs_danger_dronIstiksaf.
         if (missionNamespace getVariable ["lambs_danger_dronIstiksaf", true] && {(_g getVariable [QGVAR(contact), 0]) <= time} && {(time - (_g getVariable [QGVAR(dronIstiksafT), -999])) > 240} && {((units _g) select {alive _x}) isNotEqualTo []} && {(count ((units _g) select {alive _x})) >= 4}) then {

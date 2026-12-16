@@ -59,7 +59,7 @@ diag_log "[FLANK-TEMAS] flank temas izleyici baslatildi (v8.886)";
                 _logN = _logN + 1;
                 diag_log format ["[FLANK-TEMAS] %1 | %2 | flank basindan ilk temasa %3 sn | ilk temas %4 m (lider hizi %5 km/s, formasyon %6, davranis %7) | etkin %8 -> temasta %9 -> 60 sn sonra %10 (temastan sonra kayip %11) | 60 sn icinde en yakin dusman %12 m", groupId _g, side _g, round (_tt - _t0), _iz select 3, _iz select 4, _iz select 7, _iz select 8, _n0, _iz select 5, _sayi, ((_iz select 5) - _sayi) max 0, round (_iz select 6)];
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

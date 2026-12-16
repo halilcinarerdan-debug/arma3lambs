@@ -76,7 +76,7 @@ diag_log "[ATES-HATTI] ates hatti kontrolu baslatildi (v8.388: gercek atista tet
                 _x enableAI "TARGET";
                 _x enableAI "AUTOTARGET";
             };
-        } forEach (allUnits select {local _x && {(_x getVariable [QGVAR(flUntil), 0]) > 0}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {(_x getVariable [QGVAR(flUntil), 0]) > 0}});
 
         if (time > _ozetT) then {
             _ozetT = time + 60;
@@ -165,7 +165,7 @@ diag_log "[ATES-HATTI] ates hatti kontrolu baslatildi (v8.388: gercek atista tet
                 _sayac set ["yer_yok", (_sayac get "yer_yok") + 1];
                 _u setVariable [QGVAR(flBak), time + 6];
             };
-        } forEach (allUnits select {
+        } forEach ((call FUNC(aktifBirimler)) select {
             local _x && {alive _x} && {!isPlayer _x} && {!([_x] call FUNC(oyuncuKomutaMi))} && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]}
             && {(time - (_x getVariable [QGVAR(sonAtisT), -999])) < 1.5}
         });

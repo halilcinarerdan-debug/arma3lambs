@@ -12,10 +12,10 @@
  *   [ONUCUS] AYAR       onemli CBA ayarlarinin gercek degeri
  *   [ONUCUS] GRUP       her AI grubu: taraf, asker, gorev etiketi, lider, aracta mi
  *   [ONUCUS] ARAC       kara araclari: sinif, kargo koltuk sayisi, surucu grubu, gorev
- *   [ONUCUS] TOPCU / IHA   topcu araclari (mermi, gorev, sahipli grup) ve IHA'lar
+ *   [ONUCUS] IHA   sahadaki IHA'lar
  *   [ONUCUS] KAPASITE   taraf basina yaya asker ve arac koltugu
  *   [ONUCUS] OYUNCU    oyuncu, grubu, HQ baglantisi
- *   [ONUCUS-UYARI]      celiskiler: nitelik degiskeni yok, topcu araci var ama TOPCU grubu yok, ...
+ *   [ONUCUS-UYARI]      celiskiler: nitelik degiskeni yok, ...
  * Karne: tools/rpt_ozet.py --onucus
  * Kapatma: lambs_danger_onUcusOff = true (mission init'te).
  *
@@ -92,7 +92,7 @@ lambs_danger_onUcusStarted = true;
     } forEach _gruplar;
     (format ["GRUP | toplam %1 AI grubu (ilk 30 gosterildi)", count _gruplar]) call _L;
 
-    // ---------------------------------------------------------------- 4 ARACLAR / TOPCU / IHA
+    // ---------------------------------------------------------------- 4 ARACLAR / IHA
     private _araclar = vehicles select { alive _x && {_x isKindOf "LandVehicle"} && {!isNull (driver _x)} && {!(unitIsUAV _x)} && {(getNumber (configOf _x >> "artilleryScanner")) <= 0} };
     private _kapTop = createHashMap;
     {
@@ -106,27 +106,6 @@ lambs_danger_onUcusStarted = true;
         };
         if (_kap >= 3 && {_snf in ["APC", "KAMYON", "IFV"]}) then { _kapTop set [str _sd, (_kapTop getOrDefault [str _sd, 0]) + _kap]; };
     } forEach _araclar;
-
-    private _toplar = vehicles select { alive _x && {(getNumber (configOf _x >> "artilleryScanner")) > 0} };
-    private _topGrupTaraf = createHashMap;
-    {
-        private _v = _x;
-        private _g = group (driver _v);
-        private _sd = side _g;
-        private _gv = _v getVariable ["lambs_danger_gorev", _g getVariable ["lambs_danger_gorev", ""]];
-        private _mermi = (getArtilleryAmmo [_v]) param [0, ""];
-        (format ["TOPCU | %1 | grup %2 (%3) | gorev '%4' | gunner %5 | mermi '%6' | yerel %7 | %8", typeOf _v, groupId _g, _sd, _gv, !isNull (gunner _v), _mermi, local _v, mapGridPosition _v]) call _L;
-        if (_gv isEqualTo "TOPCU") then { _topGrupTaraf set [str _sd, true]; };
-    } forEach ([_toplar, 8] call _ilk);
-    {
-        private _sd = side (group (driver _x));
-        if (!(_topGrupTaraf getOrDefault [str _sd, false])) then {
-            if ((_x getVariable ["lambs_danger_gorev", (group (driver _x)) getVariable ["lambs_danger_gorev", ""]]) isNotEqualTo "TOPCU") then {
-                _uyari = _uyari + 1;
-                (format ["topcu araci %1 (%2) var ama gorevi TOPCU degil (gorev '%3'): topcu destegi (Gorev Ata TOPCU) bu araci kullanmaz", typeOf _x, _sd, _x getVariable ["lambs_danger_gorev", (group (driver _x)) getVariable ["lambs_danger_gorev", ""]]]) call _W;
-            };
-        };
-    } forEach ([_toplar, 8] call _ilk);
 
     private _ihalar = vehicles select { alive _x && {unitIsUAV _x} && {_x isKindOf "Air"} };
     {

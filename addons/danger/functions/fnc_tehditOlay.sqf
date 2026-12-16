@@ -69,5 +69,5 @@ private _sayi = 0;
         lambs_danger_tehditLogN = lambs_danger_tehditLogN + 1;
         diag_log format ["[TEHDIT-OLAY] %1 | %2 | %3 | en yakin asker %4 m | arac muretttebati:%5 | beh %6 -> COMBAT | atici:%7", _mod, groupId _g, _taraf, round _yakin, ((units _g) findIf {alive _x && {!isNull objectParent _x}}) > -1, _eskiBeh, if (isNull _atici) then {"?"} else {name _atici}];
     };
-} forEach allGroups;
+} forEach (call FUNC(aktifGruplar));
 _sayi

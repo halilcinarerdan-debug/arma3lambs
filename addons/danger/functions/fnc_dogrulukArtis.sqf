@@ -74,7 +74,7 @@ diag_log "[DOGRULUK] sabit hedefe ardisik atista dogruluk artisi baslatildi (v8.
                 _u setVariable [QGVAR(dogrUygS), 0];
                 _u setVariable [QGVAR(dogrN), 0];
             };
-        } forEach (allUnits select {local _x && {(_x getVariable [QGVAR(dogrUyg), 0]) > 0}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {(_x getVariable [QGVAR(dogrUyg), 0]) > 0}});
     };
 };
 true

@@ -167,7 +167,7 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
                     round (((_u getVariable [QGVAR(taktikKilit), 0]) - time) max 0), _g getVariable [QGVAR(isExecutingTactic), false], _neden
                 ];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say get "durgunAyakta") > 0 || {(_say get "serbest") > 0}) then {

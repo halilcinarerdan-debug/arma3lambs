@@ -28,7 +28,7 @@ private _calis = {
     private _logN = 0;
     private _say = createHashMap;
     private _ozetT = time + 90;
-    private _haric = ["MEDEVAC", "TOPCU", "TOPCU_YOK", "HARIC", "TASIMA", "KARAKOL_ARAC", "RECON_ARAC"];
+    private _haric = ["MEDEVAC", "HARIC", "TASIMA", "KARAKOL_ARAC", "RECON_ARAC"];
     private _birak = {
         params ["_v", "_d", "_neden"];
         if (alive _d) then {

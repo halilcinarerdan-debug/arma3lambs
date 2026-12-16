@@ -207,7 +207,7 @@ diag_log "[SAHTE-CEKILME] sahte geri cekilme + alan hakimiyeti (oyuncuyu kotu ar
             };
             // guvenlik agi: surec ne olursa olsun grup bayragi temizlenir
             [{ params ["_gg"]; if (!isNull _gg && {(_gg getVariable [QGVAR(sahteAktif), false]) isEqualTo true}) then { _gg setVariable [QGVAR(sahteAktif), nil]; _gg setVariable [QGVAR(isExecutingTactic), false]; }; }, [_g], _sure + 150] call CBA_fnc_waitAndExecute;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

@@ -131,7 +131,7 @@ diag_log "[BINA-PENCERE] bina ici pencere / atis pozisyonu watchdog baslatildi (
                     diag_log format ["[BINA-PENCERE] %1 | %2 (%3) | dusman %4 m, arada duvar -> ayni binada ATIS pozisyonu %5 m (durus %6, skor %7) | %8", groupId _g, name _u, _rol, round _ed, round (_u distance2D _enB), _enDurus, round _enS, typeOf _b];
                 };
             } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

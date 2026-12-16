@@ -54,7 +54,7 @@ class GVAR(EdenGorevAta): Module_F {
     isTriggerActivated = 0;
     isDisposable = 0;
     class Attributes: AttributesBase {
-        E_COMBO(edGorKod,"Gorev","Baglanan birimlerin gorevi. Otomatik: mevcut gorev korunur; silmek icin Zorla sil.","0",E_V(0,"Otomatik (mevcut gorevi koru)") E_V(1,"HARIC: ELITE dokunmasin (waypoint izler)") E_V(2,"OZEL: Medevac ekibi araci") E_V(3,"OZEL: Topcu ates destegi") E_V(4,"OZEL: Topcu DEGIL") E_V(5,"KOMUTA: Oyuncu komutasi") E_V(6,"KOMUTA: ELITE tam acik") E_V(7,"Zorla sil atamayi kaldir"))
+        E_COMBO(edGorKod,"Gorev","Baglanan birimlerin gorevi. Otomatik: mevcut gorev korunur; silmek icin Zorla sil.","0",E_V(0,"Otomatik (mevcut gorevi koru)") E_V(1,"HARIC: ELITE dokunmasin (waypoint izler)") E_V(2,"OZEL: Medevac ekibi araci") E_V(5,"KOMUTA: Oyuncu komutasi") E_V(6,"KOMUTA: ELITE tam acik") E_V(7,"Zorla sil atamayi kaldir"))
         class ModuleDescription: ModuleDescription {};
     };
     class ModuleDescription: ModuleDescription {

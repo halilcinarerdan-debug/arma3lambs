@@ -67,7 +67,7 @@ private _calis = {
         if (_disari isNotEqualTo []) then {
             private _tf = side (group (_disari select 0));
             private _vp = getPosATL _v;
-            private _adaylar = allGroups select {
+            private _adaylar = (call FUNC(aktifGruplar)) select {
                 (side _x) isEqualTo _tf && {!isNull (leader _x)} && {alive (leader _x)} && {!isPlayer (leader _x)} && {isNull objectParent (leader _x)}
                 && {_x isNotEqualTo (group (_disari select 0))} && {({alive _x && {isNull objectParent _x}} count (units _x)) >= 2} && {((leader _x) distance2D _vp) <= 600}
                 && {(_x getVariable [QGVAR(gorev), ""]) isNotEqualTo "MEDEVAC"}
@@ -78,7 +78,7 @@ private _calis = {
                 _disari joinSilent _hedef;
                 { _x doFollow (leader _hedef); } forEach _disari;
             } else {
-                private _enYakin = allGroups select {(side _x) isEqualTo _tf && {!isNull (leader _x)} && {alive (leader _x)} && {isNull objectParent (leader _x)} && {_x isNotEqualTo (group (_disari select 0))} && {((leader _x) distance2D _vp) <= 1500}};
+                private _enYakin = (call FUNC(aktifGruplar)) select {(side _x) isEqualTo _tf && {!isNull (leader _x)} && {alive (leader _x)} && {isNull objectParent (leader _x)} && {_x isNotEqualTo (group (_disari select 0))} && {((leader _x) distance2D _vp) <= 1500}};
                 if (_enYakin isNotEqualTo []) then {
                     _enYakin = [_enYakin, [], {(leader _x) distance2D _vp}, "ASCEND"] call BIS_fnc_sortBy;
                     private _hp = getPosATL (leader (_enYakin select 0));

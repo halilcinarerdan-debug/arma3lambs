@@ -50,6 +50,7 @@ private _calis = {
             if ((_us findIf {isPlayer _x}) >= 0) then { continue };
             if ((_us findIf {!isNull (_x getVariable ["bis_fnc_moduleRemoteControl_owner", objNull])}) >= 0) then { continue };
             if ((groupOwner _g) in _hcSahip) then { continue };
+            if ((missionNamespace getVariable ["lambs_danger_cacheUyum", true]) && {(_us findIf { simulationEnabled _x && {!isObjectHidden _x} }) < 0}) then { continue };   // v8.931: cache edilmis (simulasyonu kapali / gizli) grup devredilmez
             if ((time - (_devirT getOrDefault [netId _g, -999])) < 60) then { continue };
             missionNamespace setVariable ["lambs_danger_sunucuDevirAdim", format ["grup %1", groupId _g]];
             private _eski = groupOwner _g;

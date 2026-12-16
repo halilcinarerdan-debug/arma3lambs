@@ -67,7 +67,7 @@ diag_log "[SIPER-ON-TARAMA] siper on tarama (gizli ama sert siperi olmayan asker
                     diag_log format ["[SIPER-ON-TARAMA] %1 | %2 | dusman %3 m, gizli ama sert siper yok (uzak engel) -> yakin siper (<= %4 m) bulundu ve gonderildi", groupId _g, name _u, round _d, _M];
                 };
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say get "tarama") > 0) then {

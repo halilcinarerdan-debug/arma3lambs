@@ -221,7 +221,7 @@ lambs_danger_patlayiciDon = {
                                     private _gp = getPosATL _gr;
                                     private _dm = missionNamespace getVariable ["lambs_danger_bombaDostM", 8];
                                     private _tr = side (group _u);
-                                    private _yak = allUnits select {alive _x && {(_x distance _gr) < _dm} && {(_tr getFriend (side group _x)) >= 0.6}};
+                                    private _yak = (call FUNC(aktifBirimler)) select {alive _x && {(_x distance _gr) < _dm} && {(_tr getFriend (side group _x)) >= 0.6}};
                                     if (_yak isNotEqualTo []) then {
                                         deleteVehicle _gr;
                                         diag_log format ["[PATLAYICI] bomba patlamadan SILINDI | %1 | yakin dost %2 (en yakin %3 m, atici %4 m) | grup %5", name _u, count _yak, round (((_yak apply {_x distance _gp}) call BIS_fnc_arithmeticMean) min 99), round (_u distance _gp), groupId (group _u)];
@@ -286,7 +286,7 @@ lambs_danger_patlayiciDon = {
                         };
                     };
                 };
-            } forEach (allUnits select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian}});
+            } forEach ((call FUNC(aktifBirimler)) select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian}});
         };
 
         // ---- SPAWN BOMBASI (v8.608; kullanici: 'her adama zeusta dahil spawnlandiginda envanterine 1 tane m67 ya da f1 tarzi bomba eklensin'): her yerel AI askere (Zeus dahil, her yeni asker) BIR KEZ CBA spawnBomba kadar frag bombasi eklenir; sinif: spawnBombaSinif
@@ -316,7 +316,7 @@ lambs_danger_patlayiciDon = {
                         };
                     };
                 };
-            } forEach (allUnits select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian}});
+            } forEach ((call FUNC(aktifBirimler)) select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian}});
         };
 
         // ---- EL BOMBASI EK (v8.607; kullanici: 'el bombasi class name ekleme ayari ekle'): CBA elBombasiSinif (sarjor sinif adi, virgullu liste: HandGrenade, rhs_mag_rgd5) + elBombasiEk (asker basina en az bu kadar); ayar degisince yeniden uygulanir ----
@@ -349,7 +349,7 @@ lambs_danger_patlayiciDon = {
                         };
                     } forEach _sinifListe;
                 };
-            } forEach (allUnits select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian} && {!([_x] call FUNC(oyuncuKomutaMi))}});
+            } forEach ((call FUNC(aktifBirimler)) select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian} && {!([_x] call FUNC(oyuncuKomutaMi))}});
         };
 
         // ---- temasta gruplar ----
@@ -466,7 +466,7 @@ lambs_danger_patlayiciDon = {
                 };
 
             } forEach _uyeler;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         if (time > _sonOzet) then {
             _sonOzet = time + 60;

@@ -70,7 +70,7 @@ diag_log "[GORUNUR-YER] gorunur yer degistirme (yatsa bile gorunen asker yeni ye
                 _say set ["yurunmedi", (_say get "yurunmedi") + 1];
                 _u setVariable [QGVAR(gorunurBekT), time + (8 * (1 + _sak))];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say get "kontrol") > 0) then {

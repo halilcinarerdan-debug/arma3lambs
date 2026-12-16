@@ -72,7 +72,7 @@ diag_log "[HAREKET] hareket yardimcisi baslatildi (v8.283: donus x1.2 + yat/kalk
         // v8.580 PERFORMANS (Parca 2): birim LISTESI 0.6 sn'de bir yenilenir (eskiden her 0.15 sn'de allUnits taramasi); her tick'te yalniz canli / aracta degil / saglikli kontrolu (ucuz) yeniden yapilir
         if (time > _listeT) then {
             _listeT = time + 0.6;
-            _listeC = allUnits select { local _x && {!isPlayer _x} };
+            _listeC = (call FUNC(aktifBirimler)) select { local _x && {!isPlayer _x} };
         };
         private _birimler = _listeC select {
             alive _x && {isNull objectParent _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]}

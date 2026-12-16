@@ -102,7 +102,7 @@ diag_log "[HAREKET-DESTEK] hareket tikanma kurtarici (MOVE + hiz 0 + hedef uzak 
                 _logN = _logN + 1;
                 diag_log format ["[HAREKET-DESTEK] %1 | %2 | adim %3 | %4 sn tikali | hedef %5 m | stance %6 | anim %7 | fm %8 | bayrak isRet %9", groupId _g, name _u, _sebep, round _gec, round (_u distance2D _dest), stance _u, animationState _u, _fm, _g getVariable [QGVAR(isRetreating), false]];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if (((_say get "tespit") + (_say get "adim1") + (_say get "kurtarilan")) > 0) then {

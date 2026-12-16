@@ -32,9 +32,7 @@ switch (_mod) do {
                 if ((_g getVariable ["lambs_danger_gorev", ""]) isEqualTo "" && {(side _g) in [west, east, independent]} && {({isPlayer _x} count (units _g)) isEqualTo 0}) then {
                     private _ad = toLower (groupId _g);
                     private _kod = "";
-                    if (((_ad find "medic") >= 0) || {(_ad find "medevac") >= 0}) then { _kod = "MEDEVAC"; } else {
-                        if (((_ad find "topcu") >= 0) && {(_ad find "topcu_yok") < 0}) then { _kod = "TOPCU"; };
-                    };
+                    if (((_ad find "medic") >= 0) || {(_ad find "medevac") >= 0}) then { _kod = "MEDEVAC"; };
                     if (_kod isNotEqualTo "") then {
                         ["lambs_danger_gorevAta", [_g, _kod]] call CBA_fnc_serverEvent;
                         { ["lambs_danger_gorevAta", [_x, _kod]] call CBA_fnc_serverEvent; } forEach (((units _g) apply {objectParent _x}) select {!isNull _x} arrayIntersect ((units _g) apply {objectParent _x}));

@@ -2,7 +2,7 @@
 /*
  * Author: Cinar (ELITE fork)
  * MODUL OLAY KAPISI (sade-waypoint v8.503): Zeus / 3DEN modulleri CURATOR'UN makinesinde calisir, gruplar SUNUCUDA yereldir; moduller CBA sunucu olayi yollar, bu kapi dinler.
- *   lambs_danger_gorevAta / ihaGorev / topcuTestIstegi (+ Yanit) / garnizonYanit (3DEN ortak bildirim). Plan / objektif / karakol / garnizon / HQ katmani KALDIRILDI.
+ *   lambs_danger_gorevAta / garnizonYanit (3DEN ortak bildirim). Plan / objektif / karakol / garnizon / HQ katmani KALDIRILDI.
  * Log: [PLAN-KAPI]
  *
  * Arguments: None

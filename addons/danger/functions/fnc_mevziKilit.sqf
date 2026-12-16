@@ -65,7 +65,7 @@ private _calis = {
                         };
                     };
                 } forEach (units _g);
-            } forEach allGroups;
+            } forEach (call FUNC(aktifGruplar));
         };
         if (time > _ozetT) then {
             _ozetT = time + 60;

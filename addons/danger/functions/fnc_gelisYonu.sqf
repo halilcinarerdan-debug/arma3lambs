@@ -157,7 +157,7 @@ diag_log "[GELIS-YONU] dusman gelis yonu bakisi (acik gorus / yol / kapi) baslat
                     };
                 };
             } forEach (_bosta select [0, 10]);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say select 0) > 0) then { diag_log format ["[GELIS-YONU-OZET] 60 sn: bakis yonlendirilen asker %1 | yol %2 | kapi %3 | acik gorus %4 | en acik yon %5", _say select 0, _say select 1, _say select 2, _say select 3, _say select 4]; };

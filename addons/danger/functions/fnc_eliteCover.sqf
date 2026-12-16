@@ -51,7 +51,7 @@ if ((_unitPos select 2) > 50) exitWith {[]};
 // AI SAYISI: 15 sn onbellek (her cagrida allUnits saymamak icin)
 private _onb = missionNamespace getVariable [QGVAR(eliteCoverBot), [-1, -99]];
 if ((diag_tickTime - (_onb select 1)) > 15) then {
-    _onb = [count allUnits, diag_tickTime];
+    _onb = [count (call FUNC(aktifBirimler)), diag_tickTime];
     missionNamespace setVariable [QGVAR(eliteCoverBot), _onb];
 };
 private _bot = _onb select 0;

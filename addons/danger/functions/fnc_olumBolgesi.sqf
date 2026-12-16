@@ -54,8 +54,8 @@ if (!isNil "CBA_fnc_addEventHandler") then {
         private _kPos = [];
         private _yontem = "";
         if (_kn isEqualType "" && {_kn isNotEqualTo ""} && {_kn isNotEqualTo "?"}) then {
-            private _i = allUnits findIf {alive _x && {(name _x) isEqualTo _kn} && {((side _x) getFriend (side _g)) < 0.6}};
-            if (_i >= 0) then { _kPos = getPosATL (allUnits select _i); _yontem = "katil ismi: " + _kn; };
+            private _i = (call FUNC(aktifBirimler)) findIf {alive _x && {(name _x) isEqualTo _kn} && {((side _x) getFriend (side _g)) < 0.6}};
+            if (_i >= 0) then { _kPos = getPosATL ((call FUNC(aktifBirimler)) select _i); _yontem = "katil ismi: " + _kn; };
         };
         if (_kPos isEqualTo []) then {
             private _sit = _g getVariable [QGVAR(cmdSit), []];

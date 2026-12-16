@@ -61,7 +61,7 @@ diag_log "[ODA-PUSU] oda pususu (temizlenen binanin derin odasinda bekle) izleyi
                 private _kp = _u getVariable [QGVAR(odaPusuKapi), []];
                 if (_kp isNotEqualTo []) then { _u doWatch _kp; };
             };
-        } forEach (allUnits select {local _x && {(_x getVariable [QGVAR(odaPusuBit), 0]) > 0}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {(_x getVariable [QGVAR(odaPusuBit), 0]) > 0}});
     };
 };
 

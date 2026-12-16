@@ -97,7 +97,7 @@ private _calis = {
                     diag_log format ["[MERMI] %1 | GRUP %2 | tasarruf eden %3/%4", groupId _g, ["KRIZ BITTI", "KRIZ"] select _kriz, _tas, count _us];
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         if (time > _ozetT) then {
             _ozetT = time + 90;
             if (count _say > 0) then { diag_log format ["[MERMI-OZET] son 90 sn: %1", (keys _say) apply {format ["%1:%2", _x, _say get _x]}]; };

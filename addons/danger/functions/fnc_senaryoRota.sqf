@@ -53,7 +53,7 @@ lambs_danger_senaryoRotaStarted = true;
                     diag_log format ["[SENARYO-ROTA] %1 | bounding rotadan sapti (yana %2 m, waypoint'ten +%3 m) -> bounding iptal, waypoint'e donuyor", groupId _g, round _yan, round _artis];
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

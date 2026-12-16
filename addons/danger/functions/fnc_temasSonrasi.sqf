@@ -74,7 +74,7 @@ diag_log "[TEMAS-SONRASI] temas sonrasi gevseme (temas bittikten sonra COMBAT ->
                 _logN = _logN + 1;
                 diag_log format ["[TEMAS-SONRASI] %1 | %2 sn sessizlik (500 m icinde bilinen dusman yok, ates / baski yok), lider COMBAT -> AWARE | temas bayragi %3 sn sonra | formasyon %4 | combatMode %5", groupId _g, round (time - _st), round ((_g getVariable [QGVAR(contact), 0]) - time), formation _g, combatMode _g];
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

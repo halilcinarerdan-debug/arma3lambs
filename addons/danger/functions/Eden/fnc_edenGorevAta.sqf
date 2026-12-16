@@ -2,7 +2,7 @@
 /*
  * Author: Cinar (ELITE fork)
  * 3DEN: ELITE Gorev Ata modulu (v8.362). Module SYNC ile baglanan asker / grup / arac icin secilen gorevi yazar (Zeus 'ELITE Gorev Ata' ile ayni sunucu olayi: lambs_danger_gorevAta).
- * Kodlar: Otomatik (mevcut gorevi koru), HARIC, MEDEVAC, TOPCU, TOPCU_YOK, OYUNCU, ELITE_TAM, Zorla sil.
+ * Kodlar: Otomatik (mevcut gorevi koru), HARIC, MEDEVAC, OYUNCU, ELITE_TAM, Zorla sil. (3 / 4 numarali eski TOPCU degerleri kaldirildi; kayitli gorevlerde Otomatik sayilir)
  * Arguments: 0: modul <OBJECT>, 1: baglananlar (kullanilmaz), 2: etkin <BOOL>
  * Return Value: None
  * Public: No
@@ -14,7 +14,7 @@ if (!_activated || {!isServer}) exitWith {};
 [_logic] spawn {
     params ["_logic"];
     if !(["BEKLE"] call FUNC(edenOrtak)) exitWith { diag_log "[EDEN] Gorev Ata: ELITE hazir olmadi (180 sn)" };
-    private _kodlar = ["", "HARIC", "MEDEVAC", "TOPCU", "TOPCU_YOK", "OYUNCU", "ELITE_TAM", ""];
+    private _kodlar = ["", "HARIC", "MEDEVAC", "", "", "OYUNCU", "ELITE_TAM", ""];
     private _k = (round (["SAYI", [_logic, "lambs_danger_edGorKod", 0]] call FUNC(edenOrtak))) max 0 min 7;
     private _kod = _kodlar select _k;
     ["DEGISKENLER", [_logic]] call FUNC(edenOrtak);

@@ -36,8 +36,8 @@ diag_log "[ISINLANMA] isinlanma korumasi baslatildi (v8.368): aractan inen / ara
             _taraT = time + 2;
             {
                 _x setVariable [QGVAR(isinIzle), time + 25];
-            } forEach (allUnits select {local _x && {!isPlayer _x} && {alive _x} && {!isNull objectParent _x} && {(objectParent _x) isKindOf "LandVehicle"}});
-            _izlenen = allUnits select {local _x && {(_x getVariable [QGVAR(isinIzle), 0]) > time}};
+            } forEach ((call FUNC(aktifBirimler)) select {local _x && {!isPlayer _x} && {alive _x} && {!isNull objectParent _x} && {(objectParent _x) isKindOf "LandVehicle"}});
+            _izlenen = (call FUNC(aktifBirimler)) select {local _x && {(_x getVariable [QGVAR(isinIzle), 0]) > time}};
         };
         {
             private _u = _x;

@@ -176,7 +176,7 @@ lambs_danger_korkuIsle = {
                     if (_dist <= _m && {_ammo isKindOf ["BulletBase", configFile >> "CfgAmmo"]}) then { [_unit, _firer, _dist, (if (_dist <= 5) then {0.25} else { if (_dist <= 12) then {0.12} else {0.05} }), "yakin_atis"] call lambs_danger_korkuIsle; };
                 }];
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
     };
 };
 true

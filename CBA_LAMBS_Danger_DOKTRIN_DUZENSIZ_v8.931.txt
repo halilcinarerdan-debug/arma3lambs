@@ -252,6 +252,7 @@ force lambs_danger_kacisTekM = 45;
 force lambs_danger_kacisYakinM = 110;
 force lambs_danger_temasKesUstunluk = true;
 force lambs_danger_olenKadarSavas = false;
+force lambs_danger_cacheUyum = true;
 force lambs_danger_atessizTani = true;
 force lambs_danger_yaprakV1 = true;
 force lambs_danger_yaprakEsikAyakta = 2;

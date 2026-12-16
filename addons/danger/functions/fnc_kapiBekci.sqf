@@ -21,7 +21,7 @@ diag_log "[KAPI-AC] kapi bekcisi baslatildi (v8.506): yuruyen / kapiya bakan ask
     while {true} do {
         sleep ([1, false, true, "kapiBekci"] call FUNC(dusunSure));
         if (missionNamespace getVariable ["lambs_danger_kapiAcOff", false]) then { continue };
-        private _adaylar = allUnits select {
+        private _adaylar = (call FUNC(aktifBirimler)) select {
             local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side group _x) in [west, east, resistance]}
             && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!(_x getVariable [QGVAR(teslim), false])} && {!captive _x}
         };

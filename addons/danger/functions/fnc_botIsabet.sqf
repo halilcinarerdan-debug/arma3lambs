@@ -183,7 +183,7 @@ lambs_danger_savasMi = { params ["_h"]; ((behaviour _h) isEqualTo "COMBAT") && {
                     _u setVariable ["lambs_danger_isabetSevEski", nil];
                 };
             };
-        } forEach (allUnits select {local _x && {alive _x} && {_x isKindOf "CAManBase"} && {!isPlayer _x} && {(_sev > 1) || {_x getVariable ["lambs_danger_isabetSevBay", false]}}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {alive _x} && {_x isKindOf "CAManBase"} && {!isPlayer _x} && {(_sev > 1) || {_x getVariable ["lambs_danger_isabetSevBay", false]}}});
     };
 };
 true

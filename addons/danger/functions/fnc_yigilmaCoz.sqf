@@ -203,7 +203,7 @@ lambs_danger_yigilmaYer = {
                     };
                 };
             } forEach _tasinabilir;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
 
         if (time > _ozetT) then {
             _ozetT = time + 120;

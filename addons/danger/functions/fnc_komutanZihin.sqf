@@ -158,7 +158,7 @@ private _calis = {
             } forEach _hedef;
             private _merk = [_sx / (count _hedef), _sy / (count _hedef), 0];
             [_T, [time, "GORUS", (getPosATL _l) getDir _merk, (getPosATL _l) distance2D _merk, [_merk] call (missionNamespace getVariable ["lambs_danger_zihinArazi", {"ACIK"}]), [_inf, _arac + _hava]]] call (missionNamespace getVariable "lambs_danger_zihinKaydet");
-        } forEach (allGroups select {(side _x) in [west, east, independent]});
+        } forEach ((call FUNC(aktifGruplar)) select {(side _x) in [west, east, independent]});
         private _hiz = (missionNamespace getVariable ["lambs_danger_zihinHiz", 1]) max 0.3;
         private _nMin = (round (4 / _hiz)) max 2;
         private _omur = 1500 / (_hiz max 1);
@@ -239,7 +239,7 @@ private _calis = {
             // ---- TAVIR MOTORU (v8.158, yalniz log + gozetleme yonu): puan = hipotez uygunlugu + kisilik + doktrin; histerezis 0.12 / 180 sn ----
             private _kis = lambs_danger_zihinKisilik getOrDefault [str _T, "DENGELI"];
             private _dk = "";
-            { private _dv = _x getVariable "lambs_danger_doktrin"; if (!isNil "_dv") exitWith { _dk = _dv getOrDefault ["ad", ""]; }; } forEach (allGroups select {(side _x) isEqualTo _T});
+            { private _dv = _x getVariable "lambs_danger_doktrin"; if (!isNil "_dv") exitWith { _dk = _dv getOrDefault ["ad", ""]; }; } forEach ((call FUNC(aktifGruplar)) select {(side _x) isEqualTo _T});
             private _pn = [];
             private _yG = [0, _guven] select ((_hip get "yon") >= 0);
             _pn pushBack ["YON-HAZIRLIK", 0.25 + 0.6 * _yG + ([0, 0.08] select (_kis isEqualTo "TEMKINLI")), format ["beklenen yon %1 derece, guven %2", round (_hip get "yon"), _yG toFixed 2]];
@@ -310,7 +310,7 @@ private _calis = {
                     _logN = _logN + 1;
                     diag_log format ["[KOMUTAN-ZIHIN] %1 | %2 | gozetleme yonu %3 derece (beklenen yon hipotezi, guven %4)", groupId _g, _T, round (_hip get "yon"), (_hip get "yonGuven") toFixed 2];
                 };
-            } forEach (allGroups select {(side _x) in [west, east, independent]});
+            } forEach ((call FUNC(aktifGruplar)) select {(side _x) in [west, east, independent]});
         };
 
         if (time > _ozetT) then {

@@ -51,7 +51,7 @@ if (isNull _u) exitWith {
             if (allPlayers isNotEqualTo []) then {
                 private _oyG = allPlayers apply {group _x};
                 private _oyS = side group (allPlayers select 0);
-                private _bot = allUnits select {alive _x && {!isPlayer _x} && {local _x} && {isNull objectParent _x} && {_x isKindOf "CAManBase"}};
+                private _bot = (call FUNC(aktifBirimler)) select {alive _x && {!isPlayer _x} && {local _x} && {isNull objectParent _x} && {_x isKindOf "CAManBase"}};
                 private _dost = _bot select {(group _x) in _oyG};
                 private _dus = _bot select {!((group _x) in _oyG) && {(_oyS getFriend (side group _x)) < 0.6} && {(side group _x) isNotEqualTo civilian}};
                 if (_dost isNotEqualTo [] && {_dus isNotEqualTo []}) then {

@@ -57,7 +57,7 @@ diag_log "[HEDEF-SIPER] penetrasyon atesi (tahta / kumas arkasi, arac MG dahil) 
                 // hedef kismen gorunuyor ama henuz tam acikta degil: beklemeye devam
                 _u setVariable [QGVAR(sipHoldT), time + 3];
             };
-        } forEach (allUnits select {local _x && {(_x getVariable [QGVAR(sipEskiCM), ""]) isNotEqualTo ""}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {(_x getVariable [QGVAR(sipEskiCM), ""]) isNotEqualTo ""}});
 
         private _penetreAcik = missionNamespace getVariable ["lambs_danger_penetreAtes", true];
         private _siperliAcik = missionNamespace getVariable ["lambs_danger_siperliDisiplin", true];
@@ -67,7 +67,7 @@ diag_log "[HEDEF-SIPER] penetrasyon atesi (tahta / kumas arkasi, arac MG dahil) 
         private _siperliM = missionNamespace getVariable ["lambs_danger_siperliMinM", 25];
         private _ilkSn = missionNamespace getVariable ["lambs_danger_siperliIlkTemasSn", 40];
 
-        private _adaylar = allUnits select {
+        private _adaylar = (call FUNC(aktifBirimler)) select {
             local _x && {alive _x} && {!isPlayer _x} && {((units group _x) findIf {isPlayer _x}) < 0} && {(side group _x) in [west, east, resistance]} && {!captive _x} && {(lifeState _x) in ["HEALTHY", "INJURED"]} && {!([_x] call FUNC(bombaciMi))}
             && {([(group _x)] call FUNC(temasSeviye)) <= 1}
             && {

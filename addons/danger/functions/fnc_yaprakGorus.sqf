@@ -44,7 +44,7 @@ diag_log "[YAPRAK] yaprak arkasi gorus kirici baslatildi (BUSH / SMALL TREE / uz
 
     // --- acilis tanisi ---
     sleep 20;
-    private _ilk = (allUnits select {alive _x && {local _x}}) param [0, objNull];
+    private _ilk = ((call FUNC(aktifBirimler)) select {alive _x && {local _x}}) param [0, objNull];
     if (!isNull _ilk) then {
         private _p = getPosATL _ilk;
         private _b = count (nearestTerrainObjects [_p, ["BUSH"], 150, false, true]);
@@ -70,7 +70,7 @@ diag_log "[YAPRAK] yaprak arkasi gorus kirici baslatildi (BUSH / SMALL TREE / uz
             if (isNull _g || {!local _g} || {(side _g) isEqualTo civilian}) then { continue };
             if ((units _g) findIf {isPlayer _x} > -1) then { continue };
             { if (alive _x && {local _x} && {isNull objectParent _x}) then { _gozlemciler pushBack _x; }; } forEach (units _g);
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         private _n = count _gozlemciler;
         if (_n > 0) then {
             private _kesit = _cap min _n;

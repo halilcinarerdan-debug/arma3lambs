@@ -88,7 +88,7 @@ private _calis = {
                     diag_log format ["[AT-PASLA] %1 | %2 -> %3 | %4 | IPTAL: alici envanteri dolu (canAdd false)", groupId _g, name _v, name _a, _sinif];
                 };
             } forEach (_us select { (secondaryWeapon _x) isNotEqualTo "" });
-        } forEach (allGroups select { local _x });
+        } forEach ((call FUNC(aktifGruplar)) select { local _x });
         if ((time - _yokT) > 90) then {
             _yokT = time;
             if (count _yokSay > 0) then { diag_log format ["[AT-PASLA] son 90 sn: yedek fuzesi biten ama VERICI YOK (grup: tur sayisi) %1", (keys _yokSay) apply { format ["%1:%2", _x, _yokSay get _x] }]; };

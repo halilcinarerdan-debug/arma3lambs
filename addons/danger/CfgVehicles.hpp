@@ -108,7 +108,7 @@ class CfgVehicles {
         _generalMacro = QGVAR(GorevAta);
         scope = 1;
         scopeCurator = 2;
-        displayName = "ELITE Gorev Ata (plan / medevac / topcu)";
+        displayName = "ELITE Gorev Ata (plan / medevac)";
         isGlobal = 0;
         category = "Lambs_Danger_Cat";
         icon = "\A3\ui_f\data\igui\cfg\simpleTasks\types\move_ca.paa";

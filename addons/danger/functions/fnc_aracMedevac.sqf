@@ -151,7 +151,7 @@ private _calis = {
                 if (!isNull (_u getVariable [QGVAR(tcccBy), objNull])) then { _u setVariable [QGVAR(amYarT), nil]; continue };
                 if (isNil {_u getVariable QGVAR(amYarT)}) then { _u setVariable [QGVAR(amYarT), time]; };
                 if ((time - (_u getVariable [QGVAR(amYarT), time])) >= 40) then { _yaralilar pushBack _u; };
-            } forEach (allUnits select {side (group _x) isEqualTo _taraf && {!(isPlayer _x)}});
+            } forEach ((call FUNC(aktifBirimler)) select {side (group _x) isEqualTo _taraf && {!(isPlayer _x)}});
             if (_yaralilar isEqualTo []) then { continue };
             private _y = _yaralilar select 0;
             private _yg = group _y;
@@ -169,7 +169,7 @@ private _calis = {
             private _aday = [];
             private _standoffRed = 0;
             // v8.127: Zeus 'ELITE Gorev Ata' MEDEVAC: bu tarafta atanmis arac / grup varsa yalniz atananlar kullanilir
-            private _mdAtanmis = (allGroups select {(side _x) isEqualTo _taraf}) select {
+            private _mdAtanmis = ((call FUNC(aktifGruplar)) select {(side _x) isEqualTo _taraf}) select {
                 ((_x getVariable ["lambs_danger_gorev", ""]) isEqualTo "MEDEVAC") || {((vehicle (leader _x)) getVariable ["lambs_danger_gorev", ""]) isEqualTo "MEDEVAC"}
             };
             {
@@ -195,7 +195,7 @@ private _calis = {
                 private _dm = _v distance2D _yPos;
                 if (_dm > 1500) then { continue };
                 _aday pushBack [_dm, _vg, _v, _d];
-            } forEach (allGroups select {(side _x) isEqualTo _taraf});
+            } forEach ((call FUNC(aktifGruplar)) select {(side _x) isEqualTo _taraf});
             if (_aday isEqualTo []) then {
                 if ((time - (_bekleT getOrDefault [str _taraf, -999])) > 120 && {_logN < 40}) then {
                     _bekleT set [str _taraf, time];

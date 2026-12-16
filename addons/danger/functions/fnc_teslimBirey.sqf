@@ -51,7 +51,7 @@ diag_log "[TESLIM-BIREY] bireysel teslim izleyicisi baslatildi (v8.308)";
                     doStop _eu;
                 };
             };
-        } forEach (allUnits select {local _x && {alive _x} && {!isPlayer _x} && {_x getVariable [QGVAR(teslim), false]}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {alive _x} && {!isPlayer _x} && {_x getVariable [QGVAR(teslim), false]}});
 
         // ---- aday taramasi ----
         {
@@ -103,7 +103,7 @@ diag_log "[TESLIM-BIREY] bireysel teslim izleyicisi baslatildi (v8.308)";
                 _logN = _logN + 1;
                 diag_log format ["[TESLIM-BIREY] %1 | %2 | karsilik veremez (silah:%3 / ates edilebilir mermi yok) | dusman %4 m | dron %5 | baski %6 | %7", groupId _g, name _u, primaryWeapon _u, if (_enD > 1e8) then {"-"} else {round _enD}, count _drn, (getSuppression _u) toFixed 2, side _g];
             };
-        } forEach (allUnits select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {alive _x} && {!isPlayer _x} && {isNull objectParent _x} && {(side (group _x)) isNotEqualTo civilian}});
     };
 };
 true

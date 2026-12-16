@@ -251,7 +251,7 @@ private _fnLog = {
                     };
                 };
             } forEach _us;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

@@ -77,7 +77,7 @@ private _calis = {
         // NABIZ: dongu yasiyor mu, kac hava araci / yerel grup var, son turun suresi (60 sn'de bir)
         if (time > _nabizT) then {
             _nabizT = time + 60;
-            diag_log format ["[HAVA-FARK-NABIZ] tur:%1 | hava araci:%2 | yerel AI grup:%3 | son tur:%4 ms | adim:%5", _tur, count (vehicles select {alive _x && {(_x isKindOf "Helicopter") || {unitIsUAV _x}}}), count (allGroups select {local _x && {!isNull leader _x} && {!isPlayer leader _x}}), round _turMs, missionNamespace getVariable ["lambs_danger_havaAdim", "?"]];
+            diag_log format ["[HAVA-FARK-NABIZ] tur:%1 | hava araci:%2 | yerel AI grup:%3 | son tur:%4 ms | adim:%5", _tur, count (vehicles select {alive _x && {(_x isKindOf "Helicopter") || {unitIsUAV _x}}}), count ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!isPlayer leader _x}}), round _turMs, missionNamespace getVariable ["lambs_danger_havaAdim", "?"]];
         };
         private _hava = vehicles select {alive _x && {(_x isKindOf "Helicopter") || {unitIsUAV _x}} && {(crew _x) isNotEqualTo []}};
         if (_hava isEqualTo []) then { continue };
@@ -110,7 +110,7 @@ private _calis = {
                         };
                     } forEach _hava;
                 };
-            } forEach (allGroups select {local _x && {!isNull leader _x} && {side _x != civilian}});
+            } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {side _x != civilian}});
         };
 
         {
@@ -182,7 +182,7 @@ private _calis = {
             //   bildirilir (reveal 1.5; yalniz henuz bilmiyorlarsa), grup basina 6 sn'de bir.
             if (!_dron && {_silahli} && {time > (_g getVariable [QGVAR(havaUyariT), 0])}) then {
                 _g setVariable [QGVAR(havaUyariT), time + 6];
-                { if (_x isNotEqualTo _g && {local _x} && {side _x isEqualTo _taraf} && {!isNull (leader _x)} && {((leader _x) distance2D _lp) < 700} && {(_x knowsAbout _hedef) < (["TESPIT"] call FUNC(bilgiEsik))}) then { _x reveal [_hedef, 1.5]; }; } forEach allGroups;
+                { if (_x isNotEqualTo _g && {local _x} && {side _x isEqualTo _taraf} && {!isNull (leader _x)} && {((leader _x) distance2D _lp) < 700} && {(_x knowsAbout _hedef) < (["TESPIT"] call FUNC(bilgiEsik))}) then { _x reveal [_hedef, 1.5]; }; } forEach (call FUNC(aktifGruplar));
             };
             // v8.387 HELIKOPTERE KARSI KATMAN (fnc_havaAA): AA ekibi + alcak / asili heliye roketatar; her tur (3 sn), birim basina 12 sn cooldown
             if (!_dron && {_silahli}) then { [_g, _hedef, _hd, _hover, _saldiri, _silahli] call FUNC(havaAA); };
@@ -331,7 +331,7 @@ private _calis = {
                 _logN = _logN + 1;
                 diag_log format ["[HAVA-FARK] %1 | %2 %3 %4 m (silahli:%5 hover:%6 saldiri:%7) | tepki:%8 | AA asker:%9", groupId _g, ["HELI", "DRON"] select _dron, typeOf _hedef, round _hd, _silahli, _hover, _saldiri, _yontem, count _aa];
             };
-        } forEach (allGroups select {local _x && {!isNull leader _x} && {!(_x getVariable ["lambs_danger_tarafKapali", false])}});
+        } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!(_x getVariable ["lambs_danger_tarafKapali", false])}});
         _turMs = (diag_tickTime - _t0) * 1000;
         missionNamespace setVariable ["lambs_danger_havaAdim", format ["tur %1 bitti (%2 ms)", _tur, round _turMs]];
     };

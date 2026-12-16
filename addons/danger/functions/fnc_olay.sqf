@@ -79,7 +79,7 @@ diag_log "[OLAY] grup olay sistemi baslatildi (InContact / AllClear / Casualty +
                     [_g, "AllClear", round (time - _c)] call _gonder;
                 };
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

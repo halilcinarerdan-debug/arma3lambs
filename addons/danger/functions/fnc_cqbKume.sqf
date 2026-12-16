@@ -80,7 +80,7 @@ diag_log "[CQB-KUME] CQB kumelenme (kopuk askeri yakin dostuna cek) baslatildi (
                     diag_log format ["[CQB-KUME] %1 %2 | %3 dostundan %4 m kopuk (esik %5), dusman %6 m -> %7 (%8 m) yanina cekiliyor (6 sn) | xy %9", str (side _g), groupId _g, name _u, round _enM, _kopukM, round (_u distance2D _e), name _en, round (_u distance2D _aday), (getPosATL _u) select [0, 2] apply { round _x }];
                 };
             } forEach (units _g);
-        } forEach (allGroups select {local _x && {!isNull leader _x} && {!isPlayer leader _x}});
+        } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x} && {!isPlayer leader _x}});
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if (_toplam > 0) then { diag_log format ["[CQB-KUME-OZET] 60 sn: kopuk askerin toplanma hareketi %1", _toplam]; };

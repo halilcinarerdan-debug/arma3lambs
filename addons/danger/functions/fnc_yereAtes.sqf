@@ -121,7 +121,7 @@ private _calis = {
                     };
                 } forEach _secilen;
             } forEach _govdeler;
-        } forEach (allGroups select {local _x && {!isNull leader _x}});
+        } forEach ((call FUNC(aktifGruplar)) select {local _x && {!isNull leader _x}});
         if (time > _ozetT) then {
             _ozetT = time + 90;
             if (count _say > 0) then { diag_log format ["[YERE-ATES-OZET] son 90 sn: %1", (keys _say) apply {format ["%1:%2", _x, _say get _x]}]; };

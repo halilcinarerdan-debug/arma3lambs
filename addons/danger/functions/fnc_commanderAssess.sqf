@@ -607,7 +607,7 @@ if (!_tekrarMi && {!_noSwap} && {_decision in ["BOUNDING", "FLANK", "ASSAULT"]})
                 _digerAyni = true;
             };
         };
-    } forEach allGroups;
+    } forEach (call FUNC(aktifGruplar));
 };
 
 if ((_tekrarMi || _digerAyni) && {!_noSwap} && {_decision in ["BOUNDING", "FLANK", "ASSAULT"]}) then {
@@ -723,7 +723,7 @@ if (_asinS > 0 && {_asinKayip >= _asinEsik} && {time >= (_group getVariable [QGV
     private _hizOrt = if (_ownCount > 0) then { ((((units _group) select {alive _x}) apply {speed _x}) call BIS_fnc_arithmeticMean) / 3.6 } else {0};
     diag_log format ["[ASINMA] %1 | karar %2 (%3) | pencere %4 sn'de kayip %5 (esik %6, baslangic %7) | etkin %8 | dusman %9 m, gorulen %10, guc orani %11 | erkenA %12 B %13 C %14 | kacisKilit %15 | retreat %16 temasKes %17 taktik %18 | grup hizi %19 m/s", groupId _group, _decision, _reason select [0, 70], _asinS, _asinKayip, _asinEsik, _initialCount, _ownCount, round _closest, _enemyCount, _pwrRatio toFixed 2, _erkenA, _erkenB, _erkenC, _kilitSure, _group getVariable [QGVAR(isRetreating), false], _group getVariable [QGVAR(isBreakingContact), false], _group getVariable [QGVAR(isExecutingTactic), false], _hizOrt toFixed 1];
     // v8.886 KOORD-ASINMA (kullanici: 'grup koordinasyonunu incele'; RPT: kanat / takviye / feint emri 0, 'musait destek grubu yok' 21-24): asinan grubun en yakin 3 dost grubu o sirada ne yapiyordu (mesafe, karar, etkin, bayraklar, dusmana mesafe)
-    private _yk = ((allGroups select {(side _x) isEqualTo (side _group) && {_x isNotEqualTo _group} && {!isNull (leader _x)} && {({alive _x} count (units _x)) > 0}}) apply { [(leader _group) distance2D (leader _x), _x] });
+    private _yk = (((call FUNC(aktifGruplar)) select {(side _x) isEqualTo (side _group) && {_x isNotEqualTo _group} && {!isNull (leader _x)} && {({alive _x} count (units _x)) > 0}}) apply { [(leader _group) distance2D (leader _x), _x] });
     _yk = [_yk, [], {_x select 0}, "ASCEND"] call BIS_fnc_sortBy;
     private _ykTxt = (_yk select [0, 3]) apply {
         _x params ["_dd", "_gg"];

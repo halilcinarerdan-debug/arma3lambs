@@ -73,7 +73,7 @@ diag_log "[MG-ONDE] MG tehdit yonunde konumlanma (geride kalan MG ileri alinir) 
                     diag_log format ["[MG-ONDE] %1 | %2 | tehdit eksende %3 m geride (esik %4) | dusman %5 m -> %6 (%7 m)", groupId _g, name _mg, round _ileri, -_geriM, round _de, _kaynak, round (_mg distance2D _hedef)];
                 };
             } forEach _mgs;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 true

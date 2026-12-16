@@ -285,7 +285,7 @@ diag_log "[RELOAD] sarjor korumasi (once siper / buddy korur / peek-reload-peek)
                     };
                 };
             } forEach _tum;
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
     };
 };
 

@@ -425,7 +425,7 @@ diag_log "[ROL] rol istasyonu (formasyon sirasi + MG / nisanci / UGL / AT / sagl
                     };
                 };
             } forEach _tum;
-        } forEach allGroups;   // v8.502 senaryo modu (v8.566: kapi dongu icinde, UGL gorevinden sonra)
+        } forEach (call FUNC(aktifGruplar));   // v8.502 senaryo modu (v8.566: kapi dongu icinde, UGL gorevinden sonra)
     };
 };
 

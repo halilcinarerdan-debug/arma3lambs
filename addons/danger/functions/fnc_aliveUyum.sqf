@@ -83,7 +83,7 @@ if (!lambs_danger_aliveVar) exitWith {
                     };
                 } forEach (units _g);
             };
-        } forEach allGroups;
+        } forEach (call FUNC(aktifGruplar));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if (_isaretli > 0 || {_geriAlinan > 0}) then {

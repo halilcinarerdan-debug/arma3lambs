@@ -342,7 +342,7 @@ for "_k" from 1 to _dusukKH do {
     private _eu = _x findNearestEnemy _x;
     if (isNull _eu) then {1e9} else {_x distance2D _eu}
 }, "ASCEND"] call BIS_fnc_sortBy);
-        } forEach ([allGroups select {local _x && {((_x getVariable [QGVAR(contact), 0]) > time) || {[_x] call FUNC(bilinenYakin)}}}, [], {   // v8.522 ONCELIK: dusmana EN YAKIN grup / asker once (cok adam varsa ilk siper en one cikanlara; kullanici istegi)
+        } forEach ([(call FUNC(aktifGruplar)) select {local _x && {((_x getVariable [QGVAR(contact), 0]) > time) || {[_x] call FUNC(bilinenYakin)}}}, [], {   // v8.522 ONCELIK: dusmana EN YAKIN grup / asker once (cok adam varsa ilk siper en one cikanlara; kullanici istegi)
     private _lg = leader _x;
     private _eg = if (isNull _lg) then {objNull} else {_lg findNearestEnemy _lg};
     if (isNull _eg) then {1e9} else {_lg distance2D _eg}

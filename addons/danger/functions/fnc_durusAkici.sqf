@@ -127,7 +127,7 @@ diag_log "[DURUS-AKICI] yat-kalk sonumleyici (durus degisimi sinirlayici) baslat
                     _a setUnitPos "AUTO";
                 };
             }] call CBA_fnc_waitUntilAndExecute;
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             private _bdk = (_say get "tick") * 0.5 / 60;

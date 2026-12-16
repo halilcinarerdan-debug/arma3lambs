@@ -29,7 +29,7 @@ diag_log "[IC-BAKIS] bina ici bakis denetcisi (duvar arkasi dusmana / sese namlu
     while {true} do {
         sleep ([0.5, true, true, "icBakisDenetci"] call FUNC(dusunSure));
         if !(missionNamespace getVariable ["lambs_danger_icBakisKose", true]) then {
-            { _x enableAI "AUTOTARGET"; _x enableAI "TARGET"; _x setVariable [QGVAR(icHedefKapali), nil]; } forEach (allUnits select {local _x && {_x getVariable [QGVAR(icHedefKapali), false]}});
+            { _x enableAI "AUTOTARGET"; _x enableAI "TARGET"; _x setVariable [QGVAR(icHedefKapali), nil]; } forEach ((call FUNC(aktifBirimler)) select {local _x && {_x getVariable [QGVAR(icHedefKapali), false]}});
             continue
         };
         private _esik = ["SEZILDI"] call FUNC(bilgiEsik);
@@ -118,7 +118,7 @@ diag_log "[IC-BAKIS] bina ici bakis denetcisi (duvar arkasi dusmana / sese namlu
                 if (_kaynak isNotEqualTo "korundu") then { _u setVariable [QGVAR(icBakisT), time]; };
                 _u doWatch _hedefPoz;
             };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
         if (time > _ozetT) then {
             _ozetT = time + 60;
             if ((_say get "ic") > 0) then {

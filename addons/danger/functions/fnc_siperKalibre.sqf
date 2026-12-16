@@ -23,7 +23,7 @@ lambs_danger_siperKalibreStarted = true;
     for "_deneme" from 1 to 6 do {
         if (missionNamespace getVariable ["lambs_danger_siperKalibreOff", false]) exitWith {};
         private _kaynak = objNull;
-        { if (!isNull _x && {alive _x}) exitWith { _kaynak = _x; }; } forEach (allPlayers + ((allGroups select {(side _x) in [west, east, resistance] && {!isNull leader _x}}) apply {leader _x}));
+        { if (!isNull _x && {alive _x}) exitWith { _kaynak = _x; }; } forEach (allPlayers + (((call FUNC(aktifGruplar)) select {(side _x) in [west, east, resistance] && {!isNull leader _x}}) apply {leader _x}));
         if (isNull _kaynak) then { sleep 45; continue };
         private _agaclar = nearestTerrainObjects [_kaynak, ["TREE"], 90, true, true];
         _agaclar = _agaclar select [0, 16];

@@ -30,7 +30,7 @@ addMissionEventHandler ["Draw3D", {
     if ((_acik isNotEqualTo true)) exitWith {};
 
     private _rolFn = missionNamespace getVariable ["lambs_danger_fnc_getUnitRole", {"RIFLE"}];
-    private _yakin = (allUnits select {
+    private _yakin = ((call FUNC(aktifBirimler)) select {
         alive _x && {!isPlayer _x} && {isNull objectParent _x} && {(_x distance player) < 350}
     });
     if ((count _yakin) > 60) then { _yakin = _yakin select [0, 60]; };

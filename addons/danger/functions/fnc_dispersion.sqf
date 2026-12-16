@@ -158,7 +158,7 @@ diag_log "[DAGILMA] dagilma bilinci watchdog baslatildi";
                     };
                 };
             } forEach _sirali;
-        } forEach (allGroups select {!([_x, "dispersion"] call FUNC(senaryoKapi))});   // v8.502 senaryo modu
+        } forEach ((call FUNC(aktifGruplar)) select {!([_x, "dispersion"] call FUNC(senaryoKapi))});   // v8.502 senaryo modu
     };
 };
 

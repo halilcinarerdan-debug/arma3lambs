@@ -333,7 +333,7 @@ diag_log "[SES] ates merkezi baslatildi (el bombasi listesi + ses/parlama farkin
         sleep 20;
         {
             if (alive _x && {local _x} && {!isPlayer _x}) then { [_x] call _kuralFn; };
-        } forEach allUnits;
+        } forEach (call FUNC(aktifBirimler));
     };
 };
 

@@ -49,10 +49,10 @@ diag_log "[YAKIN-ALGI] yakin mesafe algisi (kamuflaj / spot dusurucu katmanlari 
                 _u setVariable [QGVAR(yakinAlgiEski), nil];
                 _cikan = _cikan + 1;
             };
-        } forEach (allUnits select {local _x && {_x getVariable [QGVAR(yakinAlgi), false]}});
+        } forEach ((call FUNC(aktifBirimler)) select {local _x && {_x getVariable [QGVAR(yakinAlgi), false]}});
         if (_m <= 0) then { continue };
         // 2) girenler (donusumlu 60 birim)
-        private _adaylar = allUnits select {local _x && {alive _x} && {!isPlayer _x} && {_x isKindOf "CAManBase"} && {(side group _x) in [west, east, resistance]} && {isNull objectParent _x} && {!(_x getVariable [QGVAR(yakinAlgi), false])}};
+        private _adaylar = (call FUNC(aktifBirimler)) select {local _x && {alive _x} && {!isPlayer _x} && {_x isKindOf "CAManBase"} && {(side group _x) in [west, east, resistance]} && {isNull objectParent _x} && {!(_x getVariable [QGVAR(yakinAlgi), false])}};
         private _n = count _adaylar;
         if (_n > 0) then {
             for "_i" from 0 to ((60 min _n) - 1) do {
@@ -78,7 +78,7 @@ diag_log "[YAKIN-ALGI] yakin mesafe algisi (kamuflaj / spot dusurucu katmanlari 
         };
         if (time > _ozetT) then {
             _ozetT = time + 60;
-            if (_giren + _cikan > 0) then { diag_log format ["[YAKIN-ALGI-OZET] 60 sn: yakin algiya giren %1 | cikan %2 | su an kapsamda %3 | eski camouflageCoef <= 0.05 olup 1.0 sayilan %4", _giren, _cikan, count (allUnits select {_x getVariable [QGVAR(yakinAlgi), false]}), _sifir]; };
+            if (_giren + _cikan > 0) then { diag_log format ["[YAKIN-ALGI-OZET] 60 sn: yakin algiya giren %1 | cikan %2 | su an kapsamda %3 | eski camouflageCoef <= 0.05 olup 1.0 sayilan %4", _giren, _cikan, count ((call FUNC(aktifBirimler)) select {_x getVariable [QGVAR(yakinAlgi), false]}), _sifir]; };
             _giren = 0; _cikan = 0; _sifir = 0;
         };
     };
