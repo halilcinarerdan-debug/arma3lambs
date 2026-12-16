@@ -54,7 +54,12 @@ if (missionNamespace getVariable ["lambs_danger_cqbSessiz", true]) then {
     //   Artik bilinen dusman yoksa / uzaktaysa bile, cqbSessizM icinde GERCEK konumda canli dusman piyade (sivil / esir / baygin haric) varsa sessiz kalinir.
     if (!_sessiz) then {
         private _sd = side group _unit;
-        _sessiz = ((_unit nearEntities ["CAManBase", _cM]) findIf {
+        // v8.935 (RPT 63469e09: dusman 7 m'deyken 1 konusma): nearEntities ["CAManBase"] arac icindeki muretebati dondurmez -> arac + muretebati da tara
+        private _cmAday = [];
+        {
+            if (_x isKindOf "CAManBase") then { _cmAday pushBack _x } else { _cmAday append (crew _x) };
+        } forEach (_unit nearEntities [["CAManBase", "LandVehicle", "Air", "Ship"], _cM]);
+        _sessiz = (_cmAday findIf {
             alive _x && {!captive _x || {isPlayer _x}} && {(side group _x) isNotEqualTo civilian} && {(_sd getFriend (side group _x)) < 0.6} && {(lifeState _x) in ["HEALTHY", "INJURED"]}
         }) >= 0;
     };
