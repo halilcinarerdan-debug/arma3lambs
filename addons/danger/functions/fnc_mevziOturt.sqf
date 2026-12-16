@@ -14,8 +14,9 @@
  *   - lider waypoint noktasina <= 35 m; grup su an temasta degil (temas bayragi); hendek alaninda degil (hendek sistemi kendi isini yapar); aracta / yaralida / TCCC'de olmayan asker.
  *   - MEVZI KAYNAKLARI (onceliksiz birlestirilir, en yakin once): (1) elle konan 'elite_post*' isaretleri (yon = isaretin yonu; yon 0 ise grup yonu), (2) BASIT nesneler: yuksekligi 0.7-1.8 m, en uzun kenari 0.8-10 m,
  *     ev / arac / insan / statik silah DEGIL (cuval duvar, H-bariyer, beton blok, alcak duvar...). Mevzi noktasi nesnenin DUSMAN YONUNUN TERSINDEKI yuzunden 0.9 m geride; uzun duvarda 2.5 m arayla en cok 3 nokta.
+ *   - ONCELIK (v8.939): isaret > BUNKER ic pozisyonu (herkes once bunkerin icine) > korunakli nesne (yakininda baska nesne olan = arkali onlu). Ic ice nesneler elenmez; yalniz noktanin tam ustundeki (<= 0.35 m) nesne elenir. Alcak nesne alt siniri 0.5 m.
  *   - BUNKER (v8.938): sinif adinda 'bunker' olan (kule haric), en uzun kenari <= 14 m, 1-10 ic pozisyonlu kucuk / orta bunkerin ic pozisyonlari (buildingPos; Z korunur) mevzi olur (ornek Land_BagBunker_01_large_green_F). Buyuk / HQ bunker ve normal bina ALINMAZ.
- *   - YURUYUSU ENGELLEMEYEN SECIM: noktanin 0.9 m cevresinde baska nesne varsa (dar aralik / kalabalik kompozisyon / bunker ici) nokta ELENIR; kapali bina / bunker (ev sinifi) hic alinmaz; mevzi noktalari 1.6 m'den yakin olmaz.
+ *   - Normal bina (ev sinifi, bunker haric) hic alinmaz; mevzi noktalari birbirinden >= 1.2 m uzakta olur.
  *   - Dusman yonu: lider en yakin bilinen dusmani (< 600 m) goruyorsa ona, yoksa liderin baktigi yone. Mevzi yetmezse (< 2 nokta) hicbir sey yapilmaz, 90 sn sonra tekrar bakilir.
  *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme + dusman yonune doWatch; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
  * STATIK BOTLAR (v8.937; kullanici: 'hareketi kapatilmis statik botlar icin de uyumlu olsun'): disableAI "PATH" / "MOVE" olan asker (checkAIFeature) mevzi almaz, mevzi noktasi harcanmaz, AI ozelligi ACILMAZ,
@@ -79,7 +80,7 @@ private _calis = {
                 private _mp = getMarkerPos _x;
                 if ((_mp distance2D _c) <= (_R * 1.5)) then {
                     private _md = markerDir _x;
-                    _out pushBack [[_mp select 0, _mp select 1, 0], [_yon, _md] select (_md != 0), 0];
+                    _out pushBack [[_mp select 0, _mp select 1, 0], [_yon, _md] select (_md != 0), 0, 0];
                 };
             };
         } forEach allMapMarkers;
@@ -99,7 +100,7 @@ private _calis = {
             private _dp = (_mx select 1) - (_mn select 1);
             private _h = (_mx select 2) - (_mn select 2);
             private _uzun = _w max _dp;
-            if (_h < 0.7 || {_h > 1.8} || {_uzun > 10} || {_uzun < 0.8}) then { continue };
+            if (_h < 0.5 || {_h > 1.8} || {_uzun > 10} || {_uzun < 0.8}) then { continue };
             private _uzunX = _w >= _dp;
             private _len = [_dp, _w] select _uzunX;
             private _kal = [_w, _dp] select _uzunX;
@@ -123,12 +124,14 @@ private _calis = {
                 private _p = [_p2, _p1] select ((_p1 distance2D _tehdit) >= (_p2 distance2D _tehdit));   // dusmandan UZAK yuz = nesnenin arkasi
                 _p = [_p select 0, _p select 1, 0];
                 if ((_p distance2D _c) > _R || {surfaceIsWater _p}) then { continue };
-                // yuruyusu engellemesin: 0.9 m cevrede baska nesne (dar aralik / kalabalik kompozisyon) varsa ele
-                if (((_p nearObjects 0.9) select {
+                // v8.939 (kullanici: 'objeler ic ice girmisse oraya da alsinlar, arkali onlu korunakli olursa iyi'): ic ice kompozisyon ELENMEZ; yalniz noktanin TAM USTUNDEKI (<= 0.35 m) nesne elenir.
+                //   Yakindaki (<= 2.5 m) diger nesne sayisi = KORUNAKLILIK (arkali onlu) bonusu: siralamada one gecer.
+                private _yan = (_p nearObjects 2.5) select {
                     _x isNotEqualTo _o && {!(_x isKindOf "Man")} && {!(_x isKindOf "Logic")} && {((getModelInfo _x) select 0) isNotEqualTo ""}
-                }) isNotEqualTo []) then { continue };
-                if ((_out findIf {((_x select 0) distance2D _p) < 1.6}) >= 0) then { continue };
-                _out pushBack [_p, _yon, 1];
+                };
+                if ((_yan findIf {(_x distance2D _p) <= 0.35}) >= 0) then { continue };
+                if ((_out findIf {((_x select 0) distance2D _p) < 1.2}) >= 0) then { continue };
+                _out pushBack [_p, _yon, 1, count _yan];
             };
         } forEach _nes;
 
@@ -149,12 +152,30 @@ private _calis = {
                 private _pp = _x;
                 if ((_pp distance2D _c) > (_R * 1.2)) then { continue };
                 if ((_out findIf {((_x select 0) distance _pp) < 1.0}) >= 0) then { continue };
-                _out pushBack [_pp, _yon, 2];
+                _out pushBack [_pp, _yon, 2, 0];
             } forEach _bp;
         } forEach (nearestObjects [_c, ["House"], _R + 8]);
 
-        // en yakin once (isaretler 1000 m onceliklidir)
-        _out = [_out, _c, {((_x select 0) distance2D _this) - ([0, 1000] select ((_x select 2) isEqualTo 0))}, "ASCEND"] call BIS_fnc_sortBy;
+        // ONCELIK (kucuk sayi once): isaret -1000, BUNKER ic pozisyonu -500, nesne: waypoint'e mesafe - 4 x korunaklilik (yakin diger nesne sayisi, en cok 2)
+        // v8.939: BIS_fnc_sortBy kaldirildi (v8.938 RPT 186b41dc: '_this' dizi geldi -> 'Type Array, expected Number', mevzi bulunamadi); anahtar + indeks ile sort
+        private _keyed = [];
+        {
+            private _k = (_x select 0) distance2D _c;
+            private _kay = _x select 2;
+            if (_kay isEqualTo 0) then {
+                _k = _k - 1000;
+            } else {
+                if (_kay isEqualTo 2) then {
+                    _k = _k - 500;
+                } else {
+                    _k = _k - (4 * ((_x select 3) min 2));
+                };
+            };
+            _keyed pushBack [_k, _forEachIndex];
+        } forEach _out;
+        _keyed sort true;
+        private _src = +_out;
+        _out = _keyed apply { _src select (_x select 1) };
         _out
     };
 
@@ -271,7 +292,8 @@ private _calis = {
 
             // askerleri en yakin bos mevziye ata (lider once)
             private _sira = [_ld] + (_bu - [_ld]);
-            private _kalan = +_postlar;
+            // v8.939 (kullanici: 'herkes bunkerin icine girsin'): oncelik sirasindaki ILK N mevzi secilir (isaret > bunker ic pozisyonu > korunakli nesne), askerler bunlardan en yakinina atanir
+            private _kalan = _postlar select [0, (count _sira) min 12];
             private _atama = [];
             {
                 if (_kalan isEqualTo [] || {count _atama >= 12}) exitWith {};
