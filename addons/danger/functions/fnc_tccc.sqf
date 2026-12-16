@@ -197,7 +197,9 @@ if (isNil "lambs_danger_tcccAceDinleyici" && {!isNil "CBA_fnc_addEventHandler"})
         private _yarasiz = _tip isEqualTo 1 && {_aw isEqualType createHashMap} && {(_aw getOrDefault [toLower _part, []]) isEqualTo []};
         if (_yarasiz) exitWith { false };
         private _sure = [3, 3.5, 4.5, 2.5, 4, 8] select _tip;
-        if (_tip isEqualTo 0 || {isNil "CBA_fnc_targetEvent"} || {_tip < 5 && {_esya isEqualTo ""}}) exitWith {
+        // v8.934 (RPT a306bb3f: KAT circulation 'fnc_cprLocal.sqf' satir 107 'Undefined variable _reviveobject' x5): KAT, ace_medical_treatment_cprLocal olayinin imzasini degistirir; dogrudan [_m, _c] gondermek KAT'ta eksik parametre hatasi uretiyor -> KAT yuklu iken CPR ACE'in kendi giris noktasindan (ace_medical_treatment_fnc_treatment, 'eski yol') gider
+        private _katVar = (!isNil "kat_circulation_fnc_cprLocal") || {isClass (configFile >> "CfgPatches" >> "kat_circulation")};
+        if (_tip isEqualTo 0 || {isNil "CBA_fnc_targetEvent"} || {_tip < 5 && {_esya isEqualTo ""}} || {_tip isEqualTo 5 && {_katVar}}) exitWith {
             // eski yol (yedek)
             private _once = count (items _m);
             [_m, _c] call lambs_danger_tcccDurus;
