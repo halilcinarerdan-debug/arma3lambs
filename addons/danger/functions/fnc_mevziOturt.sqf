@@ -17,6 +17,8 @@
  *   - YURUYUSU ENGELLEMEYEN SECIM: noktanin 0.9 m cevresinde baska nesne varsa (dar aralik / kalabalik kompozisyon / bunker ici) nokta ELENIR; kapali bina / bunker (ev sinifi) hic alinmaz; mevzi noktalari 1.6 m'den yakin olmaz.
  *   - Dusman yonu: lider en yakin bilinen dusmani (< 600 m) goruyorsa ona, yoksa liderin baktigi yone. Mevzi yetmezse (< 2 nokta) hicbir sey yapilmaz, 90 sn sonra tekrar bakilir.
  *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme + dusman yonune doWatch; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
+ * STATIK BOTLAR (v8.937; kullanici: 'hareketi kapatilmis statik botlar icin de uyumlu olsun'): disableAI "PATH" / "MOVE" olan asker (checkAIFeature) mevzi almaz, mevzi noktasi harcanmaz, AI ozelligi ACILMAZ,
+ *   doStop / durus / doWatch verilmez; kilitlendikten sonra hareketi kapatilirsa kilit sessizce birakilir. KURTARMA sistemleri (TCCC, hekim, medevac, yetim toplama) DEGISMEDI: mesgul asker mevziye cagrilmaz (tcccBusy / forceMove / statik gorev).
  * Kapatma: CBA lambs_danger_mevziOturt = false (varsayilan kapali; HARDCORE preset acik). Yaricap: lambs_danger_mevziOturtM (10-60 m, varsayilan 30). Log: [MEVZI-OTURT] (ilk 40) + [MEVZI-OTURT-OZET] 60 sn.
  *
  * Arguments: None
@@ -33,6 +35,12 @@ private _calis = {
     private _logN = 0;
     private _say = createHashMap;
     private _ozetT = time + 60;
+
+    // --- statik bot: tasarimci hareketi kapatmis (disableAI PATH / MOVE) -> bu katman ASLA dokunmaz, AI ozelligini ACMAZ (v8.937)
+    private _statikMi = {
+        params ["_u"];
+        !(_u checkAIFeature "PATH") || {!(_u checkAIFeature "MOVE")}
+    };
 
     // --- tek asker serbest birak
     private _birakU = {
@@ -187,6 +195,14 @@ private _calis = {
                         [_u] call _birakU;
                         continue
                     };
+                    if ([_u] call _statikMi) then {
+                        // hareketi sonradan kapatildi: kilidi sessizce birak (doFollow / durus degisimi yok)
+                        _u setVariable [QGVAR(mevziOturtNokta), []];
+                        _u setVariable [QGVAR(mevziOturtDur), false];
+                        _u setVariable [QGVAR(taktikKilit), 0];
+                        continue
+                    };
+                    // KURTARMA SISTEMLERI (TCCC / hekim / medevac / yetim toplama) oncelikli: mesgul asker mevziye CAGRILMAZ, isi bitince noktasina doner
                     if (time < (_u getVariable [QGVAR(tcccBusy), 0]) || {_u getVariable [QGVAR(forceMove), false]} || {_u getVariable [QGVAR(mevziStatikGorev), false]}) then { continue };
                     _u setVariable [QGVAR(taktikKilit), time + 12];
                     if ((_u distance2D _np) <= 2.5) then {
@@ -206,8 +222,6 @@ private _calis = {
                         if (time > (_u getVariable [QGVAR(mevziOturtKomT), 0])) then {
                             _u setVariable [QGVAR(mevziOturtKomT), time + 8];
                             _u setVariable [QGVAR(mevziOturtDur), false];
-                            _u enableAI "PATH";
-                            _u enableAI "MOVE";
                             _u doMove _np;
                         };
                     };
@@ -240,7 +254,7 @@ private _calis = {
             {
                 if (_kalan isEqualTo [] || {count _atama >= 12}) exitWith {};
                 private _u = _x;
-                if (!isNull objectParent _u || {isPlayer _u} || {!((lifeState _u) in ["HEALTHY", "INJURED"])}) then { continue };
+                if (!isNull objectParent _u || {isPlayer _u} || {!((lifeState _u) in ["HEALTHY", "INJURED"])} || {[_u] call _statikMi}) then { continue };
                 private _enI = -1;
                 private _enD = 1e9;
                 {
@@ -260,8 +274,6 @@ private _calis = {
                 _u setVariable [QGVAR(mevziOturtDur), false];
                 _u setVariable [QGVAR(mevziOturtKomT), time + 8];
                 _u setVariable [QGVAR(taktikKilit), time + 12];
-                _u enableAI "PATH";
-                _u enableAI "MOVE";
                 _u doMove (_post select 0);
             } forEach _atama;
             private _nIsaret = {(_x select 1 select 2) isEqualTo 0} count _atama;
