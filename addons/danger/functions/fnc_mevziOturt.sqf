@@ -14,6 +14,7 @@
  *   - lider waypoint noktasina <= 35 m; grup su an temasta degil (temas bayragi); hendek alaninda degil (hendek sistemi kendi isini yapar); aracta / yaralida / TCCC'de olmayan asker.
  *   - MEVZI KAYNAKLARI (onceliksiz birlestirilir, en yakin once): (1) elle konan 'elite_post*' isaretleri (yon = isaretin yonu; yon 0 ise grup yonu), (2) BASIT nesneler: yuksekligi 0.7-1.8 m, en uzun kenari 0.8-10 m,
  *     ev / arac / insan / statik silah DEGIL (cuval duvar, H-bariyer, beton blok, alcak duvar...). Mevzi noktasi nesnenin DUSMAN YONUNUN TERSINDEKI yuzunden 0.9 m geride; uzun duvarda 2.5 m arayla en cok 3 nokta.
+ *   - TAKILMA (v8.943; RPT 604522b6: asker 75 sn git-gel, sandbag'ler uzaklastirilinca duzeldi): 8 yonden >= 7'si engelli KAPALI CEP mevzi sayilmaz (girisi yok); 20 sn'de >= 1 m yaklasmayan / 60 sn'de varamayan asker TAKILDI sayilir -> noktasi kara listeye, yedek ulasilabilir mevziye atanir, yedek yoksa serbest. Tek askerlik yerlestirme de gecerli (2 kisilik gruptaki bunker adami disarida kalmasin).
  *   - ERISILEBILIRLIK (v8.942): askerden mevzi noktasina duz hat (0.9 m, GEOM) nesneyle engelliyse o nokta o asker icin atlanir; nesnenin iki yuzu da aday, oncelik sirasindaki ilk ULASILABILIR olan secilir (cuval duvarin arkasina yuruyup takilma sorunu; RPT ae6f7e78).
  *   - 360 DERECE (v8.940): dusman yonu mevzi SECMEZ ve asker belirli bir yone BAKMAYA zorlanmaz (doWatch yok). Nesne mevzisinde iki yuz de denenir; noktadan 8 yone 3 m'lik isinla kac yonun nesneyle engelli oldugu (0-8) olculur, en korunakli nokta secilir.
  *   - ONCELIK (v8.939): isaret > BUNKER ic pozisyonu (herkes once bunkerin icine) > korunakli nesne (yakininda baska nesne olan = arkali onlu). Ic ice nesneler elenmez; yalniz noktanin tam ustundeki (<= 0.35 m) nesne elenir. Alcak nesne alt siniri 0.5 m.
@@ -23,7 +24,7 @@
  *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
  * STATIK BOTLAR (v8.937; kullanici: 'hareketi kapatilmis statik botlar icin de uyumlu olsun'): disableAI "PATH" / "MOVE" olan asker (checkAIFeature) mevzi almaz, mevzi noktasi harcanmaz, AI ozelligi ACILMAZ,
  *   doStop / durus / doWatch verilmez; kilitlendikten sonra hareketi kapatilirsa kilit sessizce birakilir. KURTARMA sistemleri (TCCC, hekim, medevac, yetim toplama) DEGISMEDI: mesgul asker mevziye cagrilmaz (tcccBusy / forceMove / statik gorev).
- * Kapatma: CBA lambs_danger_mevziOturt = false (varsayilan kapali; HARDCORE preset acik). Yaricap: lambs_danger_mevziOturtM (10-60 m, varsayilan 30). Log: [MEVZI-OTURT] (ilk 40) + [MEVZI-OTURT-OZET] 60 sn.
+ * Kapatma: CBA lambs_danger_mevziOturt = false (v8.943: varsayilan ACIK = zorunlu; yalniz acil kapatma anahtari). Yaricap: lambs_danger_mevziOturtM (10-60 m, varsayilan 30). Log: [MEVZI-OTURT] (ilk 40) + [MEVZI-OTURT-OZET] 60 sn.
  *
  * Arguments: None
  * Return Value: Baslatildi mi <BOOL>
@@ -76,6 +77,8 @@ private _calis = {
             if ((_x getVariable [QGVAR(mevziOturtNokta), []]) isNotEqualTo []) then { [_x] call _birakU; };
         } forEach (units _g);
         _g setVariable [QGVAR(mevziOturtB), []];
+        _g setVariable [QGVAR(mevziOturtY), []];
+        if ((_neden find "waypoint") == 0) then { _g setVariable [QGVAR(mevziOturtKara), []]; };
         _g setVariable [QGVAR(mevziOturtCd), time + 20];
         _say set ["birakildi: " + _neden, (_say getOrDefault ["birakildi: " + _neden, 0]) + 1];
     };
@@ -95,7 +98,7 @@ private _calis = {
 
     // --- mevzi noktalari: [[konum, yon, kaynak(0 isaret / 1 nesne)], ...] en yakin once
     private _postBul = {
-        params ["_c", "_yon", "_R"];
+        params ["_c", "_yon", "_R", ["_kara", []]];
         private _out = [];
         private _tehdit = _c getPos [100, _yon];
 
@@ -159,6 +162,8 @@ private _calis = {
                     if ((_yan findIf {(_x distance2D _pc) <= 0.35}) >= 0) then { continue };
                     if ((_out findIf {((_x select 0) distance2D _pc) < 1.2}) >= 0) then { continue };
                     private _sc = [_pc] call _kor360;
+                    // v8.943 (RPT 604522b6: asker 75 sn git-gel; sandbag'ler uzaklastirilinca duzeldi): 8 yonden >= 7'si engelli = KAPALI CEP, girisi yok -> ulasilamaz; elenir
+                    if (_sc >= 7) then { continue };
                     _out pushBack [_pc, _yon, 1, _sc];   // v8.942: iki yuz de aday (hangisi ulasilabilirse o secilir)
                 } forEach [_p1, _p2];
             };
@@ -186,6 +191,8 @@ private _calis = {
             } forEach _bp;
         } forEach (nearestObjects [_c, ["House"], _R + 8]);
 
+        // v8.943: onceden TAKILMIS noktalar (kara liste, 2 m) tekrar aday olmaz
+        if (_kara isNotEqualTo []) then { _out = _out select { private _pk = _x select 0; (_kara findIf {(_x distance2D _pk) < 2}) < 0 }; };
         // ONCELIK (kucuk sayi once): isaret -1000, BUNKER ic pozisyonu -500, nesne: waypoint'e mesafe - 3 x 360 derece korunaklilik puani (0-8)
         // v8.939: BIS_fnc_sortBy kaldirildi (v8.938 RPT 186b41dc: '_this' dizi geldi -> 'Type Array, expected Number', mevzi bulunamadi); anahtar + indeks ile sort
         missionNamespace setVariable ["lambs_danger_mevziOturtDiag", _dg];
@@ -199,7 +206,7 @@ private _calis = {
                 if (_kay isEqualTo 2) then {
                     _k = _k - 500;
                 } else {
-                    _k = _k - (3 * ((_x select 3) min 8));
+                    _k = _k - (3 * ((_x select 3) min 6));
                 };
             };
             _keyed pushBack [_k, _forEachIndex];
@@ -220,9 +227,41 @@ private _calis = {
         };
     };
 
+    // v8.943 TAKILDI: asker mevziye ilerleyemiyorsa noktasi kara listeye alinir, yedek (ulasilabilir) mevziye atanir; yedek yoksa asker serbest birakilir
+    private _takildi = {
+        params ["_g", "_u", "_np", "_neden"];
+        private _kara = _g getVariable [QGVAR(mevziOturtKara), []];
+        if (count _kara < 30) then { _kara pushBack _np; _g setVariable [QGVAR(mevziOturtKara), _kara]; };
+        private _yed = _g getVariable [QGVAR(mevziOturtY), []];
+        private _yi = -1;
+        {
+            private _cnd = _x;
+            if ((((_cnd select 2) isNotEqualTo 1) || {[_u, _cnd select 0] call _erisim}) && {(_kara findIf {(_x distance2D (_cnd select 0)) < 2}) < 0}) exitWith { _yi = _forEachIndex; };
+        } forEach _yed;
+        if ((missionNamespace getVariable ["lambs_danger_mevziOturtVLog", 0]) < 30) then {
+            missionNamespace setVariable ["lambs_danger_mevziOturtVLog", (missionNamespace getVariable ["lambs_danger_mevziOturtVLog", 0]) + 1];
+            diag_log format ["[MEVZI-OTURT-TAKILDI] %1 | %2 | %3 | mevzi %4 m uzakta | komut %5 | -> %6", groupId _g, name _u, _neden, round (_u distance2D _np), currentCommand _u,
+                ["yedek mevzi YOK: serbest", "YEDEK MEVZIYE atandi"] select (_yi >= 0)];
+        };
+        if (_yi >= 0) then {
+            private _yp = _yed deleteAt _yi;
+            _g setVariable [QGVAR(mevziOturtY), _yed];
+            _u setVariable [QGVAR(mevziOturtNokta), _yp select 0];
+            _u setVariable [QGVAR(mevziOturtT), time];
+            _u setVariable [QGVAR(mevziOturtDur), false];
+            _u setVariable [QGVAR(mevziOturtKomT), time + 8];
+            _u setVariable [QGVAR(mevziOturtIp), [1e9, time]];
+            _u doMove (_yp select 0);
+            _say set ["yedek mevziye atandi", (_say getOrDefault ["yedek mevziye atandi", 0]) + 1];
+        } else {
+            [_u] call _birakU;
+            _say set ["takildi: serbest", (_say getOrDefault ["takildi: serbest", 0]) + 1];
+        };
+    };
+
     while {true} do {
         sleep 4;
-        if (!(missionNamespace getVariable ["lambs_danger_mevziOturt", false])) then {
+        if (!(missionNamespace getVariable ["lambs_danger_mevziOturt", true])) then {
             // kapaliyken kalan kilit varsa birak
             {
                 if (local _x && {(_x getVariable [QGVAR(mevziOturtB), []]) isNotEqualTo []}) then { [_x, "kapatildi"] call _birak; };
@@ -301,13 +340,19 @@ private _calis = {
                             _say set ["oturdu", (_say getOrDefault ["oturdu", 0]) + 1];
                         };
                     } else {
-                        if ((time - (_u getVariable [QGVAR(mevziOturtT), time])) > 75) then {
-                            if ((missionNamespace getVariable ["lambs_danger_mevziOturtVLog", 0]) < 20) then {
-                                missionNamespace setVariable ["lambs_danger_mevziOturtVLog", (missionNamespace getVariable ["lambs_danger_mevziOturtVLog", 0]) + 1];
-                                diag_log format ["[MEVZI-OTURT-VARAMADI] %1 | %2 | mevzi %3 m uzakta | duz hat engelli: %4 | komut %5", groupId _g, name _u, round (_u distance2D _np), !([_u, _np] call _erisim), currentCommand _u];
+                        // v8.943: ILERLEME takibi: 20 sn'de >= 1 m yaklasmadiysa ya da 60 sn'de varamadiysa TAKILDI (kara liste + yedek mevzi / serbest)
+                        private _dNow = _u distance2D _np;
+                        private _ip = _u getVariable [QGVAR(mevziOturtIp), [1e9, time]];
+                        if (_dNow < ((_ip select 0) - 1)) then {
+                            _u setVariable [QGVAR(mevziOturtIp), [_dNow, time]];
+                        } else {
+                            if ((time - (_ip select 1)) > 20) then {
+                                [_g, _u, _np, "20 sn ilerleme yok"] call _takildi;
+                                continue
                             };
-                            [_u] call _birakU;
-                            _say set ["varamadi (75 sn)", (_say getOrDefault ["varamadi (75 sn)", 0]) + 1];
+                        };
+                        if ((time - (_u getVariable [QGVAR(mevziOturtT), time])) > 60) then {
+                            [_g, _u, _np, "60 sn icinde varamadi"] call _takildi;
                             continue
                         };
                         if (time > (_u getVariable [QGVAR(mevziOturtKomT), 0])) then {
@@ -334,12 +379,12 @@ private _calis = {
             private _en = _ld findNearestEnemy _ld;
             if (!isNull _en && {(_ld distance2D _en) < 600}) then { _yon = _ld getDir _en; };
             private _c = [_wpPos select 0, _wpPos select 1, 0];
-            private _postlar = [_c, _yon, _R] call _postBul;
-            if (count _postlar < 2) then {
+            private _postlar = [_c, _yon, _R, _g getVariable [QGVAR(mevziOturtKara), []]] call _postBul;
+            if (count _postlar < 1) then {
                 _g setVariable [QGVAR(mevziOturtCd), time + 90];
-                _say set ["mevzi yok (< 2)", (_say getOrDefault ["mevzi yok (< 2)", 0]) + 1];
+                _say set ["mevzi yok", (_say getOrDefault ["mevzi yok", 0]) + 1];
                 private _dgG = missionNamespace getVariable ["lambs_danger_mevziOturtDiag", [0, 0, 0]];
-                [_g, format ["ADAY | waypoint %1 | MEVZI YOK (< 2): yaricap %2 m | yakindaki nesne %3 | olcu filtresini gecen %4 (yukseklik 0.5-1.8 m, en uzun kenar 0.8-10 m) | bunker adayi %5 | bulunan mevzi %6", _tip, round _R, _dgG select 0, _dgG select 1, _dgG select 2, count _postlar]] call _dur;
+                [_g, format ["ADAY | waypoint %1 | MEVZI YOK: yaricap %2 m | yakindaki nesne %3 | olcu filtresini gecen %4 (yukseklik 0.5-1.8 m, en uzun kenar 0.8-10 m) | bunker adayi %5 | bulunan mevzi %6", _tip, round _R, _dgG select 0, _dgG select 1, _dgG select 2, count _postlar]] call _dur;
                 continue
             };
 
@@ -361,20 +406,22 @@ private _calis = {
                 if (_pi < 0) then { _ulasilamaz = _ulasilamaz + 1; continue };
                 _atama pushBack [_u, _kalan deleteAt _pi];
             } forEach _sira;
-            if (count _atama < 2) then {
+            if (count _atama < 1) then {
                 _g setVariable [QGVAR(mevziOturtCd), time + 90];
-                [_g, format ["ADAY | waypoint %1 | ULASILABILIR MEVZI YOK: aday %2 | ulasilamayan asker %3 (duz hat nesneyle engelli)", _tip, count _postlar, _ulasilamaz]] call _dur;
+                [_g, format ["ADAY | waypoint %1 | ULASILABILIR MEVZI YOK: aday %2 (isaret %4, nesne %5, bunker %6) | ulasilamayan asker %3 (duz hat nesneyle engelli)", _tip, count _postlar, _ulasilamaz, {(_x select 2) isEqualTo 0} count _postlar, {(_x select 2) isEqualTo 1} count _postlar, {(_x select 2) isEqualTo 2} count _postlar]] call _dur;
                 continue
             };
 
             _g setVariable [QGVAR(mevziOturtB), [_c, _yon, time]];
             _g setVariable [QGVAR(mevziOturtSN), ""];
+            _g setVariable [QGVAR(mevziOturtY), +_kalan];   // v8.943: kullanilmayan adaylar = yedek mevzi
             {
                 _x params ["_u", "_post"];
                 _u setVariable [QGVAR(mevziOturtNokta), _post select 0];
                 _u setVariable [QGVAR(mevziOturtT), time];
                 _u setVariable [QGVAR(mevziOturtDur), false];
                 _u setVariable [QGVAR(mevziOturtKomT), time + 8];
+                _u setVariable [QGVAR(mevziOturtIp), [1e9, time]];
                 _u setVariable [QGVAR(taktikKilit), time + 12];
                 _u doMove (_post select 0);
             } forEach _atama;
