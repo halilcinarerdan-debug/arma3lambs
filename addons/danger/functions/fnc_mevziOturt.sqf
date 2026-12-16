@@ -1,0 +1,296 @@
+#include "script_component.hpp"
+/*
+ * Author: Cinar (ELITE fork)
+ * MEVZI OTURT (v8.936; kullanici: 'botlar kompozisyon tahkimatlarina, siperlere ve catisma pozisyonlarina oncelik gosterip icinde dursunlar; waypointle cakismadan, guard / hold gibi'):
+ * KAL-BEKLE (HOLD / GUARD / SENTRY) waypoint'li bir grup waypoint noktasina varinca askerleri YAKINDAKI BASIT MEVZILERE oturtur ve temas oncesi de, temasta da orada tutar.
+ *
+ * NEDEN AYRI KATMAN: kal-bekle waypoint'li grup 'TUTAN' sayilir (fnc_wpSahip) -> siperTut / acikSiper / hendekBilinc ona dokunmaz (senaryo yapimcisinin yeri). Motorun HOLD / GUARD'i de askeri
+ *   formasyonda liderin cevresinde birakir; siper aramasi temastan SONRA baslar. Bu katman yalniz bu boslugu doldurur: waypoint'e DOKUNMAZ, waypoint olusturmaz / silmez / degistirmez;
+ *   yalniz asker basina doMove + doStop (mevziKilit / siperTut ile ayni yontem). Waypoint ilerleyince / degisince / grup TUTAN olmaktan cikinca / geri cekilme-teslim-oyuncu durumunda tum kilitler
+ *   birakilir (doFollow). Kilit sureleri taktikKilit (12 sn, 3 sn'de yenilenir) ile diger ELITE katmanlarina bildirilir; grup 'mevzide' sayilir (fnc_mevziDeMi).
+ *
+ * KURAL (4 sn'de bir, yerel AI grubu):
+ *   - lambs_danger_mevziOturt acik; grup oyuncusuz; >= 2 canli asker; aktif waypoint HOLD / SENTRY / GUARD ve fnc_wpSahip = TUTAN ('Gorev Ata HARIC' grubu ve LAMBS gorevi ATLANIR);
+ *   - lider waypoint noktasina <= 35 m; grup su an temasta degil (temas bayragi); hendek alaninda degil (hendek sistemi kendi isini yapar); aracta / yaralida / TCCC'de olmayan asker.
+ *   - MEVZI KAYNAKLARI (onceliksiz birlestirilir, en yakin once): (1) elle konan 'elite_post*' isaretleri (yon = isaretin yonu; yon 0 ise grup yonu), (2) BASIT nesneler: yuksekligi 0.7-1.8 m, en uzun kenari 0.8-10 m,
+ *     ev / arac / insan / statik silah DEGIL (cuval duvar, H-bariyer, beton blok, alcak duvar...). Mevzi noktasi nesnenin DUSMAN YONUNUN TERSINDEKI yuzunden 0.9 m geride; uzun duvarda 2.5 m arayla en cok 3 nokta.
+ *   - YURUYUSU ENGELLEMEYEN SECIM: noktanin 0.9 m cevresinde baska nesne varsa (dar aralik / kalabalik kompozisyon / bunker ici) nokta ELENIR; kapali bina / bunker (ev sinifi) hic alinmaz; mevzi noktalari 1.6 m'den yakin olmaz.
+ *   - Dusman yonu: lider en yakin bilinen dusmani (< 600 m) goruyorsa ona, yoksa liderin baktigi yone. Mevzi yetmezse (< 2 nokta) hicbir sey yapilmaz, 90 sn sonra tekrar bakilir.
+ *   - Asker mevzi noktasina varinca (<= 2.5 m) doStop + comelme + dusman yonune doWatch; 75 sn icinde varamayan asker serbest birakilir (yol kapali).
+ * Kapatma: CBA lambs_danger_mevziOturt = false (varsayilan kapali; HARDCORE preset acik). Yaricap: lambs_danger_mevziOturtM (10-60 m, varsayilan 30). Log: [MEVZI-OTURT] (ilk 40) + [MEVZI-OTURT-OZET] 60 sn.
+ *
+ * Arguments: None
+ * Return Value: Baslatildi mi <BOOL>
+ * Public: No
+*/
+
+if (!isNil "lambs_danger_mevziOturtStarted") exitWith {false};
+lambs_danger_mevziOturtStarted = true;
+
+diag_log "[MEVZI-OTURT] mevzi yerlestirme bekcisi baslatildi (v8.936): kal-bekle (HOLD / GUARD / SENTRY) waypoint'li grup varinca askerleri yakindaki basit mevzilere oturtur; waypoint'e dokunmaz";
+
+private _calis = {
+    private _logN = 0;
+    private _say = createHashMap;
+    private _ozetT = time + 60;
+
+    // --- tek asker serbest birak
+    private _birakU = {
+        params ["_u"];
+        _u setVariable [QGVAR(mevziOturtNokta), []];
+        _u setVariable [QGVAR(mevziOturtDur), false];
+        _u setVariable [QGVAR(taktikKilit), 0];
+        if (alive _u) then {
+            _u setUnitPos "AUTO";
+            private _ldr = leader (group _u);
+            if (!isNull _ldr && {_u isNotEqualTo _ldr}) then { [_u, _ldr] call FUNC(doFollowGuvenli); };
+        };
+    };
+
+    // --- grubu serbest birak
+    private _birak = {
+        params ["_g", "_neden"];
+        {
+            if ((_x getVariable [QGVAR(mevziOturtNokta), []]) isNotEqualTo []) then { [_x] call _birakU; };
+        } forEach (units _g);
+        _g setVariable [QGVAR(mevziOturtB), []];
+        _g setVariable [QGVAR(mevziOturtCd), time + 20];
+        _say set ["birakildi: " + _neden, (_say getOrDefault ["birakildi: " + _neden, 0]) + 1];
+    };
+
+    // --- mevzi noktalari: [[konum, yon, kaynak(0 isaret / 1 nesne)], ...] en yakin once
+    private _postBul = {
+        params ["_c", "_yon", "_R"];
+        private _out = [];
+        private _tehdit = _c getPos [100, _yon];
+
+        // 1) elle konan isaretler
+        {
+            if ((toLowerANSI _x) find "elite_post" == 0) then {
+                private _mp = getMarkerPos _x;
+                if ((_mp distance2D _c) <= (_R * 1.5)) then {
+                    private _md = markerDir _x;
+                    _out pushBack [[_mp select 0, _mp select 1, 0], [_yon, _md] select (_md != 0), 0];
+                };
+            };
+        } forEach allMapMarkers;
+
+        // 2) basit nesneler
+        private _nes = (nearestObjects [_c, [], _R]) select {
+            !(_x isKindOf "Man") && {!(_x isKindOf "AllVehicles")} && {!(_x isKindOf "House")} && {!(_x isKindOf "Logic")} && {!isObjectHidden _x}
+            && {((typeOf _x) select [0, 1]) isNotEqualTo "#"} && {((getModelInfo _x) select 0) isNotEqualTo ""}
+        };
+        {
+            if (count _out >= 40) exitWith {};
+            private _o = _x;
+            private _bb = boundingBoxReal _o;
+            private _mn = _bb select 0;
+            private _mx = _bb select 1;
+            private _w = (_mx select 0) - (_mn select 0);
+            private _dp = (_mx select 1) - (_mn select 1);
+            private _h = (_mx select 2) - (_mn select 2);
+            private _uzun = _w max _dp;
+            if (_h < 0.7 || {_h > 1.8} || {_uzun > 10} || {_uzun < 0.8}) then { continue };
+            private _uzunX = _w >= _dp;
+            private _len = [_dp, _w] select _uzunX;
+            private _kal = [_w, _dp] select _uzunX;
+            private _cx = ((_mn select 0) + (_mx select 0)) / 2;
+            private _cy = ((_mn select 1) + (_mx select 1)) / 2;
+            private _n = ((floor (_len / 2.5)) max 1) min 3;
+            private _ofs = (_kal / 2) + 0.9;
+            for "_i" from 0 to (_n - 1) do {
+                private _along = (((_i + 0.5) / _n) - 0.5) * _len;
+                private _l1 = [];
+                private _l2 = [];
+                if (_uzunX) then {
+                    _l1 = [_cx + _along, _cy + _ofs, 0];
+                    _l2 = [_cx + _along, _cy - _ofs, 0];
+                } else {
+                    _l1 = [_cx + _ofs, _cy + _along, 0];
+                    _l2 = [_cx - _ofs, _cy + _along, 0];
+                };
+                private _p1 = _o modelToWorld _l1;
+                private _p2 = _o modelToWorld _l2;
+                private _p = [_p2, _p1] select ((_p1 distance2D _tehdit) >= (_p2 distance2D _tehdit));   // dusmandan UZAK yuz = nesnenin arkasi
+                _p = [_p select 0, _p select 1, 0];
+                if ((_p distance2D _c) > _R || {surfaceIsWater _p}) then { continue };
+                // yuruyusu engellemesin: 0.9 m cevrede baska nesne (dar aralik / kalabalik kompozisyon) varsa ele
+                if (((_p nearObjects 0.9) select {
+                    _x isNotEqualTo _o && {!(_x isKindOf "Man")} && {!(_x isKindOf "Logic")} && {((getModelInfo _x) select 0) isNotEqualTo ""}
+                }) isNotEqualTo []) then { continue };
+                if ((_out findIf {((_x select 0) distance2D _p) < 1.6}) >= 0) then { continue };
+                _out pushBack [_p, _yon, 1];
+            };
+        } forEach _nes;
+
+        // en yakin once (isaretler 1000 m onceliklidir)
+        _out = [_out, _c, {((_x select 0) distance2D _this) - ([0, 1000] select ((_x select 2) isEqualTo 0))}, "ASCEND"] call BIS_fnc_sortBy;
+        _out
+    };
+
+    while {true} do {
+        sleep 4;
+        if (!(missionNamespace getVariable ["lambs_danger_mevziOturt", false])) then {
+            // kapaliyken kalan kilit varsa birak
+            {
+                if (local _x && {(_x getVariable [QGVAR(mevziOturtB), []]) isNotEqualTo []}) then { [_x, "kapatildi"] call _birak; };
+            } forEach (call FUNC(aktifGruplar));
+            continue
+        };
+        private _R = ((missionNamespace getVariable ["lambs_danger_mevziOturtM", 30]) max 10) min 60;
+        {
+            private _g = _x;
+            if (!local _g) then { continue };
+            private _st = _g getVariable [QGVAR(mevziOturtB), []];
+            private _bu = (units _g) select {alive _x};
+            private _ld = leader _g;
+            if (_bu isEqualTo [] || {isNull _ld}) then {
+                if (_st isNotEqualTo []) then { _g setVariable [QGVAR(mevziOturtB), []]; };
+                continue
+            };
+            if (!(side _g in [west, east, independent])) then { continue };
+            if (isPlayer _ld || {(_bu findIf {isPlayer _x}) >= 0} || {[_ld] call FUNC(oyuncuKomutaMi)}) then {
+                if (_st isNotEqualTo []) then { [_g, "oyuncu"] call _birak; };
+                continue
+            };
+
+            // aktif waypoint (fnc_wpSahip ile ayni kural: indeks >= 1 ve >= currentWaypoint)
+            private _wps = waypoints _g;
+            private _wi = (currentWaypoint _g) max 1;
+            private _wp = if (_wi < count _wps) then { _wps select _wi } else { [] };
+            private _tip = if (_wp isEqualTo []) then { "" } else { toUpperANSI (waypointType _wp) };
+            private _uygun = (_tip in ["HOLD", "SENTRY", "GUARD"])
+                && {([_g] call FUNC(wpSahip)) isEqualTo "TUTAN"}
+                && {(_g getVariable ["lambs_danger_gorev", ""]) isNotEqualTo "HARIC"}
+                && {(_g getVariable [QGVAR(hendekB), []]) isEqualTo []};
+            if (!_uygun) then {
+                if (_st isNotEqualTo []) then { [_g, "waypoint / TUTAN degil"] call _birak; };
+                continue
+            };
+            private _wpPos = waypointPosition _wp;
+
+            // grup durum bayraklari: geri cekilme / temas kesme / kacis / teslim -> birak
+            if ((_g getVariable [QGVAR(isRetreating), false]) || {_g getVariable [QGVAR(isBreakingContact), false]} || {_g getVariable [QGVAR(isEvading), false]}
+                || {_g getVariable [QGVAR(isSweeping), false]} || {_g getVariable [QGVAR(teslimOldu), false]} || {[_ld] call FUNC(teslimMi)}) then {
+                if (_st isNotEqualTo []) then { [_g, "geri cekilme / teslim"] call _birak; };
+                continue
+            };
+
+            if (_st isNotEqualTo []) then {
+                // --- BAKIM: waypoint degistiyse birak, yoksa askerleri noktada tut
+                if ((_wpPos distance2D (_st select 0)) > 8 || {count _bu < 2}) then { [_g, "waypoint degisti / grup kucuk"] call _birak; continue };
+                {
+                    private _u = _x;
+                    private _np = _u getVariable [QGVAR(mevziOturtNokta), []];
+                    if (_np isEqualTo []) then { continue };
+                    if (!isNull objectParent _u || {!((lifeState _u) in ["HEALTHY", "INJURED"])} || {_u getVariable ["ACE_isUnconscious", false]}) then {
+                        [_u] call _birakU;
+                        continue
+                    };
+                    if (time < (_u getVariable [QGVAR(tcccBusy), 0]) || {_u getVariable [QGVAR(forceMove), false]} || {_u getVariable [QGVAR(mevziStatikGorev), false]}) then { continue };
+                    _u setVariable [QGVAR(taktikKilit), time + 12];
+                    if ((_u distance2D _np) <= 2.5) then {
+                        if (!(_u getVariable [QGVAR(mevziOturtDur), false])) then {
+                            _u setVariable [QGVAR(mevziOturtDur), true];
+                            doStop _u;
+                            _u setUnitPos "MIDDLE";
+                            _u doWatch (_np getPos [80, _st select 1]);
+                            _say set ["oturdu", (_say getOrDefault ["oturdu", 0]) + 1];
+                        };
+                    } else {
+                        if ((time - (_u getVariable [QGVAR(mevziOturtT), time])) > 75) then {
+                            [_u] call _birakU;
+                            _say set ["varamadi (75 sn)", (_say getOrDefault ["varamadi (75 sn)", 0]) + 1];
+                            continue
+                        };
+                        if (time > (_u getVariable [QGVAR(mevziOturtKomT), 0])) then {
+                            _u setVariable [QGVAR(mevziOturtKomT), time + 8];
+                            _u setVariable [QGVAR(mevziOturtDur), false];
+                            _u enableAI "PATH";
+                            _u enableAI "MOVE";
+                            _u doMove _np;
+                        };
+                    };
+                } forEach _bu;
+                // herkes serbest kaldiysa grup durumunu da temizle
+                if ((_bu findIf {(_x getVariable [QGVAR(mevziOturtNokta), []]) isNotEqualTo []}) < 0) then { [_g, "askerlerin hepsi serbest"] call _birak; };
+                continue
+            };
+
+            // --- YERLESTIRME: sogume suresi, temas, mesafe, arac
+            if (time < (_g getVariable [QGVAR(mevziOturtCd), 0])) then { continue };
+            if ((_g getVariable [QGVAR(contact), 0]) > time) then { _g setVariable [QGVAR(mevziOturtCd), time + 8]; continue };
+            if (count _bu < 2 || {(_ld distance2D _wpPos) > 35} || {!isNull objectParent _ld}) then { continue };
+
+            private _yon = getDir _ld;
+            private _en = _ld findNearestEnemy _ld;
+            if (!isNull _en && {(_ld distance2D _en) < 600}) then { _yon = _ld getDir _en; };
+            private _c = [_wpPos select 0, _wpPos select 1, 0];
+            private _postlar = [_c, _yon, _R] call _postBul;
+            if (count _postlar < 2) then {
+                _g setVariable [QGVAR(mevziOturtCd), time + 90];
+                _say set ["mevzi yok (< 2)", (_say getOrDefault ["mevzi yok (< 2)", 0]) + 1];
+                continue
+            };
+
+            // askerleri en yakin bos mevziye ata (lider once)
+            private _sira = [_ld] + (_bu - [_ld]);
+            private _kalan = +_postlar;
+            private _atama = [];
+            {
+                if (_kalan isEqualTo [] || {count _atama >= 12}) exitWith {};
+                private _u = _x;
+                if (!isNull objectParent _u || {isPlayer _u} || {!((lifeState _u) in ["HEALTHY", "INJURED"])}) then { continue };
+                private _enI = -1;
+                private _enD = 1e9;
+                {
+                    private _d = _u distance2D (_x select 0);
+                    if (_d < _enD) then { _enD = _d; _enI = _forEachIndex; };
+                } forEach _kalan;
+                if (_enI < 0) then { continue };
+                _atama pushBack [_u, _kalan deleteAt _enI];
+            } forEach _sira;
+            if (count _atama < 2) then { _g setVariable [QGVAR(mevziOturtCd), time + 90]; continue };
+
+            _g setVariable [QGVAR(mevziOturtB), [_c, _yon, time]];
+            {
+                _x params ["_u", "_post"];
+                _u setVariable [QGVAR(mevziOturtNokta), _post select 0];
+                _u setVariable [QGVAR(mevziOturtT), time];
+                _u setVariable [QGVAR(mevziOturtDur), false];
+                _u setVariable [QGVAR(mevziOturtKomT), time + 8];
+                _u setVariable [QGVAR(taktikKilit), time + 12];
+                _u enableAI "PATH";
+                _u enableAI "MOVE";
+                _u doMove (_post select 0);
+            } forEach _atama;
+            private _nIsaret = {(_x select 1 select 2) isEqualTo 0} count _atama;
+            _say set ["yerlestirildi (grup)", (_say getOrDefault ["yerlestirildi (grup)", 0]) + 1];
+            if (_logN < 40) then {
+                _logN = _logN + 1;
+                diag_log format ["[MEVZI-OTURT] %1 | waypoint %2 | %3 asker -> %4 mevzi (isaret %5, nesne %6) | adaylar %7 | yaricap %8 m | yon %9 | lider waypoint'e %10 m",
+                    groupId _g, _tip, count _atama, count _atama, _nIsaret, (count _atama) - _nIsaret, count _postlar, round _R, round _yon, round (_ld distance2D _wpPos)];
+            };
+        } forEach (call FUNC(aktifGruplar));
+
+        if (time > _ozetT) then {
+            _ozetT = time + 60;
+            if (count _say > 0) then {
+                diag_log format ["[MEVZI-OTURT-OZET] son 60 sn: %1", _say toArray false];
+                _say = createHashMap;
+            };
+        };
+    };
+};
+
+[_calis] spawn {
+    params ["_fn"];
+    while {true} do {
+        private _h = [] spawn _fn;
+        waitUntil { sleep 5; scriptDone _h };
+        diag_log "[WATCHDOG-YENIDEN] mevziOturt betigi sonlandi (hata?)";
+        sleep 5;
+    };
+};
+
+true

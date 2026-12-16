@@ -15,4 +15,4 @@
 
 params [["_g", grpNull, [grpNull]]];
 if (isNull _g || {missionNamespace getVariable ["lambs_danger_mevziTutOff", false]}) exitWith {false};
-(_g getVariable [QGVAR(hendekB), []]) isNotEqualTo []
+((_g getVariable [QGVAR(hendekB), []]) isNotEqualTo []) || {(_g getVariable [QGVAR(mevziOturtB), []]) isNotEqualTo []}   // v8.936: kal-bekle waypoint'inde mevzilere oturtulmus grup da mevzide sayilir (fnc_mevziOturt)

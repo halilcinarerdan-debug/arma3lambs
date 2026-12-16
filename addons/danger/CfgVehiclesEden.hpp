@@ -27,6 +27,7 @@ class GVAR(EdenKumanda): Module_F {
     isDisposable = 0;
     class Attributes: AttributesBase {
         E_BOOL(edKumAktif,"Kumanda aktif","Kapali: kumanda hicbir sey yapmaz. Acik: gruplar arasi koordinasyon calisir.","true")
+        E_BOOL(edKumIstihbarat,"Istihbarat paylasimi (temkinli)","Bir grubun gordugu dusman telsiz menzilindeki diger gruplara gecikmeli ve belirsiz bildirilir; alan grup yalniz o yone dikkat eder, kendi basina hucum etmez.","true")
         E_BOOL(edKumKanat,"Kanat manevrasi","Temasta sabit bir gruba ikinci grup dusmanin kanadindan hucum eder.","true")
         E_BOOL(edKumUpstream,"LAMBS dynamic reinforcement kapat","Acik: LAMBS in kendi takviye sistemi kapatilir; takviyeyi yalniz kumanda yapar.","true")
         class ModuleDescription: ModuleDescription {};
