@@ -104,6 +104,7 @@ private _calis = {
             !(_x isKindOf "Man") && {!(_x isKindOf "AllVehicles")} && {!(_x isKindOf "House")} && {!(_x isKindOf "Logic")} && {!isObjectHidden _x}
             && {((typeOf _x) select [0, 1]) isNotEqualTo "#"} && {((getModelInfo _x) select 0) isNotEqualTo ""}
         };
+        private _dg = [count _nes, 0, 0];   // v8.941 tani: [yakindaki nesne, olcu filtresini gecen, bunker adayi]
         {
             if (count _out >= 40) exitWith {};
             private _o = _x;
@@ -115,6 +116,7 @@ private _calis = {
             private _h = (_mx select 2) - (_mn select 2);
             private _uzun = _w max _dp;
             if (_h < 0.5 || {_h > 1.8} || {_uzun > 10} || {_uzun < 0.8}) then { continue };
+            _dg set [1, (_dg select 1) + 1];
             private _uzunX = _w >= _dp;
             private _len = [_dp, _w] select _uzunX;
             private _kal = [_w, _dp] select _uzunX;
@@ -168,6 +170,7 @@ private _calis = {
             if ((((_mxB select 0) - (_mnB select 0)) max ((_mxB select 1) - (_mnB select 1))) > 14) then { continue };
             private _bp = _b buildingPos -1;
             if (_bp isEqualTo [] || {(count _bp) > 10}) then { continue };
+            _dg set [2, (_dg select 2) + 1];
             {
                 private _pp = _x;
                 if ((_pp distance2D _c) > (_R * 1.2)) then { continue };
@@ -178,6 +181,7 @@ private _calis = {
 
         // ONCELIK (kucuk sayi once): isaret -1000, BUNKER ic pozisyonu -500, nesne: waypoint'e mesafe - 3 x 360 derece korunaklilik puani (0-8)
         // v8.939: BIS_fnc_sortBy kaldirildi (v8.938 RPT 186b41dc: '_this' dizi geldi -> 'Type Array, expected Number', mevzi bulunamadi); anahtar + indeks ile sort
+        missionNamespace setVariable ["lambs_danger_mevziOturtDiag", _dg];
         private _keyed = [];
         {
             private _k = (_x select 0) distance2D _c;
@@ -197,6 +201,16 @@ private _calis = {
         private _src = +_out;
         _out = _keyed apply { _src select (_x select 1) };
         _out
+    };
+
+    // v8.941 TANI (kullanici: 'hala boyle', 8.940): katman neden mevziye almiyor? Grup basina neden DEGISTIGINDE bir kez yazar ([MEVZI-OTURT-ADAY]); en cok 60 satir
+    private _dur = {
+        params ["_g", "_neden"];
+        if ((_g getVariable [QGVAR(mevziOturtSN), ""]) isNotEqualTo _neden && {(missionNamespace getVariable ["lambs_danger_mevziOturtDLog", 0]) < 60}) then {
+            _g setVariable [QGVAR(mevziOturtSN), _neden];
+            missionNamespace setVariable ["lambs_danger_mevziOturtDLog", (missionNamespace getVariable ["lambs_danger_mevziOturtDLog", 0]) + 1];
+            diag_log format ["[MEVZI-OTURT-ADAY] %1 | %2", groupId _g, _neden];
+        };
     };
 
     while {true} do {
@@ -236,6 +250,10 @@ private _calis = {
                 && {(_g getVariable [QGVAR(hendekB), []]) isEqualTo []};
             if (!_uygun) then {
                 if (_st isNotEqualTo []) then { [_g, "waypoint / TUTAN degil"] call _birak; };
+                if ((count _wps) > 1) then {
+                    [_g, format ["ADAY DEGIL | aktif waypoint %1 (HOLD / SENTRY / GUARD olmali) | wpSahip %2 (TUTAN olmali) | HARIC %3 | hendekte %4",
+                        _tip, [_g] call FUNC(wpSahip), (_g getVariable ["lambs_danger_gorev", ""]) isEqualTo "HARIC", (_g getVariable [QGVAR(hendekB), []]) isNotEqualTo []]] call _dur;
+                };
                 continue
             };
             private _wpPos = waypointPosition _wp;
@@ -295,8 +313,11 @@ private _calis = {
 
             // --- YERLESTIRME: sogume suresi, temas, mesafe, arac
             if (time < (_g getVariable [QGVAR(mevziOturtCd), 0])) then { continue };
-            if ((_g getVariable [QGVAR(contact), 0]) > time) then { _g setVariable [QGVAR(mevziOturtCd), time + 8]; continue };
-            if (count _bu < 2 || {(_ld distance2D _wpPos) > 35} || {!isNull objectParent _ld}) then { continue };
+            if ((_g getVariable [QGVAR(contact), 0]) > time) then { _g setVariable [QGVAR(mevziOturtCd), time + 8]; [_g, format ["ADAY | waypoint %1 | grup TEMASTA: yerlestirme bekliyor (temas bayragi bitince)", _tip]] call _dur; continue };
+            if (count _bu < 2 || {(_ld distance2D _wpPos) > 35} || {!isNull objectParent _ld}) then {
+                [_g, format ["ADAY | waypoint %1 | lider waypoint'e uzak (> 35 m) / aracta / grup < 2: varis bekleniyor", _tip]] call _dur;
+                continue
+            };
 
             private _yon = getDir _ld;
             private _en = _ld findNearestEnemy _ld;
@@ -306,6 +327,8 @@ private _calis = {
             if (count _postlar < 2) then {
                 _g setVariable [QGVAR(mevziOturtCd), time + 90];
                 _say set ["mevzi yok (< 2)", (_say getOrDefault ["mevzi yok (< 2)", 0]) + 1];
+                private _dgG = missionNamespace getVariable ["lambs_danger_mevziOturtDiag", [0, 0, 0]];
+                [_g, format ["ADAY | waypoint %1 | MEVZI YOK (< 2): yaricap %2 m | yakindaki nesne %3 | olcu filtresini gecen %4 (yukseklik 0.5-1.8 m, en uzun kenar 0.8-10 m) | bunker adayi %5 | bulunan mevzi %6", _tip, round _R, _dgG select 0, _dgG select 1, _dgG select 2, count _postlar]] call _dur;
                 continue
             };
 
@@ -330,6 +353,7 @@ private _calis = {
             if (count _atama < 2) then { _g setVariable [QGVAR(mevziOturtCd), time + 90]; continue };
 
             _g setVariable [QGVAR(mevziOturtB), [_c, _yon, time]];
+            _g setVariable [QGVAR(mevziOturtSN), ""];
             {
                 _x params ["_u", "_post"];
                 _u setVariable [QGVAR(mevziOturtNokta), _post select 0];
