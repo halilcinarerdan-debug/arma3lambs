@@ -1,6 +1,6 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.943 · Preset: `CBA_LAMBS_Danger_v8.934.txt` · 729 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.944 · Preset: `CBA_LAMBS_Danger_v8.934.txt` · 732 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (452 ayar)
+### ELITE siper (455 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -271,7 +271,10 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `dogrulukMaks` | Isabet artisi tavani | 0–1 | 0.15 | v8.557. Seri atista nisan dogrulugunda (aimingAccuracy) en cok eklenebilecek deger (0.30 = +0.30; beceri 1.0'i asmaz). 0 = kapali gibi. |
 | `doktrinAgirlik` | Doktrin agirligi (profil farkini buyut) | 0.5–3 | 1 | v8.873 (kullanici: 'doktrinlerin agirliklarini biraz daha arttir, elemanlar hissetsin'). 1 = eski. Profil degeri = GENEL taban + (profil - taban) x agirlik: ABD / DUZENSIZ'in GENEL'den farki (hucum baslangici assaultM, bounding bitisi, sicrama bantlari, cekilme adimlari, cekilme / PEEL esikleri, kucuk ekip, pusu mesafesi / suresi, toparlanma, kamuflaj alt siniri) agirlik kadar belirginlesir; sayilar mantikli sinirlara kirpilir, true / false anahtarlar degismez. Dikkat: tum taraflar ayni doktrindeyse (ABD) yalniz ABD'nin GENEL'den farki buyur (kucuk); fark en cok DUZENSIZ ile gorunur. 1.3-2 onerilir. 0.5-3. |
 | `doktrinIkili` | Doktrin: yalniz ABD ve DUZENSIZ | açık/kapalı | kapalı | v8.870 (kullanici: 'sadece amerika ve duzensiz doktrini istiyorum, su anlik'). Acik: doktrin profili yalniz iki secenekten biri olur: DUZENSIZ ya da ABD; USMC, RUS, CHN, PESHMERGA, WW2 ve bilinmeyen fraksiyonlar ABD'ye doner (profil tanimlari silinmez). Taraf basina doktrin ayari ('ELITE doktrin: BLUFOR / OPFOR / INDEPENDENT') hangi tarafin hangi profili kullanacagini belirler: 'OTO' = fraksiyondan (Tura / insurgent vb. DUZENSIZ, digerleri ABD), 'ABD' = hepsi ABD (esit), 'DUZENSIZ' = hepsi duzensiz. Varsayilan KAPALI. |
+| `dostAnimHiz` | Dost bot: animasyon / hareket hizi tavani | 0.5–1.2 | 0.9 | v8.944. Oyuncu grubundaki botlarin animasyon (yurume / kosu / donus) hiz katsayisi bu degeri asamaz. 1.0 = vanilla oyuncu hizi, varsayilan 0.90 (biraz yavas). Cok dusuk (< 0.8) deger botlarin sizi yetismesini zorlastirir. |
+| `dostBotAktif` | Dost bot: oyuncu grubu botlari ortalama oyuncu gibi (spotTime + animasyon) | açık/kapalı | kapalı | v8.944. Acik: oyuncunun GRUBUNDAKI botlarin spotTime tabani asagidaki degere cekilir (ortam dususu: gece / sis / yagmur / gorus cihazi bunun USTUNDEN yine duser) ve animasyon / hareket / donus hizi asagidaki tavani asamaz. Dusman botlar ve oyuncu degismez. Varsayilan kapali (HARDCORE preset acik). |
 | `dostHatti` | Dost ates hatti: bastirma atesinda dost kontrolu | açık/kapalı | açık | v8.825 (kullanici: 'adamlar kendi askerlerinin oldugu yere supress atiyorlar, ozellikle squad icindeki MG atiyor, squadlar arasi da'). Acik: bastirma atesi (MG / tufek; ates-hareket taban atesi, MG destegi, hq destegi, hucum hazirligi, pusu tepkisi, kosarken ates ...) atici ile hedef noktasi arasindaki hatta (aticinin 6 m onunden hedefin 25 m arkasina kadar, yanal 3 + 0.012 x mesafe m, en cok 9 m) ya da hedef noktasinin 12 m icinde DOST (ayni takim, tum gruplar) varsa ATILMAZ. Kapali = eski (insan vurusu hatta sayilmaz). Log: [DOST-HATTI]. |
+| `dostSpotTime` | Dost bot: spotTime (taban) | 0.05–1 | 0.45 | v8.944. Oyuncu grubundaki botlarin spotTime becerisi (0.05-1.0; yuksek = dusmani daha hizli fark eder). Varsayilan 0.45 (dusman botlar 0.75-0.90). Dost bot sizi gecmesin diye dusurun; ortam dususu bunun ustunden isler. |
 | `dronFpvKis` | Saldiri tipi FPV / bomba dron: vurulma kisma carpani | 0–1 | 0.4 | v8.562. AI'nin FPV / bomba drona ates olasiligi bu carpanla kisilir (1 = eski, 0.4 = varsayilan ~ %60 az, 0 = FPV'ye hic ates etmez). Ates turlarinin olasiligi sqrt(carpan), zorla atis olasiligi da sqrt(carpan) ile carpilir (toplam ~ carpan). Gozlem dronlari etkilenmez. |
 | `dronHasarKatsayi` | FPV / bomba dron: mermi hasari katsayisi | 0.05–1 | 0.4 | v8.564. Saldiri tipi FPV (Crocus vb.) ve bomba dronlarina ISABET EDEN MERMI / TOP MERMISI (BulletBase + ShellBase; tank dahil) hasari bu katsayiyla carpilir: 0.4 = %60 daha az hasar (varsayilan), 1 = eski (kisma yok). Carpisma / patlama / kendi dalis imhasina dokunulmaz. Dron operatorunun makinesinde (yerel) calisir. AI'nin dron vurma OLASILIGINI degil, bir isabetin dusurme gucunu kisar (vanilla AI atesi dahil). |
 | `dronReaksiyon` | FPV / bomba dron: reaksiyon suresi (sn) | 0–10 | 3 | v8.562. Grup saldiri tipi dronu ates kararina soktugundan itibaren bu kadar sn (x 0.6-1.4 rastgele) ates emri vermez; bu sure dagilma / siper surer. 0 = hemen (eski). 20 sn gorulmezse sayac sifirlanir. |

@@ -107,6 +107,10 @@ diag_log "[HAREKET] hareket yardimcisi baslatildi (v8.283: donus x1.2 + yat/kalk
             private _istenen = if (_donuyor) then { if (_dK > 0) then {_dK * ([_u] call _agirCarpan)} else {((missionNamespace getVariable ["lambs_danger_turnCoef", 1.2]) * ([_u] call _agirCarpan)) max _hizU} } else {
                 if (_durusGecis) then {_tabanAnim max (missionNamespace getVariable ["lambs_danger_postureCoef", 1.25])} else {_tabanAnim}
             };
+            // v8.944 DOST BOT (kullanici: 'animasyonlari ortalama oyuncuya esitle, biraz daha kis'): oyuncu grubundaki botun animasyon / hareket / donus katsayisi CBA dostAnimHiz'i (varsayilan 0.90) ASAMAZ
+            if (_oyGrup && {missionNamespace getVariable ["lambs_danger_dostBotAktif", false]}) then {
+                _istenen = _istenen min (((missionNamespace getVariable ["lambs_danger_dostAnimHiz", 0.9]) max 0.5) min 1.2);
+            };
             // SENKRON: retreat / evade / baska kod setAnimSpeedCoef'i dogrudan yazinca onbellek bayat kaliyor, donus hizi bir daha
             // uygulanmiyordu. Artik deger degisince VEYA en geç 1.5 sn'de bir yeniden uygulanir; remoteExec ile TUM makinelerde
             // (setAnimSpeedCoef etkisi yerel: oyuncu istemcisi bot animasyonunu hizlanmis gormezdi).
