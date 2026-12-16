@@ -179,9 +179,6 @@ force lambs_danger_siperDurusCesit = 0;
 // SIPER / COVER (oncelik, coverda catisma)
 force lambs_danger_siperDurusTut = true;
 force lambs_danger_siperTutSn = 144;
-force lambs_danger_dostBotAktif = false;
-force lambs_danger_dostSpotTime = 0.45;
-force lambs_danger_dostAnimHiz = 0.9;
 force lambs_danger_hqSisSiddet = 0.4;
 force lambs_danger_hqIstihbaratM = 1500;
 force lambs_danger_hqIstihbaratMaks = 0.45;

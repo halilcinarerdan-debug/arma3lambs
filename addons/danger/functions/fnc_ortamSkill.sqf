@@ -64,12 +64,11 @@ diag_log format ["[ORTAM-SKILL] ortam beceri dususu baslatildi | CF_BAI algiland
         private _yagmur = (rain min 1) max 0;
 
         private _askerler = [];
-        private _oyGL = allPlayers apply { group _x };   // v8.944 dost bot
         {
             private _g = _x;
             if (isNull _g || {!local _g} || {(side _g) isEqualTo civilian}) then { continue };
             // v8.745 (kullanici: 'oyuncu grubu dusman grubu ile ayni skillere sahip olsun'): oyuncuGrubuBot ACIKKEN oyuncu grubundaki botlar da ortam beceri dususune girer (oyuncunun kendisi HAYIR)
-            if ((units _g) findIf {isPlayer _x} > -1 && {!(missionNamespace getVariable ["lambs_danger_oyuncuGrubuBot", false])} && {!(missionNamespace getVariable ["lambs_danger_dostBotAktif", false])}) then { continue };   // v8.944: dostBotAktif iken de dahil
+            if ((units _g) findIf {isPlayer _x} > -1 && {!(missionNamespace getVariable ["lambs_danger_oyuncuGrubuBot", false])}) then { continue };
             { if (alive _x && {local _x} && {!isPlayer _x}) then { _askerler pushBack _x; }; } forEach (units _g);
         } forEach (call FUNC(aktifGruplar));
         private _n = count _askerler;
@@ -89,14 +88,6 @@ diag_log format ["[ORTAM-SKILL] ortam beceri dususu baslatildi | CF_BAI algiland
                 _taban = _beceriler apply {_u skill _x};
                 _u setVariable [QGVAR(ortamTaban), _taban];
                 _u setVariable [QGVAR(ortamSon), +_taban];
-            };
-
-            // v8.944 DOST BOT (kullanici: 'botlar benden once spotluyor; spot time ortalama oyuncu gibi; durum / ortama gore skill dususu de etki etsin'): oyuncu grubundaki botlarin spotTime TABANI
-            //   CBA lambs_danger_dostSpotTime (varsayilan 0.45); ortam carpani (isik / sis / yagmur / gorus cihazi) BUNUN ustunden duser -> gece / sis / yagmurda dost botlar da daha gec fark eder.
-            //   Kapatinca taban kendiliginden eski (saklanan) degere doner.
-            if ((missionNamespace getVariable ["lambs_danger_dostBotAktif", false]) && {(group _u) in _oyGL}) then {
-                _taban = +_taban;
-                _taban set [1, ((missionNamespace getVariable ["lambs_danger_dostSpotTime", 0.45]) max 0.05) min 1];
             };
 
             // gorus cihazi: gozluk + birincil silah optigi, en iyisi (termal > NVG > normal)
