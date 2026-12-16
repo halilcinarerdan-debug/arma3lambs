@@ -14,6 +14,7 @@
  *   - lider waypoint noktasina <= 35 m; grup su an temasta degil (temas bayragi); hendek alaninda degil (hendek sistemi kendi isini yapar); aracta / yaralida / TCCC'de olmayan asker.
  *   - MEVZI KAYNAKLARI (onceliksiz birlestirilir, en yakin once): (1) elle konan 'elite_post*' isaretleri (yon = isaretin yonu; yon 0 ise grup yonu), (2) BASIT nesneler: yuksekligi 0.7-1.8 m, en uzun kenari 0.8-10 m,
  *     ev / arac / insan / statik silah DEGIL (cuval duvar, H-bariyer, beton blok, alcak duvar...). Mevzi noktasi nesnenin DUSMAN YONUNUN TERSINDEKI yuzunden 0.9 m geride; uzun duvarda 2.5 m arayla en cok 3 nokta.
+ *   - ERISILEBILIRLIK (v8.942): askerden mevzi noktasina duz hat (0.9 m, GEOM) nesneyle engelliyse o nokta o asker icin atlanir; nesnenin iki yuzu da aday, oncelik sirasindaki ilk ULASILABILIR olan secilir (cuval duvarin arkasina yuruyup takilma sorunu; RPT ae6f7e78).
  *   - 360 DERECE (v8.940): dusman yonu mevzi SECMEZ ve asker belirli bir yone BAKMAYA zorlanmaz (doWatch yok). Nesne mevzisinde iki yuz de denenir; noktadan 8 yone 3 m'lik isinla kac yonun nesneyle engelli oldugu (0-8) olculur, en korunakli nokta secilir.
  *   - ONCELIK (v8.939): isaret > BUNKER ic pozisyonu (herkes once bunkerin icine) > korunakli nesne (yakininda baska nesne olan = arkali onlu). Ic ice nesneler elenmez; yalniz noktanin tam ustundeki (<= 0.35 m) nesne elenir. Alcak nesne alt siniri 0.5 m.
  *   - BUNKER (v8.938): sinif adinda 'bunker' olan (kule haric), en uzun kenari <= 14 m, 1-10 ic pozisyonlu kucuk / orta bunkerin ic pozisyonlari (buildingPos; Z korunur) mevzi olur (ornek Land_BagBunker_01_large_green_F). Buyuk / HQ bunker ve normal bina ALINMAZ.
@@ -43,6 +44,16 @@ private _calis = {
     private _statikMi = {
         params ["_u"];
         !(_u checkAIFeature "PATH") || {!(_u checkAIFeature "MOVE")}
+    };
+
+    // --- ERISILEBILIRLIK (v8.942; RPT ae6f7e78: askerler 'MOVE komutu ama 15 sn duruyor' + [DUVAR-KORUMA] 'icinden gecmeye calisti -> geri alindi': mevzi nesnenin ARKA yuzundeydi, asker
+    //     duz yuruyup cuval duvara takildi): askerden noktaya 0.9 m yukseklikte GEOM isini nesneyle engelliyse nokta o asker icin 'ulasilamaz' sayilir; baska yuz / mevzi secilir.
+    private _erisim = {
+        params ["_u", "_pp"];
+        private _pu = getPosATL _u;
+        private _a = AGLToASL [_pu select 0, _pu select 1, 0.9];
+        private _b = AGLToASL [_pp select 0, _pp select 1, 0.9];
+        (count (lineIntersectsSurfaces [_a, _b, _u, objNull, true, 1, "GEOM", "NONE"])) isEqualTo 0
     };
 
     // --- tek asker serbest birak
@@ -106,7 +117,7 @@ private _calis = {
         };
         private _dg = [count _nes, 0, 0];   // v8.941 tani: [yakindaki nesne, olcu filtresini gecen, bunker adayi]
         {
-            if (count _out >= 40) exitWith {};
+            if (count _out >= 60) exitWith {};
             private _o = _x;
             private _bb = boundingBoxReal _o;
             private _mn = _bb select 0;
@@ -139,8 +150,6 @@ private _calis = {
                 private _p2 = _o modelToWorld _l2;
                 // v8.939: ic ice kompozisyon ELENMEZ (yalniz noktanin TAM USTUNDEKI <= 0.35 m nesne elenir). v8.940: dusman yonu SECMEZ; nesnenin iki yuzu da denenir, 360 derece korunaklilik
                 //   puani (8 yonden kaci nesneyle engelli) yuksek olan secilir; esitlikte dusmandan uzak olan.
-                private _bestP = [];
-                private _bestS = -1;
                 {
                     private _pc = [_x select 0, _x select 1, 0];
                     if ((_pc distance2D _c) > _R || {surfaceIsWater _pc}) then { continue };
@@ -150,17 +159,15 @@ private _calis = {
                     if ((_yan findIf {(_x distance2D _pc) <= 0.35}) >= 0) then { continue };
                     if ((_out findIf {((_x select 0) distance2D _pc) < 1.2}) >= 0) then { continue };
                     private _sc = [_pc] call _kor360;
-                    if (_sc > _bestS || {_sc isEqualTo _bestS && {(_pc distance2D _tehdit) > (_bestP distance2D _tehdit)}}) then { _bestS = _sc; _bestP = _pc; };
+                    _out pushBack [_pc, _yon, 1, _sc];   // v8.942: iki yuz de aday (hangisi ulasilabilirse o secilir)
                 } forEach [_p1, _p2];
-                if (_bestP isEqualTo []) then { continue };
-                _out pushBack [_bestP, _yon, 1, _bestS];
             };
         } forEach _nes;
 
         // 2b) BUNKER (v8.938; kullanici: 'bunkerlarda neden calismiyor' + Land_BagBunker_01_large_green_F): bunker 'House' sinifidir -> ic pozisyonlari (buildingPos) mevzi olur.
         //     Yalniz kucuk / orta bunker: sinif adinda 'bunker' (kule haric), en uzun kenar <= 14 m, 1-10 ic pozisyon. Pozisyon Z'si korunur (catida / katta durmak icin).
         {
-            if (count _out >= 40) exitWith {};
+            if (count _out >= 60) exitWith {};
             private _b = _x;
             private _tn = toLowerANSI (typeOf _b);
             if ((_tn find "bunker") < 0 || {(_tn find "tower") >= 0} || {isObjectHidden _b}) then { continue };
@@ -295,6 +302,10 @@ private _calis = {
                         };
                     } else {
                         if ((time - (_u getVariable [QGVAR(mevziOturtT), time])) > 75) then {
+                            if ((missionNamespace getVariable ["lambs_danger_mevziOturtVLog", 0]) < 20) then {
+                                missionNamespace setVariable ["lambs_danger_mevziOturtVLog", (missionNamespace getVariable ["lambs_danger_mevziOturtVLog", 0]) + 1];
+                                diag_log format ["[MEVZI-OTURT-VARAMADI] %1 | %2 | mevzi %3 m uzakta | duz hat engelli: %4 | komut %5", groupId _g, name _u, round (_u distance2D _np), !([_u, _np] call _erisim), currentCommand _u];
+                            };
                             [_u] call _birakU;
                             _say set ["varamadi (75 sn)", (_say getOrDefault ["varamadi (75 sn)", 0]) + 1];
                             continue
@@ -335,22 +346,26 @@ private _calis = {
             // askerleri en yakin bos mevziye ata (lider once)
             private _sira = [_ld] + (_bu - [_ld]);
             // v8.939 (kullanici: 'herkes bunkerin icine girsin'): oncelik sirasindaki ILK N mevzi secilir (isaret > bunker ic pozisyonu > korunakli nesne), askerler bunlardan en yakinina atanir
-            private _kalan = _postlar select [0, (count _sira) min 12];
+            // v8.942: her asker icin oncelik sirasindaki ILK ULASILABILIR mevzi (nesne mevzisinde duz hat engelli degilse; isaret ve bunker ic pozisyonu kontrolsuz: kapidan / elle yerlestirilmis)
+            private _kalan = _postlar select [0, 30];
             private _atama = [];
+            private _ulasilamaz = 0;
             {
                 if (_kalan isEqualTo [] || {count _atama >= 12}) exitWith {};
                 private _u = _x;
                 if (!isNull objectParent _u || {isPlayer _u} || {!((lifeState _u) in ["HEALTHY", "INJURED"])} || {[_u] call _statikMi}) then { continue };
-                private _enI = -1;
-                private _enD = 1e9;
+                private _pi = -1;
                 {
-                    private _d = _u distance2D (_x select 0);
-                    if (_d < _enD) then { _enD = _d; _enI = _forEachIndex; };
+                    if (((_x select 2) isNotEqualTo 1) || {[_u, _x select 0] call _erisim}) exitWith { _pi = _forEachIndex; };
                 } forEach _kalan;
-                if (_enI < 0) then { continue };
-                _atama pushBack [_u, _kalan deleteAt _enI];
+                if (_pi < 0) then { _ulasilamaz = _ulasilamaz + 1; continue };
+                _atama pushBack [_u, _kalan deleteAt _pi];
             } forEach _sira;
-            if (count _atama < 2) then { _g setVariable [QGVAR(mevziOturtCd), time + 90]; continue };
+            if (count _atama < 2) then {
+                _g setVariable [QGVAR(mevziOturtCd), time + 90];
+                [_g, format ["ADAY | waypoint %1 | ULASILABILIR MEVZI YOK: aday %2 | ulasilamayan asker %3 (duz hat nesneyle engelli)", _tip, count _postlar, _ulasilamaz]] call _dur;
+                continue
+            };
 
             _g setVariable [QGVAR(mevziOturtB), [_c, _yon, time]];
             _g setVariable [QGVAR(mevziOturtSN), ""];
@@ -368,8 +383,8 @@ private _calis = {
             _say set ["yerlestirildi (grup)", (_say getOrDefault ["yerlestirildi (grup)", 0]) + 1];
             if (_logN < 40) then {
                 _logN = _logN + 1;
-                diag_log format ["[MEVZI-OTURT] %1 | waypoint %2 | %3 asker -> %4 mevzi (isaret %5, nesne %6, bunker %11) | adaylar %7 | yaricap %8 m | yon %9 | lider waypoint'e %10 m",
-                    groupId _g, _tip, count _atama, count _atama, _nIsaret, (count _atama) - _nIsaret - _nBunker, count _postlar, round _R, round _yon, round (_ld distance2D _wpPos), _nBunker];
+                diag_log format ["[MEVZI-OTURT] %1 | waypoint %2 | %3 asker -> %4 mevzi (isaret %5, nesne %6, bunker %11) | adaylar %7 | yaricap %8 m | yon %9 | lider waypoint'e %10 m | ulasilamayan asker %12",
+                    groupId _g, _tip, count _atama, count _atama, _nIsaret, (count _atama) - _nIsaret - _nBunker, count _postlar, round _R, round _yon, round (_ld distance2D _wpPos), _nBunker, _ulasilamaz];
             };
         } forEach (call FUNC(aktifGruplar));
 
