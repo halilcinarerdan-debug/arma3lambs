@@ -24,7 +24,7 @@ TAGS = ["DURUM", "DURUM-GRUP", "DOKTRIN", "KOMUT", "CAGRI", "JEST", "CMD", "BND-
         "GERI-CEKILME-BASLA", "GERI-CEKILME-EK", "ROTA", "PUSU", "KAMUFLAJ", "KAMUFLAJ-YER", "ARAZI", "ARAZI-KOMUTAN", "ANOMALI", "SAGLIK", "ORTAM-SKILL", "SKILL-VARSAYILAN", "SKILL-OZET", "MEDIC-TASMA", "MEDIC-TASMA-OZET", "MORAL", "MORAL-OZET", "ROE-IHLAL", "ROE-OZET", "SON-DIRENIS", "GERI-CEKILME-TOPLAN", "HQ", "HQ-TAHTA", "HQ-RAPOR", "HQ-TAKVIYE", "HQ-EMIR", "HQ-MEDEVAC", "HQ-KANAT", "HQ-KANAT-IZ", "HQ-KANAT-BEKCI", "HQ-ISTIHBARAT", "HQ-MODUL", "TOPLAN", "TOPLAN-RAPOR", "PUSU-GUVENLIK", "PUSU-KZ", "ROTA-ZINCIR", "ODA", "HQ-FEINT", "GERI-CEKILME-YON", "GERI-CEKILME-BITIS", "TESLIM", "YORGUNLUK", "SIPER-YAPIS-OZET", "SIPER-YAPIS-TANI", "GERI-CEKILME-TAKILI", "CQB-POZ", "TELSIZ-GRUP", "TEMAS-KES-YON", "YAPRAK", "YAPRAK-OZET", "YAPRAK-TANI", "YAPRAK-PERF", "YAPRAK-TEST", "GERI-CEKILME", "GERI-CEKILME-TAMAM", "TEMAS-KES-BASLA", "TEMAS-KES", "ATES-DESTEK", "ATIS-GUVENLIK",
         "ATES-HATTI", "SIKISMA", "DUVAR-KORUMA", "ARKA-GUVENLIK", "GRENADE-ATIS", "EL-BOMBASI", "EL-BOMBASI-TARAMA", "ATIS-TANI",
         "KOMUTAN-BEKLE", "KOMUTAN-FORM", "ROL-GOREV", "SIS", "TCCC", "SAHA", "BUDDY", "SIPER-ANALIZ", "DOKTRIN-PROFIL", "OLAY", "YIGILMA-NEDEN", "YIGILMA-COZ", "YIGILMA-BAYGIN", "YIGILMA-OZET", "TCCC-DURUS", "CQB-CEVIK", "CQB-CEVIK-OZET", "OZGUVEN", "OZGUVEN-OZET", "ISINLANMA", "STEALTH-SES", "EDEN-POZISYON", "POZISYON-SEC", "MEVZI-POZ", "CM-DEGIS", "HAVA-AA", "LAMBS-RPG", "ATES-HATTI-OZET", "BND-BASKI-YON", "BND-FORM-SALINIM", "BND-MG-YER", "TEHLIKE-ACIK"]
-BEKLENEN_SURUM = "v8.929"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
+BEKLENEN_SURUM = "v8.930"   # her surumde guncelle (karne SURUM satiri eski paket yuklu mu diye kontrol eder)
 NOISE = ("Bone ", "setHitPointDamage", "CAN_COLLIDE", "addWeaponWithAttachmentsCargoGlobal", "Destroy waypoint", "fnc_throwWeapon")
 
 def sn(t):
@@ -441,15 +441,12 @@ def kabul(path):
         ekle("UGL SIKLIGI", "VERI YOK", "UGL karari yok")
 
     # --- 8b) MANGALAR ARASI KOORDINASYON (v8.710; yalniz olcum: kac modul gercekten calisti)
-    ist = len([1 for l in L if "[HQ-ISTIHBARAT] " in l and "muhbir " in l])
     kan = len([1 for l in L if "[HQ-KANAT]" in l and "EMIR:" in l])
     des = len([1 for l in L if "[HQ-DESTEK]" in l and "EMIR" in l])
     des_t = len([1 for l in L if "[HQ-DESTEK]" in l and "EMIR" in l and "destek temasta:true" in l])
-    fei = len([1 for l in L if "[HQ-FEINT]" in l and "EMIR" in l])
-    tak = len([1 for l in L if "[HQ-TAKVIYE]" in l and "EMIR" in l])
     kom = len([1 for l in L if "[GAFIL]" in l and "BEKLEME BITTI" in l and "neden: komsu" in l])
     nd = [m.group(1) for l in L for m in [re.search(r"\[HQ-DESTEK-OZET\].*?(musait destek grubu yok:\d+)", l)] if m]
-    ekle("MANGALAR ARASI KOORD.", "BILGI", "istihbarat raporu %d | kanat emri %d | destek atesi emri %d (temasli B: %d) | feint %d | takviye %d | gafil KOMSU sinyali %d | destek 'musait' yok sayaci (son): %s" % (ist, kan, des, des_t, fei, tak, kom, nd[-1] if nd else "-"))
+    ekle("MANGALAR ARASI KOORD.", "BILGI", "kanat emri %d | destek atesi emri %d (temasli B: %d) | gafil KOMSU sinyali %d | destek 'musait' yok sayaci (son): %s" % (kan, des, des_t, kom, nd[-1] if nd else "-"))
 
     # --- 8d) CQB SESSIZLIK (v8.720): bot konusmasi, en yakin GERCEK dusman cqbSessizM icindeyken olmamali
     mM = [int(m.group(1)) for l in L for m in [re.search(r"CQB sessiz \(el isareti\) true / (\d+) m", l)] if m]
@@ -640,7 +637,7 @@ def kabul(path):
     if rko_ or rmu_:
         ekle("RPG: NEDEN KULLANILMADI (karar ozeti)", "KONTROL" if (rko_.get("izin_yok", 0) > 0 and rko_.get("emir", 0) == 0) else "BILGI",
              "aday %d | filtre %d | hedef bilinmiyor %d | IZIN YOK (yuklu roket piyadeye uygun degil + AP yok) %d | emir %d || AP muhimmat: birim %d, eklenen %d, yer yok %d, canta eklendi %d (v8.802+; izin yok yuksek + eklenen 0 ise: envanter / canta sorunu, 'RPG muhimmat: sirt cantasi' CBA acik olmali)" % (rko_.get("aday", 0), rko_.get("filtre", 0), rko_.get("hedef_bilinmiyor", 0), rko_.get("izin_yok", 0), rko_.get("emir", 0), len(rmu_), rme_, rmy_, rmc_))
-    # v8.929 RPG ATIS USTUNLUGU KAPISI: [RPG-KAPI] ACILDI / KAPANDI + karar ozeti ret_ustunluk / kapi_gecti
+    # v8.930 RPG ATIS USTUNLUGU KAPISI: [RPG-KAPI] ACILDI / KAPANDI + karar ozeti ret_ustunluk / kapi_gecti
     rkp_ = [l for l in L if "[RPG-KAPI] " in l]
     if rkp_ or rko_.get("ret_ustunluk", 0) or rko_.get("kapi_gecti", 0):
         seb_ = collections.Counter()
@@ -763,25 +760,17 @@ def kabul(path):
             if m_: hk_s.append(int(m_.group(1)))
         uzak_ = [x for x in hk_s if x > 150]
         ned_ = collections.Counter(("cekiliyor" if "grup cekiliyor" in l_ else "zaman asimi") for l_ in hk_i)
-        # v8.887 CAKISAN EMIR: ayni grup ayni saniyede hem kanat manevrasi hem feint emri aldi (RPT 719f4e6f: Alpha 1-2)
-        kan_g = set(); fei_g = set()
-        for l_ in L:
-            m_ = re.search(r'^\s*(\S+) "\[HQ-KANAT\] \w+ \| EMIR: .*?manevra (Alpha [\d-]+) ', l_)
-            if m_: kan_g.add((m_.group(1), m_.group(2)))
-            m_ = re.search(r'^\s*(\S+) "\[HQ-FEINT\] \w+ \| EMIR: .*?feint (Alpha [\d-]+) ', l_)
-            if m_: fei_g.add((m_.group(1), m_.group(2)))
-        cak_ = len(kan_g & fei_g)
-        ekle("HQ KANAT (emir / saldiri / iptal)", "KONTROL" if (uzak_ or cak_) else "BILGI", "EMIR %d | SALDIRI %d (kanat noktasina mesafe: %s; > 150 m olan %d, 0 olmali) | IPTAL %d (%s) | CAKISAN EMIR (ayni grup ayni saniyede KANAT + FEINT) %d (0 olmali) | KONTROL: IPTAL cok, SALDIRI az ise manevra unsurlari kanat noktasina varamiyor (hiz / arazi / cekilme)" % (hk_e, len(hk_s), hk_s or "-", len(uzak_), len(hk_i), dict(ned_) or "-", cak_))
+        ekle("HQ KANAT (emir / saldiri / iptal)", "KONTROL" if uzak_ else "BILGI", "EMIR %d | SALDIRI %d (kanat noktasina mesafe: %s; > 150 m olan %d, 0 olmali) | IPTAL %d (%s) | KONTROL: IPTAL cok, SALDIRI az ise manevra unsurlari kanat noktasina varamiyor (hiz / arazi / cekilme)" % (hk_e, len(hk_s), hk_s or "-", len(uzak_), len(hk_i), dict(ned_) or "-"))
     else:
         ekle("HQ KANAT (emir / saldiri / iptal)", "VERI YOK", "[HQ-KANAT] yok (kanat emri verilmedi; musait + >= 4 kisilik grup ve sabit temasli istek sahibi gerekir)")
 
-    # v8.929 KANAT BASKI KONUM DEGISIMI: [KANAT-BASKI] YER DEGISTI / YER BULUNAMADI
+    # v8.930 KANAT BASKI KONUM DEGISIMI: [KANAT-BASKI] YER DEGISTI / YER BULUNAMADI
     ybs_ = [l for l in L if "[KANAT-BASKI] " in l and "YER DEGISTI" in l]
     ybn_ = [l for l in L if "[KANAT-BASKI] " in l and "YER BULUNAMADI" in l]
     if ybs_ or ybn_:
         yba_ = [int(m_.group(1)) for l_ in ybs_ for m_ in [re.search(r"baskici (\d+)", l_)] if m_]
         ekle("KANAT BASKI KONUM DEGISIMI (kanatBaskiYerDegistir)", "BILGI", "yer degisti %d (sonra ates hatti acik baskici > 0: %d, 0 kalan: %d) | yer bulunamadi %d | HEDEF: yer degisenlerde hatti acik baskici > 0" % (len(ybs_), len([1 for x_ in yba_ if x_ > 0]), len([1 for x_ in yba_ if x_ == 0]), len(ybn_)))
-    # v8.929 HQ KANAT IZI: emirden 30 / 90 sn sonra manevra grubunun durumu ([HQ-KANAT-IZ])
+    # v8.930 HQ KANAT IZI: emirden 30 / 90 sn sonra manevra grubunun durumu ([HQ-KANAT-IZ])
     iz_ = [l for l in L if "[HQ-KANAT-IZ] " in l]
     if iz_:
         iz90 = []
@@ -797,7 +786,7 @@ def kabul(path):
             adm_ = len([1 for l_ in L if "[HQ-KANAT] " in l_ and "EMIR:" in l_ and "aday musait" in l_])
             bek_y = len([1 for l_ in L if "[HQ-KANAT-BEKCI]" in l_ and "YENILENDI" in l_])
             bek_i = len([1 for l_ in L if "[HQ-KANAT-BEKCI]" in l_ and "IPTAL" in l_])
-            ekle("HQ KANAT IZI (t+90 sn)", "KONTROL" if (dur_ or uz_) else "GECTI", "ornek %d | duran (hiz < 1 km/sa) %d | noktaya YAKLASMAYAN (mesafe emirdekinden buyuk/esit) %d | karar dagilimi %s | bekci (hqKanatBekci): yenilendi %d, erken iptal %d | manevra aday: musait %d, gevsek (temasli) %d (v8.929+) | HEDEF: duran ve yaklasmayan 0" % (len(iz90), dur_, uz_, kr_, bek_y, bek_i, adm_, adg_))
+            ekle("HQ KANAT IZI (t+90 sn)", "KONTROL" if (dur_ or uz_) else "GECTI", "ornek %d | duran (hiz < 1 km/sa) %d | noktaya YAKLASMAYAN (mesafe emirdekinden buyuk/esit) %d | karar dagilimi %s | bekci (hqKanatBekci): yenilendi %d, erken iptal %d | manevra aday: musait %d, gevsek (temasli) %d (v8.930+) | HEDEF: duran ve yaklasmayan 0" % (len(iz90), dur_, uz_, kr_, bek_y, bek_i, adm_, adg_))
     # v8.896 GRUP ICI KANAT: [GRUP-IC-KANAT] BOLUNDU / BIRLESTI (CBA grupIciKanat)
     gb_ = [l_ for l_ in L if "[GRUP-IC-KANAT] BOLUNDU" in l_]
     gr_ = [l_ for l_ in L if "[GRUP-IC-KANAT] BIRLESTI" in l_]
@@ -805,7 +794,7 @@ def kabul(path):
         ekle("GRUP ICI KANAT (bolunme / birlesme)", "KONTROL" if len(gb_) > len(gr_) + 1 else "BILGI", "BOLUNDU %d | BIRLESTI %d | KONTROL: bolunen > birlesen ise tim ebeveyne donmedi (sonra YETIM / BUDDY / grup sayisi telemetrisine bak); [HQ-KANAT] SALDIRI / IPTAL ile birlikte oku" % (len(gb_), len(gr_)))
     else:
         ekle("GRUP ICI KANAT (bolunme / birlesme)", "VERI YOK", "[GRUP-IC-KANAT] yok (CBA grupIciKanat kapali ya da kanat istegi / >= grupIciKanatMin saglikli asker yok)")
-    # v8.929 ATES ETMEYEN ASKER: [ATESSIZ-OZET] 60 sn: uygun N | atessiz M (P %) | nedenler [k=v, ...]
+    # v8.930 ATES ETMEYEN ASKER: [ATESSIZ-OZET] 60 sn: uygun N | atessiz M (P %) | nedenler [k=v, ...]
     at_l = [l_ for l_ in L if "[ATESSIZ-OZET] " in l_]
     if at_l:
         uy_ = at_ = 0
@@ -826,19 +815,19 @@ def kabul(path):
         kil_ = nd_.get("GORUNUR + taktik kilidi", 0)
         ser_ = sum(v_ for k_, v_ in nd_.items() if k_.startswith("GORUNUR-AMA-ATMIYOR"))
         mot_ = sum(v_ for k_, v_ in nd_.items() if k_.startswith(("gorus yok", "yeniden doldurma")))
-        eski_ = nd_.get("taktik kilidi", 0)   # v8.929 siniflamasi (kilit gorunurlukten once bakiliyordu)
+        eski_ = nd_.get("taktik kilidi", 0)   # v8.930 siniflamasi (kilit gorunurlukten once bakiliyordu)
         oran_ = (100.0 * at_ / uy_) if uy_ else 0.0
         mod_oran_ = (100.0 * (kap_ + kil_ + ser_) / at_) if at_ else 0.0
         if uy_ < 30:
             durum_ = "VERI YOK"
-        elif mod_oran_ > 25 or (100.0 * eski_ / max(at_, 1)) > 25:   # eski_: v8.929 paketi 'taktik kilidi' = gorunurluk ayrilmamis, belirsiz
+        elif mod_oran_ > 25 or (100.0 * eski_ / max(at_, 1)) > 25:   # eski_: v8.930 paketi 'taktik kilidi' = gorunurluk ayrilmamis, belirsiz
             durum_ = "KONTROL"
         else:
             durum_ = "GECTI"
-        ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", durum_, "uygun ornek %d | ates etmeyen %d (%%%.0f) | TASARIM GEREGI (tedavi / geri cekilme / kosucu) %d | MOTOR (gorus yok / reload) %d | MOD KAPISI (ates yasagi / hedef alma kapali) %d | GORUNUR + TAKTIK KILIDI %d | GORUNUR-AMA-ATMIYOR (serbest) %d | (v8.929 'taktik kilidi' siniflamasi %d) | neden dagilimi: %s | HEDEF: (mod kapisi + gorunur kilitli + gorunur serbest) <= %%25 ates etmeyenin" % (uy_, at_, oran_, tas_, mot_, kap_, kil_, ser_, eski_, ", ".join("%s=%d" % (k_, v_) for k_, v_ in sorted(nd_.items(), key=lambda x: -x[1]))))
+        ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", durum_, "uygun ornek %d | ates etmeyen %d (%%%.0f) | TASARIM GEREGI (tedavi / geri cekilme / kosucu) %d | MOTOR (gorus yok / reload) %d | MOD KAPISI (ates yasagi / hedef alma kapali) %d | GORUNUR + TAKTIK KILIDI %d | GORUNUR-AMA-ATMIYOR (serbest) %d | (v8.930 'taktik kilidi' siniflamasi %d) | neden dagilimi: %s | HEDEF: (mod kapisi + gorunur kilitli + gorunur serbest) <= %%25 ates etmeyenin" % (uy_, at_, oran_, tas_, mot_, kap_, kil_, ser_, eski_, ", ".join("%s=%d" % (k_, v_) for k_, v_ in sorted(nd_.items(), key=lambda x: -x[1]))))
     else:
         ekle("ATES ETMEYEN ASKER (temasta, dusman <= 250 m, 20 sn ates yok)", "VERI YOK", "[ATESSIZ-OZET] yok (CBA atessizTani kapali ya da temasli + bilinen dusman <= 250 m asker yok)")
-    # v8.929 BOUNDING SAGLIGI: [BND-BASLA] / [BND-CIKIS] / [BND-BITTI] eslestirilir (grup basina); kanat: [BND-KANAT-BITTI] acisi, [KANAT-BASKI] ates eden
+    # v8.930 BOUNDING SAGLIGI: [BND-BASLA] / [BND-CIKIS] / [BND-BITTI] eslestirilir (grup basina); kanat: [BND-KANAT-BITTI] acisi, [KANAT-BASKI] ates eden
     def _bt(x_):
         h_, m2_, s2_ = x_.split(":")
         return int(h_) * 3600 + int(m2_) * 60 + int(s2_)
@@ -859,7 +848,7 @@ def kabul(path):
             bo_.append((int(m_.group(3)), sure_, (h0_ - md_) if md_ < 1e6 else None, bc_.pop(m_.group(2), None)))
     kb_ = [l_ for l_ in L if "[BND-KANAT-BITTI] " in l_]
     ka_ = [int(m_.group(1)) for m_ in (re.search(r'kanat acisi (\d+) derece', l_) for l_ in kb_) if m_]
-    kn_ = collections.Counter(m_.group(1) for m_ in (re.search(r'\| neden: ([^|]+?) \|', l_) for l_ in kb_) if m_)   # v8.929: kanat bitis nedenleri
+    kn_ = collections.Counter(m_.group(1) for m_ in (re.search(r'\| neden: ([^|]+?) \|', l_) for l_ in kb_) if m_)   # v8.930: kanat bitis nedenleri
     kp_ = [l_ for l_ in L if "[KANAT-BASKI] " in l_ and "KURULDU" in l_]
     kp0_ = [l_ for l_ in kp_ if "son 5 sn'de ates eden 0)" in l_]
     if len(bo_) >= 1:
@@ -884,7 +873,7 @@ def kabul(path):
             n_, statistics.median(cy_), 100.0 * sum(1 for c_ in cy_ if c_ <= 2) / n_, statistics.median(su_),
             ("%.0f" % statistics.median(kz_)) if kz_ else "-", yak_, yok_, kes_,
             ", ".join("%s=%d" % (k2_, v2_) for k2_, v2_ in collections.Counter(cmd_).most_common(4)) or "-",
-            len(ka_), kan0_, (", ".join("%s=%d" % (k3_, v3_) for k3_, v3_ in kn_.most_common(3)) or "yok (v8.929 oncesi)"), len(kp_), ates0_, (" | SORUN: " + "; ".join(sor_)) if sor_ else ""))
+            len(ka_), kan0_, (", ".join("%s=%d" % (k3_, v3_) for k3_, v3_ in kn_.most_common(3)) or "yok (v8.930 oncesi)"), len(kp_), ates0_, (" | SORUN: " + "; ".join(sor_)) if sor_ else ""))
     else:
         ekle("BOUNDING SAGLIGI (ates-manevra)", "VERI YOK", "[BND-BASLA] / [BND-BITTI] eslesen bounding oturumu yok (temasli, >= 4 kisilik grup ve bounding karari gerekir)")
     # v8.886 KOORD-ASINMA: asinan grubun yakin dost gruplari o sirada ne yapiyordu
@@ -1392,16 +1381,12 @@ def karne(path):
     ekle("ROE (SIVIL / DOST KORUMASI)", "OK" if (not ri) else "KONTROL", ("ihlal yok" if not ri else "%d ihlal (sivil: %d) - ornek: %s" % (len(ri), len([1 for l in ri if "(CIVILIAN)" in l]), re.sub(r"^.*\[ROE-IHLAL\] ", "", ri[0])[:120])))
     sd = [l for l in L if "[SON-DIRENIS]" in l and "BASLADI" in l]
     ekle("SON DIRENIS (KALE)", "OK" if sd else "YOK", ("%d kale savunmasi, bitis: %s" % (len(sd), [re.search(r"neden:([^|]+)", l).group(1).strip() for l in L if "[SON-DIRENIS]" in l and "BITTI" in l][:3])) if sd else "<= 3 asker son care olmadi")
-    hqt = [l for l in L if "[HQ-TAKVIYE]" in l]
-    hqm = [l for l in L if "[HQ-MEDEVAC]" in l]
     hqb = [l for l in L if "[HQ-TAHTA]" in l]
-    hqf = [l for l in L if "[HQ-FEINT]" in l]
     hqk = [l for l in L if "[HQ-KANAT]" in l and "EMIR" in l]
     hqs = [l for l in L if "[HQ-KANAT]" in l and "SALDIRI" in l]
-    hqi = [l for l in L if "[HQ-ISTIHBARAT]" in l]
     hqmod = [l for l in L if "[HQ-MODUL]" in l]
     ekle("KUMANDA (HQ)", "OK" if hqmod else ("KONTROL" if any("[HQ] kumanda" in l for l in L) else "KONTROL"),
-         ("modul: %s | tahta:%d takviye:%d kanat emri:%d (saldiri:%d) istihbarat bildirimi:%d medevac:%d" % (hqmod[-1].split("[HQ-MODUL]")[1].strip()[:60], len(hqb), len(hqt), len(hqk), len(hqs), len(hqi), len(hqm))) if hqmod else "Zeus 'ELITE Kumanda (HQ)' modulu yerlestirilmemis (kumanda KAPALI — beklenen)" )
+         ("modul: %s | tahta:%d kanat emri:%d (saldiri:%d)" % (hqmod[-1].split("[HQ-MODUL]")[1].strip()[:60], len(hqb), len(hqk), len(hqs))) if hqmod else "Zeus 'ELITE Kumanda (HQ)' modulu yerlestirilmemis (kumanda KAPALI — beklenen)" )
     ekle("RETREAT TOPARLANMA", "OK" if any("[GERI-CEKILME-TOPLAN]" in l for l in L) else "YOK", "%d toparlanma" % len([1 for l in L if "[GERI-CEKILME-TOPLAN]" in l and "toparlanma:" not in l and "geri acildi" not in l]))
     tb = [l for l in L if "[TOPLAN]" in l and "BASLA" in l]
     tr = [l for l in L if "[TOPLAN-RAPOR]" in l]
@@ -1878,9 +1863,6 @@ def tani(path):
     th = [l for l in L if '"[TANK-HASAR]' in l]
     print("-- TANK ATIS / HASAR (v8.279): %d atis logu, %d hasar logu --" % (len(ta), len(th)))
     for v in (ta[:6] + th[:8]): print("  ", v.split('" ', 1)[-1][:250])
-    tpa = [l for l in L if '"[TOPCU-ATIS]' in l or '"[TOPCU-TEST]' in l]
-    print("-- TOPCU (v8.287): %d [TOPCU-ATIS] / [TOPCU-TEST] satiri --" % len(tpa))
-    for v in tpa[:12]: print("  ", v.split('" ', 1)[-1][:300])
     dy = [l for l in L if '"[DRON-YON]' in l]
     da = [l for l in L if '"[DRON-ATES]' in l]
     td = [l for l in L if '"[TANK-DRON]' in l]
@@ -1888,11 +1870,10 @@ def tani(path):
     print("-- DRON TEPKISI (v8.280): [DRON-YON] %d | [DRON-ATES] %d | [TANK-DRON] %d | [DRON-SAKLAN] %d --" % (len(dy), len(da), len(td), len(dsk)))
     for v in (dy[:3] + da[:3] + td[:4] + dsk[:3]): print("  ", v.split('" ', 1)[-1][:260])
     pt = [l for l in L if '"[PUSU-TEPKI]' in l]
-    pc = [l for l in L if '"[PUSU-CAGRI]' in l or '"[DRON-KARSI-ATES]' in l]
     ik = [l for l in L if '"[ISTIKSAF]' in l]
     tb = [l for l in L if '"[TESLIM-BIREY]' in l]
-    print("-- PUSU / GERILLA (v8.307-308): [PUSU-TEPKI] %d | cagri atesi ([PUSU-CAGRI] / [DRON-KARSI-ATES]) %d | [ISTIKSAF] %d | [TESLIM-BIREY] %d --" % (len(pt), len(pc), len(ik), len(tb)))
-    for v in (pt[:4] + pc[:4] + ik[:4] + tb[:4]): print("  ", v.split('" ', 1)[-1][:280])
+    print("-- PUSU / GERILLA (v8.307-308): [PUSU-TEPKI] %d | [ISTIKSAF] %d | [TESLIM-BIREY] %d --" % (len(pt), len(ik), len(tb)))
+    for v in (pt[:4] + ik[:4] + tb[:4]): print("  ", v.split('" ', 1)[-1][:280])
     pat = [l for l in L if '"[PATLAYICI]' in l]
     pod = [l for l in L if '"[PATLAYICI-OZET]' in l]
     print("-- PATLAYICI (v8.310): %d atis | %d ozet (yontem: FAT = fireAtTarget calisti, FWF = forceWeaponFire, 'YOK' = calismadi) --" % (len(pat), len(pod)))
@@ -1901,9 +1882,6 @@ def tani(path):
     aho = [l for l in L if '"[ATES-HAREKET-OZET]' in l]
     print("-- ATES VE HAREKET (v8.317): %d grup satiri | %d ozet (rush / 'b' / siperli nokta yok / takas) --" % (len(ah), len(aho)))
     for v in (ah[:5] + aho[-2:]): print("  ", v.split('" ', 1)[-1][:280])
-    av = [l for l in L if '"[DRON-AVI]' in l]
-    print("-- DRON OPERATORU AVI (v8.320): %d [DRON-AVI] satiri (devriye gonderildi / bitti) --" % len(av))
-    for v in av[:6]: print("  ", v.split('" ', 1)[-1][:300])
     zn = [l for l in L if '"[PLAN-ZINCIR]' in l or '"[PLAN-TUT]' in l]
     print("-- HEDEF ZINCIRI / TUT (v8.214, v8.324): %d [PLAN-ZINCIR] / [PLAN-TUT] satiri --" % len(zn))
     for v in zn[:8]: print("  ", v.split('" ', 1)[-1][:300])
@@ -1911,38 +1889,14 @@ def tani(path):
     pg = [l for l in L if '"[PLAN-GRUP-BOS]' in l]
     print("-- TANK PLANA ALINDI / ALINMADI (v8.325): %d [PLAN-ARAC][TANK] satiri | %d [PLAN-GRUP-BOS] (liste erken bosaldi) --" % (len(pa), len(pg)))
     for v in (pa[:6] + pg[:3]): print("  ", v.split('" ', 1)[-1][:300])
-    dg = [l for l in L if '"[DRON-GOZLEM]' in l]
-    print("-- DRON GOZLEMCISI (v8.336): %d [DRON-GOZLEM] satiri (talep / hazir dron / gozlemci asker / gozlemci yok) --" % len(dg))
-    for v in dg[:8]: print("  ", v.split('" ', 1)[-1][:300])
-    dt = [l for l in L if '"[DRON-TOPCU]' in l]
-    dtc = [l for l in dt if "CAGRI" in l]
-    dta = [l for l in dt if "ADJUST " in l and "SPLASH" in l]
-    dte = [l for l in dt if "ETKI ATESI" in l or "REPEAT" in l]
-    dts = [l for l in dt if "SON (END OF MISSION)" in l]
-    dto = [l for l in L if '"[DRON-TOPCU-OZET]' in l]
-    tz = [l for l in L if '"[TACIZ]' in l]
-    kg = [l for l in L if "ATMADI (kitap emniyeti)" in l or "(NFA)" in l]
-    print("-- DRON GOZLEMLI TOPCU + TACIZ (v8.338): %d [DRON-TOPCU] | cagri %d | adjust/splash %d | etki/repeat %d | gorev sonu %d | %d [TACIZ] | %d kitap-emniyeti/NFA reddi | %d ozet --" % (len(dt), len(dtc), len(dta), len(dte), len(dts), len(tz), len(kg), len(dto)))
-    for v in (dtc[:3] + dta[:6] + dte[:3] + dts[:4] + tz[:5] + kg[:4] + dto[-2:]): print("  ", v.split('" ', 1)[-1][:340])
     sb = [l for l in L if '"[SIS-BUTCE]' in l]
     se = [l for l in L if '"[SIS-EKONOMI]' in l]
     print("-- SIS BUTCESI (v8.330): %d [SIS-BUTCE] ret | %d [SIS-EKONOMI] atlanan --" % (len(sb), len(se)))
     for v in sb[:8]: print("  ", v.split('" ', 1)[-1][:260])
-    ie = [l for l in L if '"[IHA-ETKI]' in l]
-    print("-- FPV-AT ETKISI (v8.329): %d [IHA-ETKI] (hedef hasar / parcalar > 0.3 / canMove canFire) --" % len(ie))
-    for v in ie[:8]: print("  ", v.split('" ', 1)[-1][:300])
     uk = [l for l in L if '"[ARAC-UNSTUCK]' in l and "KADEME" in l]
     uo = [l for l in L if '"[ARAC-UNSTUCK-OZET]' in l]
     print("-- ARAC UNSTUCK (v8.328): %d kademe satiri | %d ozet --" % (len(uk), len(uo)))
     for v in (uk[:8] + uo[-2:]): print("  ", v.split('" ', 1)[-1][:300])
-    dm = [l for l in L if '"[IHA-DUMAN]' in l]
-    og = [l for l in L if '"[OTO-GARNIZON]' in l]
-    ka = [l for l in L if '"[DRON-KARSI-ATES]' in l]
-    dv = [l for l in L if '"[DRON-AVI]' in l and "devriye cikmadi" in l]
-    print("-- v8.327: %d [IHA-DUMAN] (kilit / kor dalis) | %d [OTO-GARNIZON] | %d [DRON-KARSI-ATES] (eminlik) | %d 'devriye cikmadi' nedeni --" % (len(dm), len(og), len(ka), len(dv)))
-    for v in (dm[:4] + og[:6] + ka[:3] + dv[:2]): print("  ", v.split('" ', 1)[-1][:320])
-    ds = [l for l in L if "[IHA-DALIS]" in l and "dalis basladi" in l]
-    print("-- IHA-DALIS: 'dalis basladi' %d kez (v8.279 sonrasi sortide ~1 olmali; >5 = dalis yine her adimda iptal ediliyor) --" % len(ds))
     au = [l for l in L if '"[ATIS-USTUNLUK]' in l]
     auo = [l for l in L if '"[ATIS-USTUNLUK-OZET]' in l]
     print("-- ATIS USTUNLUGU (v8.355): %d [ATIS-USTUNLUK] (grup bazli ilk emir) | %d ozet --" % (len(au), len(auo)))
@@ -1967,14 +1921,8 @@ def tani(path):
     ec = [l for l in L if '"[ELIT-COVER]' in l]
     yt = [l for l in L if '"[YETIM-TOPLA]' in l]
     pl = [l for l in L if '"[PEEL]' in l]
-    sl = [l for l in L if '"[SIHA-LAZER]' in l]
-    print("-- v8.365 CANLANDIRILAN OLU KOD: %d [ELIT-COVER] (findCover bos -> raycast yedegi) | %d [YETIM-TOPLA] (liderden kopuk asker doFollow) | %d [PEEL] (kademeli cekilme karari) | %d [SIHA-LAZER] (LG atisi: %d BDA imha) --" % (len(ec), len(yt), len(pl), len(sl), len([l for l in sl if "IMHA" in l and "BDA" in l])))
-    for v in (ec[:5] + yt[:5] + pl[:3] + sl[:6]): print("  ", v.split('" ', 1)[-1][:300])
-    iu = [l for l in L if '"[IHA-UCAK]' in l]
-    iek = [l for l in L if '"[IHA-ENVANTER]' in l and "kategori" in l]
-    isg = [l for l in L if '"[IHA-SORTI]' in l and ("UCAK gozlem" in l or "gozlem devriyesi bitti" in l or "kategori" in l)]
-    print("-- v8.363 VANILLA / MOD IHA: %d [IHA-UCAK] (ucak havadan baslatma / hiz) | %d [IHA-ENVANTER] kategorili sinif (UCAK %d / HELI %d / KARA %d) | %d gozlem satiri --" % (len(iu), len(iek), len([l for l in iek if "kategori UCAK" in l]), len([l for l in iek if "kategori HELI" in l]), len([l for l in iek if "kategori KARA" in l]), len(isg)))
-    for v in (iu[:4] + isg[:6]): print("  ", v.split('" ', 1)[-1][:300])
+    print("-- v8.365 CANLANDIRILAN OLU KOD: %d [ELIT-COVER] (findCover bos -> raycast yedegi) | %d [YETIM-TOPLA] (liderden kopuk asker doFollow) | %d [PEEL] (kademeli cekilme karari) --" % (len(ec), len(yt), len(pl)))
+    for v in (ec[:5] + yt[:5] + pl[:3]): print("  ", v.split('" ', 1)[-1][:300])
     ed = [l for l in L if '"[EDEN]' in l]
     print("-- v8.362 3DEN: %d [EDEN] satiri (modul calistirma / red nedeni) --" % len(ed))
     for v in ed[:12]: print("  ", v.split('" ', 1)[-1][:300])
@@ -1989,9 +1937,6 @@ def tani(path):
     tg = [l for l in L if '"[TCCC-GITGEL]' in l]
     print("-- v8.358: %d [TESLIM-ANIM] (zorlandi: %d) | %d [TCCC-GITGEL] (hekim geri savruldu) --" % (len(ta), len([l for l in ta if "zorlandi: true" in l]), len(tg)))
     for v in (ta[:5] + tg[:5]): print("  ", v.split('" ', 1)[-1][:300])
-    idn = [l for l in L if '"[IHA-DONUS]' in l]
-    print("-- IHA EVE DONUS (v8.356): %d [IHA-DONUS] (eve donuyor / yere kondu / YENIDEN HAVALANDI / bitti) | %d 'KOR DALIS' --" % (len(idn), len([l for l in dm if "KOR DALIS" in l])))
-    for v in idn[:8]: print("  ", v.split('" ', 1)[-1][:300])
     co = [l for l in L if '"[CEPHANE-OYUNCU]' in l]
     bm = [l for l in L if '"[ACIK-SIPER]' in l and "bina" in l]
     bp = [l for l in L if '"[BINA-PENCERE]' in l]

@@ -74,7 +74,7 @@ lambs_danger_onUcusStarted = true;
     };
 
     // ---------------------------------------------------------------- 2 AYAR
-    private _ayarAd = ["lambs_danger_orphanOff", "lambs_danger_fireLineOn", "lambs_danger_atisUstunlugu", "lambs_danger_ihaUcakIrtifa", "lambs_danger_ihaUcakHavadan", "lambs_danger_bastirmaYogunluk"];
+    private _ayarAd = ["lambs_danger_orphanOff", "lambs_danger_fireLineOn", "lambs_danger_atisUstunlugu", "lambs_danger_bastirmaYogunluk"];
     (format ["AYAR | %1", _ayarAd apply { format ["%1=%2", _x select [13, (count _x) - 13], missionNamespace getVariable [_x, "yok"]] }]) call _L;
 
     // ---------------------------------------------------------------- 3 GRUPLAR

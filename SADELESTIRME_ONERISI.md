@@ -3,6 +3,13 @@
 Durum: yeni dal acildi, KOD DEGISMEDI. Bu dosya onayiniz icin bir liste. Onaylanan maddeler uygulanir, onaylanmayanlar kalir.
 Olcu: 354 fonksiyon dosyasi, 47.063 satir SQF, 776 CBA kaydi (587 taraf varyantsiz). Satir / CBA sayilari kabaca.
 
+## UYGULAMA DURUMU (v8.930, dal claude/sadelestirme-v9)
+
+ONAYLANAN ve UYGULANAN: B1 (UAV / dron gonderme + topcu LG + Zeus / Eden 'IHA Gorevi' modulleri), C1 (HQ takviye / medevac / feint / istihbarat), D1 (`topcu*` 13 fonksiyon + Zeus 'Topcu TEST'), A1 (14 stale PREP satiri), A6'nin `perfBisect` + `modUyum` kismi, yetim kalan `foHakim`. C0: HQ cekirdek + `hqEmir` + `hqKanat` + `hqDestek` KALDI (gruplar arasi sicrama). Grup ici kanat KALDI. ihaTip KALDI (dron tavri / FPV hasar B2 icin gerekli).
+Toplam: 39 dosya silindi, 32 CBA kaydi (+ 298 preset satiri) kalkti, 5 cagiran duzeltildi (dronTepki, pusuTepki, komutanPlanKapi, tccc, hq) + Zeus / Eden Kumanda secenekleri.
+UYGULANMADI (onay yok / yanlis alarm): B2, C2, D2, D4, D5, D6, F, G (cache uyumu); A2 ve A3: statik tarayici YANLIS ALARM verdi (`esik_*` bilgiEsik tarafindan dinamik okunuyor; `aktif*`, `doktrin*`, `pusuCagriAktif`, `dronAviAktif` tablo / dongu ile kaydediliyor) - bu iki madde onerimden geri cekildi. A3 / A4 / A5'in gercek yetimleri tek tek dogrulanmadan SILINMEDI.
+Dogrulama: HEMTT hata 0, tanimsiz fonksiyon referansi 0 (baz ile ayni), yeni yetim fonksiyon 0, parantez dengesi (XEH_PREP, config.cpp, CfgVehicles*, edenler) baz ile ayni, tutarlilik 0 hata 0 uyari, karne 4 modda 5 RPT'de calisti (traceback 0).
+
 ## 0. Karar gerektiren tek belirsizlik
 
 "LAMBS koordinasyonu istemiyorum" ile "gruplar arasi sicrama kalsin" ayni dosyalarda yasiyor: gruplar arasi sicrama (bir grup ilerler, digeri destek verir / kanada gider) kodda yalniz HQ modulleri ile var (`hq`, `hqEmir`, `hqKanat`, `hqDestek`). Bounding'in kendi icindeki FSE / MVR / RES sicramasi ise grup ici ve HQ'dan bagimsiz.

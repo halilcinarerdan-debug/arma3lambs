@@ -27,11 +27,7 @@ class GVAR(EdenKumanda): Module_F {
     isDisposable = 0;
     class Attributes: AttributesBase {
         E_BOOL(edKumAktif,"Kumanda aktif","Kapali: kumanda hicbir sey yapmaz. Acik: gruplar arasi koordinasyon calisir.","true")
-        E_BOOL(edKumIstihbarat,"Istihbarat paylasimi","Bir grubun gordugu dusman telsiz menzilindeki 1500 m diger gruplara bildirilir.","true")
-        E_BOOL(edKumTakviye,"Takviye","Zor durumdaki gruba musait 1-2 grup yardima gider.","true")
         E_BOOL(edKumKanat,"Kanat manevrasi","Temasta sabit bir gruba ikinci grup dusmanin kanadindan hucum eder.","true")
-        E_BOOL(edKumFeint,"Feint","Kanat manevrasina destek: sinirli hedefli yanilticisi saldiri.","true")
-        E_BOOL(edKumMedevac,"Medevac","Hekimi olmayan gruba hekim gonderir. Yalniz ACE saglik sisteminde anlamli.","false")
         E_BOOL(edKumUpstream,"LAMBS dynamic reinforcement kapat","Acik: LAMBS in kendi takviye sistemi kapatilir; takviyeyi yalniz kumanda yapar.","true")
         class ModuleDescription: ModuleDescription {};
     };
@@ -66,36 +62,6 @@ class GVAR(EdenGorevAta): Module_F {
     };
 };
 
-// ---------------------------------------------------------------------------------------------------------------------------------------------------
-// 8) IHA GOREVI - baglanan IHA (dron) ve opsiyonel operator asker
-// ---------------------------------------------------------------------------------------------------------------------------------------------------
-class GVAR(EdenIha): Module_F {
-    author = "ELITE fork";
-    _generalMacro = QGVAR(EdenIha);
-    scope = 2;
-    scopeCurator = 0;
-    displayName = "ELITE IHA Gorevi (3DEN)";
-    icon = "\A3\ui_f\data\igui\cfg\simpleTasks\types\scout_ca.paa";
-    category = "lambs_danger_elite_cat";
-    function = QFUNC(edenIha);
-    functionPriority = 1;
-    isGlobal = 0;
-    isTriggerActivated = 0;
-    isDisposable = 0;
-    class Attributes: AttributesBase {
-        E_COMBO(edIhaGorev,"Gorev","Sorti: IHA kendi basina hedef secer ve saldirir. Gozlem: modul konumu etrafinda devriye.","0",E_V(0,"Sorti otomatik hedef") E_V(1,"Gozlem devriyesi") E_V(2,"Gorevi KALDIR"))
-        E_COMBO(edIhaTur,"Tur","Otomatik: sinif adindan tahmin.","0",E_V(0,"Otomatik") E_V(1,"FPV-AT zirh avcisi") E_V(2,"FPV-AP personel") E_V(3,"BOMBA Mavic") E_V(4,"GOZLEM"))
-        E_COMBO(edIhaTaraf,"Taraf","Otomatik: operatorun ya da arac sinifinin tarafi.","0",E_V(0,"Otomatik") E_V(1,"BLUFOR") E_V(2,"OPFOR") E_V(3,"INDEP"))
-        E_NUM(edIhaMenzil,"Menzil m","Kalkis noktasindan hedefe en fazla bu kadar.","3000")
-        E_NUM(edIhaYar,"Gozlem yaricapi m","Gozlem devriyesinde modul konumu etrafinda (ucak tipi: daire yaricapi, en az 500 m).","300")
-        E_NUM(edIhaSure,"Gozlem suresi dk","Yalniz Gozlem devriyesi. 0 = CBA ayari Gozlem IHA suresi (varsayilan 20 dk).","0")
-        E_COMBO(edIhaOp,"Operator bagi","Baglanan asker operatordur. Operator olunce dron kontrolu kaybeder ve duser.","0",E_V(0,"Bagsiz") E_V(1,"Operator olunce dron duser") E_V(2,"Hedefe kilitliyse dalar"))
-        class ModuleDescription: ModuleDescription {};
-    };
-    class ModuleDescription: ModuleDescription {
-        description = "SYNC ile bir IHA (dron) ve istege bagli operator askere baglayin. Modul konumu gozlem merkezidir. Gozlem icin Gorev = Gozlem devriyesi: quad / helikopter tipi (Darter, Pelican) rastgele noktalara, ucak tipi (Greyhawk, Ababil, Falcon, Sentinel) daire cizerek ucar.";
-    };
-};
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------
 // 9) CATISMA POZISYONU (v8.385) - senaryoda ELLE yerlestirilen cover / mevzi / bina ici / cati / gecis noktasi; bagimsiz (SYNC YOK)

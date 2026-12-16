@@ -1,10 +1,10 @@
 # LAMBS Danger ELITE (sade-waypoint) — CBA Ayarları Kullanım Kılavuzu
 
-Sürüm: v8.929 · Preset: `CBA_LAMBS_Danger_v8.929.txt` · 777 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
+Sürüm: v8.930 · Preset: `CBA_LAMBS_Danger_v8.930.txt` · 748 CBA ayarı · Tüm ayarlar oyunda **CBA → Eklenti Ayarları → LAMBS Danger** altında. Oyun içinde her ayarın açıklaması ipucu metninde de yazıyor.
 
 ## 1. Preset nasıl kullanılır
 
-1. `CBA_LAMBS_Danger_v8.929.txt` dosyasını indirin.
+1. `CBA_LAMBS_Danger_v8.930.txt` dosyasını indirin.
 2. CBA Ayarları → ilgili sekmede **Preset / İçe aktar** (ya da dosyadaki `force lambs_danger_… = değer;` satırlarını tek tek girin).
 3. Sunucuda `force` satırları istemci ayarını ezer; tek oyunculu testte oyuna yeniden başlamak gerekmez (görev yeniden başlatın).
 4. Bir ayarı kapatıp açarak etkisini RPT'deki ilgili `[...]` logundan doğrulayın (aşağıda her bölümde yazılı).
@@ -166,7 +166,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `teslimV1` | Teslim olma AKTIF (ana anahtar) | açık/kapalı | açık | Kapaliyken hicbir taraf teslim olmaz (sonuna kadar savasir). |
 | `teslimWest` | Teslim: BLUFOR (west) | açık/kapalı | açık | Isaretli degilse BLUFOR gruplari teslim olmaz (fraksiyon 'Acik' listesi bunu ezer). |
 
-### ELITE siper (473 ayar)
+### ELITE siper (471 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
@@ -343,7 +343,6 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hizliFarkS` | Hizli fark etme: taban gorme suresi (sn) | 0.2–3 | 0.5 | v8.727. Yakin ve acik gorunen oyuncu icin fark etme suresi tabani (esik = taban x (0.5 + mesafe / menzil) / gorunurluk; yatik hareketsiz x2). Varsayilan 0.5; kucuk = daha tepkili. |
 | `hizliFarkSeviye` | Hizli fark etme: bilgi seviyesi | 0.5–4 | 1.5 | v8.727. Fark edince verilen knowsAbout (reveal): 1.5 = konumu yaklasik bilir, motor hedef alir / ates eder; 4 = tam konum (onerilmez). |
 | `hqDestekTemasli` | Destek atesi: temasli ama bosta grup da destek unsuru olabilsin | açık/kapalı | açık | v8.711 (mangalar arasi koordinasyon). Acik (varsayilan): yogun carpismada tum mangalar ayni anda temasta oldugu icin 'musait destek grubu yok' diyip destek atesi hic kurulmuyordu (3 RPT'de 0 emir). Artik temasta ama taktik bayragi / karari olmayan, dusmana >= 120 m, kayip < %30, baski altinda olmayan, LAMBS gorevi olmayan grup, saldiran mangaya yan tepeden destek atesi verebilir (bosta olan once). Kapali: yalniz tam bosta (musait) gruplar. Kanat / takviye tanimi degismedi. |
-| `hqIstihbaratM` | Istihbarat: telsiz menzili (m) | 300–3000 | 1500 | v8.710 (CBA; eskiden yalniz degisken). Dusman raporunu alabilecek komsu mangalarin lider telsizi menzili. Varsayilan 1500. Menzil sinirinda guvenilirlik duser (hqSisSiddet'e bagli). |
 | `hqKanatAralikS` | HQ kanat: ayni gruba emir arasi bekleme (sn) | 30–300 | 150 | v8.895. Ayni sabitleyen gruba iki kanat emri arasi en az bu kadar sn (varsayilan 150 = eski sabit). 30-300. |
 | `hqKanatBekci` | HQ kanat: durma bekcisi | açık/kapalı | kapalı | v8.923 (RPT a942c231 [HQ-KANAT-IZ]: manevra gruplari emirden sonra duruyor ya da noktadan uzaklasiyor). Acik: emirden 30 sn sonra kanat noktasina net yaklasma < 20 m ise ayni emir bir kez yenilenir; 90 sn sonra hala < 20 m ise emir 270 sn beklenmeden iptal edilir (HQ baska grubu secebilir). Log: [HQ-KANAT-BEKCI]. Varsayilan KAPALI. |
 | `hqKanatGevsek` | HQ kanat: temastaki grup da manevra unsuru olabilsin (gevsek) | açık/kapalı | kapalı | v8.900 (RPT 31b59160: 3 grup da temasta + mesgul, musait 0, kanat hic cikmadi). Acik: 'musait' (temassiz) olmayan grup, geri cekilme / kacis / son direnis / pusu / kesif / plan DISINDA, kayip < hqKanatGevsekKayip, en yakin dusman >= hqKanatGevsekDusmanM ve agir baskida (seviye >= 3) en cok 1 askeri varsa manevra unsuru olabilir (bir manga sabitlerken digeri catismadayken de manevra eder). Kapali: eski (yalniz musait grup). Varsayilan KAPALI. |
@@ -359,7 +358,6 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `hqKanatManevraMin` | HQ kanat: manevra grubu en az asker | 2–8 | 4 | v8.895 (doktrin: 3-4 kisilik tim de manevra edebilir; kullanici: 'manevra grubu 4 kisi cok tutucu'). Kanat manevrasina gonderilecek MUSAIT grupta en az bu kadar asker olmali. Varsayilan 4 (eski sabit); 3 onerilir. 2-8. |
 | `hqKanatTemasS` | HQ kanat: en az temas suresi (sn) | 0–60 | 20 | v8.895. Sabitleyen grup bu kadar sn'dir temasta olmali (varsayilan 20 = eski sabit; kisa catismalarda firsat kacmasin: 10). 0-60. |
 | `hqKanatZamanS` | HQ kanat: kanat noktasina varma suresi (sn) | 60–600 | 150 | v8.901 (RPT 537f3c63: 6 kanat emri, 0 saldiri; zaman asiminda kanat noktasina 233-274 m kaldi). Manevra grubu bu kadar sn icinde kanat noktasina varamazsa (150 m'den uzaksa) kanat IPTAL, varirsa SALDIRI emri verilir. Varsayilan 150 (eski sabit). 60-600. |
-| `hqSisSiddet` | Istihbarat: sis siddeti (rapor gecikmesi / kaybi) | 0–1 | 0.4 | v8.710 (CBA; eskiden yalniz degisken). Mangalar arasi dusman raporlarinin ne kadar gec / eksik / belirsiz geldigi. 0 = mukemmel paylasim (rapor 2-6 sn, kayip yok), 1 = tam sis (gecikme ~20-45 sn, menzil sinirinda %35 guvenilirlik). Varsayilan 0.4 (ornek gecikme ~10 sn). Dusurmek botlari koordineli ve olumcul yapar; hile degil, rapor yine gecikmeli ve hatali gelir. Telsiz sarti (muhbir + alici lider) aynen kalir. |
 | `hugBilinenM` | Siper katmanlari: bilinen dusman yakinsa temasli say (m) | 0–800 | 0 | v8.864 (kullanici: 'opfor full acikta savasiyor'; RPT a8d44c3a: OPFOR gruplari dusman 355-468 m'de ilerlerken temas damgasi 485-595 sn eskiydi, temas penceresine bagli katmanlar uykudaydi). 0 = kapali (eski). > 0: grup liderinin en yakin BILINEN (SUPHE+) dusmani bu mesafe icindeyse coverHug (siper yapisma / acikSiper), durusDisiplin (ayakta kalmaz) ve gorunurYer grubu 'temasli' sayar. 450-600 onerilir. |
 | `hugMaxM` | Siper yapisma: en uzak dusman (m) | 200–800 | 400 | v8.862. fnc_coverHug bu mesafeden uzaktaki en yakin dusman icin siper aramaz / yapismaz (eskiden sabit 400 m; dusman 400-600 m'de bilinirken asker acikta kaliyordu). 200-800. |
 | `icBakisKose` | Bina ici: namlu ses / dusman yonune degil, koselere | açık/kapalı | açık | v8.605. Bina ICINDEKI asker ses / bilinen dusman yonune duvar boyunca doWatch (namlu kaldirma) yapmaz; bunun yerine (v8.614) dusmanin GELEBILECEGI acik yone (kapi / pencere / koridor) ve KAT GECISINE (merdiven, dusman farkli katta ise) bakar; koseler fnc_koseTemkin ile taranir. Bina disi degismez. Kapali: eski davranis. |
@@ -704,39 +702,12 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `esik_TAM` | TAM esigi | 0–4 | 2.00 | knowsAbout >= bu deger: dusman bizi de TAM biliyor (keskin nisanci karsi-tedbir). Varsayilan 2.00. |
 | `esik_TESPIT` | TESPIT esigi | 0–4 | 0.80 | knowsAbout >= bu deger: dusman TESPIT edildi ve konumlandi. Grup / plan duzeyi kararlar (dusman sayimi, kose temkini, zirhli hedefe patlayici, esir karari, keskin nisanci hedefi). Varsayilan 0.80. |
 
-### ELITE dron savunmasi (29 ayar)
+### ELITE dron savunmasi (2 ayar)
 
 | Ayar | Ad | Aralık | Varsayılan | Açıklama |
 |---|---|---|---|---|
-| `bombaSortiMax` | Mavic 3 en cok sorti sayisi | 1–8 | 4 | v8.348. Yenilemeyle toplam kac bomba sortisi (3 bomba / sorti). Varsayilan 4. |
-| `bombaYenile` | Mavic 3 (BOMBA) yenilenerek tekrar kullanilsin | açık/kapalı | açık | v8.348. 3 bomba bitince dron operatore (yoksa kalkis noktasina) doner, personel basit bir animasyon oynar, bombalar yenilenir, yeni hedef aranir. En cok 4 sorti, toplam 1800 sn. |
 | `dronAtesModu` | Askerlerin / tanklarin drona zorla atesi | liste (Kapali, Sessizlige saygili, Serbest) | Sessizlige saygili | v8.345. 0 = KAPALI (zorla ates yok; dagilma / siper / gizlenme surer), 1 = SESSIZLIGE SAYGILI (varsayilan: komutan niyeti sessiz / gizli, combatMode GREEN / BLUE ya da STEALTH iken ates YOK; istisna oz savunma: saldiri tipi FPV <= 200 m ve yaklasiyor), 2 = SERBEST (eski). Dogal AI atesi (motor) bu ayardan bagimsizdir. |
-| `dronGozlemAktif` | Dron gozlemcisi (gelis yonune gozlem dronu) | açık/kapalı | açık | v8.336. Dron saldirisi israrla tekrarlanirsa (600 sn'de >= 2 farkli dron ya da 300 sn'de >= 4 gozlem) ucus izlerinden tahmin edilen operator bolgesine tarafin GOZLEM dronu gonderilir: hazir GOZLEM IHA'si ya da gozlem dronu cantali asker (canta tuketilir, asker operator). Gozlemci yoksa hicbir sey olmaz. Gorulen dusman ortak resme verilir. 240 sn'de bir, taraf basina tek dron. |
-| `dronGuvenMin` | Operator tahmini en az guven (topcu icin) | 0–2 | 1 | v8.344. Dron operatoru tahminine topcu atmak icin gereken guven: 0 = tek dron / tek dogru bile atar (eski, yeme acik), 1 = >= 2 farkli dron ya da >= 3 gozlem (>= 20 sn) ya da kesisim (varsayilan), 2 = yalniz iki dogrunun KESISIMI. Ayni yon diliminde 600 sn'de en cok 3 topcu gorevi. |
 | `dronIsabetOran` | Dron vurma olasiligi carpani | 0–3 | 0.3 | v8.340. Askerlerin / tank nisancilarinin drona zorla ates etme olasiligi beceriye (aimingAccuracy; CBA isabet ayarlari zaten icinde) baglidir: yuksek isabet = yakin / yavas dron yine vurulur, dusuk isabet + uzak / hizli dron = az vurulur. Bu carpan olasiligi olcekler (1 = oldugu gibi, 2 = iki kat, 0.5 = yarisi). Varsayilan 0.3 (v8.576 insani: AI dronu seyrek vurur). |
-| `dronKarsiAtes` | Dron operatorune karsi topcu / havan ATESI | açık/kapalı | açık | Dron gorunce ucus izinden tahmin edilen operator / firlatma bolgesine tarafin topcusu / havani HE atar (dost 200 m icinde ise atmaz, 180 sn'de bir). Hile degil: gercek konum bilinmez, geri-yon tahmini kullanilir. |
-| `dronTopcuAktif` | Dron gozlemli topcu atisi (ileri gozlemci = GOZLEM dronu) | açık/kapalı | açık | v8.338. Tarafin AI GOZLEM dronu gordugu duragan dusman kumesi icin (deger >= 3) KITAPTAKI akisla topcu cagirir: cagri (call for fire) -> TEK top adjust (mermi dusunce gozlemci duzeltme verir; danger close ise creeping <= 100 m) -> etki atesi (FFE) -> BDA -> gerekirse bir REPEAT. Dost >= RED + 20 m, ates yasak alan (NFA) ve sivil yok kontrolu. Gozlemci yoksa ve uzaktan (>= 700 m) gorunen dusman varsa gozlem dronu talep eder (dron gozlemcisi sistemi). Kitap [K]: TC 3-21.76 call-for-fire / RED / danger close; sayilar [T]. |
-| `dronTopcuButce` | Topcu mermi butcesi (taraf, 600 sn) | 0–100 | 30 | v8.338. Dron gozlemli atis + taciz atisi icin taraf basina 600 sn'de en cok bu kadar mermi. Plan topcusu (komutan plani) bu butceye tabi DEGILDIR. Varsayilan 30. |
-| `dronTopcuMinDeger` | Atis icin en az hedef degeri | 1–12 | 1 | v8.338. Hedef kumesi degeri: adam 1, hafif arac 2.5, zirhli arac 3, statik silah 2, topcu / havan 4. Bu degerin altindaki kume icin gozlemli atis yapilmaz. Varsayilan 1 (tek asker bile; v8.343, eski 3). |
-| `dronTopcuUzak` | 'Uzaktan gorunen dusman' mesafesi (m) | 500–1500 | 700 | v8.338. Dusman kumesi en yakin dosttan bu kadar ya da daha uzaksa ve gozlemci yoksa gozlem dronu talep edilir. 600 m danger close sinirinin disinda kalmasi icin en az 600 onerilir. Varsayilan 700. |
-| `foAktif` | Yer gozlemcisi (lider ileri gozlemci) | açık/kapalı | açık | v8.342. Dron yokken, hedefi GORUS HATTI ACIK gorebilen (>= 300 m) bir AI grup lideri ileri gozlemci olur ve ayni kitaptaki akisla (cagri -> adjust -> FFE -> BDA) topcu cagirir. |
-| `foHakimAktif` | Lider hakim noktaya ciksin (ev ustu / cati / arazi) | açık/kapalı | açık | v8.342. Gozlemci yokken bilinen dusman kumesi, taze temas ya da savunma yonu icin bir AI lider hedefi goren en iyi noktaya gider: ev ust kati / cati (merdivenle), yoksa genis gorusu olan yukselti. Plansiz grup tamamen, plandaki grupta yalniz lider gider (mevzi bozulmaz). 420 sn / varistan 240 sn. Taraf basina 120 sn'de bir. |
-| `ihaBosSure` | Hedefsiz bekleme suresi (sn) | 15–300 | 60 | v8.356. Dron bu kadar sn hedef bulamazsa eve doner (bu sure boyunca bilinen en yakin dusmana ilerler). |
-| `ihaEWOrani` | AI FPV elektronik harp / link kaybi carpani | 0–4 | 1 | v8.347. Dalis basinda %8 x bu carpan ihtimalle kontrol kaybi (dron duser). 0 = hic, 2 = %16. |
-| `ihaGozlemIrtifa` | Gozlem IHA irtifasi - quad / helikopter (m) | 30–400 | 120 | v8.363. Darter / Pelican / Crocus gibi quad ve helikopter tipi gozlem dronlarinin devriye irtifasi (flyInHeight). Yuksek = daha genis bakis ama kamera uzak (gorus katsayisi), alcak = agac / bina gorusu kapatir. Varsayilan 120. |
-| `ihaGozlemSure` | Gozlem IHA suresi (dk) | 0–120 | 20 | v8.363. Gozlem devriyesindeki IHA'nin (Zeus / 3DEN 'ELITE IHA Gorevi' > Gozlem devriyesi; dron gozlemcisi) kac dk gorevde kalacagi. Modulde 'Gozlem suresi' girilmisse o gecer. 0 = sinirsiz (en fazla 2 saat ya da yakit az). Sure dolunca quad / helikopter tipi konar, UCAK tipi son noktada daire cizmeye devam eder (yakit az ise iner). Varsayilan 20 (eskiden sabit 10 dk pil). |
-| `ihaHazirBekleS` | Yerde yeni dusman bekleme suresi (sn) | 60–3600 | 900 | v8.356. Yere konmus dron yeni dusman (tetik menzilinde) icin en cok bu kadar sn bekler; gelmezse yerde kalir ve operator elle kullanabilir. |
-| `ihaIsabetOrani` | AI FPV isabet orani carpani | 0–2 | 1 | v8.347. AI FPV dalis isabet olasiligi tabani (AT 0.45 / AP 0.50) x bu carpan. Gozcu destegi +0.20, hizli / yatik hedef, kotu gorus dusurur; en cok 0.90. Iskalarsa 6-18 m sapma. 1 = varsayilan, 0.5 = yarisi. |
-| `ihaSilahliSaldiri` | Silahli IHA yere ates etsin | açık/kapalı | açık | v8.402 (fnc_ihaSilahliVur). 'IHA Gorevi' (Tur: Otomatik) verilen, yere atabilen fuze / roket / bomba tasiyan IHA (TB2, MQ-9, Falcon, Burraq...) gozlem devriyesinin yaninda bilinen dusman arac / kumeye ates eder (12 sn aralik; dost <= 40 m'de atmaz). Kapaliysa yalniz gozler. |
-| `ihaTimAktif` | AI FPV takimi: gozcu + vurucu | açık/kapalı | kapalı | v8.347 / v8.356. Varsayilan KAPALI: FPV dogrudan dalar. Acikken: ayni tarafta havada baska bir FPV varsa VE etrafta gozlemci (GOZLEM) dron YOKSA ilk giden GOZCU olur (hedefin 140 m cevresinde 70 m'de doner, dalmaz), sonrakiler VURUCU (isabet +0.20). Gozlemci dron varsa FPV dogrudan dalar (isabet +0.10). Vurucu gelmezse 45 sn sonra gozcu kendisi vurur. |
-| `ihaUcakHavadan` | Yerdeki ucak IHA'yi havadan baslat | açık/kapalı | açık | v8.363. AI pistten kalkis yapmaz: yerde duran UCAK tipi IHA'ya gozlem gorevi verilirse ucus irtifasina ve hizina alinir (isinlanma gibi, kapatilirsa yerdeki ucak yerde kalir ve gorev ise yaramaz). |
-| `ihaUcakIrtifa` | Ucak IHA irtifasi (m) | 150–4000 | 1200 | v8.363. UCAK tipi IHA'lar (Greyhawk, Ababil, Falcon, Sentinel) icin daire (LOITER) irtifasi ve 'Dron yarat' baslangic irtifasi. Ucak durma hizi nedeniyle alcakta asili kalamaz; 150 m altina inmeyin. v8.402: varsayilan 1200 (eskiden dusuktu: TB2 alcakta 57 sn icinde ZSU-23-4 ile dustu; 1200 m+ AA'nin etkin menzilini zorlar, SILAHLI IHA yakin dusman AA bilirse +600 m daha cikar). Eski KAYITLI dusuk deger varsa CBA ayarindan elle 1200'e cekin. |
-| `ihaYenidenMax` | Dron en cok kac kez yeniden kalksin | 0–6 | 3 | v8.356. Bir dron gorevi boyunca eve donup yeniden havalanma sayisi ust siniri. |
-| `ihaYenile` | Dron eve donsun, yeniden kullanilsin | açık/kapalı | açık | v8.356. Dalis yapmamis (hedefsiz / sure / pil) FPV ve bomba dronu havada asili kalmaz: operatore doner, yere konar, pil degisir, yeni dusmanda tekrar kalkar. Kapaliyken dron havada kalir (eski). |
-| `sihaLazerAktif` | SIHA lazer isaretleme + lazer gudumlu mermi | açık/kapalı | açık | v8.365 (fnc_sihaLazer canlandirildi). Dron gozlemli topcu atisinda gozlemci GERCEK IHA ise, hedef kumesinde dusman KARA ARACI varsa ve taraf bataryasinda lazer gudumlu (LG) mermi varsa: IHA hedefi lazerle isaretler, batarya TEK LG mermisi atar (adjust + FFE yerine). Hedef imha olmazsa standart gozlemli atis akisina gecilir. Danger close (dost <= 600 m), NFA / sivil ve mermi butcesi kurallari gecerli. Personel kumesinde degisiklik yok. |
-| `tacizAktif` | Taciz atisi (harassing fire) | açık/kapalı | açık | v8.338. Topcu / havan: temas bellegindeki (gorulmus ama su an gozlenmeyen, 60-900 sn once) dusman noktalarina DUZENSIZ aralikla, az mermiyle (varsayilan 2) gozlemsiz taciz atisi. Danger close alaninda (dost <= 600 m) yapmaz; RED, NFA ve sivil kontrolu var. Kitapta taciz atesi tanimi vardir, sayisal esik yoktur: tum sayilar tasarim [T]. Gozlemli atisla ortak mermi butcesi. |
-| `tacizAralik` | Taciz atisi en kisa aralik (sn) | 60–900 | 240 | v8.338. Taciz atislari arasi sure bu degerle 2 kati arasinda rastgele (duzensiz); gece x0.6. Varsayilan 240. |
-| `tacizMermi` | Taciz atisi mermi sayisi | 1–4 | 2 | v8.338. Bir taciz atisinda tek topun atacagi mermi sayisi (18-38 sn arayla, 40 m dagitik). Varsayilan 2. |
 
 ### ELITE zirh / mekanize (14 ayar)
 
@@ -989,7 +960,7 @@ Aralık: kaydırıcının alt–üst sınırı · Varsayılan: kod varsayılanı
 | `uglMinMInd` | INDEPENDENT \| UGL: UGL alt mesafe sinirI (m) | -1–40 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (UGL alt mesafe sinirI (m)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 | `uzakHucumMInd` | INDEPENDENT \| Cover: Uzak hucum yok: duz hucum mesafe siniri (m) | -1–400 | -1 | v8.803 taraf bazli (INDEPENDENT). -1 = genel ayar (Uzak hucum yok: duz hucum mesafe siniri (m)) gecerli; baska deger = yalniz INDEPENDENT icin (genel ayarla ayni aralik / sinir). Varsayilan -1 (genel ayar). |
 
-### Preset'te olup bu tabloda olmayanlar (26)
+### Preset'te olup bu tabloda olmayanlar (23)
 
 Doktrin / profil seçimleri gibi döngüyle kaydedilen ya da başka bir yerden gelen ayarlar. Değer: presetteki.
 
@@ -1011,13 +982,10 @@ Doktrin / profil seçimleri gibi döngüyle kaydedilen ya da başka bir yerden g
 | `doktrinEast` | "DUZENSIZ" |
 | `doktrinInd` | "DUZENSIZ" |
 | `doktrinWest` | "ABD" |
-| `dronAviAktif` | true |
-| `dronAviArac` | true |
 | `dronIstiksaf` | true |
 | `elBombasiAktif` | true |
 | `panicChance` | 0.01 |
 | `patlayiciAktif` | true |
-| `pusuCagriAktif` | true |
 | `pusuKanatAktif` | true |
 | `pusuTepkiAktif` | true |
 | `teslimBirey` | false |

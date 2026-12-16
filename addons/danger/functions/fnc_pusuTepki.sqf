@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: Cinar (ELITE fork)
- * PUSUYA HIZLI TEPKI + KONUM TAHMINI + CAGRI ATESI (v8.308; kullanici: 'pusuya hizli tepki, konum tahmini cagri atesi, bizim konumumuza cagri atesi yapmadilar, tek objektife takili kalmasinlar').
+ * PUSUYA HIZLI TEPKI + KONUM TAHMINI (v8.308; kullanici: 'pusuya hizli tepki, konum tahmini, tek objektife takili kalmasinlar'). v8.930: topcu cagri atesi (D) kaldirildi.
  * Gorunmeyen atici (gerilla / pusu / uzak nisanci) tarafindan vurulan grubu hizla harekete gecirir. Izleyici 1.5 sn'de bir, yerel oyuncusuz gruplarda:
  *   ALARM = son 8 sn'de yeni kayip (olaySay_Casualty artisi) VEYA bir askerde baski >= 0.45 / grup ortalamasi >= 0.30; VE bilinen dusmana gorus hatti yok (gorunmeyen atici).
  *   TAHMIN (hile yok): sesSonPos (fnc_soundAwareness: ses / parlama / catlama ile duyulan atis, mesafenin %12'si hata) <= 12 sn tazeyse o nokta; yoksa yalniz 360 derece tepki (kanat / cagri yok).
@@ -9,10 +9,8 @@
  *     A) ANINDA: COMBAT, combatMode en az YELLOW, 3 asker tahmine bakar (doWatch 7 sn), en cok 2 asker tahmine bastirma ates eder (doSuppressiveFire; mesafe >= 25 m)
  *     B) KOMSU UYARISI: 600 m icindeki dost yerel gruplara sesSonPos / sesSonZaman verilir, AWARE, 2 asker tahmine bakar
  *     C) KANAT: grup >= 4, kayip orani < 0.5, tahmin 60-450 m ise fnc_istiksaf 'KANAT' (2 asker yandan, 90 sn'de bir); taktik / bounding yurutenlerde yok
- *     D) CAGRI ATESI: tahmin <= 8 sn taze, ikinci alarm (15 sn icinde tekrar) ya da kayip >= 2, tahmin 150-1800 m, dost 200 m icinde degil: topcu / havan HE (fnc_topcuDestek 'OPERATOR' modu; 3 mermi, 45 m yayilim);
- *        taraf basina 120 sn'de bir
- * CBA: lambs_danger_pusuTepkiAktif (ana), lambs_danger_pusuKanatAktif, lambs_danger_pusuCagriAktif.   Kapatma: lambs_danger_pusuTepkiOff = true.
- * Log: [PUSU-TEPKI] / [PUSU-CAGRI]
+ * CBA: lambs_danger_pusuTepkiAktif (ana), lambs_danger_pusuKanatAktif.   Kapatma: lambs_danger_pusuTepkiOff = true.
+ * Log: [PUSU-TEPKI]
  *
  * Return Value: Baslatildi mi <BOOL>
  * Public: No
@@ -44,12 +42,9 @@ diag_log "[PUSU-TEPKI] pusuya hizli tepki + konum tahmini + cagri atesi izleyici
             private _baskilar = _uye apply { getSuppression _x };
             private _bMax = selectMax _baskilar;
             private _bOrt = (_baskilar call BIS_fnc_arithmeticMean);
-            if (_yeniKayip) then { _g setVariable [QGVAR(pusuKayipT), time]; };
             private _alarm = _yeniKayip || {_bMax >= 0.45} || {_bOrt >= 0.30};
             if (!_alarm) then { continue };
             if ((time - (_g getVariable [QGVAR(pusuT), -999])) < 40) then {
-                // aktif tepki suresi icinde yeni alarm: cagri atesi icin 'ikinci alarm' isareti
-                _g setVariable [QGVAR(pusuAlarm2T), time];
                 continue
             };
 
@@ -103,25 +98,9 @@ diag_log "[PUSU-TEPKI] pusuya hizli tepki + konum tahmini + cagri atesi izleyici
                 };
             };
 
-            // ---- D) CAGRI ATESI ----
-            private _cagri = 0;
-            private _ikinci = (time - (_g getVariable [QGVAR(pusuAlarm2T), -999])) < 15;
-            private _kayipSon = _yeniKayip || {(time - (_g getVariable [QGVAR(pusuKayipT), -999])) < 15};
-            if (_est isNotEqualTo [] && {missionNamespace getVariable ["lambs_danger_pusuCagriAktif", true]} && {_ikinci || _kayipSon}) then {
-                private _d = _l distance2D _est;
-                private _ozK = format ["lambs_danger_pusuCagriT_%1", side _g];
-                if (_d >= 150 && {_d <= 1800} && {(time - (missionNamespace getVariable [_ozK, -999])) > 120}) then {
-                    _cagri = [side _g, _est, "OPERATOR", groupId _g] call FUNC(topcuDestek);
-                    if (_cagri > 0) then {
-                        missionNamespace setVariable [_ozK, time];
-                        diag_log format ["[PUSU-CAGRI] %1 | %2 | tahmini atici konumu %3 (lider %4 m) | %5 top 3'er mermi HE", groupId _g, side _g, mapGridPosition _est, round _d, _cagri];
-                    };
-                };
-            };
-
             if (_logN < 80) then {
                 _logN = _logN + 1;
-                diag_log format ["[PUSU-TEPKI] %1 | alarm: %2 | kayip +%3 (oran %4) baski max %5 ort %6 | tahmin: %7 | komsu uyari %8 | kanat %9 asker | cagri %10 top", groupId _g, ["baski", "YENI KAYIP"] select _yeniKayip, _kay - _kayEski, _kayipOran toFixed 2, _bMax toFixed 2, _bOrt toFixed 2, if (_est isEqualTo []) then {"yok (taze ses yok -> 360 derece)"} else {format ["%1 m / %2 derece", round (_l distance2D _est), round (_l getDir _est)]}, _komsuN, _kanat, _cagri];
+                diag_log format ["[PUSU-TEPKI] %1 | alarm: %2 | kayip +%3 (oran %4) baski max %5 ort %6 | tahmin: %7 | komsu uyari %8 | kanat %9 asker", groupId _g, ["baski", "YENI KAYIP"] select _yeniKayip, _kay - _kayEski, _kayipOran toFixed 2, _bMax toFixed 2, _bOrt toFixed 2, if (_est isEqualTo []) then {"yok (taze ses yok -> 360 derece)"} else {format ["%1 m / %2 derece", round (_l distance2D _est), round (_l getDir _est)]}, _komsuN, _kanat];
             };
         } forEach allGroups;
     };

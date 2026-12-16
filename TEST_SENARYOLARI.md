@@ -176,7 +176,7 @@ Kapatma: tankMevziOff, surucuYenileOff. Hepsi (T) = dogrulanmadi.
 Ortam: ELITE Objektif / OPORD, inis noktasi 3-5 km uzakta, 3-4 BTR-80 (yt_btr80 / old_btr80 karisik), her biri 6-8 yolcu, araclari birbirine YAKIN (10-15 m) park et (onceki sorunlu kosuda 10-13 m komsu vardi).
 1. `[TASIMA] ... YOL ZINCIRI: N ara nokta (inise X m)` her arac icin; sonra araclar `yolda: inise ..` ile ILERLEMELI; `TAKILMA TANISI (8 sn hareketsiz ...)` gelmemeli ya da gelirse `[TASIMA-TAKILMA]` satiri kopyala.
 2. Ara nokta gecisi sirasinda hiz dususu / durma olmamali (60 m kala sonraki bacak). `kinematik surus` (TASIMA-KIN) gerekmemeli.
-3. Kapat: lambs_danger_nakilZincirOff = true ile ayni sahneyi tekrarla (eski davranis karsilastirmasi).
+3. Kapat: nakilZincirOff = true ile ayni sahneyi tekrarla (eski davranis karsilastirmasi).
 4. A/B ile dogrulama (300 m mesafe, 3 BTR-80 sinifi): DEGISMEDI, hepsi gitti (RPT b5530abe).
 Hepsi (T) = dogrulanmadi.
 
@@ -297,7 +297,7 @@ Ortam: ELE GECIR (WEST) ~24-32 asker + 3 tank; savunan (EAST) ~30 asker + hendek
 3. Slider 0: kapi yok, esit sayiya saldirir (eski davranis). Dusman bilinmiyorsa (recon yok, tahmin 0) kapi gecilir - bu bir bilgi sinirlamasi.
 4. Panik: dusman tankina karsi AT'siz askerde `[PANIK] ... neden: zirh korkusu (tank N m)` ve KACIS; kacis yonu sag / sola daginik.
 5. Tank yaklasma: `[PLAN-ZIRH] ... TAKILDI` ve 'pozisyona N m' duzenli azalmali (eskiden her 25 sn'de 25 m); WEST tank 650 m'yi ~2 dk'da gecmeli.
-Karsilastirma: `oranKapisiOff`, `panikSans`, `lambs_danger_tankKilitOff`. Hepsi (T) = dogrulanmadi.
+Karsilastirma: `oranKapisiOff`, `panikSans`, `tankKilitOff`. Hepsi (T) = dogrulanmadi.
 
 ## T-TESLIM (v8.259)
 Ortam: yogun catisma; bir tarafin grubu %60+ kayip verip dusmana <= 120 m. CBA > LAMBS Danger > ELITE moral / teslim.
@@ -521,7 +521,7 @@ Kurulum (Enoch / Altis, ACE'li olabilir): BATI: 1 Mk6 havan (81 mm) ya da M109 +
 2. Gecme: mermiler 18-38 sn arayla, ayni noktaya 3 taciz sonrasi ya da 600 sn icinde tekrar yok, dost >= 600 m, mermi butcesi (30 / 600 sn) asilmiyor, aralik 60-120 sn arasinda duzensiz.
 
 ## T-KARSI-BATARYA-EMNIYET (v8.338)
-1. Dron saldirisi ac (operator 300 m dostun yakininda): `[DRON-KARSI-ATES] ... ATMADI (kitap emniyeti): gozlemsiz atista danger close: en yakin dost N m <= 600 m`. Operator bolgesi dosttan > 600 m ise atar. `lambs_danger_topcuEskiMesafe = true` ile karsilastir.
+1. Dron saldirisi ac (operator 300 m dostun yakininda): `[DRON-KARSI-ATES] ... ATMADI (kitap emniyeti): gozlemsiz atista danger close: en yakin dost N m <= 600 m`. Operator bolgesi dosttan > 600 m ise atar. `topcuEskiMesafe = true` ile karsilastir.
 
 ## TOPLU TEST PLANI v8.338 (en cok 6 oturum; hepsi (T) = dogrulanmadi)
 Her oturum sonunda: `python tools/rpt_ozet.py --karne <rpt>` ve `python tools/rpt_ozet.py --tani <rpt>`; boot satirinda `v8.338` gorunmeli.

@@ -617,14 +617,6 @@ if (isNil "lambs_danger_tcccAceDinleyici" && {!isNil "CBA_fnc_addEventHandler"})
                 if (_hekim isEqualTo []) then {
                     _hekim = _adaylar select {((items _x) findIf {(toLower _x) in ["ace_packingbandage", "ace_elasticbandage", "ace_fielddressing", "ace_quikclot", "ace_tourniquet", "firstaidkit"]}) > -1};
                 };
-                // KUMANDA MEDEVAC (fnc_hqMedevac): grupta hekim yoksa baska gruptan atanan hekim
-                if (_hekim isEqualTo []) then {
-                    private _hqM = _c getVariable [QGVAR(hqMedic), objNull];
-                    if (!isNull _hqM && {alive _hqM} && {local _hqM} && {!isPlayer _hqM} && {isNull objectParent _hqM}
-                        && {(lifeState _hqM) in ["HEALTHY", "INJURED"]} && {time > (_hqM getVariable [QGVAR(tcccBusy), 0])}) then {
-                        _hekim = [_hqM];
-                    };
-                };
                 if (_hekim isEqualTo []) then { continue };
                 _hekim = [_hekim, [], {_x distance2D _c}, "ASCEND"] call BIS_fnc_sortBy;
                 private _m = _hekim select 0;

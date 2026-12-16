@@ -7,7 +7,7 @@
  * KATMANLAR:
  *   GRUP BEYNI (var)   fnc_commanderAssess  : tek grubun taktik karari (BOUNDING / PEEL / WITHDRAW / PUSH ...)
  *   KUMANDA (bu dosya) fnc_hq               : taraf (west / east / independent) basina DURUM TAHTASI + moduller; gruplar arasi kararlar
- *   MODULLER (v8.32)   hqTakviye (dinamik takviye), hqFeint (v8.37: kanat manevrasina destek yanilticisi saldiri), hqMedevac (hekimi olmayan gruba baska gruptan hekim; TCCC ile entegre)
+ *   MODULLER           hqKanat (kanat manevrasi), hqDestek (destek atesi). v8.930: takviye / feint / medevac / istihbarat moduller kaldirildi (senaryo yapimcisinin isi).
  *                      fnc_hq<Ad>           : lambs_danger_hqModuller listesi; her biri [taraf, tahta] alir; kapatma: lambs_danger_hq<Ad>V1 = false
  *   EMIR KANALI        fnc_hqEmir           : [grup, ad, veri] -> grup degiskeni hqEmir + olay "HQEmir" + yurutucu (ornek: TAKVIYE -> LAMBS tacticsReinforce)
  *   RAPOR KANALI       olay veriyolu (fnc_olayGonder): gruplar RetreatBitti / SonDirenis / InContact / AllClear gonderir; kumanda [HQ-RAPOR] olarak kaydeder
@@ -15,12 +15,12 @@
  * DURUM TAHTASI girdisi (HashMap, YEREL gruplar icin; AI baska makinede yerelse o grubu bu makine goremez):
  *   g grup | poz lider konumu | n canli | kayip (cmdInitialCount'a gore) | temasta (bool) | temasSure (sn, temas bitti) | sit (commanderAssess cmdSit:
  *   [zaman, enYakin, dusmanN, MG, zirh, guc orani, kayip, dusman pozisyonu]) | mesgul (taktik bayragi) | musait (destek verebilir)
- * MODUL TASLAGI: lambs_danger_fnc_hqTakviye gibi [taraf, tahta] call; donus degeri yok; emirleri hqEmir ile verir.
+ * MODUL TASLAGI: lambs_danger_fnc_hqKanat gibi [taraf, tahta] call; donus degeri yok; emirleri hqEmir ile verir.
  *
  * ACILIS (v8.33): kumanda YALNIZCA Zeus'ta "LAMBS Danger" kategorisindeki "ELITE Kumanda (HQ)" modulu yerlestirilince calisir (lambs_danger_hqAktif = true, herkese yayinlanir).
  *   Modul secenekleri: modul bazli anahtarlar lambs_danger_hq<Ad>V1 ve "LAMBS dynamic reinforcement'i kapat" (lambs_danger_hqUpstreamKapat: grup bayragi enableGroupReinforce her turda false'a cekilir,
  *   yoksa upstream telsiz olayi tum bayrakli gruplari kumandayi atlayip kosturur).  Acik degilken cekirdek hicbir sey yapmaz (grup bayragina bile dokunmaz).
- * Kapatma: lambs_danger_hqAktif = false ya da lambs_danger_hqV1 = false.   Log: [HQ] [HQ-TAHTA] [HQ-RAPOR] [HQ-TAKVIYE] [HQ-KANAT] [HQ-ISTIHBARAT] [HQ-EMIR] [HQ-MODUL]
+ * Kapatma: lambs_danger_hqAktif = false ya da lambs_danger_hqV1 = false.   Log: [HQ] [HQ-TAHTA] [HQ-RAPOR] [HQ-KANAT] [HQ-EMIR] [HQ-MODUL]
  *
  * Arguments: None
  * Return Value: Baslatildi mi <BOOL>
@@ -32,7 +32,7 @@ lambs_danger_hqStarted = true;
 
 // MODUL LISTESI: [ad, aralik sn] — yeni modul eklemek = fnc_hq<Ad>.sqf + buraya satir
 if (isNil "lambs_danger_hqModuller") then {
-    lambs_danger_hqModuller = [["istihbarat", 5], ["takviye", 8], ["kanat", 7], ["feint", 9], ["medevac", 6], ["destek", 6]];
+    lambs_danger_hqModuller = [["kanat", 7], ["destek", 6]];
 };
 
 diag_log format ["[HQ] kumanda cekirdegi baslatildi | moduller: %1", lambs_danger_hqModuller apply {_x select 0}];

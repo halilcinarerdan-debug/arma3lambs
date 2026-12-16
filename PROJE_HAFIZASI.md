@@ -53,3 +53,8 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 - [ ] v8.928 kanat baski ekibi konum degisimi (CBA `kanatBaskiYerDegistir`): oyunda test et; 'ilk 5 sn ates eden 0' orani %75-100'den dustu mu, YER DEGISTI vs YER BULUNAMADI orani, ekip kaybi.
 - [ ] v8.929: HARDCORE kanatMaksM 150 ile kanat bounding acisi / bitis nedeni (aci tamam bekleniyor); RPG izinli mermiyi motor dogal atiyor (RPG-7 TBG-7V) - atis menzili / isabet izi [RPG-IZI].
 
+## SADELESTIRME DALI (claude/sadelestirme-v9, v8.930)
+- KALDIRILDI: UAV / dron gonderme (iha*, dronAvi, dronGozlemci, dronTopcu*), topcu*, HQ takviye / medevac / feint / istihbarat, Zeus / Eden IHA ve Topcu TEST modulleri. KALDI: HQ cekirdek + hqEmir + hqKanat + hqDestek (gruplar arasi sicrama), grup ici kanat, B2 dron / FPV tavri (ihaTip, dronTepki ...), arac / zirh tavirlari.
+- BEKLEYEN (onay): B2 kismi, C2 grupSunucuDevir, D2 mekanize / aracSenkron / aracMedevac, D4 yem + sahteCekilme, D5 eyp*, D6 teslim*, F cakismalar, G cache uyumu (aktifMi yardimcisi: simulationEnabled / isObjectHidden / dynamicSimulation; global setVariable azaltma). SADELESTIRME_ONERISI.md bolum 'UYGULAMA DURUMU'.
+- UYARI: statik olu-kod tarayicisi (tools/olu_kod_tara.py) tablo / format ile kaydedilen CBA'lari 'kayitsiz' diye isaretliyor; silmeden once XEH_PREP'te `["lambs_danger_ad"` ile ara.
+

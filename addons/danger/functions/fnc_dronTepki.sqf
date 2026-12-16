@@ -64,114 +64,11 @@ if ((count _iz) >= 3 && {(time - ((_iz select 0) select 0)) >= 6}) then {
             };
         } forEach allGroups;
         _g setVariable [QGVAR(dronYonT), time];
-        // v8.307 KARSI ATES (kullanici: 'dronun geldigi yone acimasinlar'; 'bizim konumumuza cagri atesi yapmadilar'): tahmini operator bolgesine topcu / havan HE atar. Iki farkli zamanin geri-yon dogrulari
-        //   (>= 20 sn, >= 15 derece aci) KESISIYORSA kesisim (150-2000 m); yoksa tek dogru uzerinde 500 / 800 / 1100 m. 180 sn'de bir / taraf; dost 200 m icinde ise atilmaz. CBA: lambs_danger_dronKarsiAtes.
-        if (missionNamespace getVariable ["lambs_danger_dronKarsiAtes", true]) then {
-            private _tarafK = side _g;
-            private _ozK = format ["lambs_danger_opAtesT_%1", _tarafK];
-            // v8.327 EMINLIK (kullanici: 'topcu atisi cok uzaga gidiyor, dron sayisi arttikca eminlik artsin, daha nokta atisi atsinlar'): gozlemler 600 sn tutulur (dron kimligiyle); FARKLI dronlarin geri-yon dogrulari
-            //   ikiser ikiser kesistirilir (>= 15 derece, 100-2500 m), kesisimlerin MEDYANI operator bolgesi. Kesisim yoksa tek dogru uzerinde yalniz 380 m (eskiden 500 / 800 / 1100 m uc nokta). Yayilim ve top sayisi dron sayisina gore:
-            //   1 dron: 110 m / 1 top | 2: 70 m (kesisim) / 2 top | 3: 40 m / 3 top | 4+: 16 m / tum toplar. Dost 200 m icinde ise atilmaz.
-            private _obs = (missionNamespace getVariable ["lambs_danger_dronOpObs", []]) select {(time - (_x select 2)) < 600 && {(_x select 3) isEqualTo _tarafK}};
-            // v8.345 ZAYIF IZ (kullanici: 'zayif tahmin ekle'; RPT 01-19: operatorun 5 dk ucan dronundan alinan geri yon 57 -> 91 derece, yani operator yeri DEGIL): dron > 90 sn'dir goruluyorsa ya da izi dogru degilse
-            //   (iz duzluk orani = yer degistirme / yol uzunlugu < 0.75: daire / manevra) geri yon operator yerini gostermez -> gozlem 'zayif' isaretlenir, guven ve kesisimde SAYILMAZ.
-            private _yol = 0;
-            for "_k" from 1 to ((count _iz) - 1) do { _yol = _yol + (((_iz select (_k - 1)) select 1) distance2D ((_iz select _k) select 1)); };
-            private _duzluk = if (_yol > 1) then { (_p0 distance2D _p1) / _yol } else { 1 };
-            private _zayifIz = (time - _ilkGor) > 90 || {_duzluk < 0.75};
-            _obs pushBack [_p0, _geri, time, _tarafK, netId _dr, _zayifIz];
-            if ((count _obs) > 16) then { _obs = _obs select [(count _obs) - 16, 16]; };
-            missionNamespace setVariable ["lambs_danger_dronOpObs", _obs];
-            // v8.344 FARKLI YONLER (kullanici: 'dron saldirilari farkli yonlerden gelirse'): gozlemler tum yonlerden havuzlaniyordu -> farkli operatorlerin dogrulari kesisip anlamsiz nokta uretiyordu.
-            //   Artik yalniz AYNI YONDEN (geri-yon +-40 derece) gelen gozlemler birlikte degerlendirilir; zaman kilidi de yon dilimi (60 derece) basina.
-            _ozK = format ["%1_%2", _ozK, floor (_geri / 60)];
-            _obs = _obs select {(abs ((((_x select 1) - _geri) + 540) mod 360 - 180)) <= 40};
-            private _obsTum = +_obs;
-            _obs = _obs select {!(_x param [5, false])};   // zayif izli gozlemler kesisim / guvene girmez
-            if ((time - (missionNamespace getVariable [_ozK, -999])) > 180) then {
-                // v8.345 SALVO: ayni anda (<= 40 sn arayla ilk gorulen) cikan birden cok dron TEK operator / TEK kanit sayilir (kullanici: 'ayni anda 3-4 dron cikmasina gerek yok'; testte 3 dron ayni anda cikti)
-                private _ilkZ = createHashMap;
-                { private _nid = _x select 4; _ilkZ set [_nid, (_ilkZ getOrDefault [_nid, 1e9]) min (_x select 2)]; } forEach _obs;
-                private _zamanlar = (values _ilkZ);
-                _zamanlar sort true;
-                private _nD = 0;
-                private _sonZ = -1e9;
-                { if ((_x - _sonZ) > 40) then { _nD = _nD + 1; _sonZ = _x; }; } forEach _zamanlar;
-                private _kesX = [];
-                private _kesY = [];
-                for "_i" from 0 to ((count _obs) - 2) do {
-                    for "_j" from (_i + 1) to ((count _obs) - 1) do {
-                        private _o1 = _obs select _i;
-                        private _o2 = _obs select _j;
-                        if ((_o1 select 4) isNotEqualTo (_o2 select 4) || {abs ((_o2 select 2) - (_o1 select 2)) >= 20}) then {
-                            private _d1 = [sin (_o1 select 1), cos (_o1 select 1)];
-                            private _d2 = [sin (_o2 select 1), cos (_o2 select 1)];
-                            private _det = ((_d1 select 0) * (_d2 select 1)) - ((_d1 select 1) * (_d2 select 0));
-                            if ((abs _det) > 0.26) then {   // aci >= ~15 derece
-                                private _a1 = _o1 select 0; private _a2 = _o2 select 0;
-                                private _ab = [(_a2 select 0) - (_a1 select 0), (_a2 select 1) - (_a1 select 1)];
-                                private _t = (((_ab select 0) * (_d2 select 1)) - ((_ab select 1) * (_d2 select 0))) / _det;
-                                private _sK = (((_ab select 0) * (_d1 select 1)) - ((_ab select 1) * (_d1 select 0))) / _det;
-                                if (_t > 100 && {_t < 2500} && {_sK > 100} && {_sK < 2500}) then {
-                                    _kesX pushBack ((_a1 select 0) + _t * (_d1 select 0));
-                                    _kesY pushBack ((_a1 select 1) + _t * (_d1 select 1));
-                                };
-                            };
-                        };
-                    };
-                };
-                private _tur = "KESISIM";
-                private _pt = [];
-                if (_kesX isNotEqualTo []) then {
-                    private _sx = +_kesX;
-                    private _sy = +_kesY;
-                    _sx sort true;
-                    _sy sort true;
-                    _pt = [_sx select (floor ((count _sx) / 2)), _sy select (floor ((count _sy) / 2)), 0];
-                } else {
-                    _pt = _p0 getPos [380, _geri];
-                    _tur = "TEK DOGRU";
-                };
-                private _eminlik = ((_nD - 1) max 0) min 3;
-                private _yay = [110, 70, 40, 16] select _eminlik;
-                private _topN = [1, 2, 3, 99] select _eminlik;
-                // v8.344 KANDIRILMA DIRENCI (kullanici: 'sistem kandirilmaya musait olmasin, zeki olsun'): tek dron + tek dogru = zayif tahmin (tek bir yem / yanlis yonlu ucus topcuyu bos yere atardi).
-                //   Guven: 2 = kesisim; 1 = >= 2 farkli dron ya da >= 3 gozlem ve >= 20 sn aralik; 0 = zayif. CBA 'dronGuvenMin' (varsayilan 1): altinda topcu ATILMAZ (istiksaf / gozlem dronu / dron avi surer).
-                //   Ek: ayni yon diliminde 600 sn'de en cok 3 topcu gorevi (yem ile mermi harcatma sinirlanir).
-                private _gSure = if (_obs isEqualTo []) then {0} else {(selectMax (_obs apply {_x select 2})) - (selectMin (_obs apply {_x select 2}))};
-                private _guven = 0;
-                if (_kesX isNotEqualTo []) then { _guven = 2; } else { if (_nD >= 2 || {(count _obs) >= 3 && {_gSure >= 20}}) then { _guven = 1; }; };
-                if (_obs isEqualTo [] && {_obsTum isNotEqualTo []}) then { _guven = 0; };   // yalniz zayif (uzun ucan / donen) iz var
-                private _gK = format ["lambs_danger_opAtesL_%1_%2", _tarafK, floor (_geri / 60)];
-                private _gL = (missionNamespace getVariable [_gK, []]) select {(time - _x) < 600};
-                if (_guven < (missionNamespace getVariable ["lambs_danger_dronGuvenMin", 1])) then {
-                    if ((time - (_g getVariable [QGVAR(zayifLogT), -999])) > 60) then {
-                        _g setVariable [QGVAR(zayifLogT), time];
-                        diag_log format ["[DRON-KARSI-ATES] %1 | %2 | ZAYIF TAHMIN (guven %3 < %4: %5 bagimsiz dron (ayni anda cikanlar tek sayilir), %6 gozlem (zayif iz haric), %7 sn, kesisim yok; zayif izli gozlem %8) - topcu ATILMADI, istiksaf / gozlem dronu / dron avi surer", groupId _g, _tarafK, _guven, missionNamespace getVariable ["lambs_danger_dronGuvenMin", 1], _nD, count _obs, round _gSure, (count _obsTum) - (count _obs)];
-                    };
-                } else {
-                    if ((count _gL) >= 3) then {
-                        diag_log format ["[DRON-KARSI-ATES] %1 | %2 | yon dilimi %3: 600 sn'de 3 topcu gorevi doldu (yem / mermi harcatma korumasi) - atilmadi", groupId _g, _tarafK, floor (_geri / 60)];
-                    } else {
-                private _kN = [_tarafK, _pt, "OPERATOR", groupId _g, _yay, _topN] call FUNC(topcuDestek);
-                        if (_kN > 0) then {
-                            missionNamespace setVariable [_ozK, time];
-                            diag_log format ["[DRON-KARSI-ATES] %1 | %2 | tahmini operator bolgesi (%3): %4 | dron sayisi %5 (gozlem %6, kesisim %7) -> yayilim %8 m, %9 top 3'er mermi | geri yon %10 derece", groupId _g, _tarafK, _tur, mapGridPosition _pt, _nD, count _obs, count _kesX, _yay, _kN, round _geri];
-                        };
-                        if (_kN > 0) then { _gL pushBack time; missionNamespace setVariable [_gK, _gL]; };
-                    };
-                };
-            };
-        };
         // v8.308 ISTIKSAF (kullanici: 'dronun geldigi yonu inceleme'): grup temasta degilse 2 asker operator yonune (geri-yon, <= 300 m ilerleyip durur) kesfe cikar; grup basina 240 sn'de bir. CBA: lambs_danger_dronIstiksaf.
         if (missionNamespace getVariable ["lambs_danger_dronIstiksaf", true] && {(_g getVariable [QGVAR(contact), 0]) <= time} && {(time - (_g getVariable [QGVAR(dronIstiksafT), -999])) > 240} && {((units _g) select {alive _x}) isNotEqualTo []} && {(count ((units _g) select {alive _x})) >= 4}) then {
             private _istN = [_g, _supheli, "ISTIKSAF"] call FUNC(istiksaf);
             if (_istN > 0) then { _g setVariable [QGVAR(dronIstiksafT), time]; };
         };
-        // v8.320 DRON OPERATORU AVI (HQ devriye; operasyon emrinde / CBA'da ayarlanir): tahmini operator bolgesine 2 / 4 kisilik devriye
-        [_g, _p0, _geri] call FUNC(dronAvi);
-        // v8.336 DRON GOZLEMCISI: saldiri israrla tekrarlaniyorsa gelis yonune gozlem dronu (tarafin gozlemcisi varsa)
-        [_g, _p0, _geri, _dr] call FUNC(dronGozlemTalep);
         if ((time - (_dr getVariable [QGVAR(dronYonLogT), -999])) > 20) then {
             _dr setVariable [QGVAR(dronYonLogT), time];
             diag_log format ["[DRON-YON] %1 | %2 (%3) | gelis %4 derece -> operator / firlatma yonu %5 derece (700 m, hata +-15) | iz %6 m / %7 sn | haberdar edilen grup %8", groupId _g, typeOf _dr, _tip, round _gelis, round _geri, round (_p0 distance2D _p1), round (time - ((_iz select 0) select 0)), _n];

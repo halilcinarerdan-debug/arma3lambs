@@ -121,45 +121,11 @@ class CfgVehicles {
         };
     };
 
-    class GVAR(TopcuTest) : Module_F {
-        author = "ELITE fork";
-        _generalMacro = QGVAR(TopcuTest);
-        scope = 1;
-        scopeCurator = 2;
-        displayName = "ELITE Topcu TEST (bu noktaya 3 mermi)";
-        isGlobal = 0;
-        category = "Lambs_Danger_Cat";
-        icon = "\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa";
-        function = QFUNC(moduleTopcuTest);
-        class EventHandlers {
-            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers_base {};
-            class ADDON {
-                init = QUOTE(call EFUNC(main,initModules));
-            };
-        };
-    };
 
     // ELITE fork (v8.404): fazli harekat kontrolu (Basla / Sonraki faz / Durdur / Durum)
 
     // ELITE fork (v8.239): AI surucu A/B testi - ayni arac sinifi, temiz murettebat, ELITE kapali / acik, doMove / waypoint, yolcusuz / yolcuyla
 
-    class GVAR(IhaGorev) : Module_F {
-        author = "ELITE fork";
-        _generalMacro = QGVAR(IhaGorev);
-        scope = 1;
-        scopeCurator = 2;
-        displayName = "ELITE IHA Gorevi (FPV / bomba / gozlem)";
-        isGlobal = 0;
-        category = "Lambs_Danger_Cat";
-        icon = "\A3\ui_f\data\igui\cfg\simpleTasks\types\scout_ca.paa";
-        function = QFUNC(moduleIhaGorev);
-        class EventHandlers {
-            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers_base {};
-            class ADDON {
-                init = QUOTE(call EFUNC(main,initModules));
-            };
-        };
-    };
 
     // ELITE fork (v8.777): Zeus - canli bomba (PBIED / VBIED) ve komutla patlayan EYP pususu
     class GVAR(EypBomba) : Module_F {

@@ -24,7 +24,7 @@ OV = {
  "hizliFarkS": 0.20, "hizliFarkM": 300, "hizliFarkSeviye": 4, "hizliFarkAci": 90,
  "esik_ISARET": 0.05, "esik_SEZILDI": 0.10, "esik_SUPHE": 0.165, "esik_TESPIT": 0.28, "esik_KESIN": 0.49, "esik_TAM": 0.83,
  # ISTIHBARAT / KOORDINASYON
- "hqSisSiddet": 0.0, "bilgiArtis": 0.75, "bilgiTaban": 2.4, "bilgiSure": 160, "bilgiMenzil": 800,
+ "bilgiArtis": 0.75, "bilgiTaban": 2.4, "bilgiSure": 160, "bilgiMenzil": 800,
  # TAKTIK / DIRENC
  "bastirmaYogunluk": 6, "kanatMaksM": 150, "kanatBaskiBekleS": 3, "erkenKayipHiz": 6,
  # SUPRESYON FULL: korku olayi x4, azalma 30 sn, korku->baski 1.5, siper esigi 0.25, refleks siper bekleme 1 sn, (bastirma ATESI ayni: yogunluk 4.8, gozlemci 300 m, yakin 100 m)
