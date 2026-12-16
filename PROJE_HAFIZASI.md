@@ -58,4 +58,5 @@ LAMBS Danger ELITE fork (Arma 3 bot davranışı). Dal: `claude/tutarli-karar`. 
 - BEKLEYEN (onay): B2 kismi, C2 grupSunucuDevir, D2 mekanize / aracSenkron / aracMedevac, D4 yem + sahteCekilme, D5 eyp*, D6 teslim*, F cakismalar, G cache uyumu (aktifMi yardimcisi: simulationEnabled / isObjectHidden / dynamicSimulation; global setVariable azaltma). SADELESTIRME_ONERISI.md bolum 'UYGULAMA DURUMU'.
 - UYARI: statik olu-kod tarayicisi (tools/olu_kod_tara.py) tablo / format ile kaydedilen CBA'lari 'kayitsiz' diye isaretliyor; silmeden once XEH_PREP'te `["lambs_danger_ad"` ile ara.
 - G (cache uyumu) UYGULANDI v8.931: izleyiciler `FUNC(aktifBirimler)` / `FUNC(aktifGruplar)` kullanir (yeni izleyicide `allUnits` / `allGroups` YAZMA, bunlari kullan; telemetri / diag haric). CBA `cacheUyum` kapatilirsa eski davranis. Oyunda cache modu ile DENENMEDI: test icin RPT'de `[CACHE-UYUM]` satirlarina bak.
+- v8.932: D4 (yem + sahte cekilme) ve D5a (bot EYP / canli bomba karari) KALDIRILDI. Kalan adaylar artik yalniz: B2, C2, D2 (kullanici: dokunma), D6 teslim (kod kalir, CBA kapali), F. `teslimBomba` HARDCORE'da false.
 

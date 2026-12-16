@@ -23,9 +23,6 @@ force lambs_danger_oyuncuGrubuBot = true;
 force lambs_danger_canliBombaWest = false;
 force lambs_danger_canliBombaEast = false;
 force lambs_danger_canliBombaInd = false;
-force lambs_danger_eypKurWest = false;
-force lambs_danger_eypKurEast = false;
-force lambs_danger_eypKurInd = false;
 
 // BECERI / NISAN / OPTIK
 force lambs_danger_skillIsabetMinWest = 0.34;
@@ -348,9 +345,7 @@ force lambs_danger_bndSiperSnap = true;
 force lambs_danger_binaSaldiri = true;
 force lambs_danger_binaBoundingDahil = true;
 force lambs_danger_binaDisHedefi = true;
-force lambs_danger_sahteCekilme = true;
 force lambs_danger_gafilAvla = true;
-force lambs_danger_yemGonder = true;
 force lambs_danger_pusuTepkiAktif = true;
 force lambs_danger_pusuKanatAktif = true;
 force lambs_danger_sisPerde = true;
