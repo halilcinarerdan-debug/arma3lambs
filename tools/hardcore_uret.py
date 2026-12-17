@@ -48,7 +48,7 @@ OV = {
  "grupIciKanatMin": 6, "panikSans": 0,
  # ALGI / KARSILIK / AGRESIFLIK (RPT 19f7db82): sakinlik freni 0.7 -> 0.25, bounding agresif (2)
  "sakinlik": 0.25, "bndAgresif": 2,
- "atisUstunlukHedefS": 180, "atisUstunlukSapmaM": 8, "atisUstunlukRastgele": 0, "bndBaskiYonSeviye": 3, "bndBaskiYonYakinM": 15,
+ "atisUstunlukHedefS": 180, "penetreM": 150, "penetreOlcek": 1.5, "atisUstunlukSapmaM": 8, "atisUstunlukRastgele": 0, "bndBaskiYonSeviye": 3, "bndBaskiYonYakinM": 15,
  "hqKanatZamanS": 360, "hqKanatManevraMaksM": 250, "hqKanatGevsekKayip": 0.45, "hqKanatGevsekDusmanM": 60,
  "hqKanatManevraMin": 4, "hqKanatIstekMin": 3, "hqKanatGucOran": 1.6, "hqKanatKayipMax": 0.55, "hqKanatTemasS": 10, "hqKanatAralikS": 90,
  "konusmaM": 350, "botAdimCarpan": 5, "adimSesCarpan": 5,

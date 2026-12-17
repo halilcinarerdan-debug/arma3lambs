@@ -44,32 +44,44 @@ if (_unit distance2D _target < GVAR(cqbRange)) exitWith {
 
 // reset tactics
 _group setVariable [QGVAR(isExecutingTactic), true];
+// v8.945 TAKILI KANAT BAYRAGI (RPT 189900e1 / 1c7a81ed: [ANOMALI] BAYRAK-TAKILI 200 sn 'karar HOLD | gorev Group Flank' + KILIT-UZUN 120-150 sn + LIDER-YALNIZ 100 m 4+ dk): asagidaki zamanlayici taktik cagrildiktan
+//   _delay (120) sn sonra grup BOUNDING / geri cekilme / temas kesme / kacis icindeyse HICBIR sey yapmayip ASLA tekrar denemiyordu; o taktik 'kendi temizligini yapar' varsayimi flank bayragi icin dogru degildi
+//   (bounding bitince isExecutingTactic / currentTactic / forceMove / DOWN durusu temizlenmiyordu, bayrak LAMBS ve ELITE katmanlarini sonsuza dek kilitliyordu). Artik engel varsa 8 sn'de bir YENIDEN DENENIR (en cok 480 sn);
+//   daha yeni bir flank cagrisi gelirse (flankTok degisir) eski zamanlayici birakilir.
+private _tok = time + (random 0.001);
+_group setVariable [QGVAR(flankTok), _tok];
+private _kontrol = {
+    params [["_group", grpNull], ["_speedMode", "NORMAL"], ["_formation", "WEDGE"], ["_tok", 0], ["_t0", 0], ["_self", {}]];
+    if (isNull _group) exitWith {};
+    // v8.679 GECIKEN TAKTIK ZAMANLAYICISI KORUMASI (RPT 657502f7: koşucular MOVE komutunda ama hedef modu 'LEADER PLANNED' = liderin / formasyonun planini izliyor (doFollow), lider durunca yerinde bekliyor; 5 / 20 varis):
+    //   geri cekilme / bounding / kacis / kacma sirasinda zamanlayici HICBIR sey yapmaz (kendi temizligini ilgili taktik yapar) - v8.945: ama ENGEL kalkana kadar tekrar dener.
+    if (!(_group getVariable [QGVAR(isRetreating), false]) && {!(_group getVariable [QGVAR(isBounding), false])} && {!(_group getVariable [QGVAR(isBreakingContact), false])} && {!(_group getVariable [QGVAR(isEvading), false])}) then {
+        _group setVariable [QGVAR(isExecutingTactic), nil];
+        _group setVariable [QEGVAR(main,currentTactic), nil];
+        _group setSpeedMode _speedMode;
+        // v8.61 FORMASYON FELCI KOK NEDENI: geri yazma YOK; taktik bitince formasyonu fnc_commanderFormation / selectFormation belirler (tacticsHold ile ayni cozum).
+        {
+            _x setVariable [QEGVAR(main,currentTask), nil, EGVAR(main,debug_functions)];
+            _x setVariable [QGVAR(forceMove), nil];
+            _x setUnitPos "AUTO";
+            _x doFollow (leader _x);
+        } forEach (units _group);
+    } else {
+        if ((_group getVariable [QGVAR(flankTok), 0]) isEqualTo _tok && {time < (_t0 + 480)}) then {
+            [_self, [_group, _speedMode, _formation, _tok, _t0, _self], 8] call CBA_fnc_waitAndExecute;
+        };
+    };
+};
 [
     {
         params [["_group", grpNull], ["_delay", 0]];
         time > _delay || {isNull _group} || { !(_group getVariable [QGVAR(isExecutingTactic), false]) }
     },
     {
-        params [["_group", grpNull], "", ["_speedMode", "NORMAL"], ["_formation", "WEDGE"]];
-        // v8.679 GECIKEN TAKTIK ZAMANLAYICISI KORUMASI (RPT 657502f7: koşucular MOVE komutunda ama hedef modu 'LEADER PLANNED' = liderin / formasyonun planini izliyor (doFollow), lider durunca yerinde bekliyor; 5 / 20 varis):
-        //   bu zamanlayici taktik cagrildiktan _delay sn sonra (kanat 120 sn) HER KOSULDA tum birimlere doFollow / forceMove nil / setUnitPos AUTO veriyor ve grubun isExecutingTactic bayragini (geri cekilmeninkini de) siliyordu.
-        //   FLANK -> kayip -> WITHDRAW sirasi cok yaygin; geri cekilme / bounding / kacis / kacma sirasinda zamanlayici HICBIR sey yapmaz (kendi temizligini ilgili taktik yapar).
-        if (!isNull _group && {!(_group getVariable [QGVAR(isRetreating), false])} && {!(_group getVariable [QGVAR(isBounding), false])} && {!(_group getVariable [QGVAR(isBreakingContact), false])} && {!(_group getVariable [QGVAR(isEvading), false])}) then {
-            _group setVariable [QGVAR(isExecutingTactic), nil];
-            _group setVariable [QEGVAR(main,currentTactic), nil];
-            _group setSpeedMode _speedMode;
-            // v8.61 FORMASYON FELCI KOK NEDENI: zamanlayici, taktik cagrildigi andaki formasyonu geri yaziyordu; taktik her ~10 sn'de yeniden cagrilinca (ASSAULT) bir onceki cagrinin
-            //   LINE'i yerine eski zamanlayici ilk formasyonu (ECH RIGHT) geri yaziyor -> LINE <-> ECH RIGHT dongusu (RPT bc9dd1d6: Alpha 1-5, 3 dk, 5-10 sn aralikla).
-            //   Artik geri yazma YOK: taktik bitince formasyonu fnc_commanderFormation / selectFormation belirler (tacticsHold ile ayni cozum).
-            {
-                _x setVariable [QEGVAR(main,currentTask), nil, EGVAR(main,debug_functions)];
-                _x setVariable [QGVAR(forceMove), nil];
-                _x setUnitPos "AUTO";
-                _x doFollow (leader _x);
-            } forEach (units _group);
-        };
+        params [["_group", grpNull], "", ["_speedMode", "NORMAL"], ["_formation", "WEDGE"], ["_tok", 0], ["_t0", 0], ["_kontrol", {}]];
+        [_group, _speedMode, _formation, _tok, _t0, _kontrol] call _kontrol;
     },
-    [_group, time + _delay, speedMode _unit, formation _unit]
+    [_group, time + _delay, speedMode _unit, formation _unit, _tok, time, _kontrol]
 ] call CBA_fnc_waitUntilAndExecute;
 
 // find units
