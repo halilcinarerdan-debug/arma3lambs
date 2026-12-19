@@ -17,7 +17,7 @@ OV = {
  "skillFarkMin": 1.0, "skillFarkMax": 1.0,
  "skillAcemiOran": 0, "skillAcemiCarpan": 0.92, "skillOptiksizCarpan": 1.0,
  "dogrulukMaks": 0.70,
- "isabetUzakSapma": 0.06, "isabetYardim": 0, "isabetYakinYardim": 0, "isabetCqbYardim": 0, "isabetCqbM": 50,
+ "isabetUzakSapma": 0.06, "isabetYardim": 0.15, "isabetYakinYardim": 0, "isabetCqbYardim": 0, "isabetCqbM": 50,
  "tankEkipSkill": 0.92, "turretEkipSkill": 0.90,
  # ALGI
  "ufukSpotHiz": 6, "ufukSpotM": 1800, "yakinAlgiM": 40,
@@ -48,7 +48,7 @@ OV = {
  "grupIciKanatMin": 6, "panikSans": 0,
  # ALGI / KARSILIK / AGRESIFLIK (RPT 19f7db82): sakinlik freni 0.7 -> 0.25, bounding agresif (2)
  "sakinlik": 0.25, "bndAgresif": 2,
- "atisUstunlukHedefS": 180, "penetreM": 150, "penetreOlcek": 1.5, "atisUstunlukSapmaM": 8, "atisUstunlukRastgele": 0, "bndBaskiYonSeviye": 3, "bndBaskiYonYakinM": 15,
+ "atisUstunlukHedefS": 180, "penetreM": 150, "bndKosucuOran": 1.0, "bndAtilimCarpan": 3.0, "yakinBndAtilim": 35, "yakinBndOran": 1.4, "penetreOlcek": 1.5, "atisUstunlukSapmaM": 8, "atisUstunlukRastgele": 0, "bndBaskiYonSeviye": 3, "bndBaskiYonYakinM": 15,
  "hqKanatZamanS": 360, "hqKanatManevraMaksM": 250, "hqKanatGevsekKayip": 0.45, "hqKanatGevsekDusmanM": 60,
  "hqKanatManevraMin": 4, "hqKanatIstekMin": 3, "hqKanatGucOran": 1.6, "hqKanatKayipMax": 0.55, "hqKanatTemasS": 10, "hqKanatAralikS": 90,
  "konusmaM": 350, "botAdimCarpan": 5, "adimSesCarpan": 5,
@@ -62,7 +62,7 @@ OV = {
  "atesHareketMaxM": 500, "atesHareketOran": 1.0,
 }
 # YALNIZ OPFOR (tam ad): roket / UGL / EYP / canli bomba
-OVX = {"mevziOturt": "true", "skillFarkMinWest": 0.45, "skillFarkMaxWest": 0.55, "animHizWest": 20, "donusHiziWest": 1.8, "komutanKisilikWest": '"SALDIRGAN"', "komutanKisilikEast": '"SALDIRGAN"', "komutanKisilikInd": '"SALDIRGAN"', "grupIciKanat": "false", "hqKanatGevsek": "true", "baskiKapisi": "false", "rpgMaxMEast": 550, "uglMaxMEast": 500, "uglMinMEast": 12, "uglCooldownEast": 1, "canliBombaEast": "false", "rpgZorlaAtis": "true", "rpgYamasiz": "true", "teslimBomba": "false", "teslimBombaTabanca": "false", "rpgUstunlukKapisi": "false", "hqKanatKomutanKilit": "true", "hqKanatBekci": "true", "hqKanatIptalM": "200", "kanatBaskiYerDegistir": "true", "mgOnde": "true", "kanatMinAsker": 4, "iedImhaHerkes": "true", "yereAtesTehditM": 40, "yaprakEsikAyakta": 3, "yaprakEsikYatik": 3, "bakisFarkAktif": "true", "bakisFarkBekle": 0.6, "cqbHareketAtesOran": 1, "cqbCevikMenzil": 45, "yakinAtesM": 15, "kacisKayip": 0.6, "kacisKilitS": 40, "kacisBireysel": "false", "siperliDisiplin": "false", "susturucuAlt": 0.5, "olenKadarSavas": "true", "ortamSkillOlcek": 0.5, "temasSonrasiAwareS": 150, "combatErkenS": 180, "nefesM": 12, "kacisAktif": "false", "kacisBireysel": "false", "erkenCekilme": "false", "teslimV1": "false", "zirhKacis": "false", "agirKesinti": "false"}
+OVX = {"mevziOturt": "true", "siperAyniAndaEast": 6, "siperAyniAndaInd": 6, "ozguvenEast": 0.8, "ozguvenInd": 0.8, "savunmaTercihi": "false", "skillFarkMinWest": 0.45, "skillFarkMaxWest": 0.55, "animHizWest": 20, "donusHiziWest": 1.8, "komutanKisilikWest": '"SALDIRGAN"', "komutanKisilikEast": '"SALDIRGAN"', "komutanKisilikInd": '"SALDIRGAN"', "grupIciKanat": "false", "hqKanatGevsek": "true", "baskiKapisi": "false", "rpgMaxMEast": 550, "uglMaxMEast": 500, "uglMinMEast": 12, "uglCooldownEast": 1, "canliBombaEast": "false", "rpgZorlaAtis": "true", "rpgYamasiz": "true", "teslimBomba": "false", "teslimBombaTabanca": "false", "rpgUstunlukKapisi": "false", "hqKanatKomutanKilit": "true", "hqKanatBekci": "true", "hqKanatIptalM": "200", "kanatBaskiYerDegistir": "true", "mgOnde": "true", "kanatMinAsker": 4, "iedImhaHerkes": "true", "yereAtesTehditM": 40, "yaprakEsikAyakta": 3, "yaprakEsikYatik": 3, "bakisFarkAktif": "true", "bakisFarkBekle": 0.6, "cqbHareketAtesOran": 1, "cqbCevikMenzil": 45, "yakinAtesM": 15, "kacisKayip": 0.6, "kacisKilitS": 40, "kacisBireysel": "false", "siperliDisiplin": "false", "susturucuAlt": 0.5, "olenKadarSavas": "true", "ortamSkillOlcek": 0.5, "temasSonrasiAwareS": 150, "combatErkenS": 180, "nefesM": 12, "kacisAktif": "false", "kacisBireysel": "false", "erkenCekilme": "false", "teslimV1": "false", "zirhKacis": "false", "agirKesinti": "false"}
 # aralik dogrulama (kilavuz)
 rng = {}
 for ln in open(GUIDE, encoding="utf-8"):
