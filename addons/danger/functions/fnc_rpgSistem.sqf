@@ -73,14 +73,14 @@ diag_log "[RPG-SISTEM] RPG karar katmani (MG yuvasi / bina ici dusman / piyade k
         _acik
     };
     while {true} do {
-        sleep (((missionNamespace getVariable ["lambs_danger_rpgTaramaS", 2]) max 0.3) min 5);   // v8.760: CBA rpgTaramaS (karar dongusu; eski sabit 2 sn)
+        sleep (((missionNamespace getVariable ["lambs_danger_rpgTaramaS", 2]) max 0.05) min 5);   // v8.760: CBA rpgTaramaS (karar dongusu; eski sabit 2 sn)
         if !(missionNamespace getVariable ["lambs_danger_rpgSistem", true]) then { continue };
         if !(missionNamespace getVariable ["lambs_danger_rpgKarar", true]) then { continue };
         private _say = missionNamespace getVariable ["lambs_danger_rpgSay", createHashMap];
         missionNamespace setVariable ["lambs_danger_rpgSay", _say];
         private _minM = ((missionNamespace getVariable ["lambs_danger_rpgMinM", 25]) max 10) min 80;
         private _maxM = ((missionNamespace getVariable ["lambs_danger_rpgMaxM", 250]) max (_minM + 30)) min 600;
-        private _bekle = ((missionNamespace getVariable ["lambs_danger_rpgBekleS", 20]) max 5) min 120;
+        private _bekle = ((missionNamespace getVariable ["lambs_danger_rpgBekleS", 20]) max 0.1) min 120;
         private _oyEsit = missionNamespace getVariable ["lambs_danger_oyuncuGrubuBot", false];
         private _esit = ["SUPHE"] call FUNC(bilgiEsik);
         private _verilen = 0;

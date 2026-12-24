@@ -31,7 +31,7 @@ if (isNull _group || {(count _target) < 2} || {_destek isEqualTo []} || {(count 
     params ["_group", "_target", "_destek", "_dgf"];
     private _t0 = time;
     private _tASL = AGLToASL _target;
-    private _bekleMax = ((missionNamespace getVariable ["lambs_danger_kanatBaskiBekleS", 14]) max 3) min 40;
+    private _bekleMax = ((missionNamespace getVariable ["lambs_danger_kanatBaskiBekleS", 14]) max 1) min 40;
 
     // baski ver: ates hatti acik olan, mermisi yeten baskici hedefe doSuppress; kac kisi emir aldi dondurur
     private _bastir = {

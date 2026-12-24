@@ -33,9 +33,9 @@ diag_log "[BAKIS-FARK] bakis farkindaligi (oyuncu bota bakinca bot siper mikro /
         if !(missionNamespace getVariable ["lambs_danger_bakisFarkAktif", false]) then { continue };
         private _aci = ((missionNamespace getVariable ["lambs_danger_bakisFarkAci", 5]) max 1) min 15;
         private _menzil = ((missionNamespace getVariable ["lambs_danger_bakisFarkMenzil", 350]) max 100) min 600;
-        private _bekle = ((missionNamespace getVariable ["lambs_danger_bakisFarkBekle", 0.8]) max 0.2) min 3;
+        private _bekle = ((missionNamespace getVariable ["lambs_danger_bakisFarkBekle", 0.8]) max 0.01) min 3;
         private _kacisO = ((missionNamespace getVariable ["lambs_danger_bakisFarkKacisOran", 0.3]) max 0) min 1;
-        private _cool = ((missionNamespace getVariable ["lambs_danger_bakisFarkSure", 8]) max 3) min 30;
+        private _cool = ((missionNamespace getVariable ["lambs_danger_bakisFarkSure", 8]) max 0.1) min 30;
         private _esik = ["SUPHE"] call FUNC(bilgiEsik);
         private _tepkiN = 0;
         {

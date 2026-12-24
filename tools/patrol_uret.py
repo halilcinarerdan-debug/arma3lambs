@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""COMBAT PATROL (SP, 1:1 adil) preset uretici (v8.945).
-Taban: CBA_LAMBS_Danger_HARDCORE_v8.945.txt (tools/hardcore_uret.py uretir). Ayni anahtarin West / East / Ind uyeleri de AYNI degere cekilir
+"""COMBAT PATROL (SP, 1:1 adil) preset uretici (v8.946).
+Taban: CBA_LAMBS_Danger_HARDCORE_v8.946.txt (tools/hardcore_uret.py uretir). Ayni anahtarin West / East / Ind uyeleri de AYNI degere cekilir
 (oyuncu ve dost botlar ile dusman AYNI beceri / hiz: 1:1). Aralik dogrulamasi CBA_AYAR_KILAVUZU.md tablosundan.
 Kullanim: python3 tools/hardcore_uret.py && python3 tools/patrol_uret.py
 """
 import re, sys, os
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "v8.945"
+VER = "v8.946"
 SRC = os.path.join(KOK, "CBA_LAMBS_Danger_HARDCORE_%s.txt" % VER)
 DST = os.path.join(KOK, "CBA_LAMBS_Danger_COMBAT_PATROL_%s.txt" % VER)
 GUIDE = os.path.join(KOK, "CBA_AYAR_KILAVUZU.md")
@@ -27,17 +27,17 @@ OV = {
     "animHiz": 0, "donusHizi": 1, "cqbAnimEk": 0,
     # --- REAKSIYON / ALGI: insana yakin
     "dusunHizi": 6, "dusunHiziCqb": 6, "dusunHiziOnemli": 6, "reaksiyonArtis": 2,
-    "hizliFarkS": 0.2, "hizliFarkSeviye": 1.5, "hizliFarkM": 120,
+    "hizliFarkS": 0.01, "hizliFarkSeviye": 1.5, "hizliFarkM": 120,
     "bilgiArtis": 0, "bilgiTaban": 0, "ortamSkillOlcek": 1,
     "botAdimCarpan": 1.5, "sesCarpan": 1.2, "adimSesCarpan": 1, "ufukSpotM": 700,
     "konusmaM": 100, "yakinAlgiM": 20,
     "penetreM": 60, "penetreOlcek": 1,
-    # --- YAPAY BEKLEMELER: CBA izin verdigi en dusuk deger (v8.945: "yapay bariyer koyma, olabildigince hizli tepki")
-    "bakisFarkBekle": 0.2, "bakisFarkSure": 3, "atAtisGecikme": 0.3, "dronReaksiyon": 0, "durusDisiplinSn": 0.3,
-    "korkuKararKilitS": 0, "korkuSiperBekleS": 1, "siperMikroBeklemeS": 1, "siperMikroKapaliS": 0.5, "siperYeniKilitS": 0,
+    # --- YAPAY BEKLEMELER: CBA izin verdigi en dusuk deger (v8.946: "yapay bariyer koyma, olabildigince hizli tepki")
+    "bakisFarkBekle": 0.01, "bakisFarkSure": 0.1, "atAtisGecikme": 0.01, "dronReaksiyon": 0, "durusDisiplinSn": 0.1,
+    "korkuKararKilitS": 0, "korkuSiperBekleS": 0.1, "siperMikroBeklemeS": 0.1, "siperMikroKapaliS": 0.01, "siperYeniKilitS": 0,
     "siperliIlkTemasSn": 5, "siperOnTaramaS": 15, "uglCooldown": 1, "uglGrupAralik": 0, "hqKanatTemasS": 0, "hqSisSiddet": 0,
-    "kanatBaskiBekleS": 3, "hareketDestekS": 3, "gorunurYerS": 2, "durusAkiciKilitS": 2, "cikmazKirS": 20,
-    "rpgBekleS": 5, "rpgGrupBekleS": 0, "rpgAtisGecikme": 0, "rpgTaramaS": 0.3,
+    "kanatBaskiBekleS": 1, "hareketDestekS": 3, "gorunurYerS": 2, "durusAkiciKilitS": 2, "cikmazKirS": 20,
+    "rpgBekleS": 0.1, "rpgGrupBekleS": 0, "rpgAtisGecikme": 0, "rpgTaramaS": 0.05,
     # --- BOUNDING / SICRAMA / HAREKET
     "bndAgresif": 1, "bndAtilimCarpan": 1.5, "bndKosucuOran": 0.5, "yakinBndAtilim": 22, "yakinBndOran": 1.1,
     "siperAyniAnda": 2, "atesHareketOran": 0.5, "kanatMinAsker": 6, "kanatMaksM": 220,

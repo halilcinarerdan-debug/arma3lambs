@@ -36,7 +36,7 @@ diag_log "[DURUS-DISIPLIN] duruş disiplini (temasta hareketsiz asker ayakta kal
     while {true} do {
         sleep ([1, true, false, "durusDisiplin"] call FUNC(dusunSure));
         if !(missionNamespace getVariable ["lambs_danger_durusDisiplin", true]) then { continue };
-        private _sn = ((missionNamespace getVariable ["lambs_danger_durusDisiplinSn", 2.5]) max 0.3) min 10;   // v8.848: alt sinir 1 -> 0.3 sn (CBA 0.5 yazilsa da 1 sn'ye sikisiyordu)
+        private _sn = ((missionNamespace getVariable ["lambs_danger_durusDisiplinSn", 2.5]) max 0.1) min 10;   // v8.848: alt sinir 1 -> 0.3 sn (CBA 0.5 yazilsa da 1 sn'ye sikisiyordu)
         private _temasS = ((missionNamespace getVariable ["lambs_danger_durusTemasS", 45]) max 15) min 300;   // v8.848: temas penceresi CBA (eskiden sabit 45 sn)
         private _yatM = ((missionNamespace getVariable ["lambs_danger_durusYatMesafe", 100]) max 40) min 400;
         private _esik = ["SUPHE"] call FUNC(bilgiEsik);

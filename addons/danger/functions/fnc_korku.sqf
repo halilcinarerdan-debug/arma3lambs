@@ -66,7 +66,7 @@ lambs_danger_atisYonuKaydet = {
     if (_kaynak isEqualTo "isabet" && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(refleksSiperT), 0])}
         && {!((_u getVariable [QGVAR(forceMove), false]) isEqualTo true)} && {!(_g getVariable [QGVAR(isRetreating), false])} && {!(_g getVariable [QGVAR(isEvading), false])} && {!(_g getVariable [QGVAR(isBreakingContact), false])}
         && {time >= (_u getVariable [QGVAR(tcccBusy), 0])} && {(insideBuilding _u) <= 0.5} && {!([_u] call FUNC(oyuncuKomutaMi))}) then {
-        _u setVariable [QGVAR(refleksSiperT), time + ((((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 1) min 30) * (1 + ([] call FUNC(sakinlik))))];
+        _u setVariable [QGVAR(refleksSiperT), time + ((((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 0.1) min 30) * (1 + ([] call FUNC(sakinlik))))];
         [_u, _f, -1, true] call FUNC(acikSiper);
         _s set ["refleks_siper", (_s getOrDefault ["refleks_siper", 0]) + 1];
     };
@@ -124,7 +124,7 @@ lambs_danger_korkuIsle = {
     // (3) siper arama
     if (!_muaf && {!_kararKilit} && {_v >= (missionNamespace getVariable ["lambs_danger_korkuSiperEsik", 0.5])} && {(_u getVariable [QGVAR(forceMove), false]) isNotEqualTo true} && {missionNamespace getVariable ["lambs_danger_korkuSiper", true]} && {time > (_u getVariable [QGVAR(korkuSiperT), 0])}) then {
         _u setVariable [QGVAR(korkuKarar), [time + _kkS, _v]];
-        _u setVariable [QGVAR(korkuSiperT), time + ((((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 1) min 30) * (1 + ([] call FUNC(sakinlik))))];   // v8.859: CBA (varsayilan 10; preset 3)
+        _u setVariable [QGVAR(korkuSiperT), time + ((((missionNamespace getVariable ["lambs_danger_korkuSiperBekleS", 10]) max 0.1) min 30) * (1 + ([] call FUNC(sakinlik))))];   // v8.859: CBA (varsayilan 10; preset 3)
         [_u, _f, -1, true] call FUNC(acikSiper);   // v8.859 REFLEKS: tekrar araligi / taktik kilidi / es zamanli hareket siniri atlanir (hayatta kalma > komutan)
         _s set ["siper", (_s getOrDefault ["siper", 0]) + 1];
         _eylem pushBack "siper ara";

@@ -34,7 +34,7 @@ diag_log "[HIZLI-FARK] gorunur insan oyuncuyu hizli fark etme (reveal) katmani b
         _son = time;
         if !(missionNamespace getVariable ["lambs_danger_hizliFark", true]) then { continue };
         private _R = ((missionNamespace getVariable ["lambs_danger_hizliFarkM", 120]) max 30) min 300;
-        private _S = ((missionNamespace getVariable ["lambs_danger_hizliFarkS", 0.5]) max 0.2) min 3;
+        private _S = ((missionNamespace getVariable ["lambs_danger_hizliFarkS", 0.5]) max 0.01) min 3;
         private _aci = ((missionNamespace getVariable ["lambs_danger_hizliFarkAci", 65]) max 30) min 90;
         private _sev = ((missionNamespace getVariable ["lambs_danger_hizliFarkSeviye", 1.5]) max 0.5) min 4;
         private _grup = missionNamespace getVariable ["lambs_danger_hizliFarkGrup", true];
