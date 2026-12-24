@@ -43,7 +43,7 @@ OV = {
     "siperAyniAnda": 2, "atesHareketOran": 0.5, "kanatMinAsker": 6, "kanatMaksM": 220,
     "savunmaTercihi": "true",
     # --- BASTIRMA / MORAL
-    "bastirmaYogunluk": 2, "atisUstunlukHedefS": 60, "atisUstunlukSapmaM": 5, "atisUstunlukRastgele": 0.4,
+    # bastirma ayarlari (bastirmaYogunluk 6, atisUstunluk*) HARDCORE degerinde KALIR (kullanici: "bastirma yogunlugu kalsin, cok iyi")
     "ozguven": 0.5, "korkuCarpan": 1.5, "rpgUstunlukKapisi": "true",
 }
 
