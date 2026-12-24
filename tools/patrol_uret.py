@@ -26,12 +26,18 @@ OV = {
     # --- ANIMASYON / HIZ: oyuncu ile ayni (x1.0), donus 1.0
     "animHiz": 0, "donusHizi": 1, "cqbAnimEk": 0,
     # --- REAKSIYON / ALGI: insana yakin
-    "dusunHizi": 1.25, "dusunHiziCqb": 1.1, "dusunHiziOnemli": 1.3, "reaksiyonArtis": 0.3,
-    "hizliFarkS": 0.6, "hizliFarkSeviye": 1.5, "hizliFarkM": 120,
+    "dusunHizi": 6, "dusunHiziCqb": 6, "dusunHiziOnemli": 6, "reaksiyonArtis": 2,
+    "hizliFarkS": 0.2, "hizliFarkSeviye": 1.5, "hizliFarkM": 120,
     "bilgiArtis": 0, "bilgiTaban": 0, "ortamSkillOlcek": 1,
     "botAdimCarpan": 1.5, "sesCarpan": 1.2, "adimSesCarpan": 1, "ufukSpotM": 700,
     "konusmaM": 100, "yakinAlgiM": 20,
     "penetreM": 60, "penetreOlcek": 1,
+    # --- YAPAY BEKLEMELER: CBA izin verdigi en dusuk deger (v8.945: "yapay bariyer koyma, olabildigince hizli tepki")
+    "bakisFarkBekle": 0.2, "bakisFarkSure": 3, "atAtisGecikme": 0.3, "dronReaksiyon": 0, "durusDisiplinSn": 0.3,
+    "korkuKararKilitS": 0, "korkuSiperBekleS": 1, "siperMikroBeklemeS": 1, "siperMikroKapaliS": 0.5, "siperYeniKilitS": 0,
+    "siperliIlkTemasSn": 5, "siperOnTaramaS": 15, "uglCooldown": 1, "uglGrupAralik": 0, "hqKanatTemasS": 0, "hqSisSiddet": 0,
+    "kanatBaskiBekleS": 3, "hareketDestekS": 3, "gorunurYerS": 2, "durusAkiciKilitS": 2, "cikmazKirS": 20,
+    "rpgBekleS": 5, "rpgGrupBekleS": 0, "rpgAtisGecikme": 0, "rpgTaramaS": 0.3,
     # --- BOUNDING / SICRAMA / HAREKET
     "bndAgresif": 1, "bndAtilimCarpan": 1.5, "bndKosucuOran": 0.5, "yakinBndAtilim": 22, "yakinBndOran": 1.1,
     "siperAyniAnda": 2, "atesHareketOran": 0.5, "kanatMinAsker": 6, "kanatMaksM": 220,
